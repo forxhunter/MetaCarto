@@ -14,8 +14,14 @@ from contextlib import contextmanager
 from dataclasses import dataclass
 from typing import Callable, Mapping, Optional
 
-from . import identity
-from .compound import NEVER_PRIMARY, SUPPRESSED, strip_compartment
+from . import compound, identity
+from .compound import strip_compartment
+
+# NEVER_PRIMARY and SUPPRESSED are read as compound.X at call time, not
+# imported by name. A name import binds the set this module saw at import:
+# a caller that rebinds compound.NEVER_PRIMARY for one map changed the
+# main-pair choice (compound reads its own global) but not this module,
+# which went on demoting the same nodes to stubs.
 
 # All distances are Escher canvas pixels.
 STUB_RADIUS = 160.0        # cofactor distance from the reaction axis
@@ -938,7 +944,7 @@ def _draw_reaction(builder, cgraph, rec, pos, metabolite_nodes, occupied, route=
     ):
         # Protons and water are never drawn. They take part in most reactions
         # and say nothing when they do; they were roughly 30% of every disc.
-        met_id = [m for m in met_id if strip_compartment(m) not in SUPPRESSED]
+        met_id = [m for m in met_id if strip_compartment(m) not in compound.SUPPRESSED]
         stubs = _stub_positions(anchor_pt, direction, side, len(met_id), forward)
         for met, point in zip(met_id, stubs):
             info = cgraph.metabolites.get(met, {})
@@ -1223,7 +1229,8 @@ def _enforce_secondary(builder):
     """
     metabolites = [n for n in builder.nodes.values() if n["node_type"] == "metabolite"]
     demote = [n for n in metabolites
-              if n.get("node_is_primary") and strip_compartment(n["bigg_id"]) in NEVER_PRIMARY]
+              if n.get("node_is_primary")
+              and strip_compartment(n["bigg_id"]) in compound.NEVER_PRIMARY]
     if not demote:
         return
     survivors = sum(1 for n in metabolites

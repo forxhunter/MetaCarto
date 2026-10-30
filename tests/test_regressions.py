@@ -1089,3 +1089,71 @@ def test_recovery_never_moves_a_label_further_away(core_model, core_clusters):
         label_options=render.LabelOptions(font_base=40.0, recover=True)).escher_map)
     worse = [k for k in before if after[k] > before[k] + 40.0 * 1.1 * 3]
     assert not worse, worse
+
+
+# --------------------------------------------------------------------------
+# Currency lists in a merged model. Shipped wrong: iJB792 merged into a
+# yeast model spells its ids `elongatus_pq_um`, `canonical` returned
+# `elongatus_pq`, and a caller's currency entry `pq` matched nothing -- only
+# compounds recognised from their annotation (CO2, protons) escaped it.
+# NDH-1 went on drawing PQ -> PQH2 as its backbone.
+# --------------------------------------------------------------------------
+
+def _namespaced_model(prefix="org", n=25):
+    cobra = pytest.importorskip("cobra")
+    model = cobra.Model("merged")
+    mets = [cobra.Metabolite("%s_m%d_c" % (prefix, i), compartment="c")
+            for i in range(n)]
+    mets += [cobra.Metabolite(prefix + "_pq_um", compartment="um"),
+             cobra.Metabolite(prefix + "_fdxrd_c", compartment="c"),
+             # Yeast-GEM numbering: one prefix on every id, no compartment.
+             cobra.Metabolite("s_0434", compartment="c", name="ATP [cytoplasm]"),
+             cobra.Metabolite("s_0394", compartment="c", name="ADP [cytoplasm]")]
+    model.add_metabolites(mets)
+    return model
+
+
+def test_namespaced_ids_reach_the_curated_lists():
+    from src.layout import identity
+    from src.layout.compound import strip_compartment
+    identity.register(_namespaced_model())
+    assert strip_compartment("org_pq_um") == "pq"
+    assert strip_compartment("org_fdxrd_c") == "fdxrd"
+    # species keeps the prefix: it decides what is one compound moving
+    # between compartments, and two organisms' pools are not one compound.
+    assert identity.species("org_pq_um") == "org_pq"
+    assert "s" not in identity._namespaces
+
+
+def test_bigg_models_have_no_namespace(core_model):
+    """A BiGG id's own underscores (`glu__L`, `lipa_cold`) are not a prefix."""
+    from src.layout import identity
+    identity.register(core_model)
+    assert identity._namespaces == set()
+
+
+# --------------------------------------------------------------------------
+# render.py imported NEVER_PRIMARY by name, so a caller (or the ablation
+# harness) that rebinds compound.NEVER_PRIMARY changed the main-pair choice
+# but not the renderer, which went on demoting the same nodes to stubs.
+# --------------------------------------------------------------------------
+
+def test_render_reads_never_primary_when_it_runs(core_model):
+    from src.layout import compound
+    from src.layout.engine import layout_reactions
+    rxns = [core_model.reactions.get_by_id(r) for r in ("CO2t", "PGK")]
+
+    def co2_primary():
+        emap = layout_reactions(core_model, rxns, "co2", use_fba=False).escher_map
+        return {n["node_is_primary"] for n in emap[1]["nodes"].values()
+                if n.get("node_type") == "metabolite"
+                and n["bigg_id"].startswith("co2_")}
+
+    assert co2_primary() == {False}
+    saved = compound.NEVER_PRIMARY
+    compound.NEVER_PRIMARY = saved - {"co2"}
+    try:
+        assert True in co2_primary(), (
+            "co2 was taken off NEVER_PRIMARY and still drawn as a stub")
+    finally:
+        compound.NEVER_PRIMARY = saved
