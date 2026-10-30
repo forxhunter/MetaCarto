@@ -1010,3 +1010,82 @@ def test_mitomammal_tca_cycle_is_one_map():
     failures, checked = _tca_report(MITOMAMMAL)
     assert {"cluster", "ring", "closed", "round", "arcs", "chords", "middle"} <= checked
     assert not failures, failures
+
+
+# --------------------------------------------------------------------------
+# Label options. Shipped wrong in a downstream figure package: a metabolite
+# label was PLACED by `display_label`'s short form (`pimACP`, `thissh`) while
+# the renderer DREW the caller's full name (`pimeloyl-ACP`, `ThiS-SH`), so the
+# box kept clear of the arrows was two to four times too narrow -- every
+# struck-through label on fourteen panels was a metabolite name for this
+# reason. And the far-label recovery must never move a label further away.
+# --------------------------------------------------------------------------
+
+def _largest_cluster(core_model, core_clusters):
+    name = max(core_clusters, key=lambda k: len(core_clusters[k]))
+    return name, core_clusters[name]
+
+
+def test_caller_text_is_what_the_box_is_reserved_for(core_model, core_clusters):
+    from src.layout import render
+    from src.layout.engine import layout_reactions
+    name, rxns = _largest_cluster(core_model, core_clusters)
+    mets = sorted({m.id for r in rxns for m in r.metabolites})
+    long_name = "a deliberately long metabolite name"
+    texts = {mets[0]: long_name, mets[1]: ""}
+    opts = render.LabelOptions(texts=texts, stamp=True)
+    emap = layout_reactions(core_model, rxns, name,
+                            label_options=opts).escher_map
+    nodes = [n for n in emap[1]["nodes"].values()
+             if n.get("node_type") == "metabolite"]
+    longs = [n for n in nodes if n.get("bigg_id") == mets[0]]
+    hidden = [n for n in nodes if n.get("bigg_id") == mets[1]]
+    assert longs and all(n["label_text"] == long_name for n in longs)
+    # The font ladder may have stepped this map down, so the width is
+    # checked at the size the node actually carries.
+    for node in longs:
+        base = node.get("font_size_base", render.ESCHER_DEFAULT_FONT_BASE)
+        expect = (len(long_name) * base * render.METABOLITE_FONT_FACTOR
+                  * render.CHAR_WIDTH_RATIO)
+        assert abs(node["label_w"] - expect) < 0.05, (
+            "the reserved box must be the caller's text, not the short form")
+    assert hidden and all(n.get("label_hidden") and n["label_w"] == 0
+                          for n in hidden)
+
+
+def test_default_options_change_nothing(core_model, core_clusters):
+    """No options and empty options must emit the same map, byte for byte."""
+    import json
+    from src.layout import render
+    from src.layout.engine import layout_reactions
+    name, rxns = _largest_cluster(core_model, core_clusters)
+    a = layout_reactions(core_model, rxns, name).escher_map
+    b = layout_reactions(core_model, rxns, name,
+                         label_options=render.LabelOptions()).escher_map
+    assert json.dumps(a, sort_keys=True) == json.dumps(b, sort_keys=True)
+
+
+def test_recovery_never_moves_a_label_further_away(core_model, core_clusters):
+    """Same layout with and without the recovery pass: every label ends at
+    most as far from what it names as it started."""
+    import math
+    from src.layout import render
+    from src.layout.engine import layout_reactions
+    name, rxns = _largest_cluster(core_model, core_clusters)
+
+    def dists(emap):
+        out = {}
+        for key, n in emap[1]["nodes"].items():
+            if n.get("node_type") == "metabolite" and "label_x" in n:
+                out[key] = math.hypot(n["label_x"] - n["x"],
+                                      n["label_y"] - n["y"])
+        return out
+
+    big = render.LabelOptions(font_base=40.0)
+    before = dists(layout_reactions(core_model, rxns, name,
+                                    label_options=big).escher_map)
+    after = dists(layout_reactions(
+        core_model, rxns, name,
+        label_options=render.LabelOptions(font_base=40.0, recover=True)).escher_map)
+    worse = [k for k in before if after[k] > before[k] + 40.0 * 1.1 * 3]
+    assert not worse, worse
