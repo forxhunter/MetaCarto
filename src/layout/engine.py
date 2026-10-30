@@ -31,7 +31,8 @@ class LayoutResult:
 
 
 def layout_reactions(model, reactions, map_name, author="AutoLayout",
-                     use_fba=True, verbose=False, groups=None, render=True):
+                     use_fba=True, verbose=False, groups=None, render=True,
+                     label_options=None):
     """Lay out an arbitrary subset of a model. Returns a LayoutResult, or None
     if the subset has no drawable primary-compound structure.
 
@@ -130,6 +131,7 @@ def layout_reactions(model, reactions, map_name, author="AutoLayout",
             cgraph, {n: p for n, p in pos.items()
                      if not str(n).startswith("__dummy__")},
             map_name, author=author, routes=routes, rings=rings,
+            label_options=label_options,
         )
     return LayoutResult(escher_map, cgraph, pos, rings, layering)
 
