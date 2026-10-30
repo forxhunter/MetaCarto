@@ -126,6 +126,24 @@ _species, _currency, _compartment = {}, {}, {}
 _kegg, _name = {}, {}
 _registered = [None]
 
+# Namespace prefixes a merged model puts in front of BiGG ids.
+#
+# Joining two reconstructions into one model (a host and an endosymbiont, a
+# community) usually tags one side's ids: iJB792 inside a yeast model reads
+# `elongatus_pq_um`, `elongatus_fdxrd_c`. The curated lists are written in
+# BiGG base ids, so `canonical` gave `elongatus_pq` and matched nothing --
+# only compounds recognised from their annotation (CO2, bicarbonate, protons)
+# escaped it. A caller listing `pq` or `fdxrd` as currency was silently
+# ignored, and NDH-1 drew PQ -> PQH2 as its backbone.
+#
+# A prefix counts as a namespace only when many metabolites share it AND what
+# follows it is itself a BiGG id with a compartment: Yeast-GEM's `s_0434`
+# carries no compartment and is never read this way, and a BiGG id with a
+# single underscore (`lipa_cold`) is shared by a handful of compartments at
+# most, far below the threshold.
+_NS_MIN, _NS_FRAC = 20, 0.05
+_namespaces = set()
+
 
 def _bigg_strip(met_id):
     """'atp_c' -> 'atp', the BiGG rule: a one- or two-character suffix."""
@@ -219,6 +237,30 @@ def _currency_of(met, base, name):
     return None
 
 
+def _find_namespaces(model):
+    """Prefixes shared by many metabolites and followed by a BiGG id."""
+    counts = {}
+    for met in model.metabolites:
+        base = _strip(met.id, getattr(met, "compartment", "") or "")
+        if not base or "_" not in base:
+            continue
+        head, rest = base.split("_", 1)
+        # `glu__L`: the double underscore is BiGG's stereo tag, not a prefix.
+        if head[:1].isalpha() and rest and not rest.startswith("_"):
+            counts[head] = counts.get(head, 0) + 1
+    floor = max(_NS_MIN, _NS_FRAC * len(model.metabolites))
+    return {head for head, n in counts.items() if n >= floor}
+
+
+def _unprefix(key):
+    """`elongatus_pq` -> `pq` when `elongatus` is a registered namespace."""
+    if key and "_" in key:
+        head, rest = key.split("_", 1)
+        if head in _namespaces and rest:
+            return rest
+    return key
+
+
 def register(model):
     """Read every metabolite of `model`; replaces whatever was registered.
 
@@ -234,6 +276,8 @@ def register(model):
     _compartment.clear()
     _kegg.clear()
     _name.clear()
+    _namespaces.clear()
+    _namespaces.update(_find_namespaces(model))
     for met in model.metabolites:
         compartment = getattr(met, "compartment", "") or ""
         base = _strip(met.id, compartment)
@@ -245,7 +289,9 @@ def register(model):
             # the name and formula say which compound this is.
             key = "name:" + name + "|" + (getattr(met, "formula", "") or "")
         _species[met.id] = key
-        _currency[met.id] = _currency_of(met, base, name)
+        # A namespaced BiGG id is read as the BiGG id it carries, so
+        # `elongatus_nadh_c` is currency by its id exactly as `nadh_c` is.
+        _currency[met.id] = _currency_of(met, _unprefix(base) if base else base, name)
         _compartment[met.id] = compartment
         _kegg[met.id] = frozenset(_annotation(met, "kegg.compound"))
         _name[met.id] = name
@@ -271,9 +317,12 @@ def currency(met):
 def canonical(met):
     """Currency key if the metabolite is currency, else its species key.
 
-    The vocabulary the pipeline's curated lists are written in: BiGG base ids.
+    The vocabulary the pipeline's curated lists are written in: BiGG base ids,
+    so a namespace prefix (`elongatus_pq` in a merged model) is removed here.
+    `species` keeps it: that key decides what counts as one compound moving
+    between compartments, and two organisms' pools are not one compound.
     """
-    return currency(met) or species(met)
+    return currency(met) or _unprefix(species(met))
 
 
 def kegg(met):
