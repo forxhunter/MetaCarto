@@ -4,7 +4,7 @@ Reads the emitted map rather than the internal layout state, so a preview that
 looks right is also evidence the exported JSON is structurally right.
 """
 
-from .heads import coefficients, segment_heads
+from .heads import aimed_from, coefficients, segment_heads
 from .raster import Canvas, text_width
 from .svgout import arrow_size
 
@@ -111,9 +111,11 @@ def render(escher_map, path, show_labels=True, max_pixels=None, dpi=DEFAULT_DPI)
                 tail_b, tail_a = p0, p3
             head_a, head_b = segment_heads(reaction, segment, nodes, signed)
             if head_b:
-                arrows.append((tail_b, p3, node_radius(b), colour, stub))
+                arrows.append((aimed_from(reaction, segment, nodes, "to", tail_b),
+                               p3, node_radius(b), colour, stub))
             if head_a:
-                arrows.append((tail_a, p0, node_radius(a), colour, stub))
+                arrows.append((aimed_from(reaction, segment, nodes, "from", tail_a),
+                               p0, node_radius(a), colour, stub))
 
     for node in nodes.values():
         x, y = to_px(node["x"], node["y"])

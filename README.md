@@ -112,9 +112,10 @@ the arrow ends on, and steps off any other reaction's line or arrowhead it would
 **Arrowheads say what the model says.** In every export a head is drawn on each product, and
 on the substrates too when the reaction is reversible — the rule Escher itself applies to the
 JSON. (Before this, the PNG, SVG and PDF writers followed the direction a reaction was *drawn*
-in, which for the opposed member of a pair such as FBP beside PFK is backwards. Maps exported
-earlier, including the published collection's SVGs, carry those heads until regenerated; the
-JSON was never affected.)
+in, which for the opposed member of a pair such as FBP beside PFK is backwards. The JSON was
+never affected. The collection's v2 SVGs have been redrawn from it, changing nothing but the
+heads; the SVGs of MetaCarto 1's maps, and any map exported before this, still carry the old
+ones.)
 
 **Filling the page.** The species canvas is packed several deterministic ways for small and
 mid-size models — page shape, arrangements per pathway, a frame sized from the total ink so the

@@ -19,7 +19,7 @@ width and the label sizes `scripts/iterate.py` reports mean what they say:
 
 import zlib
 
-from .heads import coefficients, segment_heads
+from .heads import aimed_from, coefficients, segment_heads
 from .render import (CHAR_WIDTH_RATIO, ESCHER_DEFAULT_FONT_BASE,
                      LINE_HEIGHT_RATIO, METABOLITE_FONT_FACTOR,
                      REACTION_FONT_FACTOR)
@@ -205,9 +205,11 @@ def _draw(escher_map, canvas, show_labels):
             # By signed stoichiometry, as Escher and the SVG do (heads.py).
             head_a, head_b = segment_heads(reaction, segment, nodes, signed)
             if head_b:
-                arrows.append((tail_b, p3, _radius(b), colour, stub))
+                arrows.append((aimed_from(reaction, segment, nodes, "to", tail_b),
+                               p3, _radius(b), colour, stub))
             if head_a:
-                arrows.append((tail_a, p0, _radius(a), colour, stub))
+                arrows.append((aimed_from(reaction, segment, nodes, "from", tail_a),
+                               p0, _radius(a), colour, stub))
 
     for tail, head, radius, colour, stub in arrows:
         _arrow(canvas, tail, head, radius, colour, stub)
