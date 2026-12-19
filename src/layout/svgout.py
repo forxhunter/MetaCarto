@@ -14,6 +14,7 @@ Text is real text, so it is also selectable and searchable -- you can find a
 metabolite with ctrl-F instead of hunting for it.
 """
 
+from .heads import coefficients, segment_heads
 from .render import (CHAR_WIDTH_RATIO, ESCHER_DEFAULT_FONT_BASE,
                      METABOLITE_FONT_FACTOR, REACTION_FONT_FACTOR)
 
@@ -37,6 +38,11 @@ BACKBONE_W = 6.0
 STUB_W = 3.0
 ARROW_LEN = 46.0
 ARROW_HALF = 16.0
+# A cofactor's head is drawn to its own line, which is half the backbone's
+# weight. At backbone size two cofactors leaving one marker drew heads that
+# merged into a single blot, larger than the nodes they pointed at.
+STUB_ARROW_LEN = 30.0
+STUB_ARROW_HALF = 10.5
 
 
 def _esc(text):
@@ -53,15 +59,21 @@ def _radius(node):
     return PRIMARY_R if node.get("node_is_primary", True) else SECONDARY_R
 
 
-def _arrow(parts, tail, head, radius, colour):
+def arrow_size(stub):
+    """(length, half width) of an arrowhead on a cofactor stub or a backbone."""
+    return (STUB_ARROW_LEN, STUB_ARROW_HALF) if stub else (ARROW_LEN, ARROW_HALF)
+
+
+def _arrow(parts, tail, head, radius, colour, stub=False):
     dx, dy = head[0] - tail[0], head[1] - tail[1]
     length = (dx * dx + dy * dy) ** 0.5
     if length < 1e-6:
         return
     ux, uy = dx / length, dy / length
+    long, half = arrow_size(stub)
     tip_x, tip_y = head[0] - ux * radius, head[1] - uy * radius
-    bx, by = tip_x - ux * ARROW_LEN, tip_y - uy * ARROW_LEN
-    px, py = -uy * ARROW_HALF, ux * ARROW_HALF
+    bx, by = tip_x - ux * long, tip_y - uy * long
+    px, py = -uy * half, ux * half
     parts.append(
         '<path d="M%.1f %.1f L%.1f %.1f L%.1f %.1f Z" fill="%s"/>'
         % (tip_x, tip_y, bx + px, by + py, bx - px, by - py, colour))
@@ -85,7 +97,7 @@ def render(escher_map, path, show_labels=True):
 
     arrows = []
     for reaction in reactions.values():
-        reversible = reaction.get("reversibility", False)
+        signed = coefficients(reaction)
         for segment in reaction["segments"].values():
             a = nodes.get(segment["from_node_id"])
             b = nodes.get(segment["to_node_id"])
@@ -111,17 +123,17 @@ def render(escher_map, path, show_labels=True):
                     % (p0[0], p0[1], p3[0], p3[1], colour, weight))
                 tail_b, tail_a = p0, p3
 
-            # The chain runs substrate -> product, so a head goes on the
-            # product end. A reversible reaction runs either way and gets one
-            # on the substrate end too, as Escher itself draws it.
-            if b["node_type"] == "metabolite":
-                arrows.append((tail_b, p3, _radius(b), colour))
-            if reversible and a["node_type"] == "metabolite":
-                arrows.append((tail_a, p0, _radius(a), colour))
+            # Heads by signed stoichiometry, as Escher draws them (heads.py):
+            # the chain's own order is the drawn direction, not the chemical one.
+            head_a, head_b = segment_heads(reaction, segment, nodes, signed)
+            if head_b:
+                arrows.append((tail_b, p3, _radius(b), colour, stub))
+            if head_a:
+                arrows.append((tail_a, p0, _radius(a), colour, stub))
 
     parts.append('</g><g>')
-    for tail, head, radius, colour in arrows:
-        _arrow(parts, tail, head, radius, colour)
+    for tail, head, radius, colour, stub in arrows:
+        _arrow(parts, tail, head, radius, colour, stub)
 
     for node in nodes.values():
         kind = node["node_type"]

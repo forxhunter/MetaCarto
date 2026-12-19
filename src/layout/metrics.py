@@ -555,6 +555,141 @@ def reaction_overlaps(escher_map, collinear_tolerance=4.0, min_shared=12.0):
             "edge_on_edge_unrelated": edge_on_edge_unrelated}
 
 
+def ink_on_nodes(escher_map, steps=12):
+    """Lines and arrowheads drawn across a metabolite they do not belong to.
+
+    `reaction_overlaps` reads straight segments only, and a third of a map's
+    ink is curved: ring arcs, the lanes of reactions joining one pair, and
+    every cofactor. Nothing counted a cofactor set down on the arc of the
+    reaction beside it, a line run through a cofactor, or an arrowhead on a
+    node other than the one it points at. This samples the curves and counts:
+
+      line_on_node      a segment of another reaction through a metabolite
+                        (`_unrelated`: the two reactions share no metabolite)
+      own_line_on_stub  a reaction's own backbone through one of its cofactors
+      stub_through_end  a cofactor's curve through a main metabolite of its
+                        own reaction, so the cofactor reads as leaving that
+                        compound rather than joining the reaction
+      head_on_node      an arrowhead over a metabolite it does not point at
+
+    A node counts once per reaction that crosses it.
+    """
+    from . import heads
+    from .svgout import arrow_size
+
+    body = escher_map[1]
+    nodes = body["nodes"]
+    owners, touches, attached = {}, {}, {}
+    lines, arrows = [], []
+    for key, reaction in body["reactions"].items():
+        signed = heads.coefficients(reaction)
+        for segment in reaction["segments"].values():
+            a_id, b_id = segment["from_node_id"], segment["to_node_id"]
+            a, b = nodes.get(a_id), nodes.get(b_id)
+            if a is None or b is None:
+                continue
+            for end_id, end, other in ((a_id, a, b_id), (b_id, b, a_id)):
+                owners.setdefault(end_id, set()).add(key)
+                if end["node_type"] == "metabolite":
+                    touches.setdefault(key, set()).add(end["bigg_id"])
+                    attached.setdefault(end_id, set()).add(other)
+            if segment.get("b1") and segment.get("b2"):
+                points = list(_bezier_points(
+                    (a["x"], a["y"]), (segment["b1"]["x"], segment["b1"]["y"]),
+                    (segment["b2"]["x"], segment["b2"]["y"]), (b["x"], b["y"]), steps))
+            else:
+                points = [(a["x"], a["y"]), (b["x"], b["y"])]
+            stub = any(n["node_type"] == "metabolite" and not n.get("node_is_primary", True)
+                       for n in (a, b))
+            lines.append((key, a_id, b_id, stub, points))
+            at_a, at_b = heads.segment_heads(reaction, segment, nodes, signed)
+            for wanted, end_id, end, tail in ((at_b, b_id, b, points[-2]),
+                                              (at_a, a_id, a, points[1])):
+                dx, dy = end["x"] - tail[0], end["y"] - tail[1]
+                length = math.hypot(dx, dy)
+                if not wanted or length < 1e-6:
+                    continue
+                long, half = arrow_size(stub)
+                reach = _node_radius(end)
+                tip = (end["x"] - dx / length * reach, end["y"] - dy / length * reach)
+                base = (tip[0] - dx / length * long, tip[1] - dy / length * long)
+                arrows.append((key, end_id, tip, base, half))
+
+    def distance(px, py, points):
+        best = float("inf")
+        for (x1, y1), (x2, y2) in zip(points, points[1:]):
+            dx, dy = x2 - x1, y2 - y1
+            length = dx * dx + dy * dy
+            t = 0.0 if length < 1e-9 else max(0.0, min(1.0, ((px - x1) * dx + (py - y1) * dy) / length))
+            best = min(best, math.hypot(px - x1 - t * dx, py - y1 - t * dy))
+        return best
+
+    cell = 200.0
+    grid = {}
+
+    def index(kind, number, points):
+        seen = set()
+        for (x1, y1), (x2, y2) in zip(points, points[1:]):
+            count = int(max(abs(x2 - x1), abs(y2 - y1)) // cell) + 1
+            for k in range(count + 1):
+                spot = (int((x1 + (x2 - x1) * k / count) // cell),
+                        int((y1 + (y2 - y1) * k / count) // cell))
+                if spot not in seen:
+                    seen.add(spot)
+                    grid.setdefault(spot, []).append((kind, number))
+
+    for number, line in enumerate(lines):
+        index("line", number, line[4])
+    for number, arrow in enumerate(arrows):
+        index("head", number, [arrow[2], arrow[3]])
+
+    out = {"line_on_node": 0, "line_on_node_unrelated": 0, "own_line_on_stub": 0,
+           "stub_through_end": 0, "head_on_node": 0}
+    for node_id, node in nodes.items():
+        if node["node_type"] != "metabolite":
+            continue
+        radius = _node_radius(node)
+        mine = owners.get(node_id, set())
+        primary = node.get("node_is_primary", True)
+        cx, cy = int(node["x"] // cell), int(node["y"] // cell)
+        nearby = sorted({entry for dx in (-1, 0, 1) for dy in (-1, 0, 1)
+                         for entry in grid.get((cx + dx, cy + dy), ())})
+        counted = set()
+        for kind, number in nearby:
+            if kind == "head":
+                key, target, tip, base, half = arrows[number]
+                # The widest half of the head; its point is inside the reach
+                # of the node it belongs to.
+                middle = ((tip[0] + base[0]) / 2.0, (tip[1] + base[1]) / 2.0)
+                if (target != node_id and ("head", key) not in counted
+                        and distance(node["x"], node["y"], [middle, base]) < radius + half * 0.75):
+                    counted.add(("head", key))
+                    out["head_on_node"] += 1
+                continue
+            key, a_id, b_id, stub, points = lines[number]
+            if node_id in (a_id, b_id):
+                continue
+            if distance(node["x"], node["y"], points) >= radius:
+                continue
+            if key not in mine:
+                if ("line", key) in counted:
+                    continue
+                counted.add(("line", key))
+                out["line_on_node"] += 1
+                if not any(touches.get(key, set()) & touches.get(other, set()) for other in mine):
+                    out["line_on_node_unrelated"] += 1
+            elif stub and primary:
+                if ("end", key) not in counted:
+                    counted.add(("end", key))
+                    out["stub_through_end"] += 1
+            elif not stub and not primary:
+                # Not the two segments its own marker sits on.
+                if not ({a_id, b_id} & attached.get(node_id, set())) and ("own", key) not in counted:
+                    counted.add(("own", key))
+                    out["own_line_on_stub"] += 1
+    return out
+
+
 def _bezier_points(p0, b1, b2, p3, steps):
     for i in range(steps + 1):
         t = i / steps

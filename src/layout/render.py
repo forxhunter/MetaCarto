@@ -10,15 +10,26 @@ stoichiometry, which v1 discarded.
 
 import json
 import math
+import zlib
+from contextlib import contextmanager
+from dataclasses import dataclass
+from typing import Callable, Mapping, Optional
 
-from . import identity
-from .compound import NEVER_PRIMARY, SUPPRESSED, strip_compartment
+from . import compound, heads, identity
+from .compound import strip_compartment
+
+# NEVER_PRIMARY and SUPPRESSED are read as compound.X at call time, not
+# imported by name. A name import binds the set this module saw at import:
+# a caller that rebinds compound.NEVER_PRIMARY for one map changed the
+# main-pair choice (compound reads its own global) but not this module,
+# which went on demoting the same nodes to stubs.
 
 # All distances are Escher canvas pixels.
 STUB_RADIUS = 160.0        # cofactor distance from the reaction axis
 MARKER_OFFSET = 36.0       # multimarker distance from the midmarker
 STUB_SPREAD = math.radians(24.0)
 STUB_ANGLE = math.radians(72.0)     # mostly perpendicular: stubs must not crowd the axis
+STUB_LEAD = 0.45           # least share of a stub's span its curve runs along the axis
 PARALLEL_GAP = 150.0       # lateral offset between opposed reactions
 LANE_GAP = 110.0           # between the lanes of reactions joining one metabolite pair
 LANE_FAN = 60.0            # how much further along its axis each inner lane steps out
@@ -275,12 +286,53 @@ class EscherBuilder:
         ]
 
 
+STUB_CLASH = 3             # what a cofactor set down on something costs, in neighbours
+STUB_ROOM = 60.0           # a node this close to where a cofactor would go is under it
+LEG_ROOM = 45.0            # likewise a leg of the reaction's own route
+
+
+def _stub_clashes(anchor, stub, direction, forward, occupied, path, big=False, margin=0.0):
+    """How many things a cofactor placed at `stub` would be drawn on.
+
+    Three kinds: a node already there, a leg of the reaction's own route, and
+    either end of the reaction lying under the curve that reaches the stub.
+    `big` is a side product that is a main compound elsewhere on the map and
+    will be drawn at full size (`_unify_primary`), so needs that much more room.
+    """
+    extra = margin + (PRIMARY_RADIUS - SECONDARY_RADIUS if big else 0.0)
+    clashes = sum(1 for ox, oy in occupied
+                  if (ox - stub[0]) ** 2 + (oy - stub[1]) ** 2 < (STUB_ROOM + extra) ** 2)
+    if len(path) >= 2:
+        if _point_to_polyline(stub[0], stub[1], path)[0] < LEG_ROOM + extra:
+            clashes += 1
+        clashes += _curve_through_ends(anchor, stub, direction, forward, path, margin)
+    return clashes
+
+
+def _curve_through_ends(anchor, stub, direction, forward, path, margin=0.0):
+    """How many of the reaction's two ends the curve to `stub` is drawn through."""
+    if len(path) < 2:
+        return 0
+    b1, b2 = _bezier_to_stub(anchor, stub, direction, forward)
+    curve = _segment_points({"x": anchor[0], "y": anchor[1]},
+                            {"x": stub[0], "y": stub[1]}, {"b1": b1, "b2": b2})
+    return sum(1 for end in (path[0], path[-1])
+               if min(math.hypot(x - end[0], y - end[1]) for x, y in curve)
+               < PRIMARY_RADIUS + 6.0 + margin)
+
+
 def _cofactor_side(axis_point, direction, occupied):
     """Put the cofactor fan on the emptier side of the reaction axis.
 
     Curated maps keep cofactors on a consistent side so the eye can ignore
     them; the only reason to flip is a neighbour already sitting there.
     """
+    scores = _side_crowding(axis_point, direction, occupied)
+    return 1 if scores[1] <= scores[-1] else -1
+
+
+def _side_crowding(axis_point, direction, occupied):
+    """{side: nodes already near where that side's cofactors would go}."""
     px, py = -direction[1], direction[0]
     scores = {}
     for side in (1, -1):
@@ -290,10 +342,77 @@ def _cofactor_side(axis_point, direction, occupied):
             1 for ox, oy in occupied
             if (ox - probe[0]) ** 2 + (oy - probe[1]) ** 2 < (1.4 * STUB_RADIUS) ** 2
         )
-    return 1 if scores[1] <= scores[-1] else -1
+    return scores
 
 
-def _stub_positions(anchor, direction, side, count, forward):
+DEPARTURE_MARGIN = 18.0    # extra room a fan must have to leave the usual arrangement
+
+
+def _upright_angle(count):
+    """The steepest a fan of `count` stands without leaning back over the arrow."""
+    return max(STUB_ANGLE, math.pi / 2.0 - (count - 1) * STUB_SPREAD / 2.0)
+
+
+def _fan_layout(axis_point, direction, occupied, fans, path):
+    """[(side, angle)] for the substrate fan and the product fan of one reaction.
+
+    The convention -- both fans on the emptier bank, leaning outwards at
+    `STUB_ANGLE` so a cofactor pair reads as one curved arrow -- is kept
+    wherever it fits. Emptiness is judged at one probe beside the midmarker,
+    though, which knows nothing of where the route goes next, and a reaction
+    drawn as a short run between two corners had its cofactors set down on the
+    very legs it leaves by, or on the metabolite it ends at, with the curve to
+    them drawn through that node: NADH on pyruvate for lactate dehydrogenase,
+    NAD through acetaldehyde for ACALD. So the bank is first chosen with
+    those clashes counted (`_stub_clashes`, each worth `STUB_CLASH` loose
+    neighbours), and where neither bank holds an outward-leaning fan two
+    departures are allowed, only if they clear everything: the fans stand
+    square to the axis, which keeps them inside the run, or they take
+    opposite banks, each on the outside of its own corner.
+
+    `fans` is [(marker point, [big?] per cofactor, forward)].
+    """
+    if not any(bigs for _, bigs, _ in fans):
+        return [(1, STUB_ANGLE)] * len(fans)
+    crowding = _side_crowding(axis_point, direction, occupied)
+
+    def clashes(sides, upright, margin=0.0):
+        total, placed = 0, []
+        for (anchor, bigs, forward), side in zip(fans, sides):
+            angle = _upright_angle(len(bigs)) if upright else STUB_ANGLE
+            stubs = _stub_positions(anchor, direction, side, len(bigs), forward, angle)
+            total += sum(_stub_clashes(anchor, stub, direction, forward, occupied, path,
+                                       big, margin)
+                         for stub, big in zip(stubs, bigs))
+            placed.append((side, angle))
+        return total, placed
+
+    # The convention: one bank, leaning out. The emptier one, unless the
+    # other has fewer cofactors actually drawn on something.
+    usual = []
+    for side in (1, -1):
+        count, placed = clashes((side, side), False)
+        usual.append((crowding[side] + STUB_CLASH * count, count, placed))
+    usual.sort(key=lambda option: option[0])        # stable: side 1 on a tie
+    if usual[0][1] == 0:
+        return usual[0][2]
+
+    # A departure has to clear everything, and with room to spare: one that
+    # only just fits is pushed back onto a line by `_separate_nodes`, and the
+    # reaction has then lost the convention and kept the clash.
+    both = all(bigs for _, bigs, _ in fans)
+    for sides, upright in (((1, 1), True), ((-1, -1), True),
+                           ((1, -1), False), ((-1, 1), False),
+                           ((1, -1), True), ((-1, 1), True)):
+        if sides[0] != sides[1] and not both:
+            continue
+        count, placed = clashes(sides, upright, DEPARTURE_MARGIN)
+        if count == 0:
+            return placed
+    return usual[0][2]
+
+
+def _stub_positions(anchor, direction, side, count, forward, angle=STUB_ANGLE):
     """Fan `count` cofactors off one multimarker, all on the same side."""
     if count == 0:
         return []
@@ -305,8 +424,8 @@ def _stub_positions(anchor, direction, side, count, forward):
     px, py = -uy, ux
     if not forward:
         ux, uy = -ux, -uy
-    base_x = ux * math.cos(STUB_ANGLE) + side * px * math.sin(STUB_ANGLE)
-    base_y = uy * math.cos(STUB_ANGLE) + side * py * math.sin(STUB_ANGLE)
+    base_x = ux * math.cos(angle) + side * px * math.sin(angle)
+    base_y = uy * math.cos(angle) + side * py * math.sin(angle)
 
     out = []
     for j in range(count):
@@ -323,13 +442,24 @@ def _bezier_to_stub(anchor, stub, direction, forward):
     reaction axis, then raised to a cubic -- that is the shape Escher itself
     draws for cofactor pairs, and it reads as "this leaves the arrow" rather
     than as another backbone edge.
+
+    The control point sits level with the stub (or `STUB_LEAD` of the span out,
+    for a stub almost square to the axis), so the curve turns off the axis at
+    the marker and arrives at the cofactor without doubling back. It used to
+    sit 0.85 of the span out, which is further along the axis than the
+    metabolite the reaction ends on: the curve rode the backbone into that
+    node and hooked back, so NAD and Pi were drawn leaving glyceraldehyde
+    3-phosphate rather than joining GAPD, and the second product of a split
+    (aldolase's G3P) left DHAP instead of the reaction.
     """
     ux, uy = direction
     if not forward:
         ux, uy = -ux, -uy
     span = math.hypot(stub[0] - anchor[0], stub[1] - anchor[1])
-    qx = anchor[0] + ux * 0.85 * span
-    qy = anchor[1] + uy * 0.85 * span
+    level = (stub[0] - anchor[0]) * ux + (stub[1] - anchor[1]) * uy
+    reach = min(max(level, STUB_LEAD * span), 0.85 * span)
+    qx = anchor[0] + ux * reach
+    qy = anchor[1] + uy * reach
     b1 = {"x": anchor[0] + (2.0 / 3.0) * (qx - anchor[0]),
           "y": anchor[1] + (2.0 / 3.0) * (qy - anchor[1])}
     b2 = {"x": stub[0] + (2.0 / 3.0) * (qx - stub[0]),
@@ -338,7 +468,14 @@ def _bezier_to_stub(anchor, stub, direction, forward):
 
 
 def build_escher_map(cgraph, pos, map_name, author="AutoLayout", description="",
-                     routes=None, rings=()):
+                     routes=None, rings=(), label_options=None):
+    with globals()["label_options"](label_options):
+        return _build_escher_map(cgraph, pos, map_name, author, description,
+                                 routes, rings)
+
+
+def _build_escher_map(cgraph, pos, map_name, author="AutoLayout", description="",
+                      routes=None, rings=()):
     """Turn primary-metabolite coordinates into a complete Escher map.
 
     `routes` maps a reaction id to {"points": [...], "orthogonal": bool}: the
@@ -911,25 +1048,41 @@ def _draw_reaction(builder, cgraph, rec, pos, metabolite_nodes, occupied, route=
             segment(downstream, end_node)
 
     # Cofactor fans, both sides of the axis chosen once per reaction.
-    side = _cofactor_side(midpoint, direction, occupied)
+    # Protons and water are never drawn. They take part in most reactions
+    # and say nothing when they do; they were roughly 30% of every disc.
+    fans = [([m for m in mets if strip_compartment(m) not in compound.SUPPRESSED],
+             forward, anchor_id, anchor_pt)
+            for mets, forward, anchor_id, anchor_pt in (
+                (rec.consumed, False, in_id, p_in),
+                (rec.produced, True, out_id, p_out))]
     if ring_centre is not None:
         left = (-direction[1], direction[0])
         away = ((midpoint[0] - ring_centre[0]) * left[0]
                 + (midpoint[1] - ring_centre[1]) * left[1])
-        side = 1 if away > 0 else -1
+        layout = [(1 if away > 0 else -1, STUB_ANGLE)] * 2
     elif lane:
         # Outward from the pair, so one lane's cofactors never cross the other.
-        side = 1 if lane > 0 else -1
+        layout = [(1 if lane > 0 else -1, STUB_ANGLE)] * 2
+    else:
+        # A side product that is a main compound of this map is drawn full size.
+        layout = _fan_layout(midpoint, direction, occupied,
+                             [(anchor_pt, [m in pos for m in mets], forward)
+                              for mets, forward, _, anchor_pt in fans], path)
     metabolite_entries = []
 
-    for met_id, forward, anchor_id, anchor_pt in (
-        (rec.consumed, False, in_id, p_in),
-        (rec.produced, True, out_id, p_out),
-    ):
-        # Protons and water are never drawn. They take part in most reactions
-        # and say nothing when they do; they were roughly 30% of every disc.
-        met_id = [m for m in met_id if strip_compartment(m) not in SUPPRESSED]
-        stubs = _stub_positions(anchor_pt, direction, side, len(met_id), forward)
+    for (met_id, forward, anchor_id, anchor_pt), (side, angle) in zip(fans, layout):
+        stubs = _stub_positions(anchor_pt, direction, side, len(met_id), forward, angle)
+        # Where no arrangement of the fan fits, one fault is still not left
+        # in: a curve drawn through the metabolite the reaction ends on, which
+        # reads as the cofactor coming out of that compound. That one stub
+        # stands square to the axis instead, short of the node.
+        steep = _upright_angle(len(met_id))
+        if steep > angle + 1e-9:
+            upright = _stub_positions(anchor_pt, direction, side, len(met_id), forward, steep)
+            stubs = [alt if (_curve_through_ends(anchor_pt, point, direction, forward, path)
+                             and not _curve_through_ends(anchor_pt, alt, direction, forward, path))
+                     else point
+                     for point, alt in zip(stubs, upright)]
         for met, point in zip(met_id, stubs):
             info = cgraph.metabolites.get(met, {})
             node_id = builder.add_metabolite(
@@ -1037,10 +1190,44 @@ def apply_display_labels(builder):
             node["label_text"] = display_label(node["bigg_id"], ambiguous, node.get("name"))
     for reaction in builder.reactions.values():
         reaction["label_text"] = reaction["bigg_id"]
+    if _OPTS.texts is not None:
+        _apply_caller_texts(builder)
+
+
+def _apply_caller_texts(builder):
+    """The caller's own text wins, so the box is reserved for what is drawn.
+
+    Without this a node was placed by `display_label`'s abbreviation -- `pimACP`,
+    `thissh`, `ncam` -- while a renderer drawing full names wrote `pimeloyl-ACP`,
+    `ThiS-SH` and `nicotinamide` into it: two to four times wider than the box
+    kept clear of the arrows. Every label struck through on one set of figure
+    panels was a metabolite name for exactly this reason.
+    """
+    texts = _OPTS.texts
+    for node in builder.nodes.values():
+        if node.get("node_type") == "metabolite":
+            key = str(node.get("bigg_id", ""))
+            if key in texts:
+                node["label_text"] = texts[key]
+    for reaction in builder.reactions.values():
+        key = str(reaction.get("bigg_id", ""))
+        if key in texts:
+            reaction["label_text"] = texts[key]
 
 
 PRIMARY_RADIUS = 30.0
 SECONDARY_RADIUS = 16.0
+
+
+def _tie_angle(identifier):
+    """Which way to part two nodes that sit exactly on each other.
+
+    From the id's bytes, not `hash()`: Python salts string hashes per process,
+    so the builtin gave the same answer within one run -- which is all the
+    determinism test could see -- and a different one in the next. Coincident
+    stubs then parted in a different direction each time the model was drawn.
+    """
+    return (zlib.crc32(str(identifier).encode("utf-8")) % 360) * math.pi / 180.0
 
 
 def _separate_nodes(builder, passes=14):
@@ -1074,14 +1261,37 @@ def _separate_nodes(builder, passes=14):
             a, b = segment["from_node_id"], segment["to_node_id"]
             joined.update(((a, b), (b, a)))
 
+    # A stub's curve is anchored on it by one control point, which has to
+    # travel with it: left behind, a stub pushed forty units sideways is
+    # reached by a curve still aimed at where it used to be, and arrives with
+    # a kink. Nudging and sliding already carry their controls along.
+    controls = {}
+    for reaction in builder.reactions.values():
+        for segment in reaction["segments"].values():
+            for end, control in (("from_node_id", "b1"), ("to_node_id", "b2")):
+                point = segment.get(control)
+                if point:
+                    controls.setdefault(id(builder.nodes[segment[end]]), []).append(point)
+
+    def shift(node, dx, dy):
+        node["x"] += dx
+        node["y"] += dy
+        for point in controls.get(id(node), ()):
+            point["x"] += dx
+            point["y"] += dy
+
     cell = 2.2 * PRIMARY_RADIUS
     moved = 0
     for _ in range(passes):
+        # Lines first, nodes after: where a stub has no room to clear both,
+        # the later push is the one that holds, and a cofactor touching a
+        # line is the lesser fault than two discs drawn on each other.
+        collisions = _clear_edges(builder, by_id, shift)
+
         grid = {}
         for node in nodes:
             grid.setdefault((int(node["x"] // cell), int(node["y"] // cell)), []).append(node)
 
-        collisions = 0
         for (cx, cy), members in grid.items():
             neighbours = [other
                           for dx in (-1, 0, 1) for dy in (-1, 0, 1)
@@ -1102,19 +1312,17 @@ def _separate_nodes(builder, passes=14):
                     # Deterministic tie-break when exactly coincident, so the
                     # same input always produces the same output.
                     if distance < 1e-6:
-                        angle = (hash(node["bigg_id"]) % 360) * math.pi / 180.0
+                        angle = _tie_angle(node["bigg_id"])
                         dx, dy, distance = math.cos(angle), math.sin(angle), 1.0
                     push = (needed - distance)
                     ux, uy = dx / distance, dy / distance
                     if not node.get("_anchored"):
-                        node["x"] += ux * push
-                        node["y"] += uy * push
+                        shift(node, ux * push, uy * push)
                         moved += 1
                     elif not other.get("_anchored"):
-                        other["x"] -= ux * push
-                        other["y"] -= uy * push
+                        shift(other, -ux * push, -uy * push)
                         moved += 1
-        collisions += _clear_markers(builder, by_id, joined, cell)
+        collisions += _clear_markers(builder, by_id, joined, cell, shift)
         if not collisions:
             break
     return moved
@@ -1122,8 +1330,127 @@ def _separate_nodes(builder, passes=14):
 
 MARKER_RADIUS = {"multimarker": 6.0, "midmarker": 11.0}
 
+EDGE_CLEARANCE = 8.0       # gap kept between a cofactor and another reaction's ink
+BACKBONE_HALF = 3.0        # half the drawn weight of a backbone line (svgout)
+STUB_HALF = 1.5
+HEAD_LENGTH = 46.0         # arrowhead on a backbone, as the exports draw it
+HEAD_HALF = 16.0
 
-def _clear_markers(builder, metabolites, joined, cell):
+
+def _point_to_polyline(x, y, points):
+    """(distance, nearest point) from (x, y) to a polyline."""
+    best, nearest = float("inf"), points[0]
+    for (x1, y1), (x2, y2) in zip(points, points[1:]):
+        dx, dy = x2 - x1, y2 - y1
+        length = dx * dx + dy * dy
+        t = 0.0 if length < 1e-9 else max(0.0, min(1.0, ((x - x1) * dx + (y - y1) * dy) / length))
+        px, py = x1 + t * dx, y1 + t * dy
+        distance = math.hypot(x - px, y - py)
+        if distance < best:
+            best, nearest = distance, (px, py)
+    return best, nearest
+
+
+def _clear_edges(builder, metabolites, shift):
+    """Push movable stubs off the lines and arrowheads of other reactions.
+
+    Separation compared a stub with metabolites and with markers, never with
+    the lines between them, so a cofactor could be set down on another
+    reaction's edge: in e_coli_core the phosphate of ATP synthase sat on the
+    head of cytochrome bd's arrow into ubiquinone, and the CO2 and NADH of
+    pyruvate dehydrogenase on the line of the malic enzyme beside it. A line
+    through a node reads as that reaction taking part in it. The line belongs
+    to the layout and stays; the stub steps off it, to the side it is already
+    on, or towards its own reaction when it sits dead centre.
+
+    A reaction's own backbone counts as well. A stub is placed off the axis
+    at its marker, and a route that turns a corner a little further on brings
+    one of its own legs back under the stub -- the NADH of malic enzyme sat on
+    malic enzyme's own line into pyruvate. Only the reaction's own cofactor
+    curves are left out: they fan from the same marker and pass close to each
+    other where they leave it.
+    """
+    nodes = builder.nodes
+    owners, anchor = {}, {}
+    obstacles = []          # (reaction id, polyline, half width of the ink)
+    for rid, reaction in builder.reactions.items():
+        signed = heads.coefficients(reaction)
+        for segment in reaction["segments"].values():
+            a_id, b_id = segment["from_node_id"], segment["to_node_id"]
+            a, b = nodes[a_id], nodes[b_id]
+            owners.setdefault(a_id, set()).add(rid)
+            owners.setdefault(b_id, set()).add(rid)
+            points = _segment_points(a, b, segment)
+            stub = any(n["node_type"] == "metabolite" and not n.get("node_is_primary", True)
+                       for n in (a, b))
+            obstacles.append((rid, (a_id, b_id), stub, points,
+                              STUB_HALF if stub else BACKBONE_HALF))
+            for end_id, end, other_id, tail in ((b_id, b, a_id, points[-2]),
+                                                (a_id, a, b_id, points[1])):
+                if end["node_type"] == "metabolite":
+                    anchor.setdefault(end_id, other_id)
+                # The widest part of a backbone arrowhead. A stub beside the
+                # line is clear of the line and can still sit on its head.
+                if stub or not heads.has_head(reaction, end, signed):
+                    continue
+                ux, uy, length = _unit(end["x"] - tail[0], end["y"] - tail[1])
+                if length < 1e-6:
+                    continue
+                reach = PRIMARY_RADIUS if end.get("node_is_primary", True) else SECONDARY_RADIUS
+                base = (end["x"] - ux * (reach + HEAD_LENGTH), end["y"] - uy * (reach + HEAD_LENGTH))
+                obstacles.append((rid, (end_id,), False,
+                                  [base, (base[0] + ux * 0.45 * HEAD_LENGTH,
+                                          base[1] + uy * 0.45 * HEAD_LENGTH)], HEAD_HALF))
+
+    cell = 160.0
+    grid = {}
+    for index, (_, _, _, points, _) in enumerate(obstacles):
+        seen = set()
+        for (x1, y1), (x2, y2) in zip(points, points[1:]):
+            steps = int(max(abs(x2 - x1), abs(y2 - y1)) // cell) + 1
+            for k in range(steps + 1):
+                key = (int((x1 + (x2 - x1) * k / steps) // cell),
+                       int((y1 + (y2 - y1) * k / steps) // cell))
+                if key not in seen:
+                    seen.add(key)
+                    grid.setdefault(key, []).append(index)
+
+    hits = 0
+    for node_id, node in metabolites:
+        if node.get("_anchored"):
+            continue
+        r = PRIMARY_RADIUS if node.get("node_is_primary", True) else SECONDARY_RADIUS
+        mine = owners.get(node_id, ())
+        cx, cy = int(node["x"] // cell), int(node["y"] // cell)
+        candidates = sorted({index for dx in (-1, 0, 1) for dy in (-1, 0, 1)
+                             for index in grid.get((cx + dx, cy + dy), ())})
+        worst = None
+        for index in candidates:
+            rid, ends, stub, points, half = obstacles[index]
+            if node_id in ends or (stub and rid in mine):
+                continue
+            distance, nearest = _point_to_polyline(node["x"], node["y"], points)
+            short = r + half + EDGE_CLEARANCE - distance
+            if short > 0.0 and (worst is None or short > worst[0]):
+                worst = (short, distance, nearest)
+        if worst is None:
+            continue
+        hits += 1
+        short, distance, nearest = worst
+        ux, uy = node["x"] - nearest[0], node["y"] - nearest[1]
+        if distance < 1.0:
+            home = nodes.get(anchor.get(node_id))
+            if home is not None:
+                ux, uy = home["x"] - node["x"], home["y"] - node["y"]
+            distance = math.hypot(ux, uy)
+            if distance < 1e-6:
+                angle = _tie_angle(node["bigg_id"])
+                ux, uy, distance = math.cos(angle), math.sin(angle), 1.0
+        shift(node, ux / distance * short, uy / distance * short)
+    return hits
+
+
+def _clear_markers(builder, metabolites, joined, cell, shift):
     """Push movable stubs off the markers of reactions they are not joined to.
 
     Separation used to compare metabolites only with metabolites, so a
@@ -1155,10 +1482,10 @@ def _clear_markers(builder, metabolites, joined, cell):
                         continue
                     hits += 1
                     if distance < 1e-6:
-                        angle = (hash(node["bigg_id"]) % 360) * math.pi / 180.0
+                        angle = _tie_angle(node["bigg_id"])
                         ux, uy, distance = math.cos(angle), math.sin(angle), 1.0
-                    node["x"] += ux / distance * (needed - distance)
-                    node["y"] += uy / distance * (needed - distance)
+                    shift(node, ux / distance * (needed - distance),
+                          uy / distance * (needed - distance))
     return hits
 
 
@@ -1190,7 +1517,8 @@ def _enforce_secondary(builder):
     """
     metabolites = [n for n in builder.nodes.values() if n["node_type"] == "metabolite"]
     demote = [n for n in metabolites
-              if n.get("node_is_primary") and strip_compartment(n["bigg_id"]) in NEVER_PRIMARY]
+              if n.get("node_is_primary")
+              and strip_compartment(n["bigg_id"]) in compound.NEVER_PRIMARY]
     if not demote:
         return
     survivors = sum(1 for n in metabolites
@@ -1242,11 +1570,162 @@ BOUNDARY_MARGIN = 0.5          # see _Obstacles.hits
 LABEL_OVERLAP_TOLERANCE = 3.0
 
 
+@dataclass
+class LabelOptions:
+    """How labels are sized and placed, for a caller that knows its renderer.
+
+    Every field defaults to the engine's own behaviour, so a map built without
+    options is the map it always was. The fields exist because the label
+    model above is tuned for one viewer at one size -- Escher at an 18-unit
+    font with 30-unit nodes -- and a caller drawing at a different scale or in
+    a different viewer had to reach into this module's constants to make the
+    reservation match what it draws. Each field below names a constant that
+    was being patched from outside, and why.
+
+    font_base       Place every label at this one font base instead of walking
+                    FONT_LADDER. A figure panel fixes its printed type size,
+                    so a label that does not fit must move, never shrink.
+    metabolite_factor  Replaces METABOLITE_FONT_FACTOR (1.1, against a
+                    reaction's 1.5) for a renderer with a different ratio.
+    text_width      callable(line, kind) -> width in em, kind 'reaction' or
+                    'metabolite'. Default: ``len(line) * CHAR_WIDTH_RATIO``.
+                    See `textmetrics` for real font tables.
+    pad_em          Side bearing added to every label box, in em.
+    texts           {model id: text} -- the text the caller will DRAW, for
+                    nodes and reactions alike. Without it a node is placed by
+                    `display_label`'s short form and a reaction by its id; a
+                    renderer that draws something else gets boxes reserved for
+                    a different string. ``""`` hides a label: it reserves
+                    nothing and is marked ``label_hidden``. ``"\n"`` splits a
+                    label into lines.
+    drawn_radii     (primary, secondary, marker) as the VIEWER draws them. The
+                    node clearances assume this module's own radii (30, 16);
+                    Escher draws 20, 10 and 5, so labels are kept a ring of
+                    ten units further off every node than they need to be.
+    gap_em          Minimum gap between two label boxes, in em. The default
+                    LABEL_OVERLAP_TOLERANCE shrinks boxes, i.e. permits a few
+                    units of overlap; a positive gap_em expands them instead.
+    scale_with_font Scale the segment clearances, the candidate rings and the
+                    overlap tolerance with font_base / 18. They are absolute
+                    map units proportioned against an 18-unit font, so a map
+                    drawn at 40 kept labels a third of a line off an arrow
+                    while letting them look only 70 units from their anchor --
+                    which is where labels thrown far from their reaction came
+                    from. At the default font the scale is exactly 1.
+    recover         Give labels that were placed far from what they name a
+                    second chance once every label is placed (`_recover`).
+                    OFF by default, and deliberately: it only ever moves a
+                    label strictly closer, but turning it on changes every
+                    map the engine emits, and on the e_coli_core canvas it
+                    takes the blank share from under the 0.22 the regression
+                    suite holds it to, to 0.242 -- labels pulled in leave
+                    tiles packed with more white between them. Turning it on
+                    for the published collection is a decision to take with
+                    the canvas metrics in view, not a side effect of a merge.
+    keep_clear      Boxes (x0, y0, x1, y1) in map units that labels must stay
+                    off: things the VIEWER draws that the engine did not --
+                    a membrane band, a legend inset -- and so cannot see.
+    stamp           Record each label's reserved box on the map as label_w,
+                    label_h and label_full (map units; outside the Escher
+                    schema like label_text), so a renderer can measure what it
+                    draws against what was kept clear for it.
+    """
+    font_base: Optional[float] = None
+    metabolite_factor: Optional[float] = None
+    text_width: Optional[Callable] = None
+    pad_em: float = 0.0
+    texts: Optional[Mapping] = None
+    drawn_radii: Optional[tuple] = None
+    gap_em: Optional[float] = None
+    scale_with_font: bool = True
+    recover: bool = False
+    keep_clear: tuple = ()
+    stamp: bool = False
+
+
+_OPTS = LabelOptions()
+
+
+@contextmanager
+def label_options(options):
+    """Use `options` for every label measurement inside the block.
+
+    The label model is read from module state by `label_box`, which several
+    modules call, so options are installed for the duration of a build and
+    the previous ones restored however the block exits.
+    """
+    global _OPTS
+    previous = _OPTS
+    _OPTS = options if options is not None else LabelOptions()
+    try:
+        yield _OPTS
+    finally:
+        _OPTS = previous
+
+
+def _metabolite_factor():
+    return _OPTS.metabolite_factor or METABOLITE_FONT_FACTOR
+
+
+def _ladder():
+    return (_OPTS.font_base,) if _OPTS.font_base else FONT_LADDER
+
+
+def _font_scale():
+    """How much larger than the 18-unit font these labels are drawn."""
+    if not _OPTS.scale_with_font or not _OPTS.font_base:
+        return 1.0
+    return _OPTS.font_base / ESCHER_DEFAULT_FONT_BASE
+
+
+def _clearances():
+    """The obstacle clearances in force: (primary, secondary, marker,
+    segment, stub, tolerance)."""
+    k = _font_scale()
+    if _OPTS.drawn_radii:
+        rp, rs, rm = _OPTS.drawn_radii
+        # the drawn edge plus a hair: these are node radii, not type sizes,
+        # so they do not scale with the font
+        primary, secondary, marker = rp + 4.0, rs + 4.0, rm + 4.0
+    else:
+        primary, secondary, marker = (_PRIMARY_CLEARANCE, _SECONDARY_CLEARANCE,
+                                      _MARKER_CLEARANCE)
+    if _OPTS.gap_em is not None:
+        base = _OPTS.font_base or ESCHER_DEFAULT_FONT_BASE
+        tolerance = -_OPTS.gap_em * base * REACTION_FONT_FACTOR
+    else:
+        tolerance = LABEL_OVERLAP_TOLERANCE * k
+    return (primary, secondary, marker, _SEGMENT_CLEARANCE * k,
+            _STUB_CLEARANCE * k, tolerance)
+
+
 def label_box(text, font_base, factor):
-    """(width, height) of a label as the renderer will draw it."""
+    """(width, height) of a label as the renderer will draw it.
+
+    Lines are split on newlines and the widest one sets the width. With
+    caller-supplied texts in force, an empty text is a hidden label and
+    reserves nothing.
+    """
     size = font_base * factor
-    return (max(len(str(text)), 1) * size * CHAR_WIDTH_RATIO,
-            size * LINE_HEIGHT_RATIO)
+    text = str(text)
+    if text == "" and _OPTS.texts is not None:
+        return (0.0, 0.0)
+    lines = text.split("\n")
+    if _OPTS.text_width is None:
+        # In exactly the order it was always computed: with no options set
+        # the emitted maps must be byte-identical to what they were, and
+        # (n * 0.58 + 0) * size is not bitwise n * size * 0.58.
+        width = max(max(len(l) for l in lines), 1) * size * CHAR_WIDTH_RATIO
+    else:
+        kind = "reaction" if factor == REACTION_FONT_FACTOR else "metabolite"
+        width = max(max(_OPTS.text_width(l, kind) for l in lines),
+                    CHAR_WIDTH_RATIO) * size
+    if _OPTS.pad_em:
+        width += _OPTS.pad_em * size
+    height = size * LINE_HEIGHT_RATIO
+    if len(lines) > 1:
+        height *= len(lines)
+    return (width, height)
 
 
 # Candidate label-box centres relative to the anchor, nearest first. The
@@ -1263,7 +1742,7 @@ _CANDIDATE_RINGS = (0.0, 26.0, 70.0)
 
 def _candidates(h, v, gap):
     out = []
-    for ring in _CANDIDATE_RINGS:
+    for ring in (r * _font_scale() for r in _CANDIDATE_RINGS):
         arms = []
         for index in range(_CANDIDATE_ARMS):
             angle = 2.0 * math.pi * index / _CANDIDATE_ARMS
@@ -1395,7 +1874,8 @@ FAR_LIMIT = 20000.0
 
 def _place_far(obstacles, text, factor, anchor_x, anchor_y):
     """The nearest free place for a label at the smallest size, at any distance."""
-    width, height = label_box(text, MIN_FONT_BASE, factor)
+    floor = _ladder()[-1]
+    width, height = label_box(text, floor, factor)
     half_w, half_v = width / 2.0, height / 2.0
     radius = FAR_STEP * 2
     while radius < FAR_LIMIT:
@@ -1409,9 +1889,9 @@ def _place_far(obstacles, text, factor, anchor_x, anchor_y):
         for _, dx, dy in ring:
             cx, cy = anchor_x + dx, anchor_y + dy
             if not obstacles.hits(cx - half_w, cy - half_v, cx + half_w, cy + half_v):
-                return (cx, cy, half_w, half_v, MIN_FONT_BASE)
+                return (cx, cy, half_w, half_v, floor)
         radius += FAR_STEP
-    return (anchor_x + FAR_LIMIT, anchor_y, half_w, half_v, MIN_FONT_BASE)
+    return (anchor_x + FAR_LIMIT, anchor_y, half_w, half_v, floor)
 
 
 def _place_labels(builder):
@@ -1429,43 +1909,29 @@ def _place_labels(builder):
     Longest labels go first: they are both hardest to fit and most damaging
     when they land on something.
     """
-    obstacles = _Obstacles()
-    for node in builder.nodes.values():
-        if node["node_type"] == "metabolite":
-            clearance = (_PRIMARY_CLEARANCE if node.get("node_is_primary", True)
-                         else _SECONDARY_CLEARANCE)
-        else:
-            clearance = _MARKER_CLEARANCE
-        obstacles.add_point(node["x"], node["y"], clearance)
-    for reaction in builder.reactions.values():
-        for segment in reaction["segments"].values():
-            a = builder.nodes.get(segment["from_node_id"])
-            b = builder.nodes.get(segment["to_node_id"])
-            if a is None or b is None:
-                continue
-            stub = any(n["node_type"] == "metabolite" and not n.get("node_is_primary", True)
-                       for n in (a, b))
-            clearance = _STUB_CLEARANCE if stub else _SEGMENT_CLEARANCE
-            # A curve is an obstacle along the curve. Its chord, which is what
-            # this used to add, runs through the empty middle of a bowed lane
-            # or a ring and kept labels off exactly the wrong place.
-            points = _segment_points(a, b, segment)
-            for (x1, y1), (x2, y2) in zip(points, points[1:]):
-                obstacles.add_segment(x1, y1, x2, y2, clearance)
+    obstacles = _drawing_obstacles(builder)
+    tolerance = _clearances()[5]
 
     targets = []
     for node in builder.nodes.values():
         if node["node_type"] == "metabolite":
             targets.append((node, node.get("label_text", node["bigg_id"]),
-                            node["x"], node["y"], METABOLITE_FONT_FACTOR))
+                            node["x"], node["y"], _metabolite_factor()))
     # Primaries first: the backbone must be readable, and in a dense cluster
     # there is not room for everything. Within each class, longest first.
     targets.sort(key=lambda t: (not t[0].get("node_is_primary", True), -len(t[1])))
     reaction_targets = []
-    for reaction in builder.reactions.values():
+    anchors = {}
+    for key, reaction in builder.reactions.items():
         anchor_x, anchor_y = reaction.pop("_anchor")
-        reaction_targets.append((reaction, reaction["bigg_id"], anchor_x, anchor_y,
-                                 REACTION_FONT_FACTOR))
+        anchors[key] = (anchor_x, anchor_y)
+        # By the text that will be drawn. This was the reaction id, and for a
+        # reaction `apply_display_labels` sets label_text to that same id, so
+        # nothing changes by default -- but a caller drawing its own reaction
+        # names was having boxes reserved for the id.
+        reaction_targets.append((reaction,
+                                 reaction.get("label_text", reaction["bigg_id"]),
+                                 anchor_x, anchor_y, REACTION_FONT_FACTOR))
     reaction_targets.sort(key=lambda t: -len(t[1]))
     # Reaction labels rank between primary and secondary metabolites: naming
     # the step matters more than naming its cofactors.
@@ -1476,10 +1942,15 @@ def _place_labels(builder):
     crowded = 0
     for holder, text, anchor_x, anchor_y, factor in targets:
         placed = None
+        if label_box(text, _ladder()[0], factor)[0] <= 0.0:
+            # hidden by the caller: nothing to place, nothing to reserve
+            holder["label_x"], holder["label_y"] = anchor_x, anchor_y
+            holder["label_hidden"] = True
+            continue
 
         # Nearest placement wins over largest font: a caption that has drifted
         # away from its node is a worse failure than a slightly smaller one.
-        for font_base in FONT_LADDER:
+        for font_base in _ladder():
             width, height = label_box(text, font_base, factor)
             half_w, half_v = width / 2.0, height / 2.0
             gap = max(6.0, 0.35 * height)
@@ -1511,12 +1982,291 @@ def _place_labels(builder):
         if font_base != ESCHER_DEFAULT_FONT_BASE:
             holder["font_size_base"] = font_base
         holder.pop("label_hidden", None)
-        obstacles.add_box(cx - half_w + LABEL_OVERLAP_TOLERANCE,
-                          cy - half_v + LABEL_OVERLAP_TOLERANCE,
-                          cx + half_w - LABEL_OVERLAP_TOLERANCE,
-                          cy + half_v - LABEL_OVERLAP_TOLERANCE)
+        obstacles.add_box(cx - half_w + tolerance,
+                          cy - half_v + tolerance,
+                          cx + half_w - tolerance,
+                          cy + half_v - tolerance)
 
+    if _OPTS.recover:
+        _recover(builder, anchors)
+    if _OPTS.stamp:
+        _stamp(builder)
     return crowded
+
+
+def _drawing_obstacles(builder, margin=1.0, steps=10):
+    """Nodes and segments as obstacles, at the clearances in force.
+
+    `margin` and `steps` exist for the recovery pass, which searches far
+    harder than the first sweep and so must not trust the approximations
+    the first sweep can get away with.
+    """
+    primary, secondary, marker, seg, stub_c, _tol = _clearances()
+    obstacles = _Obstacles()
+    for node in builder.nodes.values():
+        if node["node_type"] == "metabolite":
+            clearance = (primary if node.get("node_is_primary", True)
+                         else secondary)
+        else:
+            clearance = marker
+        obstacles.add_point(node["x"], node["y"], clearance * margin)
+    for reaction in builder.reactions.values():
+        for segment in reaction["segments"].values():
+            a = builder.nodes.get(segment["from_node_id"])
+            b = builder.nodes.get(segment["to_node_id"])
+            if a is None or b is None:
+                continue
+            stub = any(n["node_type"] == "metabolite" and not n.get("node_is_primary", True)
+                       for n in (a, b))
+            clearance = stub_c if stub else seg
+            # A curve is an obstacle along the curve. Its chord, which is what
+            # this used to add, runs through the empty middle of a bowed lane
+            # or a ring and kept labels off exactly the wrong place.
+            points = _segment_points(a, b, segment, steps=steps)
+            for (x1, y1), (x2, y2) in zip(points, points[1:]):
+                obstacles.add_segment(x1, y1, x2, y2, clearance * margin)
+    for box in _OPTS.keep_clear or ():
+        obstacles.add_box(*box)
+    return obstacles
+
+
+class _BoxGrid:
+    """Label boxes that can be taken out again, which `_Obstacles` cannot."""
+
+    CELL = 220.0
+
+    def __init__(self):
+        self.cells, self.boxes = {}, {}
+
+    def _keys(self, box):
+        x0, y0, x1, y1 = box
+        for cx in range(int(x0 // self.CELL), int(x1 // self.CELL) + 1):
+            for cy in range(int(y0 // self.CELL), int(y1 // self.CELL) + 1):
+                yield (cx, cy)
+
+    def add(self, key, box):
+        self.boxes[key] = box
+        for k in self._keys(box):
+            self.cells.setdefault(k, set()).add(key)
+
+    def remove(self, key):
+        box = self.boxes.pop(key, None)
+        if box is not None:
+            for k in self._keys(box):
+                self.cells.get(k, set()).discard(key)
+
+    def hits(self, box):
+        x0, y0, x1, y1 = box
+        seen = set()
+        for k in self._keys(box):
+            for other in self.cells.get(k, ()):
+                if other in seen:
+                    continue
+                seen.add(other)
+                bx0, by0, bx1, by1 = self.boxes[other]
+                if not (x1 < bx0 or x0 > bx1 or y1 < by0 or y0 > by1):
+                    return True
+        return False
+
+
+def _box_distance(box, points):
+    x0, y0, x1, y1 = box
+    best = float("inf")
+    for px, py in points:
+        dx = max(x0 - px, 0.0, px - x1)
+        dy = max(y0 - py, 0.0, py - y1)
+        d = math.hypot(dx, dy)
+        if d < best:
+            best = d
+    return best
+
+
+# The recovery pass. It searches up to 1,920 positions per label against the
+# first sweep's 36, which takes it into the places where the obstacle model is
+# only approximately right -- a Bezier entered as ten straight pieces cuts the
+# inside of every bend -- so it samples curves nearly three times as finely
+# and holds every clearance a little wider than the first sweep does.
+RECOVER_SWEEPS = 6
+RECOVER_TRIGGER_LINES = 1.0
+RECOVER_ANGLES = 24
+RECOVER_STEP_LINES = 0.25
+RECOVER_MAX_RINGS = 80
+RECOVER_MARGIN = 1.15
+RECOVER_STEPS = 28
+
+
+def _recover(builder, anchors):
+    """A second chance for every label placed far from what it names.
+
+    `_place_labels` is one sweep, longest first, with no backtracking: a label
+    placed early becomes an obstacle for every later one and is never
+    reconsidered, and a label that finds nothing free near its anchor goes to
+    `_place_far`, which takes the nearest free position AT ANY DISTANCE. On a
+    crowded map that is outside the drawing -- a reaction name 22 mm from its
+    own arrow on a 165 mm figure panel was the case that prompted this.
+
+    Once every label is down, each one further from its anchor than it needs
+    to be is lifted out -- its own box removed from the obstacles, which the
+    single sweep cannot do -- and the nearest position that collides with
+    nothing is searched for. A move is taken only if it is STRICTLY closer, so
+    no label ends up further away than it was. The worst go first, because a
+    label that moves frees the position that was blocking another, and the
+    sweep repeats until nothing moves.
+    """
+    tolerance = _clearances()[5]
+    primary, secondary, _marker, seg, _stub, _tol = _clearances()
+    static = _drawing_obstacles(builder, margin=RECOVER_MARGIN,
+                                steps=RECOVER_STEPS)
+
+    labels = []           # (key, holder, factor, points, cx0, cy0, minimum)
+    for key, node in builder.nodes.items():
+        if node.get("node_type") != "metabolite" or "label_x" in node and node.get("label_hidden"):
+            continue
+        if "label_x" not in node:
+            continue
+        minimum = (primary if node.get("node_is_primary", True) else secondary)
+        labels.append((("n", key), node, _metabolite_factor(),
+                       [(node["x"], node["y"])], node["x"], node["y"], minimum))
+    for key, reaction in builder.reactions.items():
+        if "label_x" not in reaction or reaction.get("label_hidden"):
+            continue
+        points = []
+        for segment in reaction["segments"].values():
+            a = builder.nodes.get(segment["from_node_id"])
+            b = builder.nodes.get(segment["to_node_id"])
+            if a is not None and b is not None:
+                points.extend(_segment_points(a, b, segment, steps=RECOVER_STEPS))
+        if not points:
+            continue
+        ax, ay = anchors.get(key, (points[0][0], points[0][1]))
+        labels.append((("r", key), reaction, REACTION_FONT_FACTOR, points,
+                       ax, ay, seg))
+
+    def box_of(holder, factor):
+        text = holder.get("label_text", holder.get("bigg_id", ""))
+        base = holder.get("font_size_base", ESCHER_DEFAULT_FONT_BASE)
+        w, h = label_box(text, base, factor)
+        return (holder["label_x"], holder["label_y"] - h / 2.0,
+                holder["label_x"] + w, holder["label_y"] + h / 2.0), w, h
+
+    grid = _BoxGrid()
+    for key, holder, factor, _p, _x, _y, _m in labels:
+        box, w, _h = box_of(holder, factor)
+        if w > 0:
+            grid.add(key, (box[0] + tolerance, box[1] + tolerance,
+                           box[2] - tolerance, box[3] - tolerance))
+
+    for _sweep in range(RECOVER_SWEEPS):
+        order = []
+        for item in labels:
+            key, holder, factor, points = item[0], item[1], item[2], item[3]
+            box, w, h = box_of(holder, factor)
+            if w > 0:
+                order.append((-_box_distance(box, points), item))
+        order.sort(key=lambda t: t[0])
+        moved = 0
+        for _neg, (key, holder, factor, points, cx0, cy0, minimum) in order:
+            box, w, h = box_of(holder, factor)
+            now = _box_distance(box, points)
+            if (now <= RECOVER_TRIGGER_LINES * h
+                    or now <= minimum * RECOVER_MARGIN + 0.25 * h):
+                continue
+            half_w, half_v = w / 2.0, h / 2.0
+            gap = max(6.0, 0.35 * h)
+            step = max(1.0, RECOVER_STEP_LINES * h)
+            grid.remove(key)
+            best = None
+            for ring in range(RECOVER_MAX_RINGS):
+                radius = gap + ring * step
+                if radius > now + half_w + half_v:
+                    break
+                found = []
+                for index in range(RECOVER_ANGLES):
+                    angle = 2.0 * math.pi * index / RECOVER_ANGLES
+                    cx = cx0 + (half_w + radius) * math.cos(angle)
+                    cy = cy0 + (half_v + radius) * math.sin(angle)
+                    cand = (cx - half_w, cy - half_v, cx + half_w, cy + half_v)
+                    d = _box_distance(cand, points)
+                    if d < now:
+                        # beside reads better than above or below
+                        found.append((abs(math.sin(angle)), d, cand, cx, cy))
+                found.sort()
+                for _side, d, cand, cx, cy in found:
+                    if static.hits(*cand) or grid.hits(cand):
+                        continue
+                    best = (cx - half_w, cy)
+                    break
+                if best:
+                    break
+            if best:
+                holder["label_x"], holder["label_y"] = best
+                moved += 1
+            box, w, h = box_of(holder, factor)
+            grid.add(key, (box[0] + tolerance, box[1] + tolerance,
+                           box[2] - tolerance, box[3] - tolerance))
+        if not moved:
+            break
+
+
+def _stamp(builder):
+    """Write each label's reserved box onto the map, in map units."""
+    for node in builder.nodes.values():
+        if node.get("node_type") != "metabolite" or "label_x" not in node:
+            continue
+        text = node.get("label_text", node.get("bigg_id", ""))
+        base = node.get("font_size_base", ESCHER_DEFAULT_FONT_BASE)
+        w, h = label_box(text, base, _metabolite_factor())
+        node["label_w"], node["label_h"] = round(w, 2), round(h, 2)
+        node["label_full"] = text
+    for reaction in builder.reactions.values():
+        if "label_x" not in reaction:
+            continue
+        text = reaction.get("label_text", reaction.get("bigg_id", ""))
+        base = reaction.get("font_size_base", ESCHER_DEFAULT_FONT_BASE)
+        w, h = label_box(text, base, REACTION_FONT_FACTOR)
+        reaction["label_w"], reaction["label_h"] = round(w, 2), round(h, 2)
+        reaction["label_full"] = text
+
+
+def place_labels(escher_map, options=None):
+    """Place (or re-place) every label of an already-built Escher map.
+
+    For a map whose nodes were arranged by hand after `build_escher_map` --
+    a transport inventory laid across a membrane, say -- the labels the
+    engine placed belong to the old geometry and, if the caller draws at a
+    different size, to the wrong font as well. This runs the same placement
+    and recovery on the map as it now stands, under `options`, and returns
+    the number of labels that had to go far.
+    """
+    body = escher_map[1]
+
+    class _Shim:
+        pass
+
+    shim = _Shim()
+    shim.nodes = body["nodes"]
+    shim.reactions = body["reactions"]
+    for reaction in shim.reactions.values():
+        marker = None
+        for segment in reaction.get("segments", {}).values():
+            for end in (segment.get("from_node_id"), segment.get("to_node_id")):
+                n = shim.nodes.get(end)
+                if n is not None and n.get("node_type") == "midmarker":
+                    marker = n
+        if marker is not None:
+            reaction["_anchor"] = (marker["x"], marker["y"])
+        else:
+            pts = [(shim.nodes[e]["x"], shim.nodes[e]["y"])
+                   for seg in reaction.get("segments", {}).values()
+                   for e in (seg.get("from_node_id"), seg.get("to_node_id"))
+                   if e in shim.nodes]
+            reaction["_anchor"] = (sum(p[0] for p in pts) / len(pts),
+                                   sum(p[1] for p in pts) / len(pts)) if pts \
+                else (reaction.get("label_x", 0.0), reaction.get("label_y", 0.0))
+    with label_options(options):
+        if _OPTS.texts is not None:
+            _apply_caller_texts(shim)
+        return _place_labels(shim)
 
 
 TEXT_LABEL_FONT_FACTOR = 3.0      # Draw.js scales a free text label by 3

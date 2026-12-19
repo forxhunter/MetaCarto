@@ -558,7 +558,19 @@ def test_enclosed_holes_are_never_offered_to_a_neighbour():
     assert not filled[0].any() and not filled[:, 0].any()
 
 
+_CANVAS_CACHE = {}
+
+
 def _core_canvas(core_model, core_clusters):
+    # One packing for the session: e_coli_core is packed 144 ways, which is
+    # over a minute, and five tests read the same result without changing it.
+    key = (id(core_model), id(core_clusters))
+    if key not in _CANVAS_CACHE:
+        _CANVAS_CACHE[key] = _build_core_canvas(core_model, core_clusters)
+    return _CANVAS_CACHE[key]
+
+
+def _build_core_canvas(core_model, core_clusters):
     from src.layout import taxonomy
     from src.layout.canvas import compose_canvas
     from src.layout.compose import build_meta_graph
@@ -1010,3 +1022,341 @@ def test_mitomammal_tca_cycle_is_one_map():
     failures, checked = _tca_report(MITOMAMMAL)
     assert {"cluster", "ring", "closed", "round", "arcs", "chords", "middle"} <= checked
     assert not failures, failures
+
+
+# --------------------------------------------------------------------------
+# Label options. Shipped wrong in a downstream figure package: a metabolite
+# label was PLACED by `display_label`'s short form (`pimACP`, `thissh`) while
+# the renderer DREW the caller's full name (`pimeloyl-ACP`, `ThiS-SH`), so the
+# box kept clear of the arrows was two to four times too narrow -- every
+# struck-through label on fourteen panels was a metabolite name for this
+# reason. And the far-label recovery must never move a label further away.
+# --------------------------------------------------------------------------
+
+def _largest_cluster(core_model, core_clusters):
+    name = max(core_clusters, key=lambda k: len(core_clusters[k]))
+    return name, core_clusters[name]
+
+
+def test_caller_text_is_what_the_box_is_reserved_for(core_model, core_clusters):
+    from src.layout import render
+    from src.layout.engine import layout_reactions
+    name, rxns = _largest_cluster(core_model, core_clusters)
+    mets = sorted({m.id for r in rxns for m in r.metabolites})
+    long_name = "a deliberately long metabolite name"
+    texts = {mets[0]: long_name, mets[1]: ""}
+    opts = render.LabelOptions(texts=texts, stamp=True)
+    emap = layout_reactions(core_model, rxns, name,
+                            label_options=opts).escher_map
+    nodes = [n for n in emap[1]["nodes"].values()
+             if n.get("node_type") == "metabolite"]
+    longs = [n for n in nodes if n.get("bigg_id") == mets[0]]
+    hidden = [n for n in nodes if n.get("bigg_id") == mets[1]]
+    assert longs and all(n["label_text"] == long_name for n in longs)
+    # The font ladder may have stepped this map down, so the width is
+    # checked at the size the node actually carries.
+    for node in longs:
+        base = node.get("font_size_base", render.ESCHER_DEFAULT_FONT_BASE)
+        expect = (len(long_name) * base * render.METABOLITE_FONT_FACTOR
+                  * render.CHAR_WIDTH_RATIO)
+        assert abs(node["label_w"] - expect) < 0.05, (
+            "the reserved box must be the caller's text, not the short form")
+    assert hidden and all(n.get("label_hidden") and n["label_w"] == 0
+                          for n in hidden)
+
+
+def test_default_options_change_nothing(core_model, core_clusters):
+    """No options and empty options must emit the same map, byte for byte."""
+    import json
+    from src.layout import render
+    from src.layout.engine import layout_reactions
+    name, rxns = _largest_cluster(core_model, core_clusters)
+    a = layout_reactions(core_model, rxns, name).escher_map
+    b = layout_reactions(core_model, rxns, name,
+                         label_options=render.LabelOptions()).escher_map
+    assert json.dumps(a, sort_keys=True) == json.dumps(b, sort_keys=True)
+
+
+def test_recovery_never_moves_a_label_further_away(core_model, core_clusters):
+    """Same layout with and without the recovery pass: every label ends at
+    most as far from what it names as it started."""
+    import math
+    from src.layout import render
+    from src.layout.engine import layout_reactions
+    name, rxns = _largest_cluster(core_model, core_clusters)
+
+    def dists(emap):
+        out = {}
+        for key, n in emap[1]["nodes"].items():
+            if n.get("node_type") == "metabolite" and "label_x" in n:
+                out[key] = math.hypot(n["label_x"] - n["x"],
+                                      n["label_y"] - n["y"])
+        return out
+
+    big = render.LabelOptions(font_base=40.0)
+    before = dists(layout_reactions(core_model, rxns, name,
+                                    label_options=big).escher_map)
+    after = dists(layout_reactions(
+        core_model, rxns, name,
+        label_options=render.LabelOptions(font_base=40.0, recover=True)).escher_map)
+    worse = [k for k in before if after[k] > before[k] + 40.0 * 1.1 * 3]
+    assert not worse, worse
+
+
+# --------------------------------------------------------------------------
+# Currency lists in a merged model. Shipped wrong: iJB792 merged into a
+# yeast model spells its ids `elongatus_pq_um`, `canonical` returned
+# `elongatus_pq`, and a caller's currency entry `pq` matched nothing -- only
+# compounds recognised from their annotation (CO2, protons) escaped it.
+# NDH-1 went on drawing PQ -> PQH2 as its backbone.
+# --------------------------------------------------------------------------
+
+def _namespaced_model(prefix="org", n=25):
+    cobra = pytest.importorskip("cobra")
+    model = cobra.Model("merged")
+    mets = [cobra.Metabolite("%s_m%d_c" % (prefix, i), compartment="c")
+            for i in range(n)]
+    mets += [cobra.Metabolite(prefix + "_pq_um", compartment="um"),
+             cobra.Metabolite(prefix + "_fdxrd_c", compartment="c"),
+             # Yeast-GEM numbering: one prefix on every id, no compartment.
+             cobra.Metabolite("s_0434", compartment="c", name="ATP [cytoplasm]"),
+             cobra.Metabolite("s_0394", compartment="c", name="ADP [cytoplasm]")]
+    model.add_metabolites(mets)
+    return model
+
+
+def test_namespaced_ids_reach_the_curated_lists():
+    from src.layout import identity
+    from src.layout.compound import strip_compartment
+    identity.register(_namespaced_model())
+    assert strip_compartment("org_pq_um") == "pq"
+    assert strip_compartment("org_fdxrd_c") == "fdxrd"
+    # species keeps the prefix: it decides what is one compound moving
+    # between compartments, and two organisms' pools are not one compound.
+    assert identity.species("org_pq_um") == "org_pq"
+    assert "s" not in identity._namespaces
+
+
+def test_bigg_models_have_no_namespace(core_model):
+    """A BiGG id's own underscores (`glu__L`, `lipa_cold`) are not a prefix."""
+    from src.layout import identity
+    identity.register(core_model)
+    assert identity._namespaces == set()
+
+
+# --------------------------------------------------------------------------
+# render.py imported NEVER_PRIMARY by name, so a caller (or the ablation
+# harness) that rebinds compound.NEVER_PRIMARY changed the main-pair choice
+# but not the renderer, which went on demoting the same nodes to stubs.
+# --------------------------------------------------------------------------
+
+def test_render_reads_never_primary_when_it_runs(core_model):
+    from src.layout import compound
+    from src.layout.engine import layout_reactions
+    rxns = [core_model.reactions.get_by_id(r) for r in ("CO2t", "PGK")]
+
+    def co2_primary():
+        emap = layout_reactions(core_model, rxns, "co2", use_fba=False).escher_map
+        return {n["node_is_primary"] for n in emap[1]["nodes"].values()
+                if n.get("node_type") == "metabolite"
+                and n["bigg_id"].startswith("co2_")}
+
+    assert co2_primary() == {False}
+    saved = compound.NEVER_PRIMARY
+    compound.NEVER_PRIMARY = saved - {"co2"}
+    try:
+        assert True in co2_primary(), (
+            "co2 was taken off NEVER_PRIMARY and still drawn as a stub")
+    finally:
+        compound.NEVER_PRIMARY = saved
+
+
+# --------------------------------------------------------------------------
+# Arrowheads in the exports. The PNG, SVG and PDF writers put a head on a
+# segment's `to_node`, on the grounds that the chain is emitted substrate ->
+# product. It is emitted in the direction the reaction is *drawn*: the opposed
+# member of a pair (PPS beside PYK, FBP beside PFK, FRD7 beside SUCDi) is laid
+# along its partner's axis, backwards. The JSON was right and Escher drew it
+# right; every figure showed those reactions running the wrong way.
+# --------------------------------------------------------------------------
+
+def _heads_of(escher_map, reaction_id):
+    """bigg ids of the metabolites a reaction is drawn with an arrowhead at."""
+    from src.layout import heads
+    body = escher_map[1]
+    reaction = next(r for r in body["reactions"].values() if r["bigg_id"] == reaction_id)
+    out = set()
+    for segment in reaction["segments"].values():
+        at_from, at_to = heads.segment_heads(reaction, segment, body["nodes"])
+        if at_from:
+            out.add(body["nodes"][segment["from_node_id"]]["bigg_id"])
+        if at_to:
+            out.add(body["nodes"][segment["to_node_id"]]["bigg_id"])
+    return out
+
+
+def test_arrowheads_follow_the_stoichiometry_not_the_drawn_direction(core_model, core_clusters):
+    maps = _core_maps(core_model, core_clusters)
+    drawn = next(m for m in maps
+                 if any(r["bigg_id"] == "PPS" for r in m[1]["reactions"].values()))
+    body = drawn[1]
+    pps = next(r for r in body["reactions"].values() if r["bigg_id"] == "PPS")
+
+    # The premise: PPS (pyr -> pep, irreversible) is drawn from pep to pyr.
+    ends = {body["nodes"][s["to_node_id"]].get("bigg_id") for s in pps["segments"].values()}
+    assert "pyr_c" in ends and not pps["reversibility"], (
+        "PPS is no longer drawn against its own direction; pick another "
+        "opposed reaction for this test")
+
+    assert _heads_of(drawn, "PPS") == {"pep_c", "amp_c", "pi_c"}
+    # A reversible reaction keeps a head at every end, as Escher draws it.
+    assert _heads_of(drawn, "ENO") == {"2pg_c", "pep_c"}
+
+
+def test_the_svg_draws_exactly_the_heads_escher_would(core_model, core_clusters, tmp_path):
+    from src.layout import heads, svgout
+    for number, escher_map in enumerate(_core_maps(core_model, core_clusters)):
+        body = escher_map[1]
+        expected = sum(sum(heads.segment_heads(reaction, segment, body["nodes"]))
+                       for reaction in body["reactions"].values()
+                       for segment in reaction["segments"].values())
+        path = tmp_path / f"map{number}.svg"
+        svgout.render(escher_map, str(path))
+        drawn = path.read_text(encoding="utf-8").count(' Z" fill=')
+        assert drawn == expected, (escher_map[0]["map_name"], drawn, expected)
+
+
+# --------------------------------------------------------------------------
+# Cofactors. A stub was separated from other nodes and from markers, never
+# from lines, and its curve ran along the backbone into the metabolite the
+# reaction ends on before turning out to it.
+# --------------------------------------------------------------------------
+
+def test_a_cofactor_curve_turns_off_the_axis_at_its_marker():
+    """It used to run 0.85 of its span along the axis first -- further than
+    the metabolite at the end of the reaction -- so NAD and Pi were drawn
+    leaving glyceraldehyde 3-phosphate instead of joining GAPD."""
+    from src.layout import render
+    anchor, direction = (0.0, 0.0), (0.0, 1.0)
+    for count in (1, 2, 3):
+        for forward in (True, False):
+            for stub in render._stub_positions(anchor, direction, 1, count, forward):
+                b1, b2 = render._bezier_to_stub(anchor, stub, direction, forward)
+                curve = render._segment_points({"x": 0.0, "y": 0.0},
+                                               {"x": stub[0], "y": stub[1]},
+                                               {"b1": b1, "b2": b2}, steps=40)
+                sign = 1.0 if forward else -1.0
+                level = sign * stub[1]
+                span = (stub[0] ** 2 + stub[1] ** 2) ** 0.5
+                furthest = max(sign * y for _, y in curve)
+                assert furthest <= max(level, render.STUB_LEAD * span) + 1e-6
+
+
+def test_nothing_is_drawn_across_a_metabolite_it_does_not_belong_to(core_model, core_clusters):
+    """On e_coli_core these were 8, 3 and 5: the phosphate of ATP synthase on
+    cytochrome bd's arrow, the NADH of malic enzyme on malic enzyme's own line,
+    the NAD of GAPD drawn out of glyceraldehyde 3-phosphate."""
+    from src.layout import metrics
+    total = {}
+    for escher_map in _core_maps(core_model, core_clusters):
+        for key, value in metrics.ink_on_nodes(escher_map).items():
+            total[key] = total.get(key, 0) + value
+    assert total["line_on_node"] == 0, total
+    assert total["own_line_on_stub"] == 0, total
+    assert total["stub_through_end"] <= 1, total
+
+
+def test_coincident_nodes_part_the_same_way_in_every_process():
+    """The tie-break was `hash(bigg_id)`, which Python salts per process: one
+    run agreed with itself, which is all an in-process test can see, and the
+    next run parted the same two stubs in another direction."""
+    import subprocess
+    import sys
+    root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    seen = set()
+    for seed in ("1", "2"):
+        result = subprocess.run(
+            [sys.executable, "-c",
+             "from src.layout import render; print(repr(render._tie_angle('atp_c')))"],
+            cwd=root, env=dict(os.environ, PYTHONHASHSEED=seed),
+            capture_output=True, text=True, check=True)
+        seen.add(result.stdout.strip())
+    assert len(seen) == 1, seen
+
+
+# --------------------------------------------------------------------------
+# Determinism across processes. Python salts string hashes per process, so
+# anything decided by the order of a set of ids -- which of several equal
+# merge partners, which of several equal cycles -- was decided differently
+# from one run to the next. An in-process test agrees with itself and cannot
+# see it; these compare interpreters started with different PYTHONHASHSEEDs,
+# or feed the same graph in two orders.
+# --------------------------------------------------------------------------
+
+def test_equal_cycles_are_chosen_the_same_whatever_order_they_are_found_in():
+    """iML1515 has enough equal-length chordless cycles that each run drew a
+    different disjoint set of them as rings, and `close_cycles` then moved
+    different reactions between maps."""
+    import networkx as nx
+    from src.layout.motifs import find_rings
+    edges = [("a", "b"), ("b", "c"), ("c", "d"), ("d", "a"),        # one ring
+             ("c", "e"), ("e", "f"), ("f", "g"), ("g", "c")]        # another, sharing c
+    results = set()
+    for order in (edges, edges[::-1], edges[4:] + edges[:4]):
+        D = nx.DiGraph()
+        D.add_edges_from(order)
+        rings = find_rings(D)
+        assert len(rings) == 1, rings
+        results.add(tuple(rings[0]))
+    assert results == {("a", "b", "c", "d")}, results
+
+
+def _in_processes(code, seeds=("1", "2")):
+    import subprocess
+    import sys
+    root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    out = []
+    for seed in seeds:
+        result = subprocess.run([sys.executable, "-c", code], cwd=root,
+                                env=dict(os.environ, PYTHONHASHSEED=seed),
+                                capture_output=True, text=True)
+        assert result.returncode == 0, result.stderr[-2000:]
+        out.append(result.stdout.strip().splitlines()[-1])
+    return out
+
+
+@pytest.mark.skipif(not os.path.exists(MITOMAMMAL),
+                    reason="MitoMammal.json not present (data/other_models/)")
+def test_a_model_is_cut_into_the_same_maps_in_every_process():
+    """MitoMammal's small pathways tie for a merge partner often enough that
+    five runs gave five decompositions, of 44, 45 and 46 maps: the candidates
+    were tried in the order of a set."""
+    code = (
+        "import hashlib, layout_v2\n"
+        "from src.layout.compound import compute_cofactor_scores\n"
+        "from src.layout.decompose import clusters\n"
+        f"model = layout_v2.load_model({MITOMAMMAL!r})\n"
+        "groups = clusters(model, compute_cofactor_scores(model))\n"
+        "print(len(groups), hashlib.md5(repr([(k, [r.id for r in v]) "
+        "for k, v in groups.items()]).encode()).hexdigest())\n")
+    first, second = _in_processes(code)
+    assert first == second
+
+
+def test_a_map_is_the_same_bytes_in_every_process():
+    code = (
+        "import hashlib, json, cobra\n"
+        "from src.layout.compound import compute_cofactor_scores\n"
+        "from src.layout.decompose import clusters\n"
+        "from src.layout.engine import layout_reactions\n"
+        "model = cobra.io.load_json_model('data/bigg/models/e_coli_core.json')\n"
+        "groups = clusters(model, compute_cofactor_scores(model))\n"
+        "digest = hashlib.md5()\n"
+        "for name in sorted(groups):\n"
+        "    result = layout_reactions(model, groups[name], name)\n"
+        "    digest.update(json.dumps(result.escher_map).encode())\n"
+        "print(digest.hexdigest())\n")
+    if not os.path.exists(os.path.join("data", "bigg", "models", "e_coli_core.json")):
+        pytest.skip("e_coli_core.json not present; run scripts/fetch_bigg.py")
+    first, second = _in_processes(code)
+    assert first == second

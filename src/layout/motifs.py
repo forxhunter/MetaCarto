@@ -324,7 +324,21 @@ def find_rings(D, min_len=MIN_RING, max_len=MAX_RING, preferred=()):
                     return False
         return True
 
-    cycles.sort(key=lambda c: (not chordless(c), -len(c)))
+    # Which cycle comes first among equals, and which member a cycle starts
+    # at, must not be left to the enumeration: networkx walks sets of node
+    # ids, so both follow Python's per-process string hashing. iML1515 has
+    # enough equal-length chordless cycles that each run chose a different
+    # disjoint set of them -- different rings drawn, and, through
+    # `decompose.close_cycles`, different reactions on different maps. Each
+    # cycle is turned to start at its least member and ties go by its members.
+    # (Past `_CYCLE_ENUMERATION_CAP` the cycles seen are still whichever the
+    # enumeration reached first.)
+    def canonical(cycle):
+        start = min(range(len(cycle)), key=lambda i: str(cycle[i]))
+        return cycle[start:] + cycle[:start]
+
+    cycles = [canonical(list(c)) for c in cycles]
+    cycles.sort(key=lambda c: (not chordless(c), -len(c), [str(n) for n in c]))
 
     chosen, used = [], set()
     for cycle in preferred:
