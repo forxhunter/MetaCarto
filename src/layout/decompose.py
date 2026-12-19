@@ -140,9 +140,13 @@ def split_cluster(reactions, cofactor_score, max_size=MAX_CLUSTER,
     except Exception:
         communities = []
 
+    # Members in the order the reactions came in, not the community's own: a
+    # community is a frozenset, whose order follows Python's per-process
+    # string hashing, and the order of a cluster's reactions is the order they
+    # are drawn in.
     pieces = []
     for community in communities:
-        members = [by_id[n] for n in community if n in reaction_ids]
+        members = [r for r in reactions if r.id in community]
         if members:
             pieces.append(members)
 
@@ -357,7 +361,11 @@ def merge_small(groups, cofactor_score, min_size=MIN_CLUSTER, max_size=MAX_CLUST
         name = min(undersized, key=lambda n: (len(groups[n]), n))
 
         best, best_score = None, None
-        for other in neighbours(name):
+        # Sorted: the first of several equal candidates wins, and a set's
+        # order follows Python's per-process string hashing. MitoMammal's
+        # small pathways tie often enough that five runs gave five different
+        # decompositions, of 44, 45 and 46 maps.
+        for other in sorted(neighbours(name)):
             if (name in boundary) != (other in boundary):
                 continue
             if len(groups[other]) + len(groups[name]) > max_size:

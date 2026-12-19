@@ -4,7 +4,9 @@ Reads the emitted map rather than the internal layout state, so a preview that
 looks right is also evidence the exported JSON is structurally right.
 """
 
+from .heads import coefficients, segment_heads
 from .raster import Canvas, text_width
+from .svgout import arrow_size
 
 MAX_PIXELS = 6000.0
 POSTER_PIXELS = 12000.0    # a whole-model map needs more canvas to be readable at all
@@ -69,18 +71,16 @@ def render(escher_map, path, show_labels=True, max_pixels=None, dpi=DEFAULT_DPI)
             return 30.0 if node.get("node_is_primary", True) else 16.0
         return 11.0 if node["node_type"] == "midmarker" else 6.0
 
-    # Arrowheads. The segment chain is emitted substrate -> product, so a
-    # segment's own from/to order is the flux direction. An arrowhead short of
-    # each target metabolite is the only direction cue a rendered figure
-    # carries: Escher draws its own from the signed stoichiometry, but these
-    # PNGs are what anyone actually looks at, and without heads a reader cannot
-    # tell which way the pathway runs.
-    # A reversible reaction also gets a head at its substrate end, as Escher
-    # draws it; otherwise a reversible step reads as irreversible.
+    # Arrowheads. An arrowhead short of a metabolite is the only direction cue
+    # a rendered figure carries, and these PNGs are what anyone actually looks
+    # at, so they follow Escher's rule exactly (heads.py): a head on every
+    # product, and on the substrates too when the reaction is reversible. The
+    # segment chain's own from/to order is the direction the reaction is
+    # *drawn* in, which is not always the direction it runs.
     arrows = []
 
     for reaction in reactions.values():
-        reversible = reaction.get("reversibility", False)
+        signed = coefficients(reaction)
         for segment in reaction["segments"].values():
             a = nodes.get(segment["from_node_id"])
             b = nodes.get(segment["to_node_id"])
@@ -109,10 +109,11 @@ def render(escher_map, path, show_labels=True, max_pixels=None, dpi=DEFAULT_DPI)
             else:
                 canvas.line(*to_px(*p0), *to_px(*p3), colour, weight)
                 tail_b, tail_a = p0, p3
-            if b["node_type"] == "metabolite":
-                arrows.append((tail_b, p3, node_radius(b), colour))
-            if reversible and a["node_type"] == "metabolite":
-                arrows.append((tail_a, p0, node_radius(a), colour))
+            head_a, head_b = segment_heads(reaction, segment, nodes, signed)
+            if head_b:
+                arrows.append((tail_b, p3, node_radius(b), colour, stub))
+            if head_a:
+                arrows.append((tail_a, p0, node_radius(a), colour, stub))
 
     for node in nodes.values():
         x, y = to_px(node["x"], node["y"])
@@ -127,15 +128,16 @@ def render(escher_map, path, show_labels=True, max_pixels=None, dpi=DEFAULT_DPI)
         else:
             canvas.disc(x, y, max(1.0, 6.0 * scale), MULTIMARKER)
 
-    for tail, head, radius, colour in arrows:
+    for tail, head, radius, colour, stub in arrows:
         dx, dy = head[0] - tail[0], head[1] - tail[1]
         length = (dx * dx + dy * dy) ** 0.5
         if length < 1e-6:
             continue
         ux, uy = dx / length, dy / length
         tip = (head[0] - ux * radius, head[1] - uy * radius)
+        long, half = arrow_size(stub)
         canvas.arrowhead(to_px(*tip), (ux, uy),
-                         max(4.0, 46.0 * scale), max(3.0, 32.0 * scale), colour)
+                         max(4.0, long * scale), max(3.0, 2.0 * half * scale), colour)
 
     if show_labels:
         # Render each label at the size the layout reserved for it, so a

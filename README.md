@@ -14,7 +14,11 @@ ModelSEED, as SBML, JSON, YAML or MATLAB. Output is [Escher](https://escher.gith
 loadable in any Escher viewer, with an SVG of every map.
 
 The layout is **constructive and deterministic**: no annealing, no random seed, no user
-intervention. The same model always produces the same map.
+intervention. The same model always produces the same map — byte for byte, in separate runs,
+which the tests check by starting interpreters under different hash seeds. (That was not true
+of every model before: where several merge partners or several cycles were equally good, the
+choice followed Python's per-run string hashing, and MitoMammal and iML1515 were cut into maps
+differently from one run to the next.)
 
 ## The generated collection
 
@@ -102,7 +106,15 @@ and never overlapped. Reactions joining the same two metabolites get lanes of th
 opposed or parallel reactions read as separate lines; reactions that share a metabolite may run
 together for a stretch, but only where they visibly part; straight runs of unrelated reactions
 are nudged onto tracks of their own, and a reaction arrow that lands on another reaction's node
-is slid along its own axis.
+is slid along its own axis. A cofactor leaves its reaction at the arrow, not at the metabolite
+the arrow ends on, and steps off any other reaction's line or arrowhead it would land on.
+
+**Arrowheads say what the model says.** In every export a head is drawn on each product, and
+on the substrates too when the reaction is reversible — the rule Escher itself applies to the
+JSON. (Before this, the PNG, SVG and PDF writers followed the direction a reaction was *drawn*
+in, which for the opposed member of a pair such as FBP beside PFK is backwards. Maps exported
+earlier, including the published collection's SVGs, carry those heads until regenerated; the
+JSON was never affected.)
 
 **Filling the page.** The species canvas is packed several deterministic ways for small and
 mid-size models — page shape, arrangements per pathway, a frame sized from the total ink so the
@@ -234,7 +246,9 @@ python scripts/canvas_census.py --jobs 16   # every model on one canvas vs --com
 must be zero), and whether a superclass stays together and linked pathways sit near each
 other (`canvas.organisation`). `metrics.reaction_overlaps` counts nodes on nodes, edges through
 nodes and edges along edges, each split into overlaps between reactions that share a metabolite
-and between reactions that do not.
+and between reactions that do not. It reads straight segments; `metrics.ink_on_nodes` also
+samples the curves — ring arcs, parallel lanes, cofactors — and counts lines and arrowheads
+drawn across a metabolite they do not belong to.
 
 The v2 collection, all 108 models:
 

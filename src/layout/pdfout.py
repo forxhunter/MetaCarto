@@ -19,14 +19,15 @@ width and the label sizes `scripts/iterate.py` reports mean what they say:
 
 import zlib
 
+from .heads import coefficients, segment_heads
 from .render import (CHAR_WIDTH_RATIO, ESCHER_DEFAULT_FONT_BASE,
                      LINE_HEIGHT_RATIO, METABOLITE_FONT_FACTOR,
                      REACTION_FONT_FACTOR)
-from .svgout import (ARROW_HALF, ARROW_LEN, BACKBONE, BACKBONE_W, MID_R,
+from .svgout import (BACKBONE, BACKBONE_W, MID_R,
                      MIDMARKER, MULTI_R, MULTIMARKER, METABOLITE_TEXT,
                      PRIMARY_EDGE, PRIMARY_FILL, PRIMARY_R, REACTION_TEXT,
                      SECONDARY_EDGE, SECONDARY_FILL, SECONDARY_R, STUB,
-                     STUB_W, TITLE_TEXT, _is_secondary, _radius)
+                     STUB_W, TITLE_TEXT, _is_secondary, _radius, arrow_size)
 
 PT_PER_MM = 72.0 / 25.4
 
@@ -162,15 +163,16 @@ class _Canvas(object):
             % (pt, x, y - pt * BASELINE_DROP, _pdf_text(body)))
 
 
-def _arrow(canvas, tail, head, radius, colour):
+def _arrow(canvas, tail, head, radius, colour, stub=False):
     dx, dy = head[0] - tail[0], head[1] - tail[1]
     length = (dx * dx + dy * dy) ** 0.5
     if length < 1e-6:
         return
     ux, uy = dx / length, dy / length
+    long, half = arrow_size(stub)
     tip = (head[0] - ux * radius, head[1] - uy * radius)
-    base = (tip[0] - ux * ARROW_LEN, tip[1] - uy * ARROW_LEN)
-    px, py = -uy * ARROW_HALF, ux * ARROW_HALF
+    base = (tip[0] - ux * long, tip[1] - uy * long)
+    px, py = -uy * half, ux * half
     canvas.triangle(tip, (base[0] + px, base[1] + py),
                     (base[0] - px, base[1] - py), colour)
 
@@ -182,7 +184,7 @@ def _draw(escher_map, canvas, show_labels):
     canvas.parts.append("1 J")          # round caps, as the SVG has
     arrows = []
     for reaction in reactions.values():
-        reversible = reaction.get("reversibility", False)
+        signed = coefficients(reaction)
         for segment in reaction["segments"].values():
             a = nodes.get(segment["from_node_id"])
             b = nodes.get(segment["to_node_id"])
@@ -200,14 +202,15 @@ def _draw(escher_map, canvas, show_labels):
             else:
                 canvas.line(p0, p3, colour, weight)
                 tail_b, tail_a = p0, p3
-            # Product end always; substrate end too when reversible (svgout).
-            if b["node_type"] == "metabolite":
-                arrows.append((tail_b, p3, _radius(b), colour))
-            if reversible and a["node_type"] == "metabolite":
-                arrows.append((tail_a, p0, _radius(a), colour))
+            # By signed stoichiometry, as Escher and the SVG do (heads.py).
+            head_a, head_b = segment_heads(reaction, segment, nodes, signed)
+            if head_b:
+                arrows.append((tail_b, p3, _radius(b), colour, stub))
+            if head_a:
+                arrows.append((tail_a, p0, _radius(a), colour, stub))
 
-    for tail, head, radius, colour in arrows:
-        _arrow(canvas, tail, head, radius, colour)
+    for tail, head, radius, colour, stub in arrows:
+        _arrow(canvas, tail, head, radius, colour, stub)
 
     for node in nodes.values():
         kind = node["node_type"]

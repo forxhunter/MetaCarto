@@ -498,7 +498,14 @@ WIDE_PATHWAY_ASPECTS = (0.4, 0.7, 1.0, 1.4, 2.5)
 # Packing variants by model size, as (largest reaction count, variants). The
 # variant that wins must keep region cohesion within COHESION_SLACK and the
 # distance between linked pathways within LINK_SLACK of the default packing.
-VARIANT_BUDGET = ((400, 48), (1500, 16), (3000, 8), (6000, 3), (10 ** 9, 2))
+#
+# The smallest tier is three times the next because a handful of large shapes
+# is a lottery, and a packing costs a fraction of a second there. Of 48
+# variants of e_coli_core exactly one was both tight and cohesive (0.199 blank
+# at cohesion 0.659 against a floor of 0.65); moving its cofactors a few units
+# was enough to lose that one and leave a canvas 0.265 blank. Of 144 the best
+# is 0.212 at cohesion 0.746.
+VARIANT_BUDGET = ((150, 144), (400, 48), (1500, 16), (3000, 8), (6000, 3), (10 ** 9, 2))
 FRAME_FILLS = (0.55, 0.45)  # ink share of the page a framed variant aims for
 FRAME_OUTSIDE = 0.25        # cost per cell a shape reaches past the frame
 ORDER_JITTER = 0.7

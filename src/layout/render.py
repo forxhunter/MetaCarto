@@ -10,11 +10,12 @@ stoichiometry, which v1 discarded.
 
 import json
 import math
+import zlib
 from contextlib import contextmanager
 from dataclasses import dataclass
 from typing import Callable, Mapping, Optional
 
-from . import compound, identity
+from . import compound, heads, identity
 from .compound import strip_compartment
 
 # NEVER_PRIMARY and SUPPRESSED are read as compound.X at call time, not
@@ -28,6 +29,7 @@ STUB_RADIUS = 160.0        # cofactor distance from the reaction axis
 MARKER_OFFSET = 36.0       # multimarker distance from the midmarker
 STUB_SPREAD = math.radians(24.0)
 STUB_ANGLE = math.radians(72.0)     # mostly perpendicular: stubs must not crowd the axis
+STUB_LEAD = 0.45           # least share of a stub's span its curve runs along the axis
 PARALLEL_GAP = 150.0       # lateral offset between opposed reactions
 LANE_GAP = 110.0           # between the lanes of reactions joining one metabolite pair
 LANE_FAN = 60.0            # how much further along its axis each inner lane steps out
@@ -284,12 +286,53 @@ class EscherBuilder:
         ]
 
 
+STUB_CLASH = 3             # what a cofactor set down on something costs, in neighbours
+STUB_ROOM = 60.0           # a node this close to where a cofactor would go is under it
+LEG_ROOM = 45.0            # likewise a leg of the reaction's own route
+
+
+def _stub_clashes(anchor, stub, direction, forward, occupied, path, big=False, margin=0.0):
+    """How many things a cofactor placed at `stub` would be drawn on.
+
+    Three kinds: a node already there, a leg of the reaction's own route, and
+    either end of the reaction lying under the curve that reaches the stub.
+    `big` is a side product that is a main compound elsewhere on the map and
+    will be drawn at full size (`_unify_primary`), so needs that much more room.
+    """
+    extra = margin + (PRIMARY_RADIUS - SECONDARY_RADIUS if big else 0.0)
+    clashes = sum(1 for ox, oy in occupied
+                  if (ox - stub[0]) ** 2 + (oy - stub[1]) ** 2 < (STUB_ROOM + extra) ** 2)
+    if len(path) >= 2:
+        if _point_to_polyline(stub[0], stub[1], path)[0] < LEG_ROOM + extra:
+            clashes += 1
+        clashes += _curve_through_ends(anchor, stub, direction, forward, path, margin)
+    return clashes
+
+
+def _curve_through_ends(anchor, stub, direction, forward, path, margin=0.0):
+    """How many of the reaction's two ends the curve to `stub` is drawn through."""
+    if len(path) < 2:
+        return 0
+    b1, b2 = _bezier_to_stub(anchor, stub, direction, forward)
+    curve = _segment_points({"x": anchor[0], "y": anchor[1]},
+                            {"x": stub[0], "y": stub[1]}, {"b1": b1, "b2": b2})
+    return sum(1 for end in (path[0], path[-1])
+               if min(math.hypot(x - end[0], y - end[1]) for x, y in curve)
+               < PRIMARY_RADIUS + 6.0 + margin)
+
+
 def _cofactor_side(axis_point, direction, occupied):
     """Put the cofactor fan on the emptier side of the reaction axis.
 
     Curated maps keep cofactors on a consistent side so the eye can ignore
     them; the only reason to flip is a neighbour already sitting there.
     """
+    scores = _side_crowding(axis_point, direction, occupied)
+    return 1 if scores[1] <= scores[-1] else -1
+
+
+def _side_crowding(axis_point, direction, occupied):
+    """{side: nodes already near where that side's cofactors would go}."""
     px, py = -direction[1], direction[0]
     scores = {}
     for side in (1, -1):
@@ -299,10 +342,77 @@ def _cofactor_side(axis_point, direction, occupied):
             1 for ox, oy in occupied
             if (ox - probe[0]) ** 2 + (oy - probe[1]) ** 2 < (1.4 * STUB_RADIUS) ** 2
         )
-    return 1 if scores[1] <= scores[-1] else -1
+    return scores
 
 
-def _stub_positions(anchor, direction, side, count, forward):
+DEPARTURE_MARGIN = 18.0    # extra room a fan must have to leave the usual arrangement
+
+
+def _upright_angle(count):
+    """The steepest a fan of `count` stands without leaning back over the arrow."""
+    return max(STUB_ANGLE, math.pi / 2.0 - (count - 1) * STUB_SPREAD / 2.0)
+
+
+def _fan_layout(axis_point, direction, occupied, fans, path):
+    """[(side, angle)] for the substrate fan and the product fan of one reaction.
+
+    The convention -- both fans on the emptier bank, leaning outwards at
+    `STUB_ANGLE` so a cofactor pair reads as one curved arrow -- is kept
+    wherever it fits. Emptiness is judged at one probe beside the midmarker,
+    though, which knows nothing of where the route goes next, and a reaction
+    drawn as a short run between two corners had its cofactors set down on the
+    very legs it leaves by, or on the metabolite it ends at, with the curve to
+    them drawn through that node: NADH on pyruvate for lactate dehydrogenase,
+    NAD through acetaldehyde for ACALD. So the bank is first chosen with
+    those clashes counted (`_stub_clashes`, each worth `STUB_CLASH` loose
+    neighbours), and where neither bank holds an outward-leaning fan two
+    departures are allowed, only if they clear everything: the fans stand
+    square to the axis, which keeps them inside the run, or they take
+    opposite banks, each on the outside of its own corner.
+
+    `fans` is [(marker point, [big?] per cofactor, forward)].
+    """
+    if not any(bigs for _, bigs, _ in fans):
+        return [(1, STUB_ANGLE)] * len(fans)
+    crowding = _side_crowding(axis_point, direction, occupied)
+
+    def clashes(sides, upright, margin=0.0):
+        total, placed = 0, []
+        for (anchor, bigs, forward), side in zip(fans, sides):
+            angle = _upright_angle(len(bigs)) if upright else STUB_ANGLE
+            stubs = _stub_positions(anchor, direction, side, len(bigs), forward, angle)
+            total += sum(_stub_clashes(anchor, stub, direction, forward, occupied, path,
+                                       big, margin)
+                         for stub, big in zip(stubs, bigs))
+            placed.append((side, angle))
+        return total, placed
+
+    # The convention: one bank, leaning out. The emptier one, unless the
+    # other has fewer cofactors actually drawn on something.
+    usual = []
+    for side in (1, -1):
+        count, placed = clashes((side, side), False)
+        usual.append((crowding[side] + STUB_CLASH * count, count, placed))
+    usual.sort(key=lambda option: option[0])        # stable: side 1 on a tie
+    if usual[0][1] == 0:
+        return usual[0][2]
+
+    # A departure has to clear everything, and with room to spare: one that
+    # only just fits is pushed back onto a line by `_separate_nodes`, and the
+    # reaction has then lost the convention and kept the clash.
+    both = all(bigs for _, bigs, _ in fans)
+    for sides, upright in (((1, 1), True), ((-1, -1), True),
+                           ((1, -1), False), ((-1, 1), False),
+                           ((1, -1), True), ((-1, 1), True)):
+        if sides[0] != sides[1] and not both:
+            continue
+        count, placed = clashes(sides, upright, DEPARTURE_MARGIN)
+        if count == 0:
+            return placed
+    return usual[0][2]
+
+
+def _stub_positions(anchor, direction, side, count, forward, angle=STUB_ANGLE):
     """Fan `count` cofactors off one multimarker, all on the same side."""
     if count == 0:
         return []
@@ -314,8 +424,8 @@ def _stub_positions(anchor, direction, side, count, forward):
     px, py = -uy, ux
     if not forward:
         ux, uy = -ux, -uy
-    base_x = ux * math.cos(STUB_ANGLE) + side * px * math.sin(STUB_ANGLE)
-    base_y = uy * math.cos(STUB_ANGLE) + side * py * math.sin(STUB_ANGLE)
+    base_x = ux * math.cos(angle) + side * px * math.sin(angle)
+    base_y = uy * math.cos(angle) + side * py * math.sin(angle)
 
     out = []
     for j in range(count):
@@ -332,13 +442,24 @@ def _bezier_to_stub(anchor, stub, direction, forward):
     reaction axis, then raised to a cubic -- that is the shape Escher itself
     draws for cofactor pairs, and it reads as "this leaves the arrow" rather
     than as another backbone edge.
+
+    The control point sits level with the stub (or `STUB_LEAD` of the span out,
+    for a stub almost square to the axis), so the curve turns off the axis at
+    the marker and arrives at the cofactor without doubling back. It used to
+    sit 0.85 of the span out, which is further along the axis than the
+    metabolite the reaction ends on: the curve rode the backbone into that
+    node and hooked back, so NAD and Pi were drawn leaving glyceraldehyde
+    3-phosphate rather than joining GAPD, and the second product of a split
+    (aldolase's G3P) left DHAP instead of the reaction.
     """
     ux, uy = direction
     if not forward:
         ux, uy = -ux, -uy
     span = math.hypot(stub[0] - anchor[0], stub[1] - anchor[1])
-    qx = anchor[0] + ux * 0.85 * span
-    qy = anchor[1] + uy * 0.85 * span
+    level = (stub[0] - anchor[0]) * ux + (stub[1] - anchor[1]) * uy
+    reach = min(max(level, STUB_LEAD * span), 0.85 * span)
+    qx = anchor[0] + ux * reach
+    qy = anchor[1] + uy * reach
     b1 = {"x": anchor[0] + (2.0 / 3.0) * (qx - anchor[0]),
           "y": anchor[1] + (2.0 / 3.0) * (qy - anchor[1])}
     b2 = {"x": stub[0] + (2.0 / 3.0) * (qx - stub[0]),
@@ -927,25 +1048,41 @@ def _draw_reaction(builder, cgraph, rec, pos, metabolite_nodes, occupied, route=
             segment(downstream, end_node)
 
     # Cofactor fans, both sides of the axis chosen once per reaction.
-    side = _cofactor_side(midpoint, direction, occupied)
+    # Protons and water are never drawn. They take part in most reactions
+    # and say nothing when they do; they were roughly 30% of every disc.
+    fans = [([m for m in mets if strip_compartment(m) not in compound.SUPPRESSED],
+             forward, anchor_id, anchor_pt)
+            for mets, forward, anchor_id, anchor_pt in (
+                (rec.consumed, False, in_id, p_in),
+                (rec.produced, True, out_id, p_out))]
     if ring_centre is not None:
         left = (-direction[1], direction[0])
         away = ((midpoint[0] - ring_centre[0]) * left[0]
                 + (midpoint[1] - ring_centre[1]) * left[1])
-        side = 1 if away > 0 else -1
+        layout = [(1 if away > 0 else -1, STUB_ANGLE)] * 2
     elif lane:
         # Outward from the pair, so one lane's cofactors never cross the other.
-        side = 1 if lane > 0 else -1
+        layout = [(1 if lane > 0 else -1, STUB_ANGLE)] * 2
+    else:
+        # A side product that is a main compound of this map is drawn full size.
+        layout = _fan_layout(midpoint, direction, occupied,
+                             [(anchor_pt, [m in pos for m in mets], forward)
+                              for mets, forward, _, anchor_pt in fans], path)
     metabolite_entries = []
 
-    for met_id, forward, anchor_id, anchor_pt in (
-        (rec.consumed, False, in_id, p_in),
-        (rec.produced, True, out_id, p_out),
-    ):
-        # Protons and water are never drawn. They take part in most reactions
-        # and say nothing when they do; they were roughly 30% of every disc.
-        met_id = [m for m in met_id if strip_compartment(m) not in compound.SUPPRESSED]
-        stubs = _stub_positions(anchor_pt, direction, side, len(met_id), forward)
+    for (met_id, forward, anchor_id, anchor_pt), (side, angle) in zip(fans, layout):
+        stubs = _stub_positions(anchor_pt, direction, side, len(met_id), forward, angle)
+        # Where no arrangement of the fan fits, one fault is still not left
+        # in: a curve drawn through the metabolite the reaction ends on, which
+        # reads as the cofactor coming out of that compound. That one stub
+        # stands square to the axis instead, short of the node.
+        steep = _upright_angle(len(met_id))
+        if steep > angle + 1e-9:
+            upright = _stub_positions(anchor_pt, direction, side, len(met_id), forward, steep)
+            stubs = [alt if (_curve_through_ends(anchor_pt, point, direction, forward, path)
+                             and not _curve_through_ends(anchor_pt, alt, direction, forward, path))
+                     else point
+                     for point, alt in zip(stubs, upright)]
         for met, point in zip(met_id, stubs):
             info = cgraph.metabolites.get(met, {})
             node_id = builder.add_metabolite(
@@ -1082,6 +1219,17 @@ PRIMARY_RADIUS = 30.0
 SECONDARY_RADIUS = 16.0
 
 
+def _tie_angle(identifier):
+    """Which way to part two nodes that sit exactly on each other.
+
+    From the id's bytes, not `hash()`: Python salts string hashes per process,
+    so the builtin gave the same answer within one run -- which is all the
+    determinism test could see -- and a different one in the next. Coincident
+    stubs then parted in a different direction each time the model was drawn.
+    """
+    return (zlib.crc32(str(identifier).encode("utf-8")) % 360) * math.pi / 180.0
+
+
 def _separate_nodes(builder, passes=14):
     """Guarantee drawn nodes do not overlap.
 
@@ -1113,14 +1261,37 @@ def _separate_nodes(builder, passes=14):
             a, b = segment["from_node_id"], segment["to_node_id"]
             joined.update(((a, b), (b, a)))
 
+    # A stub's curve is anchored on it by one control point, which has to
+    # travel with it: left behind, a stub pushed forty units sideways is
+    # reached by a curve still aimed at where it used to be, and arrives with
+    # a kink. Nudging and sliding already carry their controls along.
+    controls = {}
+    for reaction in builder.reactions.values():
+        for segment in reaction["segments"].values():
+            for end, control in (("from_node_id", "b1"), ("to_node_id", "b2")):
+                point = segment.get(control)
+                if point:
+                    controls.setdefault(id(builder.nodes[segment[end]]), []).append(point)
+
+    def shift(node, dx, dy):
+        node["x"] += dx
+        node["y"] += dy
+        for point in controls.get(id(node), ()):
+            point["x"] += dx
+            point["y"] += dy
+
     cell = 2.2 * PRIMARY_RADIUS
     moved = 0
     for _ in range(passes):
+        # Lines first, nodes after: where a stub has no room to clear both,
+        # the later push is the one that holds, and a cofactor touching a
+        # line is the lesser fault than two discs drawn on each other.
+        collisions = _clear_edges(builder, by_id, shift)
+
         grid = {}
         for node in nodes:
             grid.setdefault((int(node["x"] // cell), int(node["y"] // cell)), []).append(node)
 
-        collisions = 0
         for (cx, cy), members in grid.items():
             neighbours = [other
                           for dx in (-1, 0, 1) for dy in (-1, 0, 1)
@@ -1141,19 +1312,17 @@ def _separate_nodes(builder, passes=14):
                     # Deterministic tie-break when exactly coincident, so the
                     # same input always produces the same output.
                     if distance < 1e-6:
-                        angle = (hash(node["bigg_id"]) % 360) * math.pi / 180.0
+                        angle = _tie_angle(node["bigg_id"])
                         dx, dy, distance = math.cos(angle), math.sin(angle), 1.0
                     push = (needed - distance)
                     ux, uy = dx / distance, dy / distance
                     if not node.get("_anchored"):
-                        node["x"] += ux * push
-                        node["y"] += uy * push
+                        shift(node, ux * push, uy * push)
                         moved += 1
                     elif not other.get("_anchored"):
-                        other["x"] -= ux * push
-                        other["y"] -= uy * push
+                        shift(other, -ux * push, -uy * push)
                         moved += 1
-        collisions += _clear_markers(builder, by_id, joined, cell)
+        collisions += _clear_markers(builder, by_id, joined, cell, shift)
         if not collisions:
             break
     return moved
@@ -1161,8 +1330,127 @@ def _separate_nodes(builder, passes=14):
 
 MARKER_RADIUS = {"multimarker": 6.0, "midmarker": 11.0}
 
+EDGE_CLEARANCE = 8.0       # gap kept between a cofactor and another reaction's ink
+BACKBONE_HALF = 3.0        # half the drawn weight of a backbone line (svgout)
+STUB_HALF = 1.5
+HEAD_LENGTH = 46.0         # arrowhead on a backbone, as the exports draw it
+HEAD_HALF = 16.0
 
-def _clear_markers(builder, metabolites, joined, cell):
+
+def _point_to_polyline(x, y, points):
+    """(distance, nearest point) from (x, y) to a polyline."""
+    best, nearest = float("inf"), points[0]
+    for (x1, y1), (x2, y2) in zip(points, points[1:]):
+        dx, dy = x2 - x1, y2 - y1
+        length = dx * dx + dy * dy
+        t = 0.0 if length < 1e-9 else max(0.0, min(1.0, ((x - x1) * dx + (y - y1) * dy) / length))
+        px, py = x1 + t * dx, y1 + t * dy
+        distance = math.hypot(x - px, y - py)
+        if distance < best:
+            best, nearest = distance, (px, py)
+    return best, nearest
+
+
+def _clear_edges(builder, metabolites, shift):
+    """Push movable stubs off the lines and arrowheads of other reactions.
+
+    Separation compared a stub with metabolites and with markers, never with
+    the lines between them, so a cofactor could be set down on another
+    reaction's edge: in e_coli_core the phosphate of ATP synthase sat on the
+    head of cytochrome bd's arrow into ubiquinone, and the CO2 and NADH of
+    pyruvate dehydrogenase on the line of the malic enzyme beside it. A line
+    through a node reads as that reaction taking part in it. The line belongs
+    to the layout and stays; the stub steps off it, to the side it is already
+    on, or towards its own reaction when it sits dead centre.
+
+    A reaction's own backbone counts as well. A stub is placed off the axis
+    at its marker, and a route that turns a corner a little further on brings
+    one of its own legs back under the stub -- the NADH of malic enzyme sat on
+    malic enzyme's own line into pyruvate. Only the reaction's own cofactor
+    curves are left out: they fan from the same marker and pass close to each
+    other where they leave it.
+    """
+    nodes = builder.nodes
+    owners, anchor = {}, {}
+    obstacles = []          # (reaction id, polyline, half width of the ink)
+    for rid, reaction in builder.reactions.items():
+        signed = heads.coefficients(reaction)
+        for segment in reaction["segments"].values():
+            a_id, b_id = segment["from_node_id"], segment["to_node_id"]
+            a, b = nodes[a_id], nodes[b_id]
+            owners.setdefault(a_id, set()).add(rid)
+            owners.setdefault(b_id, set()).add(rid)
+            points = _segment_points(a, b, segment)
+            stub = any(n["node_type"] == "metabolite" and not n.get("node_is_primary", True)
+                       for n in (a, b))
+            obstacles.append((rid, (a_id, b_id), stub, points,
+                              STUB_HALF if stub else BACKBONE_HALF))
+            for end_id, end, other_id, tail in ((b_id, b, a_id, points[-2]),
+                                                (a_id, a, b_id, points[1])):
+                if end["node_type"] == "metabolite":
+                    anchor.setdefault(end_id, other_id)
+                # The widest part of a backbone arrowhead. A stub beside the
+                # line is clear of the line and can still sit on its head.
+                if stub or not heads.has_head(reaction, end, signed):
+                    continue
+                ux, uy, length = _unit(end["x"] - tail[0], end["y"] - tail[1])
+                if length < 1e-6:
+                    continue
+                reach = PRIMARY_RADIUS if end.get("node_is_primary", True) else SECONDARY_RADIUS
+                base = (end["x"] - ux * (reach + HEAD_LENGTH), end["y"] - uy * (reach + HEAD_LENGTH))
+                obstacles.append((rid, (end_id,), False,
+                                  [base, (base[0] + ux * 0.45 * HEAD_LENGTH,
+                                          base[1] + uy * 0.45 * HEAD_LENGTH)], HEAD_HALF))
+
+    cell = 160.0
+    grid = {}
+    for index, (_, _, _, points, _) in enumerate(obstacles):
+        seen = set()
+        for (x1, y1), (x2, y2) in zip(points, points[1:]):
+            steps = int(max(abs(x2 - x1), abs(y2 - y1)) // cell) + 1
+            for k in range(steps + 1):
+                key = (int((x1 + (x2 - x1) * k / steps) // cell),
+                       int((y1 + (y2 - y1) * k / steps) // cell))
+                if key not in seen:
+                    seen.add(key)
+                    grid.setdefault(key, []).append(index)
+
+    hits = 0
+    for node_id, node in metabolites:
+        if node.get("_anchored"):
+            continue
+        r = PRIMARY_RADIUS if node.get("node_is_primary", True) else SECONDARY_RADIUS
+        mine = owners.get(node_id, ())
+        cx, cy = int(node["x"] // cell), int(node["y"] // cell)
+        candidates = sorted({index for dx in (-1, 0, 1) for dy in (-1, 0, 1)
+                             for index in grid.get((cx + dx, cy + dy), ())})
+        worst = None
+        for index in candidates:
+            rid, ends, stub, points, half = obstacles[index]
+            if node_id in ends or (stub and rid in mine):
+                continue
+            distance, nearest = _point_to_polyline(node["x"], node["y"], points)
+            short = r + half + EDGE_CLEARANCE - distance
+            if short > 0.0 and (worst is None or short > worst[0]):
+                worst = (short, distance, nearest)
+        if worst is None:
+            continue
+        hits += 1
+        short, distance, nearest = worst
+        ux, uy = node["x"] - nearest[0], node["y"] - nearest[1]
+        if distance < 1.0:
+            home = nodes.get(anchor.get(node_id))
+            if home is not None:
+                ux, uy = home["x"] - node["x"], home["y"] - node["y"]
+            distance = math.hypot(ux, uy)
+            if distance < 1e-6:
+                angle = _tie_angle(node["bigg_id"])
+                ux, uy, distance = math.cos(angle), math.sin(angle), 1.0
+        shift(node, ux / distance * short, uy / distance * short)
+    return hits
+
+
+def _clear_markers(builder, metabolites, joined, cell, shift):
     """Push movable stubs off the markers of reactions they are not joined to.
 
     Separation used to compare metabolites only with metabolites, so a
@@ -1194,10 +1482,10 @@ def _clear_markers(builder, metabolites, joined, cell):
                         continue
                     hits += 1
                     if distance < 1e-6:
-                        angle = (hash(node["bigg_id"]) % 360) * math.pi / 180.0
+                        angle = _tie_angle(node["bigg_id"])
                         ux, uy, distance = math.cos(angle), math.sin(angle), 1.0
-                    node["x"] += ux / distance * (needed - distance)
-                    node["y"] += uy / distance * (needed - distance)
+                    shift(node, ux / distance * (needed - distance),
+                          uy / distance * (needed - distance))
     return hits
 
 
