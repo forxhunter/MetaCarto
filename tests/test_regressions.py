@@ -1360,3 +1360,50 @@ def test_a_map_is_the_same_bytes_in_every_process():
         pytest.skip("e_coli_core.json not present; run scripts/fetch_bigg.py")
     first, second = _in_processes(code)
     assert first == second
+
+
+def test_a_head_on_a_segment_with_no_length_follows_the_line_arriving(tmp_path):
+    """A route's marker can stand exactly on the metabolite the route ends at.
+    The segment joining them has no length and so no direction, and the
+    writers drew no head there: 23 products in Recon3D's published maps."""
+    from src.layout import heads, svgout
+    nodes = {
+        "a": {"node_type": "metabolite", "x": 0.0, "y": 0.0, "bigg_id": "a_c",
+              "label_x": 0.0, "label_y": 0.0, "node_is_primary": True},
+        "in": {"node_type": "multimarker", "x": 0.0, "y": 100.0},
+        "mid": {"node_type": "midmarker", "x": 0.0, "y": 150.0},
+        "out": {"node_type": "multimarker", "x": 0.0, "y": 200.0},
+        "jog": {"node_type": "multimarker", "x": 0.0, "y": 300.0},      # on b
+        "b": {"node_type": "metabolite", "x": 0.0, "y": 300.0, "bigg_id": "b_c",
+              "label_x": 0.0, "label_y": 300.0, "node_is_primary": True},
+        "c": {"node_type": "metabolite", "x": 150.0, "y": 300.0, "bigg_id": "c_c",
+              "label_x": 150.0, "label_y": 300.0, "node_is_primary": False},
+    }
+
+    def seg(a, b, b1=None, b2=None):
+        return {"from_node_id": a, "to_node_id": b, "b1": b1, "b2": b2}
+
+    last = seg("jog", "b")
+    reaction = {
+        "bigg_id": "R", "reversibility": False, "label_x": 30.0, "label_y": 150.0,
+        "metabolites": [{"bigg_id": "a_c", "coefficient": -1.0},
+                        {"bigg_id": "b_c", "coefficient": 1.0},
+                        {"bigg_id": "c_c", "coefficient": 1.0}],
+        # The cofactor's curve leaves the same marker and is listed first: the
+        # head on b must follow the backbone, not that curve.
+        "segments": {"1": seg("jog", "c", {"x": 50.0, "y": 300.0}, {"x": 100.0, "y": 300.0}),
+                     "2": seg("a", "in"), "3": seg("in", "mid"), "4": seg("mid", "out"),
+                     "5": seg("out", "jog"), "6": last},
+    }
+    assert heads.aimed_from(reaction, last, nodes, "to", (0.0, 300.0)) == (0.0, 200.0)
+    # An ordinary segment is left alone.
+    assert heads.aimed_from(reaction, reaction["segments"]["2"], nodes, "from",
+                            (0.0, 100.0)) == (0.0, 100.0)
+
+    escher_map = [{"map_name": "t"}, {"nodes": nodes, "reactions": {"0": reaction},
+                                      "text_labels": {},
+                                      "canvas": {"x": -100.0, "y": -100.0,
+                                                 "width": 400.0, "height": 500.0}}]
+    path = tmp_path / "t.svg"
+    svgout.render(escher_map, str(path))
+    assert path.read_text(encoding="utf-8").count(' Z" fill=') == 2    # b and c
