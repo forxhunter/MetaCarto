@@ -19,7 +19,15 @@ Two sources, in priority order:
 
 FLUX_TOLERANCE = 1e-9
 
+# pFBA fixes the objective at its optimum and minimises total flux. Held to the
+# last digit that second problem can come back infeasible though the first was
+# solved: iJN678 grows at 0.0632 and GLPK then finds no flux distribution with
+# exactly that growth. Giving up a billionth of the optimum solves it, with 528
+# reactions carrying flux, so the fractions are tried in turn.
+PFBA_FRACTIONS = (1.0, 1.0 - 1e-9, 1.0 - 1e-6)
+
 _flux_cache = {}
+_flux_status = {}      # id(model) -> 'solved' | 'solved at <fraction>' | 'failed: ...'
 
 
 def flux_directions(model, verbose=False):
@@ -28,21 +36,30 @@ def flux_directions(model, verbose=False):
     if key in _flux_cache:
         return _flux_cache[key]
 
-    directions = {}
-    try:
-        from cobra.flux_analysis import pfba
+    directions, status = {}, "failed"
+    for fraction in PFBA_FRACTIONS:
+        try:
+            from cobra.flux_analysis import pfba
 
-        solution = pfba(model)
+            solution = pfba(model, fraction_of_optimum=fraction)
+        except Exception as exc:                              # infeasible, no solver, ...
+            status = f"failed: {exc}"
+            continue
         for rid, flux in solution.fluxes.items():
             if abs(flux) > FLUX_TOLERANCE:
                 directions[rid] = 1 if flux > 0 else -1
-        if verbose:
-            print(f"    pFBA: {len(directions)}/{len(model.reactions)} reactions carry flux")
-    except Exception as exc:                                  # infeasible, no solver, ...
-        if verbose:
-            print(f"    pFBA unavailable ({exc}); using topological orientation only")
+        status = "solved" if fraction == 1.0 else f"solved at {fraction!r} of the optimum"
+        break
+    if verbose:
+        if status.startswith("failed"):
+            print(f"    pFBA unavailable ({status}); direction from irreversibility "
+                  "and the pathway only")
+        else:
+            print(f"    pFBA {status}: {len(directions)}/{len(model.reactions)} "
+                  "reactions carry flux")
 
     _flux_cache[key] = directions
+    _flux_status[key] = status
     return directions
 
 
@@ -97,14 +114,29 @@ def orient_compound_graph(cgraph, model=None, use_fba=True, verbose=False):
 
     reverse = greedy_feedback_arc_set(probe, lambda a, b: cost.get((a, b), 1.0))
 
+    # The arrangement settles the irreversible steps flux left undecided. It
+    # cannot settle the reversible ones: each was offered in both directions at
+    # the same cost, so every ordering pays for exactly one of the two and the
+    # choice falls to how the greedy pass happens to break ties. Those are
+    # oriented afterwards, so that what enters a metabolite leaves it again.
+    drawn, free = [], []
     for u, v, data in list(D.edges(data=True)):
-        if (u, v) in decided:
-            continue
         stored = (v, u) if any(r in flipped_reactions for r in data["rxns"]) else (u, v)
+        if (u, v) in decided:
+            drawn.append(stored)
+            continue
         back = stored[::-1]
         # Reversed by the arrangement, and the opposite direction survived.
-        if stored in reverse and back not in reverse:
+        turned = stored in reverse and back not in reverse
+        if any(cgraph.reactions[r].reversible for r in data["rxns"]):
+            free.append((stored, turned, data["rxns"]))
+            continue
+        if turned:
             flipped_reactions.update(data["rxns"])
+        drawn.append(back if turned else stored)
+
+    for (a, b), rxns in _follow_through(D.nodes, drawn, free):
+        flipped_reactions.update(rxns)
 
     # --- apply ---
     for u, v, data in list(D.edges(data=True)):
@@ -137,6 +169,138 @@ def orient_compound_graph(cgraph, model=None, use_fba=True, verbose=False):
         rec.consumed, rec.produced = rec.produced, rec.consumed
 
     return flipped_reactions
+
+
+def _follow_through(nodes, drawn, free):
+    """Which of the undecided reversible steps to turn round.
+
+    `drawn` are the steps whose direction is settled, as (from, to). `free` are
+    the others, as ((from, to) as stored, whether the arrangement would turn
+    it, reactions). Yields ((from, to) as stored, reactions) for each step to
+    be reversed.
+
+    BiGG writes PGM as 2pg -> 3pg and PGK as 3pg -> 13dpg, so glycolysis as
+    stored runs partly backwards, and where there is flux pFBA puts that right.
+    Where there is none -- a model with no objective (RECON1: 0 of 3741
+    reactions carry flux), or a pathway the optimum does not use -- nothing
+    did. RECON1's glycolysis came out as glucose -> G6P <- F6P -> FBP <- G3P,
+    every metabolite a source or a sink, and was drawn as three rows of nodes
+    joined by forty-odd crossing lines.
+
+    So direction is carried along from what is known: a metabolite that so far
+    only receives passes on through its next undecided step, one that only
+    gives is fed by it, a step between two such metabolites takes the direction
+    that lets both pass through, and a branch off a metabolite the flow already
+    passes through leaves it. Irreversible steps are what is known first; in a
+    component that has none, one step takes the arrangement's direction and the
+    rest follow from it. A step is never turned so as to
+    close a directed cycle that was not already there -- rings are for the
+    cycles the biochemistry has, not for ones this pass makes.
+    """
+    succ = {n: set() for n in nodes}
+    pred = {n: set() for n in nodes}
+    for a, b in drawn:
+        succ[a].add(b)
+        pred[b].add(a)
+
+    pending = {}                       # node -> [index into free]
+    for index, ((a, b), _, _) in enumerate(free):
+        pending.setdefault(a, []).append(index)
+        pending.setdefault(b, []).append(index)
+    settled = [False] * len(free)
+
+    def reaches(start, goal):
+        if not succ[start] or not pred[goal]:
+            return False
+        seen, stack = {start}, [start]
+        while stack:
+            for nxt in succ[stack.pop()]:
+                if nxt == goal:
+                    return True
+                if nxt not in seen:
+                    seen.add(nxt)
+                    stack.append(nxt)
+        return False
+
+    def settle(index, a, b):
+        # a -> b unless that would close a cycle and b -> a would not.
+        if reaches(b, a) and not reaches(a, b):
+            a, b = b, a
+        succ[a].add(b)
+        pred[b].add(a)
+        settled[index] = True
+        return (a, b)
+
+    def role(n):
+        return (bool(pred[n]), bool(succ[n]))
+
+    turn = []
+
+    def decide(index, way):
+        (a, b), _, rxns = free[index]
+        if settle(index, *way) != (a, b):
+            turn.append(((a, b), rxns))
+
+    def open_steps(n):
+        return sorted((i for i in pending.get(n, ()) if not settled[i]),
+                      key=lambda i: (free[i][0], i))
+
+    # What is certain is carried as far as it goes before anything is guessed.
+    # Guessing at both ends of a chain at once sends two fronts towards each
+    # other, and the metabolite where they meet becomes a sink.
+    sure = sorted(n for n in nodes if pred[n] or succ[n])
+    unsure = list(sure)
+    waiting = sorted(pending)
+    while True:
+        while sure:
+            n = sure.pop(0)
+            for index in open_steps(n):
+                (a, b), _, _ = free[index]
+                other = b if n == a else a
+                receives, gives = role(n)
+                if receives == gives:
+                    break                      # passes through, or knows nothing
+                decide(index, (n, other) if receives else (other, n))
+                sure.append(other)
+                unsure.append(other)
+        guess = None
+        while unsure and guess is None:
+            n = unsure[0]
+            steps = open_steps(n)
+            if not steps or not (pred[n] or succ[n]):
+                unsure.pop(0)
+                continue
+            guess = (n, steps[0])
+        if guess is not None:
+            n, index = guess
+            (a, b), turned, _ = free[index]
+            other = b if n == a else a
+            receives, gives = role(other)
+            if receives != gives:
+                way = (other, n) if receives else (n, other)
+            elif not receives:
+                # A branch off a metabolite the flow already passes through
+                # leaves it: acetyl-CoA -> acetyl phosphate -> acetate, not
+                # acetate drawn feeding acetyl-CoA.
+                way = (n, other)
+            else:
+                way = (b, a) if turned else (a, b)
+            decide(index, way)
+            sure = sorted({n, other})
+            unsure.append(other)
+            continue
+        # A component nothing is known about: start at an end of it, if it has one.
+        waiting = [n for n in waiting if open_steps(n)]
+        if not waiting:
+            break
+        ends = [n for n in waiting if len(open_steps(n)) == 1]
+        start_at = (ends or waiting)[0]
+        index = open_steps(start_at)[0]
+        (a, b), turned, _ = free[index]
+        decide(index, (b, a) if turned else (a, b))
+        sure = sorted({a, b})
+        unsure = sorted({a, b})
+    return turn
 
 
 def _collapse_antiparallel(D, directions, pinned=frozenset()):

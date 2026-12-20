@@ -1323,6 +1323,7 @@ def _separate_nodes(builder, passes=14):
                         shift(other, -ux * push, -uy * push)
                         moved += 1
         collisions += _clear_markers(builder, by_id, joined, cell, shift)
+        collisions += _clear_own_curves(builder, shift)
         if not collisions:
             break
     return moved
@@ -1447,6 +1448,72 @@ def _clear_edges(builder, metabolites, shift):
                 angle = _tie_angle(node["bigg_id"])
                 ux, uy, distance = math.cos(angle), math.sin(angle), 1.0
         shift(node, ux / distance * short, uy / distance * short)
+    return hits
+
+
+def _clear_own_curves(builder, shift):
+    """Take a cofactor's curve off the full-size metabolites of its own reaction.
+
+    `_clear_edges` leaves a reaction's own cofactor curves alone, because they
+    fan from one marker and run close together there. Two things it therefore
+    never saw. A stub pushed along by its neighbours can end up beyond the
+    metabolite its reaction ends at, and its curve then runs through that
+    metabolite: the CoA of acetaldehyde dehydrogenase through acetaldehyde.
+    And a participant that is a pathway metabolite elsewhere on the map is
+    drawn full size among the stubs (`_unify_primary`), where its neighbours'
+    curves were spaced for something half as wide: the biomass reaction's
+    NADH and NADP+ ran through its fructose 6-phosphate.
+
+    Whichever of the two can move steps aside -- the full-size participant if
+    the renderer placed it, otherwise the stub whose curve it is.
+    """
+    nodes = builder.nodes
+    hits = 0
+    for reaction in builder.reactions.values():
+        big, curves = {}, []
+        for segment in reaction["segments"].values():
+            a_id, b_id = segment["from_node_id"], segment["to_node_id"]
+            a, b = nodes[a_id], nodes[b_id]
+            stub = None
+            for node_id, node in ((a_id, a), (b_id, b)):
+                if node["node_type"] != "metabolite":
+                    continue
+                if node.get("node_is_primary", True):
+                    big[node_id] = node
+                else:
+                    stub = (node_id, node)
+            if segment.get("b1") and segment.get("b2"):
+                ends = {a_id, b_id}
+                own = stub or next(((i, n) for i, n in ((a_id, a), (b_id, b))
+                                    if n["node_type"] == "metabolite"), None)
+                if own is not None:
+                    curves.append((ends, own, a, b, segment))
+        if not big or not curves:
+            continue
+        need = PRIMARY_RADIUS + STUB_HALF + EDGE_CLEARANCE
+        for ends, (own_id, own), a, b, segment in curves:
+            points = _segment_points(a, b, segment)
+            for node_id, node in sorted(big.items()):
+                if node_id in ends:
+                    continue
+                distance, nearest = _point_to_polyline(node["x"], node["y"], points)
+                short = need - distance
+                if short <= 0.0:
+                    continue
+                ux, uy = nearest[0] - node["x"], nearest[1] - node["y"]
+                length = math.hypot(ux, uy)
+                if length < 1e-6:
+                    angle = _tie_angle(own["bigg_id"])
+                    ux, uy, length = math.cos(angle), math.sin(angle), 1.0
+                ux, uy = ux / length, uy / length
+                if not node.get("_anchored"):
+                    shift(node, -ux * short, -uy * short)
+                elif not own.get("_anchored"):
+                    shift(own, ux * short, uy * short)
+                else:
+                    continue
+                hits += 1
+                points = _segment_points(a, b, segment)
     return hits
 
 

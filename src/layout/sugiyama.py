@@ -99,8 +99,14 @@ def greedy_feedback_arc_set(D, reversal_cost=None):
 # 2. layer assignment
 # --------------------------------------------------------------------------
 
-def assign_layers(acyclic_edges, nodes, sinks=()):
-    """Longest-path layering. Returns {node: layer}."""
+def assign_layers(acyclic_edges, nodes, sinks=(), span=None):
+    """Longest-path layering. Returns {node: layer}.
+
+    `span(u, v)` is the least number of layers an edge must cross (default 1).
+    """
+    def length(u, v):
+        return max(1, int(span(u, v))) if span is not None else 1
+
     succ, pred = {n: [] for n in nodes}, {n: [] for n in nodes}
     for u, v in acyclic_edges:
         succ[u].append(v)
@@ -115,7 +121,7 @@ def assign_layers(acyclic_edges, nodes, sinks=()):
         if v in visiting:           # defensive: should be acyclic by now
             return 0
         visiting.add(v)
-        layer[v] = max((depth(u) + 1 for u in pred[v]), default=0)
+        layer[v] = max((depth(u) + length(u, v) for u in pred[v]), default=0)
         visiting.discard(v)
         return layer[v]
 
@@ -131,7 +137,7 @@ def assign_layers(acyclic_edges, nodes, sinks=()):
             if n in layer and not succ.get(n) and (len(pred.get(n, ())) > 1):
                 layer[n] = bottom
 
-    _tighten_leaves(layer, pred, succ)
+    _tighten_leaves(layer, pred, succ, length)
     if layer:
         base = min(layer.values())
         if base:
@@ -140,7 +146,7 @@ def assign_layers(acyclic_edges, nodes, sinks=()):
     return layer
 
 
-def _tighten_leaves(layer, pred, succ, passes=4):
+def _tighten_leaves(layer, pred, succ, length=lambda u, v: 1, passes=4):
     """Pull degree-1 nodes next to their single neighbour.
 
     Longest-path layering puts every source on layer 0, which for a metabolic
@@ -156,7 +162,8 @@ def _tighten_leaves(layer, pred, succ, passes=4):
             ups, downs = pred.get(node, ()), succ.get(node, ())
             if len(ups) + len(downs) != 1:
                 continue
-            target = (layer[ups[0]] + 1) if ups else (layer[downs[0]] - 1)
+            target = ((layer[ups[0]] + length(ups[0], node)) if ups
+                      else (layer[downs[0]] - length(node, downs[0])))
             if target != layer[node]:
                 layer[node] = target
                 changed = True
@@ -515,7 +522,7 @@ def _balance(runs):
 
 def layered_layout(D, width, height, sinks=(), groups=None, x_gap=40.0, y_gap=120.0,
                    fold_after=26, max_width=None,
-                   reversal_cost=None, sweeps=8):
+                   reversal_cost=None, sweeps=8, min_span=None):
     """Full Sugiyama pass. Returns (positions, ProperLayering).
 
     `width`/`height` are per-node drawn extents; layer pitch adapts to the
@@ -526,7 +533,7 @@ def layered_layout(D, width, height, sinks=(), groups=None, x_gap=40.0, y_gap=12
     acyclic = [(v, u) if (u, v) in reverse else (u, v) for u, v in D.edges]
     acyclic = [(u, v) for u, v in acyclic if u != v]
 
-    layer = assign_layers(acyclic, list(D.nodes), sinks=sinks)
+    layer = assign_layers(acyclic, list(D.nodes), sinks=sinks, span=min_span)
     pl = build_proper_layering(acyclic, layer, reverse)
     reduce_crossings(pl, groups=groups, sweeps=sweeps)
 
@@ -553,6 +560,9 @@ def layered_layout(D, width, height, sinks=(), groups=None, x_gap=40.0, y_gap=12
 
     pos = {v: (xs.get(v, 0.0), ys.get(v, 0.0)) for v in xs}
     return pos, pl
+
+
+WRAP_TOLERANCE = 1.5
 
 
 def wrap_wide_layers(pl, xs, ys, width, height, x_gap, y_gap, max_width):
@@ -622,7 +632,15 @@ def wrap_wide_layers(pl, xs, ys, width, height, x_gap, y_gap, max_width):
         for root, used in per_component.items():
             span[root] = max(span.get(root, 0.0), used)
 
-    wide = {root for root, used in span.items() if used > max_width}
+    # ... and only those well over the budget. Re-flowing costs a component
+    # every alignment it has, and a long edge its straight line: its dummies
+    # get an x from their place in each row, a different one in every layer.
+    # iMM904's central carbon map was 10% over, because the layer holding the
+    # TCA ring is as wide as the ring; for that, acetate transport was drawn as
+    # a staircase forty rows long that crossed acetyl-CoA synthetase's 26
+    # times. Cutting a layer in two saves at most half the width, so below
+    # WRAP_TOLERANCE the alignment is worth more.
+    wide = {root for root, used in span.items() if used > WRAP_TOLERANCE * max_width}
     if not wide:
         return xs, ys
 

@@ -229,6 +229,9 @@ def canonical_cycles(cgraph):
 
 def _repair(cgraph, rid, x, y):
     """Make x -> y (in stored orientation) the main pair of reaction `rid`."""
+    from . import compound
+    if rid in compound.PAIR_OVERRIDES:        # the user's pair stands
+        return
     D, rec = cgraph.D, cgraph.reactions[rid]
     old = (rec.main_sub, rec.main_prod)
     if D.has_edge(*old):

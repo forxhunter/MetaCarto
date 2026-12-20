@@ -1407,3 +1407,107 @@ def test_a_head_on_a_segment_with_no_length_follows_the_line_arriving(tmp_path):
     path = tmp_path / "t.svg"
     svgout.render(escher_map, str(path))
     assert path.read_text(encoding="utf-8").count(' Z" fill=') == 2    # b and c
+
+
+def _optional_model(model_id):
+    cobra = pytest.importorskip("cobra")
+    path = os.path.join("data", "bigg", "models", model_id + ".json")
+    if not os.path.exists(path):
+        pytest.skip("%s.json not present; run scripts/fetch_bigg.py" % model_id)
+    return cobra.io.load_json_model(path)
+
+
+def test_reversible_steps_without_flux_carry_direction_through(core_model):
+    """With no flux to go by, glycolysis was drawn glucose -> G6P <- F6P -> FBP
+    <- G3P: each reversible step took whichever way a tie fell, every
+    metabolite became a source or a sink, and RECON1's glycolysis -- a model
+    whose pFBA optimum is zero -- came out as three rows of nodes joined by
+    forty crossing lines. Direction is carried along from the irreversible
+    steps instead."""
+    from src.layout.compound import build_compound_graph
+    from src.layout.direction import orient_compound_graph
+    ids = ["GLCpts", "PGI", "PFK", "FBA", "TPI", "GAPD", "PGK", "PGM", "ENO", "PYK"]
+    cgraph = build_compound_graph(core_model, [core_model.reactions.get_by_id(i) for i in ids])
+    orient_compound_graph(cgraph, model=core_model, use_fba=False)
+    drawn = {rid: (rec.main_sub, rec.main_prod) for rid, rec in cgraph.reactions.items()}
+    assert drawn["PGI"] == ("g6p_c", "f6p_c")
+    assert drawn["FBA"][0] == "fdp_c"
+    assert drawn["GAPD"] == ("g3p_c", "13dpg_c")
+    assert drawn["PGK"] == ("13dpg_c", "3pg_c")
+    assert drawn["PGM"] == ("3pg_c", "2pg_c")
+    assert drawn["ENO"] == ("2pg_c", "pep_c")
+    D = cgraph.D
+    stuck = [n for n in D if D.degree(n) >= 2 and (D.in_degree(n) == 0 or D.out_degree(n) == 0)]
+    assert stuck == [], stuck
+
+
+def test_a_branch_off_the_backbone_leaves_it(core_model):
+    """Acetate overflow is acetyl-CoA -> acetyl phosphate -> acetate -> out.
+    Neither step carries flux in the default solution, and they were drawn
+    acetyl phosphate -> acetyl-CoA (and, one attempt later, acetate feeding
+    acetyl-CoA)."""
+    from src.layout.compound import build_compound_graph
+    from src.layout.direction import orient_compound_graph
+    cgraph = build_compound_graph(core_model, list(core_model.reactions))
+    orient_compound_graph(cgraph, model=core_model, use_fba=True)
+    drawn = {rid: (rec.main_sub, rec.main_prod) for rid, rec in cgraph.reactions.items()}
+    assert drawn["PTAr"] == ("accoa_c", "actp_c")
+    assert drawn["ACKr"] == ("actp_c", "ac_c")
+    assert drawn["ALCD2x"] == ("acald_c", "etoh_c")
+    assert drawn["LDH_D"] == ("pyr_c", "lac__L_c".replace("__L", "__D"))
+
+
+def test_a_nucleotide_being_made_outranks_the_one_paying_for_it():
+    """ATP + CMP <=> ADP + CDP: every participant is a carrier, so the tier said
+    nothing and ATP -> ADP won on its larger shared skeleton. The curators of
+    the Escher maps draw CMP -> CDP. The same for ribonucleotide reductase,
+    drawn along glutaredoxin until glutaredoxin was listed as a carrier."""
+    model = _optional_model("iJO1366")
+    from src.layout.compound import build_compound_graph
+    ids = ["CYTK1", "UMPK", "NDPK2", "NDPK3", "RNDR1b", "PDH", "PGK"]
+    cgraph = build_compound_graph(model, [model.reactions.get_by_id(i) for i in ids])
+    drawn = {rid: {rec.main_sub, rec.main_prod} for rid, rec in cgraph.reactions.items()}
+    assert drawn["CYTK1"] == {"cmp_c", "cdp_c"}
+    assert drawn["UMPK"] == {"ump_c", "udp_c"}
+    assert drawn["NDPK2"] == {"udp_c", "utp_c"}
+    assert drawn["NDPK3"] == {"cdp_c", "ctp_c"}
+    assert drawn["RNDR1b"] == {"adp_c", "dadp_c"}
+    assert drawn["PDH"] == {"pyr_c", "accoa_c"}           # unchanged
+    assert drawn["PGK"] == {"3pg_c", "13dpg_c"}
+
+
+def test_a_main_pair_can_be_set_by_the_user(core_model, tmp_path):
+    """Malate synthase joins glyoxylate and acetyl-CoA into malate, and which
+    of the two it is drawn from depends on what the map is about. `--pairs`
+    takes the reader's word for it."""
+    from src.layout import compound
+    mals = [core_model.reactions.get_by_id("MALS")]
+    before = compound.build_compound_graph(core_model, mals).reactions["MALS"]
+    assert (before.main_sub, before.main_prod) == ("accoa_c", "mal__L_c")
+
+    listing = tmp_path / "pairs.tsv"
+    listing.write_text("# reaction substrate product\nMALS\tmal__L_c\tglx_c\n", encoding="utf-8")
+    try:
+        compound.set_pair_overrides(compound.read_pair_overrides(str(listing), core_model))
+        after = compound.build_compound_graph(core_model, mals).reactions["MALS"]
+        assert (after.main_sub, after.main_prod) == ("glx_c", "mal__L_c")   # put the right way round
+    finally:
+        compound.set_pair_overrides(None)
+
+    listing.write_text("MALS glx_c accoa_c\nNOPE a b\nPGK atp_c h2o_c\n", encoding="utf-8")
+    with pytest.raises(ValueError) as error:
+        compound.read_pair_overrides(str(listing), core_model)
+    message = str(error.value)
+    assert "same side" in message and "NOPE" in message and "h2o_c" in message
+
+
+def test_pfba_is_retried_a_hair_below_the_optimum():
+    """iJN678 grows, and pFBA's second problem -- least total flux at exactly
+    that growth -- came back infeasible from GLPK, so the whole model was drawn
+    with no flux to go by. A billionth off the optimum it solves."""
+    model = _optional_model("iJN678")
+    from src.layout import direction
+    direction._flux_cache.pop(id(model), None)
+    signs = direction.flux_directions(model)
+    assert len(signs) > 400, direction._flux_status.get(id(model))
+    assert direction._flux_status[id(model)].startswith("solved")

@@ -268,6 +268,9 @@ def main(argv=None):
                              "directory silently becomes a union of several "
                              "generations of contradictory maps.")
     parser.add_argument("--quiet", action="store_true")
+    parser.add_argument("--pairs", metavar="FILE",
+                        help="lines of `reaction substrate product`: draw these reactions "
+                             "along the pair given instead of the one chosen")
     parser.add_argument("--canvas", action="store_true",
                         help="also draw the whole model on one densely packed "
                              "canvas (<model>_Canvas), planned on the pathways' "
@@ -328,6 +331,13 @@ def main(argv=None):
         except Exception as exc:
             print(f"  failed to load: {exc}")
             continue
+        from src.layout import compound as _compound
+        _compound.set_pair_overrides(
+            _compound.read_pair_overrides(args.pairs, model,
+                                          missing="skip" if args.all else "error")
+            if args.pairs else None)
+        if _compound.PAIR_OVERRIDES:
+            print(f"  {len(_compound.PAIR_OVERRIDES)} main pair(s) set from {args.pairs}")
 
         page_members = {}
         pathway_groups = None

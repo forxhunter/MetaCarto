@@ -165,6 +165,24 @@ edges; more are drawn pathway by pathway on one canvas. Each run writes the map 
 and a `.selection.json` recording what was asked for, then prints the published quality gates;
 `--strict` exits non-zero if the map breaks one.
 
+Which substrate and product a reaction is drawn along is chosen for you, and you can overrule it.
+Malate synthase joins glyoxylate and acetyl-CoA into malate; a map of the glyoxylate shunt wants
+it drawn from glyoxylate. Put one line per reaction in a file — reaction, then the two
+metabolites, in either order, separated by tabs, commas or spaces — and pass it with `--pairs`
+(to `diy_map.py` or `layout_v2.py`):
+
+```
+# reaction  substrate  product
+MALS        glx_c      mal__L_c
+```
+
+```bash
+python diy_map.py --model e_coli_core --pathway "Citric*" --pairs my_pairs.tsv
+```
+
+A metabolite the reaction does not use, or two on the same side, is reported before anything is
+drawn.
+
 ## Editing in the viewer
 
 The [Escher fork](https://forxhunter.github.io/escher/) that serves the collection is built for

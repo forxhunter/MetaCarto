@@ -27,6 +27,23 @@ CURATED_COFACTORS = {
     "methf", "5mthf", "10fthf", "trdox", "trdrd", "gthox", "gthrd",
     "na1", "k", "cl", "ca2", "mg2", "fe2", "fe3", "mn2", "zn2", "cu2",
     "cobalt2", "hco3", "h2o2", "no", "no2", "no3", "n2", "h2", "h2s",
+    # Electron carriers the list did not know: see REDOX_CARRIERS.
+    "grxox", "grxrd", "flxr", "flxso", "fldox", "fldrd", "ficytC", "focytC",
+    "ficytb5", "focytb5", "2dmmq8", "2dmmql8", "q10", "q10h2",
+    "thbpt", "thbpt4acam", "dhbpt",
+}
+
+# Glutaredoxin, flavodoxin, cytochromes c and b5, demethylmenaquinone,
+# ubiquinone-10 and tetrahydrobiopterin: each is reduced in one reaction and
+# oxidised in the next, like thioredoxin and Q8, which were already listed.
+# Without them ribonucleotide reductase was drawn glutaredoxin(red) ->
+# glutaredoxin(ox) with ADP -> dADP as its side branch, and phenylalanine
+# hydroxylase along tetrahydrobiopterin -- 12 of the 49 reactions on which
+# MetaCarto and the curators of the Escher maps drew different pairs.
+REDOX_CARRIERS = {
+    "grxox", "grxrd", "flxr", "flxso", "fldox", "fldrd", "ficytC", "focytC",
+    "ficytb5", "focytb5", "2dmmq8", "2dmmql8", "q10", "q10h2",
+    "thbpt", "thbpt4acam", "dhbpt",
 }
 
 # Never drawn as nodes. Curated maps omit protons and water entirely -- t1
@@ -44,7 +61,24 @@ NEVER_PRIMARY = {
     "fad", "fadh2", "fmn", "fmnh2", "coa", "co2", "o2", "h2o2", "nh4",
     "gthrd", "gthox", "q8", "q8h2", "mqn8", "mql8", "trdox", "trdrd",
     "h", "h2o",
-}
+} | REDOX_CARRIERS
+
+# Carriers that are also what a nucleotide pathway is made of. Where every
+# participant of a reaction is a carrier the tier used to say nothing and raw
+# chemistry decided -- and in a nucleoside-phosphate kinase (ATP + CMP <=> ADP +
+# CDP) that is ATP -> ADP, the larger shared skeleton. The curators of the
+# Escher maps draw CMP -> CDP there, every time. These count half as much as
+# any other carrier, so between two carrier pairs the nucleotide being made
+# wins over the one paying for it.
+_BUILDING_BLOCKS = {"gtp", "gdp", "gmp", "utp", "udp", "ump", "ctp", "cdp", "cmp"}
+
+
+def _carrier_weight(met_id):
+    base = strip_compartment(met_id)
+    if base not in NEVER_PRIMARY:
+        return 0
+    return 1 if base in _BUILDING_BLOCKS else 2
+
 
 # Multiplicative, not additive: a cofactor pair such as ATP -> ADP shares a
 # large absolute skeleton, so an additive penalty would need retuning per
@@ -197,12 +231,10 @@ def _candidate_pairs(rxn, formulas, cofactor_score, degrees):
             # 1.000 in iJO1366, the same as NAD -- so as a *threshold* it fires
             # on ordinary metabolites and adds noise, while as a weight it
             # still orders candidates usefully.
-            never = ((strip_compartment(s) in NEVER_PRIMARY)
-                     + (strip_compartment(p) in NEVER_PRIMARY))
-            tier = never
+            tier = _carrier_weight(s) + _carrier_weight(p)
             if (identity.species(s) != identity.species(p)
                     and moved & {identity.species(s), identity.species(p)}):
-                tier += 3
+                tier += 5          # above any two carriers
 
             value = moiety_score(formulas.get(s, {}), formulas.get(p, {}))
             if not value and identity.species(s) == identity.species(p):
@@ -342,6 +374,71 @@ def _resolve_main_pairs(pending, passes=3):
             break
 
 
+# {reaction id: (substrate id, product id)} the user has decided. Which pair a
+# reaction is drawn along is a judgement where a reaction has two carbon
+# products, or two substrates of comparable size: of the 49 reactions on which
+# MetaCarto and the curators of the Escher maps differ, 19 are of that kind
+# (malate synthase from glyoxylate or from acetyl-CoA), and they turn on which
+# pathway the map is about. A pair given here is taken as it is -- no tier, no
+# score, no topology -- and a canonical cycle does not claim the reaction back.
+PAIR_OVERRIDES = {}
+
+
+def set_pair_overrides(overrides=None):
+    PAIR_OVERRIDES.clear()
+    PAIR_OVERRIDES.update(overrides or {})
+
+
+def read_pair_overrides(path, model, missing="error"):
+    """Read `reaction substrate product` lines (or a JSON object) for `model`.
+
+    Columns are separated by tabs, commas or spaces; `#` starts a comment. The
+    two metabolites may be given in either order: they are put the way the
+    reaction is written. A reaction the model does not have is an error, or is
+    skipped with `missing="skip"` (one file used for several models). Anything
+    else that cannot be drawn -- a metabolite the reaction does not use, two on
+    the same side -- is always an error, with every problem listed at once.
+    """
+    import json as _json
+
+    with open(path, encoding="utf-8") as handle:
+        text = handle.read()
+    rows = []
+    if text.lstrip().startswith("{"):
+        for rid, pair in _json.loads(text).items():
+            rows.append((rid, list(pair)))
+    else:
+        for number, line in enumerate(text.splitlines(), 1):
+            line = line.split("#", 1)[0].replace(",", " ").split()
+            if not line:
+                continue
+            if len(line) != 3:
+                raise ValueError("%s line %d: expected reaction, substrate, product" % (path, number))
+            rows.append((line[0], line[1:]))
+
+    out, problems = {}, []
+    for rid, pair in rows:
+        if rid not in model.reactions:
+            if missing != "skip":
+                problems.append("%s: no such reaction in the model" % rid)
+            continue
+        if len(pair) != 2:
+            problems.append("%s: expected two metabolites" % rid)
+            continue
+        stoich = {m.id: c for m, c in model.reactions.get_by_id(rid).metabolites.items()}
+        a, b = pair
+        absent = [m for m in (a, b) if m not in stoich]
+        if absent:
+            problems.append("%s: %s does not take part in it" % (rid, ", ".join(absent)))
+        elif stoich[a] * stoich[b] > 0:
+            problems.append("%s: %s and %s are on the same side" % (rid, a, b))
+        else:
+            out[rid] = (a, b) if stoich[a] < 0 else (b, a)
+    if problems:
+        raise ValueError("pair overrides in %s:\n  %s" % (path, "\n  ".join(problems)))
+    return out
+
+
 def _add_edge(D, u, v, rid):
     if D.has_edge(u, v):
         D.edges[u, v]["rxns"].append(rid)
@@ -422,7 +519,10 @@ def build_compound_graph(model, reactions):
             records[rxn.id] = rec
             continue
 
-        candidates = _candidate_pairs(rxn, formulas, cofactor_score, degrees)
+        if rxn.id in PAIR_OVERRIDES:
+            candidates = [PAIR_OVERRIDES[rxn.id] + (1.0,)]
+        else:
+            candidates = _candidate_pairs(rxn, formulas, cofactor_score, degrees)
         if not candidates:
             continue
         pending[rxn.id] = (rec, candidates)
