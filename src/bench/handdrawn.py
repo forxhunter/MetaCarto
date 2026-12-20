@@ -9,9 +9,16 @@ takes each hand-drawn map's reaction list, draws it the way `diy_map.py` would
 (one connected drawing up to 80 reactions, a canvas of pathway tiles beyond),
 and measures both maps with the same code:
 
-  crossings            between two reactions, over all ink, per reaction
+  crossings            between two reactions, over all ink, per reaction: lines
+                       that pass through each other. A line that ends on
+                       another -- two reactions joining one trunk into the
+                       metabolite they share -- is a junction, counted apart
+                       (`junctions`), and so are crossings between reactions
+                       that share no metabolite (`crossings_unrelated`)
   lines on metabolites a line through a metabolite it does not belong to
-  node overlaps        two nodes drawn on one another
+  node overlaps        two nodes drawn on one another; `_unrelated` where
+                       their reactions share no metabolite (the others are
+                       mostly the bend markers of reactions on a shared trunk)
   text collisions      a label on a label, a node or a line -- under both
                        readings of where a label's anchor is (see `_texts`)
   orthogonal ink       share of backbone ink within 2 degrees of an axis
@@ -21,6 +28,8 @@ and measures both maps with the same code:
   ring                 is the TCA cycle a ring: members in cyclic order around
                        their centroid, and how even their radius is
   duplication          drawn nodes per distinct primary metabolite
+  label size           metabolite labels in points when the map is fitted to
+                       a 180 mm column
 
 and what only one of the two has: the seconds it took.
 
@@ -45,6 +54,7 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.dirname(
 import networkx as nx                                             # noqa: E402
 
 import diy_map                                                    # noqa: E402
+from scripts.iterate import label_pt                              # noqa: E402
 from src.bench import endtoend, escherpairs                       # noqa: E402
 from src.layout import metrics, render                            # noqa: E402
 
@@ -52,10 +62,13 @@ AXIS_WITHIN = math.radians(2.0)
 TCA = ("oaa", "cit", "acon_C", "icit", "akg", "succoa", "succ", "fum", "mal__L")
 _SUFFIX = re.compile(r"_[a-z]$")
 
-LOWER_IS_BETTER = ("crossings_per_reaction", "lines_on_metabolites_per_reaction",
-                   "node_overlaps_per_reaction", "text_collisions_per_reaction",
+LOWER_IS_BETTER = ("crossings_per_reaction", "crossings_unrelated_per_reaction",
+                   "lines_on_metabolites_per_reaction",
+                   "node_overlaps_per_reaction", "node_overlaps_unrelated_per_reaction",
+                   "text_collisions_per_reaction",
                    "text_collisions_baseline_per_reaction", "primary_nodes_per_metabolite")
-HIGHER_IS_BETTER = ("orthogonal_ink", "straight_continuation", "flow_agreement")
+HIGHER_IS_BETTER = ("orthogonal_ink", "straight_continuation", "flow_agreement",
+                    "label_pt_at_180mm")
 
 
 def curated_pairs(escher_map):
@@ -68,6 +81,75 @@ def curated_pairs(escher_map):
                 out[rid] = pair
             else:
                 out.pop(rid, None)
+    return out
+
+
+def _lines_meeting(body, steps=10, cell=400.0):
+    """{'cross' | 'cross_unrelated' | 'junction': count} between two reactions.
+
+    Two pieces cross when each has its ends strictly on opposite sides of the
+    other. Where one only reaches the other's line it is a junction: orthogonal
+    routes that merge into a shared trunk meet this way by design, and a test
+    that counts touching as crossing (`endtoend._crossings`) counts every merge.
+    """
+    nodes, pieces, touches = body["nodes"], [], {}
+    for key, reaction in body["reactions"].items():
+        mine = touches.setdefault(key, set())
+        for segment in reaction["segments"].values():
+            a, b = nodes.get(segment["from_node_id"]), nodes.get(segment["to_node_id"])
+            if a is None or b is None:
+                continue
+            for node in (a, b):
+                if node["node_type"] == "metabolite":
+                    mine.add(node["bigg_id"])
+            p0, p3 = (a["x"], a["y"]), (b["x"], b["y"])
+            if segment.get("b1") and segment.get("b2"):
+                points = list(metrics._bezier_points(
+                    p0, (segment["b1"]["x"], segment["b1"]["y"]),
+                    (segment["b2"]["x"], segment["b2"]["y"]), p3, steps))
+            else:
+                points = [p0, p3]
+            for (x1, y1), (x2, y2) in zip(points, points[1:]):
+                if math.hypot(x2 - x1, y2 - y1) > 1e-6:
+                    pieces.append((key, (x1, y1, x2, y2)))
+
+    def side(ax, ay, bx, by, cx, cy):
+        value = (bx - ax) * (cy - ay) - (by - ay) * (cx - ax)
+        if abs(value) < 1e-6 * (1.0 + abs(bx - ax) + abs(by - ay)):
+            return 0
+        return 1 if value > 0 else -1
+
+    buckets = {}
+    for i, (_, (x1, y1, x2, y2)) in enumerate(pieces):
+        count = max(1, int(math.hypot(x2 - x1, y2 - y1) / cell) + 1)
+        for k in range(count + 1):
+            t = k / count
+            spot = (int((x1 + (x2 - x1) * t) // cell), int((y1 + (y2 - y1) * t) // cell))
+            buckets.setdefault(spot, set()).add(i)
+    out, seen = {"cross": 0, "cross_unrelated": 0, "junction": 0}, set()
+    for members in buckets.values():
+        members = sorted(members)
+        for x in range(len(members)):
+            for y in range(x + 1, len(members)):
+                pair = (members[x], members[y])
+                if pair in seen:
+                    continue
+                seen.add(pair)
+                (ka, (x1, y1, x2, y2)), (kb, (x3, y3, x4, y4)) = pieces[pair[0]], pieces[pair[1]]
+                if ka == kb:
+                    continue
+                d1, d2 = side(x1, y1, x2, y2, x3, y3), side(x1, y1, x2, y2, x4, y4)
+                d3, d4 = side(x3, y3, x4, y4, x1, y1), side(x3, y3, x4, y4, x2, y2)
+                if d1 * d2 < 0 and d3 * d4 < 0:
+                    out["cross"] += 1
+                    out["cross_unrelated"] += not (touches[ka] & touches[kb])
+                elif d1 != d2 and d3 != d4:
+                    # Reaching the other's line somewhere along it, not at a
+                    # metabolite the two end on together.
+                    shared_end = min(math.hypot(px - qx, py - qy)
+                                     for px, py in ((x1, y1), (x2, y2))
+                                     for qx, qy in ((x3, y3), (x4, y4))) < 1e-6
+                    out["junction"] += not shared_end
     return out
 
 
@@ -167,7 +249,7 @@ def measure(escher_map, pairs):
     drawn = max(len(body["reactions"]), 1)
     overlaps = metrics.reaction_overlaps(escher_map)
     ink = metrics.ink_on_nodes(escher_map)
-    crossings, _ = endtoend._crossings(body)
+    meeting = _lines_meeting(body)
     flow, straight = endtoend._readability(body, pairs)
     centre, baseline = _texts(escher_map)
     primaries = [n["bigg_id"] for n in body["nodes"].values()
@@ -175,10 +257,13 @@ def measure(escher_map, pairs):
     return {
         "reaction_drawings": len(body["reactions"]),
         "distinct_reactions": len({r["bigg_id"] for r in body["reactions"].values()}),
-        "crossings_per_reaction": crossings / drawn,
+        "crossings_per_reaction": meeting["cross"] / drawn,
+        "crossings_unrelated_per_reaction": meeting["cross_unrelated"] / drawn,
+        "junctions_per_reaction": meeting["junction"] / drawn,
         "lines_on_metabolites_per_reaction": (ink["line_on_node"] + ink["own_line_on_stub"]
                                               + ink["stub_through_end"]) / drawn,
         "node_overlaps_per_reaction": overlaps["node_on_node"] / drawn,
+        "node_overlaps_unrelated_per_reaction": overlaps["node_on_node_unrelated"] / drawn,
         "text_collisions_per_reaction": centre / drawn,
         "text_collisions_baseline_per_reaction": baseline / drawn,
         "orthogonal_ink": _orthogonal(body),
@@ -186,6 +271,7 @@ def measure(escher_map, pairs):
         "flow_agreement": flow,
         "primary_nodes_per_metabolite": (len(primaries) / len(set(primaries))
                                          if primaries else None),
+        "label_pt_at_180mm": label_pt(body, 180.0),
         "ring": ring(escher_map),
     }
 

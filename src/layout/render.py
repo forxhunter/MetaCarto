@@ -25,7 +25,14 @@ from .compound import strip_compartment
 # which went on demoting the same nodes to stubs.
 
 # All distances are Escher canvas pixels.
-STUB_RADIUS = 160.0        # cofactor distance from the reaction axis
+# Cofactor distance from the reaction axis. At 160 a fan reached the lines of
+# the reactions beside it: of the crossings on the twelve maps compared with
+# Escher's hand-drawn ones, six in ten had a cofactor curve on one side. At 120
+# the six single-drawing maps among them lose a sixth of their crossings
+# (122 -> 102) with no text collision gained. 110 loses a quarter, but sets
+# PDH's CoA under malic enzyme's NADH curve on e_coli_core, and from there
+# down more labels have to shrink to fit (21 at 160, 31 at 120, 33 at 110).
+STUB_RADIUS = 120.0
 MARKER_OFFSET = 36.0       # multimarker distance from the midmarker
 STUB_SPREAD = math.radians(24.0)
 STUB_ANGLE = math.radians(72.0)     # mostly perpendicular: stubs must not crowd the axis

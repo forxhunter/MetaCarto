@@ -98,6 +98,22 @@ _CURRENCY = {
     "no": (("C00533",), (), ("nitric oxide",)),
     "no2": (("C00088",), ("cpd00075",), ("nitrite",)),
     "no3": (("C00244",), ("cpd00209",), ("nitrate",)),
+    # Electron carriers added to compound.REDOX_CARRIERS. Listed there by BiGG
+    # id alone they were carriers in BiGG models and pathway metabolites
+    # everywhere else: Yeast-GEM drew cytochrome c reductase along
+    # ferricytochrome c -> ferrocytochrome c. Identifiers are the ones BiGG's
+    # own annotation gives; where it gives none, the name has to do.
+    "ficytC": (("C00125",), ("cpd00109",), ("ferricytochrome c",)),
+    "focytC": (("C00126",), ("cpd00110",), ("ferrocytochrome c",)),
+    "q10": (("C11378",), ("cpd08232",), ("ubiquinone-10", "ubiquinone 10", "ubiquinone")),
+    "q10h2": ((), ("cpd25915",), ("ubiquinol-10", "ubiquinol 10", "ubiquinol")),
+    "thbpt": (("C00272",), ("cpd00233",), ("tetrahydrobiopterin", "5,6,7,8-tetrahydrobiopterin")),
+    "grxox": ((), ("cpd15480",), ("glutaredoxin (oxidized)", "oxidized glutaredoxin")),
+    "grxrd": ((), ("cpd15481",), ("glutaredoxin (reduced)", "reduced glutaredoxin")),
+    "flxr": ((), ("cpd15465",), ("flavodoxin reduced", "reduced flavodoxin")),
+    "flxso": ((), (), ("flavodoxin semi oxidized",)),
+    "2dmmq8": ((), ("cpd15352",), ("2-demethylmenaquinone 8",)),
+    "2dmmql8": ((), ("cpd15353",), ("2-demethylmenaquinol 8",)),
 }
 
 # Formulas that identify a currency compound on their own, with the charge it

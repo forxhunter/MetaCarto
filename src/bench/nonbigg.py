@@ -64,9 +64,7 @@ def run(path, kegg_drawn, max_cluster):
     row = {"input": describe(model)}
     state, carrying = census.flux_state(model)
     row["pfba"] = {"state": state, "reactions_with_flux": carrying}
-    considered, agree, _ = correctness.evaluate(model, kegg_drawn, "full")
-    row["kegg"] = {"considered": considered, "agree": agree,
-                   "rate": agree / considered if considered else None}
+    row["kegg"] = correctness.evaluate_detail(model, kegg_drawn, "full")
 
     groups = clusters(model, compute_cofactor_scores(model), max_size=max_cluster)
     groups = layout_v2.merge_by_function(groups, max_size=max_cluster)
@@ -138,7 +136,9 @@ def main(argv=None):
         print("             %d maps, %d reactions on a map (%.1f%%) | KEGG pair %s of %d | "
               "cycles %s, %d drawn round"
               % (row["maps"], row["reactions_on_a_map"], 100 * row["coverage"],
-                 "n/a" if k["rate"] is None else "%.1f%%" % (100 * k["rate"]), k["considered"],
+                 "n/a" if k["rate"] is None else "%.1f%% (%.1f%% of the %d where a pair can match)"
+                 % (100 * k["rate"], 100 * (k["rate_reachable"] or 0.0), k["reachable"]),
+                 k["considered"],
                  ", ".join(row["canonical_cycles"]) or "none", row["canonical_cycles_drawn_round"]))
         print("             text collisions %d, unrelated node overlaps %d, crossings/reaction "
               "%.2f pooled %.2f median, %.0f s"
