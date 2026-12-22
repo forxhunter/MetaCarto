@@ -101,7 +101,8 @@ def no_cofactor_tiering():
     the tier in place. Emptying the list is what actually drops every candidate
     into one tier and leaves damped chemistry to decide.
     """
-    with _patch(_compound, "NEVER_PRIMARY", frozenset()):
+    with _patch(_compound, "NEVER_PRIMARY", frozenset()), \
+         _patch(_compound, "USE_COUPLES", False):
         yield
 
 
@@ -109,6 +110,7 @@ def no_cofactor_tiering():
 def no_cofactor_handling():
     """No tier and no damping: the main pair chosen on raw shared chemistry."""
     with _patch(_compound, "NEVER_PRIMARY", frozenset()), \
+         _patch(_compound, "USE_COUPLES", False), \
          _patch(_compound, "_COFACTOR_DAMPING", 0.0):
         yield
 

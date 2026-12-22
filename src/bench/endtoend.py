@@ -268,9 +268,11 @@ def _bipartite_map(reactions, name, cofactor_score, clone, seed, model=None, flo
         rnode = ("r", reaction.id)
         nodes.append(rnode)
         sizes[rnode] = MARKER_SIZE
+        drawn = set(compound.drawn_sides({m.id: c for m, c in reaction.metabolites.items()},
+                                         [m.id for m in reaction.metabolites])[0])
         for met in reaction.metabolites:
-            # Protons and water are never drawn by MetaCarto either.
-            if strip_compartment(met.id) in compound.SUPPRESSED:
+            # The same protons and water as MetaCarto: those that cross a membrane.
+            if met.id not in drawn:
                 continue
             if clone == "sides":
                 currency = reaction.id in pairs and met.id not in pairs[reaction.id]

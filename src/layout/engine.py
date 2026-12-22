@@ -7,10 +7,11 @@ the same model always produces the same map.
 
 import math
 
-from .compound import SUPPRESSED, build_compound_graph, strip_compartment
+from . import compound
+from .compound import build_compound_graph, drawn_sides, strip_compartment
 from .direction import flux_directions, orient_compound_graph
-from .motifs import contract_rings, expand_rings, find_rings
-from .render import LANE_GAP, build_escher_map
+from .motifs import canonical_paths, contract_rings, expand_rings, find_rings
+from .render import LANE_GAP, _orthogonal_path, build_escher_map, edge_box
 from .sugiyama import layered_layout
 
 NODE_HEIGHT = 80.0         # drawn height of a metabolite node, with its label
@@ -20,6 +21,9 @@ CHAR_WIDTH = 20.0
 MIN_NODE_WIDTH = 160.0
 RING_PITCH = 300.0         # arc length between consecutive ring members
 FAN_PER_LAYER = 6          # cofactors on one side that fit beside a one-layer arrow
+SPINES = True              # keep canonical paths on consecutive layers
+RING_FEEDS = True          # lay out what feeds a canonical cycle beside it
+BOXES = True               # reserve room for parallel reactions and large fans
 MAX_SPAN = 4               # layers the longest such arrow is given
 
 
@@ -54,6 +58,34 @@ def layout_reactions(model, reactions, map_name, author="AutoLayout",
     if verbose and rings:
         print(f"    rings: {[len(r) for r in rings]}")
 
+    # What a canonical cycle takes in at each turn belongs beside it. Citrate
+    # synthase is drawn oxaloacetate -> citrate, so nothing in the graph said
+    # that acetyl-CoA goes there, and it was laid out at the far end of the map
+    # from the cycle it feeds. An edge that is laid out but never drawn does.
+    ghosts = []
+    canonical = {frozenset(c) for c in getattr(cgraph, "canonical_rings", ())}
+    for super_id, record in ring_records.items():
+        members = record["members"]
+        record["clockwise"] = frozenset(members) in canonical
+        if not (record["clockwise"] and RING_FEEDS):
+            continue
+        for x, y in zip(members, members[1:] + members[:1]):
+            if not cgraph.D.has_edge(x, y):
+                continue
+            for rid in cgraph.D.edges[x, y]["rxns"]:
+                rec = cgraph.reactions[rid]
+                side = rec.consumed if rec.main_sub == x else rec.produced
+                for met in side:
+                    if (met in contracted and strip_compartment(met) not in compound.NEVER_PRIMARY
+                            and (met, y) not in ghosts):
+                        ghosts.append((met, y))
+                        if not (contracted.has_edge(met, super_id)
+                                or contracted.has_edge(super_id, met)):
+                            contracted.add_edge(met, super_id, rxns=[])
+
+    spines = canonical_paths(contracted, ring_records) if SPINES else []
+    spine_steps = {step for spine in spines for step in zip(spine, spine[1:])}
+
     # A ring takes up more than its circle. Every step's cofactors fan
     # outward, and a step with several enzymes adds a lane outside the circle
     # per extra enzyme (render._draw_reaction), so the layered pass reserves
@@ -83,6 +115,8 @@ def layout_reactions(model, reactions, map_name, author="AutoLayout",
 
     def reversal_cost(u, v):
         rxns = contracted.edges[u, v]["rxns"]
+        if (u, v) in spine_steps:
+            return 1000.0
         if any(r in flux for r in rxns):
             return 8.0          # never draw a flux-carrying step backwards
         if all(cgraph.reactions[r].reversible for r in rxns if r in cgraph.reactions):
@@ -95,16 +129,26 @@ def layout_reactions(model, reactions, map_name, author="AutoLayout",
     # glutamate and 2-oxoglutarate, ran four of its cofactor curves through
     # glutamate. Past FAN_PER_LAYER on one side an arrow is a layer longer for
     # every FAN_PER_LAYER more, up to MAX_SPAN.
+    boxes, lanes = {}, {}
+    for u, v in contracted.edges:
+        if u in ring_records or v in ring_records or frozenset((u, v)) in lanes:
+            continue
+        box = edge_box(cgraph, u, v) if BOXES else None
+        if box is not None:
+            boxes[u, v] = box[:2]
+            lanes[frozenset((u, v))] = (box[1], box[2])
+
     def min_span(u, v):
+        if frozenset((u, v)) in lanes:
+            return 2            # one layer in between, for the box
         data = contracted.get_edge_data(u, v) or contracted.get_edge_data(v, u) or {}
         widest = 0
         for rid in data.get("rxns", ()):
             rec = cgraph.reactions.get(rid)
             if rec is None:
                 continue
-            for side in (rec.consumed, rec.produced):
-                drawn = sum(1 for m in side if strip_compartment(m) not in SUPPRESSED)
-                widest = max(widest, drawn)
+            for side in drawn_sides(rec.stoichiometry, rec.consumed, rec.produced):
+                widest = max(widest, len(side))
         return min(MAX_SPAN, 1 + max(widest - 1, 0) // FAN_PER_LAYER)
 
     contracted_groups = None
@@ -119,27 +163,36 @@ def layout_reactions(model, reactions, map_name, author="AutoLayout",
     #
     # Sized for a roughly square result rather than from the node count. If the
     # nodes were laid end to end the run would be `total_width`; wrapping it at
-    # W gives total_width/W rows of height `row_height`, and setting the two
-    # sides equal gives W = sqrt(total_width * row_height).
+    # W gives total_width/W rows of a layer's height, and setting the two sides
+    # equal gives W = sqrt(area), the boxes of large reactions included.
     #
     # A node-count threshold gets this wrong at both ends. e_coli's transport
     # cluster is only 45 reactions, so a count-based cap never fired and two of
     # its components came out 5040 x 304 -- flat strips that stretched the map
     # to six times the node density of the carbohydrate map beside it.
-    total_width = sum(width.get(v, 160.0) + X_GAP for v in contracted.nodes)
-    row_height = NODE_HEIGHT + LAYER_GAP
-    max_width = max(2000.0, math.sqrt(max(total_width, 1.0) * row_height))
+    area = sum((width.get(v, 160.0) + X_GAP) * (NODE_HEIGHT + LAYER_GAP)
+               for v in contracted.nodes)
+    area += sum((w + X_GAP) * (h + LAYER_GAP) for w, h in boxes.values())
+    max_width = max(2000.0, math.sqrt(area))
 
-    pos_contracted, layering = layered_layout(
-        contracted, width, height, sinks=sinks, groups=contracted_groups,
-        x_gap=X_GAP, y_gap=LAYER_GAP, reversal_cost=reversal_cost,
-        max_width=max_width, min_span=min_span,
-    )
-    pos_contracted = _pack_components(contracted, layering, pos_contracted, width, height)
-    pos = expand_rings(pos_contracted, ring_records, ring_of, cgraph.D)
-    routes = _build_routes(cgraph, layering, pos, ring_of,
-                           {sid: rec["members"] for sid, rec in ring_records.items()},
-                           {sid: rec["margin"] for sid, rec in ring_records.items()})
+    def layered(start, simplex, wrap="rows"):
+        placed, layering = layered_layout(
+            contracted, width, height, sinks=sinks, groups=contracted_groups,
+            x_gap=X_GAP, y_gap=LAYER_GAP, reversal_cost=reversal_cost,
+            max_width=max_width, min_span=min_span, boxes=boxes,
+            spines=spines, start=start, simplex=simplex, wrap=wrap,
+        )
+        return _pack_components(contracted, layering, placed, *layering.sizes), layering
+
+    def finished(placed, layering, turns=None):
+        pos = expand_rings(placed, ring_records, ring_of, cgraph.D, ghosts, turns)
+        return pos, _build_routes(
+            cgraph, layering, pos, ring_of,
+            {sid: rec["members"] for sid, rec in ring_records.items()},
+            {sid: rec["margin"] for sid, rec in ring_records.items()}, lanes)
+
+    placed, layering, pos, routes = _best_placement(
+        cgraph, layered, finished, ring_records, len(reactions))
 
     # `render=False` returns the placement without drawing it. The benchmark
     # needs that: it renders separately, under its own conditions, and timing
@@ -154,6 +207,88 @@ def layout_reactions(model, reactions, map_name, author="AutoLayout",
             label_options=label_options,
         )
     return LayoutResult(escher_map, cgraph, pos, rings, layering)
+
+
+STARTS = 6                 # orders crossing reduction is started from
+CANDIDATE_LIMIT = 250      # reactions past which one placement is computed
+INK_PER_CROSSING = 4000.0  # length of line that counts as much as a crossing
+
+
+def _drawn_cost(cgraph, pos, routes):
+    """What a reader would object to in a placement, counted on the drawing.
+
+    Lines of two reactions passing through each other, counted as the
+    benchmarks count them; metabolites on top of one another; and the length
+    of line drawn, so that of two placements that cross equally the compact
+    one wins.
+    """
+    from .crossings import meetings
+    from .render import draft
+
+    body = draft(cgraph, {n: p for n, p in pos.items()
+                          if not str(n).startswith("__dummy__")}, routes)
+    met = meetings(body, steps=4)
+    nodes, cells, stacked, ink = body["nodes"], {}, 0, 0.0
+    for node in nodes.values():
+        if node["node_type"] == "metabolite":
+            cells.setdefault((int(node["x"] // 40.0), int(node["y"] // 40.0)), []).append(node)
+    for held in cells.values():
+        stacked += len(held) - 1
+    for reaction in body["reactions"].values():
+        for segment in reaction["segments"].values():
+            a, b = nodes[segment["from_node_id"]], nodes[segment["to_node_id"]]
+            ink += math.hypot(a["x"] - b["x"], a["y"] - b["y"])
+    return met["cross"] + 0.5 * met["junction"] + stacked + ink / INK_PER_CROSSING
+
+
+def _best_placement(cgraph, layered, finished, ring_records, size):
+    """The best of a fixed list of placements, judged on what each one draws.
+
+    Crossing reduction is a local search and ends where it began to; the
+    layers that make the lines shortest are not always those that cross least;
+    and neither sees cofactors, channels or rings. All are cheap beside the
+    drawing's finishing, so several are drawn in outline and compared. Every
+    ring is then turned through its positions the same way. The list is fixed
+    and ties go to the earlier entry, so a model always gives the same map.
+    """
+    def outcome(placed, layering, turns=None):
+        pos, routes = finished(placed, layering, turns)
+        return _drawn_cost(cgraph, pos, routes), pos, routes
+
+    if size > CANDIDATE_LIMIT or STARTS < 2:
+        placed, layering = layered(0, True)
+        return (placed, layering) + tuple(finished(placed, layering))
+
+    best, seen = None, set()
+    for simplex in (True, False):
+        for start in range(STARTS):
+            placed, layering = layered(start, simplex)
+            shape = tuple(tuple(layer) for layer in layering.layers)
+            if shape in seen:
+                continue
+            seen.add(shape)
+            options = [(placed, layering)]
+            if layering.wrapped:
+                options.append(layered(start, simplex, "slabs"))
+            for placed, layering in options:
+                cost, pos, routes = outcome(placed, layering)
+                if best is None or cost < best[0] - 1e-9:
+                    best = (cost, placed, layering, pos, routes)
+
+    cost, placed, layering, pos, routes = best
+    turns = {}
+    for super_id, record in ring_records.items():
+        kept = None
+        for winding in ((1,) if record.get("clockwise") else (1, -1)):
+            for offset in range(len(record["members"])):
+                trial = dict(turns)
+                trial[super_id] = (offset, winding)
+                found, p, r = outcome(placed, layering, trial)
+                if found < cost - 1e-9:
+                    cost, pos, routes, kept = found, p, r, trial
+        if kept:
+            turns = kept
+    return placed, layering, pos, routes
 
 
 def _pack_components(contracted, layering, pos, width, height,
@@ -641,7 +776,33 @@ def _avoid_rings(points, rings):
     return out
 
 
-def _build_routes(cgraph, layering, pos, ring_of, ring_members=None, ring_margins=None):
+def _box_route(points, index, height, lane, reaches):
+    """(polyline, distance to the midmarker) through one lane of a box.
+
+    `points[index]` is the box's centre. The lanes spread from the point before
+    the box straight to where each begins, and close the same way: a fan, whose
+    lines share nothing but its tip. Leaving on one trunk and turning off it,
+    they laid every lane's bend on the same spot.
+    """
+    (bx, by), before, after = points[index], points[:index], points[index + 1:]
+    down = 1.0 if after[0][1] >= before[-1][1] else -1.0
+    x, enter, leave = bx + lane, by - down * height / 2.0, by + down * height / 2.0
+    path = [before[0]]
+    for a, b in zip(before, before[1:]):
+        path += _orthogonal_path(a, b)[1:]
+    path.append((x, enter))
+    turn = len(path) - 1
+    path += [(x, leave), after[0]]
+    for a, b in zip(after, after[1:]):
+        path += _orthogonal_path(a, b)[1:]
+    middle = (sum(math.dist(path[i], path[i + 1]) for i in range(turn))
+              + (height - sum(reaches)) / 2.0 + reaches[0])
+    path = [p for i, p in enumerate(path) if not i or math.dist(p, path[i - 1]) > 1e-6]
+    return path, middle, sum(math.dist(a, b) for a, b in zip(path, path[1:]))
+
+
+def _build_routes(cgraph, layering, pos, ring_of, ring_members=None, ring_margins=None,
+                  lanes=None):
     """Polyline per reaction, following the layered pass's dummy chain."""
     ring_members = ring_members or {}
     ring_margins = ring_margins or {}
@@ -656,6 +817,36 @@ def _build_routes(cgraph, layering, pos, ring_of, ring_members=None, ring_margin
             radii[super_id] = sum(math.hypot(p[0] - centres[super_id][0],
                                              p[1] - centres[super_id][1])
                                   for p in placed) / len(placed)
+
+    # Where each row of a layer starts and ends. A bend halfway between two
+    # metabolites is between their rows only where the rows are equally tall;
+    # beside a box or a ring it was halfway into it.
+    heights, rows = layering.sizes[1], {}
+    for node, (_, y) in pos.items():
+        if node in layering.layer_of:
+            key = layering.layer_of[node], round(y)
+            rows[key] = max(rows.get(key, 0.0), heights.get(node, 0.0))
+
+    def extent(node, point):
+        ring = ring_of.get(node)
+        if ring in centres:
+            half = radii[ring] + ring_margins.get(ring, RING_FAN)
+            return centres[ring][1] - half, centres[ring][1] + half
+        half = rows.get((layering.layer_of.get(node), round(point[1])), 0.0) / 2.0
+        return point[1] - half, point[1] + half
+
+    def between_rows(nodes, points):
+        """`points` with a bend put between two rows where the middle is not."""
+        out = [points[0]]
+        for (n, p), (m, q) in zip(zip(nodes, points), zip(nodes[1:], points[1:])):
+            if abs(p[0] - q[0]) >= 1.0:
+                upper, lower = (extent(n, p), extent(m, q)) if p[1] < q[1] else (
+                    extent(m, q), extent(n, p))
+                if upper[1] < lower[0] and not upper[1] <= (p[1] + q[1]) / 2.0 <= lower[0]:
+                    level = (upper[1] + lower[0]) / 2.0
+                    out += [(p[0], level), (q[0], level)]
+            out.append(q)
+        return out
 
     routes = {}
     for u, v, data in cgraph.D.edges(data=True):
@@ -674,6 +865,7 @@ def _build_routes(cgraph, layering, pos, ring_of, ring_members=None, ring_margin
                 chain = chain[::-1] if chain else []
             points = [pos[u]] + [pos[d] for d in chain] + [pos[v]]
             orthogonal = True
+            points = between_rows([u] + list(chain) + [v], points)
             points = _keep_out_of_rings(
                 points,
                 (centres[a], radii[a], ring_margins.get(a, RING_FAN))
@@ -690,6 +882,17 @@ def _build_routes(cgraph, layering, pos, ring_of, ring_members=None, ring_margin
             if record is None:
                 continue
             forward = record.main_sub == u
+            box = (lanes or {}).get(frozenset((u, v)))
+            middle = layering.box_of.get(frozenset((u, v)))
+            if box and middle in pos and rid in box[1]:
+                straight = [pos[u]] + [pos[d] for d in chain] + [pos[v]]
+                x, *reaches = box[1][rid]
+                path, mid, total = _box_route(straight, 1 + chain.index(middle), box[0],
+                                              x, reaches if forward else reaches[::-1])
+                routes[rid] = {"points": path if forward else path[::-1],
+                               "orthogonal": False,
+                               "box_mid": mid if forward else total - mid}
+                continue
             route = {
                 "points": points if forward else points[::-1],
                 "orthogonal": orthogonal,

@@ -442,6 +442,79 @@ def _stub_positions(anchor, direction, side, count, forward, angle=STUB_ANGLE):
     return out
 
 
+# --------------------------------------------------------------------------
+# reactions that need a box of their own
+# --------------------------------------------------------------------------
+
+RACK_MIN = 3               # reactions between one pair from which they are racked
+FAN_LIMIT = 6              # cofactors on one side the ordinary fan has room for
+BOX_LANE = 120.0           # width of a lane that carries no cofactor
+BOX_FAN = 230.0            # ... and of one that does: its fan, and their labels
+RUNG_PITCH = 64.0          # between the rungs of a ladder
+RUNG_REACH = 110.0         # how far a rung stands off the axis
+RUNG_RISE = 40.0           # ... and how far it leans away from the midmarker
+LADDER_HALF = 235.0        # half a ladder's width, labels included
+
+
+def _fan_reach(count):
+    """Extent of `count` cofactors along the reaction axis, from the midmarker."""
+    if not count:
+        return MARKER_OFFSET + 24.0
+    if count > FAN_LIMIT:
+        return MARKER_OFFSET + ((count + 1) // 2 - 1) * RUNG_PITCH + RUNG_RISE + 40.0
+    steepest = max(0.0, STUB_ANGLE - (count - 1) * STUB_SPREAD / 2.0)
+    return MARKER_OFFSET + STUB_RADIUS * math.cos(steepest) + 30.0
+
+
+def edge_box(cgraph, u, v):
+    """The room the reactions joining `u` and `v` need, or None for the usual.
+
+    The layered pass knows metabolites, not what is drawn between them. That
+    is harmless for one reaction with a few cofactors, and was not for two
+    cases. Thirty antiporters between one pair were bowed into lanes 110 apart
+    across whatever stood beside them, each lane's cofactors reaching over the
+    next; three such maps of iCHOv1 held 45% of all crossings on 204 maps. And
+    a biomass reaction's fifty precursors, fanned at 24 degrees on one circle,
+    wrapped round it three times. Both now get a box the layered pass places
+    like a node. Lanes in it do not reach into each other, and a fan past
+    `FAN_LIMIT` becomes a ladder: rungs to the left and right of the axis,
+    parallel to one another, so that no number of cofactors can cross.
+
+    Returns (width, height, {rid: (lane x from the box centre, reach of the
+    substrates along the axis, reach of the products)}).
+    """
+    canonical = (u, v) if str(u) <= str(v) else (v, u)
+    rids = []
+    for a, b in (canonical, canonical[::-1]):
+        if cgraph.D.has_edge(a, b):
+            rids.extend(r for r in cgraph.D.edges[a, b]["rxns"]
+                        if r not in rids and r in cgraph.reactions)
+    fans = {}
+    for r in rids:
+        rec = cgraph.reactions[r]
+        fans[r] = tuple(map(len, compound.drawn_sides(
+            rec.stoichiometry, rec.consumed, rec.produced)))
+    largest = max((max(f) for f in fans.values()), default=0)
+    if largest <= FAN_LIMIT and (len(rids) < RACK_MIN or not largest):
+        return None
+
+    lanes, cursor, height = {}, 0.0, 0.0
+    for rid in rids:
+        consumed, produced = fans[rid]
+        if max(consumed, produced) > FAN_LIMIT:
+            left = right = LADDER_HALF
+        elif consumed or produced:
+            left, right = 40.0, BOX_FAN - 40.0
+        else:
+            left = right = BOX_LANE / 2.0
+        reaches = _fan_reach(consumed), _fan_reach(produced)
+        lanes[rid] = (cursor + left,) + reaches
+        cursor += left + right
+        height = max(height, sum(reaches))
+    return cursor, height, {r: (lane[0] - cursor / 2.0,) + lane[1:]
+                            for r, lane in lanes.items()}
+
+
 def _bezier_to_stub(anchor, stub, direction, forward):
     """Cubic control points for an arc that leaves the axis tangentially.
 
@@ -474,26 +547,11 @@ def _bezier_to_stub(anchor, stub, direction, forward):
     return b1, b2
 
 
-def build_escher_map(cgraph, pos, map_name, author="AutoLayout", description="",
-                     routes=None, rings=(), label_options=None):
-    with globals()["label_options"](label_options):
-        return _build_escher_map(cgraph, pos, map_name, author, description,
-                                 routes, rings)
-
-
-def _build_escher_map(cgraph, pos, map_name, author="AutoLayout", description="",
-                      routes=None, rings=()):
-    """Turn primary-metabolite coordinates into a complete Escher map.
-
-    `routes` maps a reaction id to {"points": [...], "orthogonal": bool}: the
-    polyline the layered pass computed for that edge, so multi-layer edges
-    follow their dummy chain instead of cutting across intervening rows, and
-    ring arcs stay as straight chords instead of being turned into staircases.
-    """
+def _draw_all(cgraph, pos, routes, rings=(), author="AutoLayout"):
+    """Every metabolite and reaction in place, before anything is tidied."""
     builder = EscherBuilder(author=author)
     metabolite_nodes = {}
     occupied = [pos[n] for n in pos]
-    routes = routes or {}
 
     # Sorted, not in `pos` order. Node ids come from a counter, so they follow
     # insertion order, and `pos` inherits its order from the layered pass --
@@ -527,6 +585,78 @@ def _build_escher_map(cgraph, pos, map_name, author="AutoLayout", description=""
             continue
         _draw_reaction(builder, cgraph, rec, pos, metabolite_nodes, occupied,
                        routes.get(rid))
+    return builder
+
+
+def draft(cgraph, pos, routes):
+    """The body of a map as first drawn, without tidying or labels: what
+    `engine` compares candidate placements on, at a fortieth of the time."""
+    builder = _draw_all(cgraph, pos, routes)
+    return {"nodes": builder.nodes, "reactions": builder.reactions}
+
+
+def _prune_bends(builder):
+    """Remove the bends of a route that do not bend it.
+
+    A bend on the spot of its neighbour, or on the straight line between the
+    two beside it. Nudging makes them: it shifts a run by putting a bend at
+    each end, and a run shifted back and forth over several passes collected
+    up to nineteen on one spot. The first marker on either side of a
+    midmarker stays, being where the cofactors join.
+    """
+    nodes = builder.nodes
+    for reaction in builder.reactions.values():
+        segments = reaction["segments"]
+        incident = {}
+        for sid, segment in segments.items():
+            for end in (segment["from_node_id"], segment["to_node_id"]):
+                incident.setdefault(end, []).append(sid)
+        for bend in list(incident):
+            if nodes[bend]["node_type"] != "multimarker" or len(incident[bend]) != 2:
+                continue
+            into, onward = incident[bend]
+            if segments[into]["to_node_id"] != bend:
+                into, onward = onward, into
+            first, second = segments[into], segments[onward]
+            if (first["to_node_id"] != bend or second["from_node_id"] != bend
+                    or first["b1"] or first["b2"] or second["b1"] or second["b2"]):
+                continue
+            a, c = first["from_node_id"], second["to_node_id"]
+            if "midmarker" in (nodes[a]["node_type"], nodes[c]["node_type"]) or a == c:
+                continue
+            p, q, s = ((nodes[n]["x"], nodes[n]["y"]) for n in (a, bend, c))
+            before = (q[0] - p[0], q[1] - p[1])
+            after = (s[0] - q[0], s[1] - q[1])
+            l1, l2 = math.hypot(*before), math.hypot(*after)
+            straight = (l1 < 1.0 or l2 < 1.0
+                        or (abs(before[0] * after[1] - before[1] * after[0]) < 1e-3 * l1 * l2
+                            and before[0] * after[0] + before[1] * after[1] > 0))
+            if not straight:
+                continue
+            first["to_node_id"] = c
+            del segments[onward]
+            incident[c] = [into if sid == onward else sid for sid in incident[c]]
+            del incident[bend]
+            del nodes[bend]
+
+
+def build_escher_map(cgraph, pos, map_name, author="AutoLayout", description="",
+                     routes=None, rings=(), label_options=None):
+    with globals()["label_options"](label_options):
+        return _build_escher_map(cgraph, pos, map_name, author, description,
+                                 routes, rings)
+
+
+def _build_escher_map(cgraph, pos, map_name, author="AutoLayout", description="",
+                      routes=None, rings=()):
+    """Turn primary-metabolite coordinates into a complete Escher map.
+
+    `routes` maps a reaction id to {"points": [...], "orthogonal": bool}: the
+    polyline the layered pass computed for that edge, so multi-layer edges
+    follow their dummy chain instead of cutting across intervening rows, and
+    ring arcs stay as straight chords instead of being turned into staircases.
+    """
+    builder = _draw_all(cgraph, pos, routes or {}, rings, author)
 
     _nudge_overlaps(builder)
     _slide_markers(builder)
@@ -540,6 +670,7 @@ def _build_escher_map(cgraph, pos, map_name, author="AutoLayout", description=""
     # cofactors from 61 to 49.
     _nudge_overlaps(builder)
     _slide_markers(builder)
+    _prune_bends(builder)
     apply_display_labels(builder)
     _place_labels(builder)
     canvas = _canvas(builder)
@@ -908,6 +1039,7 @@ def _draw_reaction(builder, cgraph, rec, pos, metabolite_nodes, occupied, route=
     sub, prod = rec.main_sub, rec.main_prod
 
     arc_centre = route.get("arc_centre") if route else None
+    boxed = route.get("box_mid") if route else None
     if route is not None:
         points = route["points"]
         path = _route_polyline(points) if route.get("orthogonal", True) else list(points)
@@ -946,7 +1078,7 @@ def _draw_reaction(builder, cgraph, rec, pos, metabolite_nodes, occupied, route=
     # two lines.
     siblings = []
     canonical = (sub, prod) if str(sub) <= str(prod) else (prod, sub)
-    if sub in pos and prod in pos:
+    if sub in pos and prod in pos and boxed is None:
         for u, v in (canonical, canonical[::-1]):
             if cgraph.D.has_edge(u, v):
                 siblings.extend(r for r in cgraph.D.edges[u, v]["rxns"] if r not in siblings)
@@ -982,6 +1114,8 @@ def _draw_reaction(builder, cgraph, rec, pos, metabolite_nodes, occupied, route=
 
     total = _path_length(path)
     centre = min(max(total / 2.0 + along, total * 0.25), total * 0.75)
+    if boxed is not None:
+        centre = boxed         # the middle of its lane, not of its whole route
     midpoint, direction = _walk(path, centre)
     offset = min(MARKER_OFFSET, total / 5.0)
     p_in, _ = _walk(path, centre - offset)
@@ -1018,8 +1152,18 @@ def _draw_reaction(builder, cgraph, rec, pos, metabolite_nodes, occupied, route=
         arc.append(arc[-1] + math.hypot(path[i + 1][0] - path[i][0],
                                         path[i + 1][1] - path[i][1]))
     interior = list(zip(path[1:-1], arc[1:-1]))
-    before = [p for p, d in interior if d < centre - offset]
-    after = [p for p, d in interior if d > centre + offset]
+    # Rungs of a ladder: (distance along the path, (side, rung)) for each.
+    consumed, produced = compound.drawn_sides(rec.stoichiometry, rec.consumed, rec.produced)
+    stops = [(d, p, None) for p, d in interior]
+    for end, mets, sign in (("in", consumed, -1.0), ("out", produced, 1.0)):
+        if boxed is not None and len(mets) > FAN_LIMIT:
+            for k in range(1, (len(mets) + 1) // 2):
+                d = centre + sign * (offset + k * RUNG_PITCH)
+                stops.append((d, _walk(path, d)[0], (end, k)))
+    stops.sort(key=lambda stop: stop[0])
+    before = [(p, rung) for d, p, rung in stops if d < centre - offset]
+    after = [(p, rung) for d, p, rung in stops if d > centre + offset]
+    rungs = {("in", 0): (in_id, p_in), ("out", 0): (out_id, p_out)}
 
     if arc_centre is not None and end_node is not None and len(path) == 2:
         # Markers ride the arc, not the chord. Walking the two-point path puts
@@ -1038,8 +1182,9 @@ def _draw_reaction(builder, cgraph, rec, pos, metabolite_nodes, occupied, route=
             segment(a_id, b_id, b1, b2)
     else:
         upstream = start_node
-        for point in before:
+        for point, rung in before:
             bend = builder.add_marker("multimarker", *point)
+            rungs[rung] = (bend, point)
             segment(upstream, bend)
             upstream = bend
         segment(upstream, in_id)
@@ -1048,25 +1193,23 @@ def _draw_reaction(builder, cgraph, rec, pos, metabolite_nodes, occupied, route=
 
         if end_node is not None:
             downstream = out_id
-            for point in after:
+            for point, rung in after:
                 bend = builder.add_marker("multimarker", *point)
+                rungs[rung] = (bend, point)
                 segment(downstream, bend)
                 downstream = bend
             segment(downstream, end_node)
 
     # Cofactor fans, both sides of the axis chosen once per reaction.
-    # Protons and water are never drawn. They take part in most reactions
-    # and say nothing when they do; they were roughly 30% of every disc.
-    fans = [([m for m in mets if strip_compartment(m) not in compound.SUPPRESSED],
-             forward, anchor_id, anchor_pt)
-            for mets, forward, anchor_id, anchor_pt in (
-                (rec.consumed, False, in_id, p_in),
-                (rec.produced, True, out_id, p_out))]
+    fans = [(consumed, False, in_id, p_in), (produced, True, out_id, p_out)]
     if ring_centre is not None:
         left = (-direction[1], direction[0])
         away = ((midpoint[0] - ring_centre[0]) * left[0]
                 + (midpoint[1] - ring_centre[1]) * left[1])
         layout = [(1 if away > 0 else -1, STUB_ANGLE)] * 2
+    elif boxed is not None:
+        # Every lane of a box has its cofactors to its right on the page.
+        layout = [(1 if direction[1] < 0 else -1, STUB_ANGLE)] * 2
     elif lane:
         # Outward from the pair, so one lane's cofactors never cross the other.
         layout = [(1 if lane > 0 else -1, STUB_ANGLE)] * 2
@@ -1077,7 +1220,28 @@ def _draw_reaction(builder, cgraph, rec, pos, metabolite_nodes, occupied, route=
                               for mets, forward, _, anchor_pt in fans], path)
     metabolite_entries = []
 
+    for met_id, forward, anchor_id, anchor_pt in fans:
+        if boxed is None or len(met_id) <= FAN_LIMIT:
+            continue
+        for j, met in enumerate(met_id):
+            rung_id, (x, y) = rungs["out" if forward else "in", j // 2]
+            sign = 1.0 if forward else -1.0
+            side = 1.0 if j % 2 else -1.0
+            point = (x + side * RUNG_REACH * abs(direction[1]) + sign * RUNG_RISE * direction[0],
+                     y + side * RUNG_REACH * abs(direction[0]) + sign * RUNG_RISE * direction[1])
+            info = cgraph.metabolites.get(met, {})
+            node_id = builder.add_metabolite(
+                met, info.get("name", met), point[0], point[1], primary=False)
+            occupied.append(point)
+            b1, b2 = _bezier_to_stub((x, y), point, direction, forward)
+            if forward:
+                segment(rung_id, node_id, b1, b2)
+            else:
+                segment(node_id, rung_id, b2, b1)
+
     for (met_id, forward, anchor_id, anchor_pt), (side, angle) in zip(fans, layout):
+        if boxed is not None and len(met_id) > FAN_LIMIT:
+            continue               # drawn as a ladder above
         stubs = _stub_positions(anchor_pt, direction, side, len(met_id), forward, angle)
         # Where no arrangement of the fan fits, one fault is still not left
         # in: a curve drawn through the metabolite the reaction ends on, which

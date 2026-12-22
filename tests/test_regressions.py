@@ -6,6 +6,7 @@ would not have caught any of them.
 """
 
 import json
+import math
 import re
 import os
 
@@ -759,6 +760,7 @@ def _respelled(core_model, style):
     for n, rxn in enumerate(sorted(model.reactions, key=lambda r: r.id)):
         old = rxn.id
         rxn.id = f"MAR{n:05d}" if style == "human" else f"r_{n:04d}"
+        back[f"{rxn.id}__pool"] = f"{old}__pool"      # the node growth ends on
         if style == "yeast":
             rxn.annotation = {}
         reactions[rxn.id] = old
@@ -1483,14 +1485,14 @@ def test_a_main_pair_can_be_set_by_the_user(core_model, tmp_path):
     from src.layout import compound
     mals = [core_model.reactions.get_by_id("MALS")]
     before = compound.build_compound_graph(core_model, mals).reactions["MALS"]
-    assert (before.main_sub, before.main_prod) == ("accoa_c", "mal__L_c")
+    assert (before.main_sub, before.main_prod) == ("glx_c", "mal__L_c")
 
     listing = tmp_path / "pairs.tsv"
-    listing.write_text("# reaction substrate product\nMALS\tmal__L_c\tglx_c\n", encoding="utf-8")
+    listing.write_text("# reaction substrate product\nMALS\tmal__L_c\taccoa_c\n", encoding="utf-8")
     try:
         compound.set_pair_overrides(compound.read_pair_overrides(str(listing), core_model))
         after = compound.build_compound_graph(core_model, mals).reactions["MALS"]
-        assert (after.main_sub, after.main_prod) == ("glx_c", "mal__L_c")   # put the right way round
+        assert (after.main_sub, after.main_prod) == ("accoa_c", "mal__L_c")   # put the right way round
     finally:
         compound.set_pair_overrides(None)
 
@@ -1565,3 +1567,119 @@ def test_map_files_anchor_labels_where_escher_draws_them(core_model, core_cluste
     assert back[1]["nodes"][key]["label_y"] == pytest.approx(node["label_y"])
     assert metrics.score(back)["label_overlaps"] == metrics.score(escher_map)["label_overlaps"]
     assert render.from_viewer(escher_map) is escher_map       # an unmarked map is left alone
+
+
+# --- cofactor couples, protons, spines, ladders -----------------------------
+
+def test_a_cofactor_couple_is_not_what_the_reaction_is_about():
+    """Glutamine is spent to glutamate, succinyl-CoA to CoA, ATP to ADP; the
+    pair drawn is what is left. Each of these was drawn along its couple."""
+    from src.layout.compound import build_compound_graph
+    model = _optional_model("iJO1366")
+    expected = {
+        "CTPS2": ("utp_c", "ctp_c"), "GMPS2": ("xmp_c", "gmp_c"),
+        "ASNS1": ("asp__L_c", "asn__L_c"), "GTHS": ("glucys_c", "gthrd_c"),
+        "HSST": ("hom__L_c", "suchms_c"), "SERAT": ("ser__L_c", "acser_c"),
+        "AST": ("arg__L_c", "sucarg_c"), "ADK1": ("amp_c", "adp_c"),
+        # Still about the acyl group, or about the carrier itself.
+        "PDH": ("pyr_c", "accoa_c"), "PTAr": ("accoa_c", "actp_c"),
+        "PFL": ("pyr_c", "accoa_c"), "TRDR": ("trdox_c", "trdrd_c"),
+    }
+    reactions = [model.reactions.get_by_id(r) for r in expected]
+    records = build_compound_graph(model, reactions).reactions
+    drawn = {r: (records[r].main_sub, records[r].main_prod) for r in expected}
+    assert drawn == expected
+
+
+def test_protons_are_drawn_where_they_cross_a_membrane(core_model):
+    from src.layout.engine import layout_reactions
+    ids = ["ATPS4r", "NADH16", "CYTBD", "PFK", "GAPD"]
+    body = layout_reactions(core_model, [core_model.reactions.get_by_id(i) for i in ids],
+                            "protons").escher_map[1]
+    protons = {}
+    for reaction in body["reactions"].values():
+        ends = {e for s in reaction["segments"].values()
+                for e in (s["from_node_id"], s["to_node_id"])}
+        protons[reaction["bigg_id"]] = sorted(
+            body["nodes"][e]["bigg_id"] for e in ends
+            if body["nodes"][e].get("bigg_id") in ("h_c", "h_e", "h2o_c"))
+    assert protons == {"ATPS4r": ["h_c", "h_e"], "NADH16": ["h_c", "h_e"],
+                       "CYTBD": ["h_c", "h_e"], "PFK": [], "GAPD": []}
+
+
+def _core_carbon(core_model):
+    from src.layout.engine import layout_reactions
+    ids = ("PGI PFK FBP FBA TPI GAPD PGK PGM ENO PYK PPS PDH G6PDH2r PGL GND RPI RPE TKT1 "
+           "TKT2 TALA CS ACONTa ACONTb ICDHyr AKGDH SUCOAS SUCDi FRD7 FUM MDH ICL MALS PPC PPCK").split()
+    return layout_reactions(core_model, [core_model.reactions.get_by_id(i) for i in ids], "core")
+
+
+def test_glycolysis_is_one_unbroken_line(core_model):
+    """Every step from glucose 6-phosphate to pyruvate spans one layer. The
+    first used to span seven, pushed down by the pentose phosphate pathway."""
+    result = _core_carbon(core_model)
+    layer = result.layering.layer_of
+    line = ["g6p_c", "f6p_c", "fdp_c", "g3p_c", "13dpg_c", "3pg_c", "2pg_c", "pep_c", "pyr_c"]
+    steps = [abs(layer[b] - layer[a]) for a, b in zip(line, line[1:])]
+    assert all(s == 1 for i, s in enumerate(steps) if i != 2), steps
+    assert steps[2] <= 2, steps                  # through dihydroxyacetone phosphate
+
+
+def test_the_tca_cycle_turns_clockwise_beside_acetyl_coa(core_model):
+    result = _core_carbon(core_model)
+    pos = result.pos
+    ring = ["oaa_c", "cit_c", "icit_c", "akg_c", "succoa_c", "succ_c", "fum_c", "mal__L_c"]
+    area = sum(pos[a][0] * pos[b][1] - pos[b][0] * pos[a][1]
+               for a, b in zip(ring, ring[1:] + ring[:1]))
+    assert area > 0                              # y grows downwards on the page
+    centre = tuple(sum(pos[n][i] for n in ring) / len(ring) for i in (0, 1))
+    radius = math.dist(pos["cit_c"], centre)
+    assert math.dist(pos["accoa_c"], centre) < 3.5 * radius
+
+
+def test_a_large_fan_is_a_ladder_without_crossings():
+    """Fifty precursors of growth, fanned on one circle, crossed 4165 times."""
+    from src.layout.crossings import meetings
+    from src.layout.engine import layout_reactions
+    model = _optional_model("iSB619")
+    growth = max(model.reactions, key=lambda r: len(r.metabolites))
+    body = layout_reactions(model, [growth], "growth").escher_map[1]
+    assert len(body["nodes"]) > 40
+    assert meetings(body)["within"] == 0
+
+
+def test_network_simplex_finds_the_shortest_layers():
+    """Against exhaustive search on small random graphs."""
+    import itertools
+    import random
+    from src.layout.sugiyama import assign_layers
+    for seed in range(25):
+        rng = random.Random(seed)
+        nodes = list(range(6))
+        edges = [(a, b) for a, b in itertools.combinations(nodes, 2) if rng.random() < 0.45]
+        weight = {e: rng.randint(1, 5) for e in edges}
+        cost = lambda layer: sum(weight[e] * (layer[e[1]] - layer[e[0]]) for e in edges)
+        got = assign_layers(edges, nodes, weight=lambda u, v: weight[u, v])
+        assert all(got[b] > got[a] for a, b in edges)
+        best = min(cost(layer) for layer in itertools.product(range(6), repeat=6)
+                   if all(layer[b] > layer[a] for a, b in edges)) if edges else 0
+        assert cost(got) <= best
+
+
+def test_a_strip_is_cut_into_slabs_that_keep_their_chains():
+    """RECON1's fatty acids run to a few pools in sixty short chains, twenty
+    times wider than tall. Cut into rows layer by layer it had 663 crossings."""
+    from src.layout.sugiyama import layered_layout
+    import networkx as nx
+    D = nx.DiGraph()
+    for i in range(60):
+        nx.add_path(D, [f"acid{i:02d}", f"ester{i:02d}", f"pool{i // 15}"])
+    size = {n: 160.0 for n in D}, {n: 80.0 for n in D}
+    nx.add_path(D, ["pool0", "all"]); D.add_edges_from((f"pool{k}", "all") for k in (1, 2, 3))
+    size = {n: 160.0 for n in D}, {n: 80.0 for n in D}
+    pos, layering = layered_layout(D, *size, max_width=2000.0, wrap="slabs")
+    assert layering.wrapped
+    upright = sum(abs(pos[f"acid{i:02d}"][0] - pos[f"ester{i:02d}"][0]) < 1.0 for i in range(60))
+    assert upright >= 55
+    xs, ys = zip(*pos.values())
+    assert (max(xs) - min(xs)) < 6.0 * (max(ys) - min(ys))
