@@ -93,16 +93,8 @@ def main(argv=None):
     parser.add_argument("--out", default=os.path.join("benchmarks", "results"))
     args = parser.parse_args(argv)
 
-    import cobra
-    from src.layout.compound import compute_cofactor_scores
-    from src.layout.decompose import clusters
-
-    path = os.path.join(args.model_dir, args.model + ".xml")
-    if not os.path.exists(path):
-        parser.error("no model at %s" % path)
-    print("loading %s ..." % path)
-    model = cobra.io.read_sbml_model(path)
-    groups = clusters(model, compute_cofactor_scores(model))
+    from src.bench.correctness_all import released_groups
+    model, groups = released_groups(args.model, args.model_dir)
     names = sorted(groups)
 
     rows = {"full": [], "no_rings": []}

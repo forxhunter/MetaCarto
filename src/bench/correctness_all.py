@@ -76,6 +76,24 @@ def released_paths(model_dir, only=None):
     return dict(sorted(found.items()))
 
 
+def released_groups(model_id, model_dir, max_cluster=120):
+    """(model, {map title: reactions}) as the released collection is cut.
+
+    The one way a benchmark should get its maps. Four of them built their own
+    -- from the SBML export, or without the size limit -- and drew 16 or 55
+    maps of a model the collection publishes as 15.
+    """
+    import layout_v2
+    from src.layout.compound import compute_cofactor_scores
+    from src.layout.decompose import clusters
+    paths = released_paths(model_dir, model_id)
+    if model_id not in paths:
+        raise SystemExit("no model file for %s in %s" % (model_id, model_dir))
+    model = layout_v2.load_model(paths[model_id])
+    groups = clusters(model, compute_cofactor_scores(model), max_size=max_cluster)
+    return model, layout_v2.merge_by_function(groups, max_size=max_cluster)
+
+
 def score_model(path, drawn):
     import cobra
     model = (cobra.io.load_json_model(path) if path.endswith(".json")
