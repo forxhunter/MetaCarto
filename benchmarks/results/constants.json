@@ -1,0 +1,4190 @@
+{
+ "commit": "252e965",
+ "settings": [
+  [
+   "nitrogen weight (0.3)",
+   "formula",
+   "_ELEMENT_WEIGHT",
+   "N",
+   0.15,
+   0.6
+  ],
+  [
+   "phosphorus and sulfur weight (0.12)",
+   "formula",
+   "_ELEMENT_WEIGHT",
+   "PS",
+   0.06,
+   0.24
+  ],
+  [
+   "damping (0.88)",
+   "compound",
+   "_COFACTOR_DAMPING",
+   null,
+   0.6,
+   0.97
+  ],
+  [
+   "alternate tolerance (0.70)",
+   "compound",
+   "_ALTERNATE_TOLERANCE",
+   null,
+   0.5,
+   0.9
+  ]
+ ],
+ "pooled": {
+  "default": {
+   "considered": 61809,
+   "agree": 59137,
+   "rate": 0.956770049669142
+  },
+  "nitrogen weight (0.3)|low": {
+   "considered": 61809,
+   "agree": 58739,
+   "rate": 0.9503308579656684
+  },
+  "nitrogen weight (0.3)|high": {
+   "considered": 61809,
+   "agree": 59092,
+   "rate": 0.9560420003559352
+  },
+  "phosphorus and sulfur weight (0.12)|low": {
+   "considered": 61809,
+   "agree": 59147,
+   "rate": 0.9569318384054102
+  },
+  "phosphorus and sulfur weight (0.12)|high": {
+   "considered": 61809,
+   "agree": 59082,
+   "rate": 0.9558802116196671
+  },
+  "damping (0.88)|low": {
+   "considered": 61809,
+   "agree": 58968,
+   "rate": 0.9540358200262098
+  },
+  "damping (0.88)|high": {
+   "considered": 61809,
+   "agree": 59189,
+   "rate": 0.9576113510977365
+  },
+  "alternate tolerance (0.70)|low": {
+   "considered": 61809,
+   "agree": 59172,
+   "rate": 0.9573363102460807
+  },
+  "alternate tolerance (0.70)|high": {
+   "considered": 61809,
+   "agree": 59048,
+   "rate": 0.9553301299163552
+  }
+ },
+ "per_model": {
+  "RECON1": {
+   "default": [
+    639,
+    613
+   ],
+   "nitrogen weight (0.3)|low": [
+    639,
+    613
+   ],
+   "nitrogen weight (0.3)|high": [
+    639,
+    613
+   ],
+   "phosphorus and sulfur weight (0.12)|low": [
+    639,
+    614
+   ],
+   "phosphorus and sulfur weight (0.12)|high": [
+    639,
+    613
+   ],
+   "damping (0.88)|low": [
+    639,
+    613
+   ],
+   "damping (0.88)|high": [
+    639,
+    614
+   ],
+   "alternate tolerance (0.70)|low": [
+    639,
+    612
+   ],
+   "alternate tolerance (0.70)|high": [
+    639,
+    613
+   ]
+  },
+  "Recon3D": {
+   "default": [
+    768,
+    737
+   ],
+   "nitrogen weight (0.3)|low": [
+    768,
+    736
+   ],
+   "nitrogen weight (0.3)|high": [
+    768,
+    738
+   ],
+   "phosphorus and sulfur weight (0.12)|low": [
+    768,
+    738
+   ],
+   "phosphorus and sulfur weight (0.12)|high": [
+    768,
+    737
+   ],
+   "damping (0.88)|low": [
+    768,
+    740
+   ],
+   "damping (0.88)|high": [
+    768,
+    733
+   ],
+   "alternate tolerance (0.70)|low": [
+    768,
+    733
+   ],
+   "alternate tolerance (0.70)|high": [
+    768,
+    739
+   ]
+  },
+  "STM_v1_0": {
+   "default": [
+    610,
+    585
+   ],
+   "nitrogen weight (0.3)|low": [
+    610,
+    581
+   ],
+   "nitrogen weight (0.3)|high": [
+    610,
+    582
+   ],
+   "phosphorus and sulfur weight (0.12)|low": [
+    610,
+    585
+   ],
+   "phosphorus and sulfur weight (0.12)|high": [
+    610,
+    584
+   ],
+   "damping (0.88)|low": [
+    610,
+    583
+   ],
+   "damping (0.88)|high": [
+    610,
+    587
+   ],
+   "alternate tolerance (0.70)|low": [
+    610,
+    585
+   ],
+   "alternate tolerance (0.70)|high": [
+    610,
+    584
+   ]
+  },
+  "e_coli_core": {
+   "default": [
+    39,
+    37
+   ],
+   "nitrogen weight (0.3)|low": [
+    39,
+    37
+   ],
+   "nitrogen weight (0.3)|high": [
+    39,
+    37
+   ],
+   "phosphorus and sulfur weight (0.12)|low": [
+    39,
+    37
+   ],
+   "phosphorus and sulfur weight (0.12)|high": [
+    39,
+    37
+   ],
+   "damping (0.88)|low": [
+    39,
+    37
+   ],
+   "damping (0.88)|high": [
+    39,
+    37
+   ],
+   "alternate tolerance (0.70)|low": [
+    39,
+    37
+   ],
+   "alternate tolerance (0.70)|high": [
+    39,
+    37
+   ]
+  },
+  "iAB_RBC_283": {
+   "default": [
+    139,
+    132
+   ],
+   "nitrogen weight (0.3)|low": [
+    139,
+    132
+   ],
+   "nitrogen weight (0.3)|high": [
+    139,
+    130
+   ],
+   "phosphorus and sulfur weight (0.12)|low": [
+    139,
+    132
+   ],
+   "phosphorus and sulfur weight (0.12)|high": [
+    139,
+    132
+   ],
+   "damping (0.88)|low": [
+    139,
+    132
+   ],
+   "damping (0.88)|high": [
+    139,
+    132
+   ],
+   "alternate tolerance (0.70)|low": [
+    139,
+    134
+   ],
+   "alternate tolerance (0.70)|high": [
+    139,
+    132
+   ]
+  },
+  "iAF1260": {
+   "default": [
+    643,
+    616
+   ],
+   "nitrogen weight (0.3)|low": [
+    643,
+    611
+   ],
+   "nitrogen weight (0.3)|high": [
+    643,
+    616
+   ],
+   "phosphorus and sulfur weight (0.12)|low": [
+    643,
+    616
+   ],
+   "phosphorus and sulfur weight (0.12)|high": [
+    643,
+    616
+   ],
+   "damping (0.88)|low": [
+    643,
+    614
+   ],
+   "damping (0.88)|high": [
+    643,
+    617
+   ],
+   "alternate tolerance (0.70)|low": [
+    643,
+    616
+   ],
+   "alternate tolerance (0.70)|high": [
+    643,
+    615
+   ]
+  },
+  "iAF1260b": {
+   "default": [
+    644,
+    617
+   ],
+   "nitrogen weight (0.3)|low": [
+    644,
+    612
+   ],
+   "nitrogen weight (0.3)|high": [
+    644,
+    616
+   ],
+   "phosphorus and sulfur weight (0.12)|low": [
+    644,
+    617
+   ],
+   "phosphorus and sulfur weight (0.12)|high": [
+    644,
+    617
+   ],
+   "damping (0.88)|low": [
+    644,
+    615
+   ],
+   "damping (0.88)|high": [
+    644,
+    619
+   ],
+   "alternate tolerance (0.70)|low": [
+    644,
+    617
+   ],
+   "alternate tolerance (0.70)|high": [
+    644,
+    616
+   ]
+  },
+  "iAF692": {
+   "default": [
+    284,
+    272
+   ],
+   "nitrogen weight (0.3)|low": [
+    284,
+    272
+   ],
+   "nitrogen weight (0.3)|high": [
+    284,
+    272
+   ],
+   "phosphorus and sulfur weight (0.12)|low": [
+    284,
+    272
+   ],
+   "phosphorus and sulfur weight (0.12)|high": [
+    284,
+    273
+   ],
+   "damping (0.88)|low": [
+    284,
+    271
+   ],
+   "damping (0.88)|high": [
+    284,
+    274
+   ],
+   "alternate tolerance (0.70)|low": [
+    284,
+    271
+   ],
+   "alternate tolerance (0.70)|high": [
+    284,
+    274
+   ]
+  },
+  "iAF987": {
+   "default": [
+    413,
+    401
+   ],
+   "nitrogen weight (0.3)|low": [
+    413,
+    400
+   ],
+   "nitrogen weight (0.3)|high": [
+    413,
+    400
+   ],
+   "phosphorus and sulfur weight (0.12)|low": [
+    413,
+    402
+   ],
+   "phosphorus and sulfur weight (0.12)|high": [
+    413,
+    401
+   ],
+   "damping (0.88)|low": [
+    413,
+    399
+   ],
+   "damping (0.88)|high": [
+    413,
+    403
+   ],
+   "alternate tolerance (0.70)|low": [
+    413,
+    402
+   ],
+   "alternate tolerance (0.70)|high": [
+    413,
+    402
+   ]
+  },
+  "iAM_Pb448": {
+   "default": [
+    260,
+    253
+   ],
+   "nitrogen weight (0.3)|low": [
+    260,
+    253
+   ],
+   "nitrogen weight (0.3)|high": [
+    260,
+    254
+   ],
+   "phosphorus and sulfur weight (0.12)|low": [
+    260,
+    253
+   ],
+   "phosphorus and sulfur weight (0.12)|high": [
+    260,
+    253
+   ],
+   "damping (0.88)|low": [
+    260,
+    253
+   ],
+   "damping (0.88)|high": [
+    260,
+    254
+   ],
+   "alternate tolerance (0.70)|low": [
+    260,
+    252
+   ],
+   "alternate tolerance (0.70)|high": [
+    260,
+    255
+   ]
+  },
+  "iAM_Pc455": {
+   "default": [
+    262,
+    255
+   ],
+   "nitrogen weight (0.3)|low": [
+    262,
+    255
+   ],
+   "nitrogen weight (0.3)|high": [
+    262,
+    256
+   ],
+   "phosphorus and sulfur weight (0.12)|low": [
+    262,
+    255
+   ],
+   "phosphorus and sulfur weight (0.12)|high": [
+    262,
+    255
+   ],
+   "damping (0.88)|low": [
+    262,
+    255
+   ],
+   "damping (0.88)|high": [
+    262,
+    256
+   ],
+   "alternate tolerance (0.70)|low": [
+    262,
+    254
+   ],
+   "alternate tolerance (0.70)|high": [
+    262,
+    257
+   ]
+  },
+  "iAM_Pf480": {
+   "default": [
+    263,
+    256
+   ],
+   "nitrogen weight (0.3)|low": [
+    263,
+    256
+   ],
+   "nitrogen weight (0.3)|high": [
+    263,
+    257
+   ],
+   "phosphorus and sulfur weight (0.12)|low": [
+    263,
+    256
+   ],
+   "phosphorus and sulfur weight (0.12)|high": [
+    263,
+    256
+   ],
+   "damping (0.88)|low": [
+    263,
+    256
+   ],
+   "damping (0.88)|high": [
+    263,
+    257
+   ],
+   "alternate tolerance (0.70)|low": [
+    263,
+    255
+   ],
+   "alternate tolerance (0.70)|high": [
+    263,
+    258
+   ]
+  },
+  "iAM_Pk459": {
+   "default": [
+    263,
+    256
+   ],
+   "nitrogen weight (0.3)|low": [
+    263,
+    256
+   ],
+   "nitrogen weight (0.3)|high": [
+    263,
+    257
+   ],
+   "phosphorus and sulfur weight (0.12)|low": [
+    263,
+    256
+   ],
+   "phosphorus and sulfur weight (0.12)|high": [
+    263,
+    256
+   ],
+   "damping (0.88)|low": [
+    263,
+    256
+   ],
+   "damping (0.88)|high": [
+    263,
+    257
+   ],
+   "alternate tolerance (0.70)|low": [
+    263,
+    255
+   ],
+   "alternate tolerance (0.70)|high": [
+    263,
+    258
+   ]
+  },
+  "iAM_Pv461": {
+   "default": [
+    262,
+    255
+   ],
+   "nitrogen weight (0.3)|low": [
+    262,
+    255
+   ],
+   "nitrogen weight (0.3)|high": [
+    262,
+    256
+   ],
+   "phosphorus and sulfur weight (0.12)|low": [
+    262,
+    255
+   ],
+   "phosphorus and sulfur weight (0.12)|high": [
+    262,
+    255
+   ],
+   "damping (0.88)|low": [
+    262,
+    255
+   ],
+   "damping (0.88)|high": [
+    262,
+    256
+   ],
+   "alternate tolerance (0.70)|low": [
+    262,
+    254
+   ],
+   "alternate tolerance (0.70)|high": [
+    262,
+    257
+   ]
+  },
+  "iAPECO1_1312": {
+   "default": [
+    685,
+    658
+   ],
+   "nitrogen weight (0.3)|low": [
+    685,
+    651
+   ],
+   "nitrogen weight (0.3)|high": [
+    685,
+    655
+   ],
+   "phosphorus and sulfur weight (0.12)|low": [
+    685,
+    658
+   ],
+   "phosphorus and sulfur weight (0.12)|high": [
+    685,
+    657
+   ],
+   "damping (0.88)|low": [
+    685,
+    652
+   ],
+   "damping (0.88)|high": [
+    685,
+    660
+   ],
+   "alternate tolerance (0.70)|low": [
+    685,
+    659
+   ],
+   "alternate tolerance (0.70)|high": [
+    685,
+    655
+   ]
+  },
+  "iAT_PLT_636": {
+   "default": [
+    229,
+    219
+   ],
+   "nitrogen weight (0.3)|low": [
+    229,
+    219
+   ],
+   "nitrogen weight (0.3)|high": [
+    229,
+    219
+   ],
+   "phosphorus and sulfur weight (0.12)|low": [
+    229,
+    220
+   ],
+   "phosphorus and sulfur weight (0.12)|high": [
+    229,
+    219
+   ],
+   "damping (0.88)|low": [
+    229,
+    218
+   ],
+   "damping (0.88)|high": [
+    229,
+    219
+   ],
+   "alternate tolerance (0.70)|low": [
+    229,
+    220
+   ],
+   "alternate tolerance (0.70)|high": [
+    229,
+    220
+   ]
+  },
+  "iB21_1397": {
+   "default": [
+    689,
+    656
+   ],
+   "nitrogen weight (0.3)|low": [
+    689,
+    652
+   ],
+   "nitrogen weight (0.3)|high": [
+    689,
+    661
+   ],
+   "phosphorus and sulfur weight (0.12)|low": [
+    689,
+    656
+   ],
+   "phosphorus and sulfur weight (0.12)|high": [
+    689,
+    655
+   ],
+   "damping (0.88)|low": [
+    689,
+    660
+   ],
+   "damping (0.88)|high": [
+    689,
+    657
+   ],
+   "alternate tolerance (0.70)|low": [
+    689,
+    659
+   ],
+   "alternate tolerance (0.70)|high": [
+    689,
+    658
+   ]
+  },
+  "iBWG_1329": {
+   "default": [
+    687,
+    658
+   ],
+   "nitrogen weight (0.3)|low": [
+    687,
+    651
+   ],
+   "nitrogen weight (0.3)|high": [
+    687,
+    658
+   ],
+   "phosphorus and sulfur weight (0.12)|low": [
+    687,
+    658
+   ],
+   "phosphorus and sulfur weight (0.12)|high": [
+    687,
+    657
+   ],
+   "damping (0.88)|low": [
+    687,
+    659
+   ],
+   "damping (0.88)|high": [
+    687,
+    658
+   ],
+   "alternate tolerance (0.70)|low": [
+    687,
+    659
+   ],
+   "alternate tolerance (0.70)|high": [
+    687,
+    656
+   ]
+  },
+  "iCHOv1": {
+   "default": [
+    894,
+    840
+   ],
+   "nitrogen weight (0.3)|low": [
+    894,
+    840
+   ],
+   "nitrogen weight (0.3)|high": [
+    894,
+    843
+   ],
+   "phosphorus and sulfur weight (0.12)|low": [
+    894,
+    841
+   ],
+   "phosphorus and sulfur weight (0.12)|high": [
+    894,
+    840
+   ],
+   "damping (0.88)|low": [
+    894,
+    850
+   ],
+   "damping (0.88)|high": [
+    894,
+    838
+   ],
+   "alternate tolerance (0.70)|low": [
+    894,
+    842
+   ],
+   "alternate tolerance (0.70)|high": [
+    894,
+    843
+   ]
+  },
+  "iCHOv1_DG44": {
+   "default": [
+    524,
+    493
+   ],
+   "nitrogen weight (0.3)|low": [
+    524,
+    493
+   ],
+   "nitrogen weight (0.3)|high": [
+    524,
+    492
+   ],
+   "phosphorus and sulfur weight (0.12)|low": [
+    524,
+    493
+   ],
+   "phosphorus and sulfur weight (0.12)|high": [
+    524,
+    493
+   ],
+   "damping (0.88)|low": [
+    524,
+    495
+   ],
+   "damping (0.88)|high": [
+    524,
+    494
+   ],
+   "alternate tolerance (0.70)|low": [
+    524,
+    494
+   ],
+   "alternate tolerance (0.70)|high": [
+    524,
+    495
+   ]
+  },
+  "iCN718": {
+   "default": [
+    457,
+    412
+   ],
+   "nitrogen weight (0.3)|low": [
+    457,
+    412
+   ],
+   "nitrogen weight (0.3)|high": [
+    457,
+    412
+   ],
+   "phosphorus and sulfur weight (0.12)|low": [
+    457,
+    412
+   ],
+   "phosphorus and sulfur weight (0.12)|high": [
+    457,
+    412
+   ],
+   "damping (0.88)|low": [
+    457,
+    415
+   ],
+   "damping (0.88)|high": [
+    457,
+    414
+   ],
+   "alternate tolerance (0.70)|low": [
+    457,
+    411
+   ],
+   "alternate tolerance (0.70)|high": [
+    457,
+    412
+   ]
+  },
+  "iCN900": {
+   "default": [
+    436,
+    411
+   ],
+   "nitrogen weight (0.3)|low": [
+    436,
+    409
+   ],
+   "nitrogen weight (0.3)|high": [
+    436,
+    411
+   ],
+   "phosphorus and sulfur weight (0.12)|low": [
+    436,
+    411
+   ],
+   "phosphorus and sulfur weight (0.12)|high": [
+    436,
+    411
+   ],
+   "damping (0.88)|low": [
+    436,
+    411
+   ],
+   "damping (0.88)|high": [
+    436,
+    414
+   ],
+   "alternate tolerance (0.70)|low": [
+    436,
+    410
+   ],
+   "alternate tolerance (0.70)|high": [
+    436,
+    410
+   ]
+  },
+  "iE2348C_1286": {
+   "default": [
+    677,
+    648
+   ],
+   "nitrogen weight (0.3)|low": [
+    677,
+    642
+   ],
+   "nitrogen weight (0.3)|high": [
+    677,
+    648
+   ],
+   "phosphorus and sulfur weight (0.12)|low": [
+    677,
+    648
+   ],
+   "phosphorus and sulfur weight (0.12)|high": [
+    677,
+    647
+   ],
+   "damping (0.88)|low": [
+    677,
+    648
+   ],
+   "damping (0.88)|high": [
+    677,
+    649
+   ],
+   "alternate tolerance (0.70)|low": [
+    677,
+    649
+   ],
+   "alternate tolerance (0.70)|high": [
+    677,
+    647
+   ]
+  },
+  "iEC042_1314": {
+   "default": [
+    681,
+    653
+   ],
+   "nitrogen weight (0.3)|low": [
+    681,
+    647
+   ],
+   "nitrogen weight (0.3)|high": [
+    681,
+    653
+   ],
+   "phosphorus and sulfur weight (0.12)|low": [
+    681,
+    653
+   ],
+   "phosphorus and sulfur weight (0.12)|high": [
+    681,
+    652
+   ],
+   "damping (0.88)|low": [
+    681,
+    653
+   ],
+   "damping (0.88)|high": [
+    681,
+    654
+   ],
+   "alternate tolerance (0.70)|low": [
+    681,
+    654
+   ],
+   "alternate tolerance (0.70)|high": [
+    681,
+    651
+   ]
+  },
+  "iEC1344_C": {
+   "default": [
+    699,
+    669
+   ],
+   "nitrogen weight (0.3)|low": [
+    699,
+    665
+   ],
+   "nitrogen weight (0.3)|high": [
+    699,
+    671
+   ],
+   "phosphorus and sulfur weight (0.12)|low": [
+    699,
+    669
+   ],
+   "phosphorus and sulfur weight (0.12)|high": [
+    699,
+    669
+   ],
+   "damping (0.88)|low": [
+    699,
+    667
+   ],
+   "damping (0.88)|high": [
+    699,
+    672
+   ],
+   "alternate tolerance (0.70)|low": [
+    699,
+    672
+   ],
+   "alternate tolerance (0.70)|high": [
+    699,
+    668
+   ]
+  },
+  "iEC1349_Crooks": {
+   "default": [
+    700,
+    674
+   ],
+   "nitrogen weight (0.3)|low": [
+    700,
+    668
+   ],
+   "nitrogen weight (0.3)|high": [
+    700,
+    674
+   ],
+   "phosphorus and sulfur weight (0.12)|low": [
+    700,
+    674
+   ],
+   "phosphorus and sulfur weight (0.12)|high": [
+    700,
+    673
+   ],
+   "damping (0.88)|low": [
+    700,
+    669
+   ],
+   "damping (0.88)|high": [
+    700,
+    676
+   ],
+   "alternate tolerance (0.70)|low": [
+    700,
+    675
+   ],
+   "alternate tolerance (0.70)|high": [
+    700,
+    671
+   ]
+  },
+  "iEC1356_Bl21DE3": {
+   "default": [
+    688,
+    662
+   ],
+   "nitrogen weight (0.3)|low": [
+    688,
+    654
+   ],
+   "nitrogen weight (0.3)|high": [
+    688,
+    661
+   ],
+   "phosphorus and sulfur weight (0.12)|low": [
+    688,
+    662
+   ],
+   "phosphorus and sulfur weight (0.12)|high": [
+    688,
+    662
+   ],
+   "damping (0.88)|low": [
+    688,
+    660
+   ],
+   "damping (0.88)|high": [
+    688,
+    665
+   ],
+   "alternate tolerance (0.70)|low": [
+    688,
+    662
+   ],
+   "alternate tolerance (0.70)|high": [
+    688,
+    659
+   ]
+  },
+  "iEC1364_W": {
+   "default": [
+    694,
+    671
+   ],
+   "nitrogen weight (0.3)|low": [
+    694,
+    666
+   ],
+   "nitrogen weight (0.3)|high": [
+    694,
+    669
+   ],
+   "phosphorus and sulfur weight (0.12)|low": [
+    694,
+    671
+   ],
+   "phosphorus and sulfur weight (0.12)|high": [
+    694,
+    670
+   ],
+   "damping (0.88)|low": [
+    694,
+    668
+   ],
+   "damping (0.88)|high": [
+    694,
+    672
+   ],
+   "alternate tolerance (0.70)|low": [
+    694,
+    670
+   ],
+   "alternate tolerance (0.70)|high": [
+    694,
+    668
+   ]
+  },
+  "iEC1368_DH5a": {
+   "default": [
+    697,
+    670
+   ],
+   "nitrogen weight (0.3)|low": [
+    697,
+    665
+   ],
+   "nitrogen weight (0.3)|high": [
+    697,
+    669
+   ],
+   "phosphorus and sulfur weight (0.12)|low": [
+    697,
+    670
+   ],
+   "phosphorus and sulfur weight (0.12)|high": [
+    697,
+    669
+   ],
+   "damping (0.88)|low": [
+    697,
+    667
+   ],
+   "damping (0.88)|high": [
+    697,
+    672
+   ],
+   "alternate tolerance (0.70)|low": [
+    697,
+    670
+   ],
+   "alternate tolerance (0.70)|high": [
+    697,
+    668
+   ]
+  },
+  "iEC1372_W3110": {
+   "default": [
+    696,
+    670
+   ],
+   "nitrogen weight (0.3)|low": [
+    696,
+    664
+   ],
+   "nitrogen weight (0.3)|high": [
+    696,
+    668
+   ],
+   "phosphorus and sulfur weight (0.12)|low": [
+    696,
+    670
+   ],
+   "phosphorus and sulfur weight (0.12)|high": [
+    696,
+    670
+   ],
+   "damping (0.88)|low": [
+    696,
+    666
+   ],
+   "damping (0.88)|high": [
+    696,
+    672
+   ],
+   "alternate tolerance (0.70)|low": [
+    696,
+    670
+   ],
+   "alternate tolerance (0.70)|high": [
+    696,
+    667
+   ]
+  },
+  "iEC55989_1330": {
+   "default": [
+    699,
+    670
+   ],
+   "nitrogen weight (0.3)|low": [
+    699,
+    666
+   ],
+   "nitrogen weight (0.3)|high": [
+    699,
+    672
+   ],
+   "phosphorus and sulfur weight (0.12)|low": [
+    699,
+    670
+   ],
+   "phosphorus and sulfur weight (0.12)|high": [
+    699,
+    669
+   ],
+   "damping (0.88)|low": [
+    699,
+    672
+   ],
+   "damping (0.88)|high": [
+    699,
+    670
+   ],
+   "alternate tolerance (0.70)|low": [
+    699,
+    672
+   ],
+   "alternate tolerance (0.70)|high": [
+    699,
+    670
+   ]
+  },
+  "iECABU_c1320": {
+   "default": [
+    684,
+    657
+   ],
+   "nitrogen weight (0.3)|low": [
+    684,
+    650
+   ],
+   "nitrogen weight (0.3)|high": [
+    684,
+    654
+   ],
+   "phosphorus and sulfur weight (0.12)|low": [
+    684,
+    657
+   ],
+   "phosphorus and sulfur weight (0.12)|high": [
+    684,
+    656
+   ],
+   "damping (0.88)|low": [
+    684,
+    650
+   ],
+   "damping (0.88)|high": [
+    684,
+    659
+   ],
+   "alternate tolerance (0.70)|low": [
+    684,
+    658
+   ],
+   "alternate tolerance (0.70)|high": [
+    684,
+    654
+   ]
+  },
+  "iECBD_1354": {
+   "default": [
+    691,
+    660
+   ],
+   "nitrogen weight (0.3)|low": [
+    691,
+    656
+   ],
+   "nitrogen weight (0.3)|high": [
+    691,
+    662
+   ],
+   "phosphorus and sulfur weight (0.12)|low": [
+    691,
+    660
+   ],
+   "phosphorus and sulfur weight (0.12)|high": [
+    691,
+    659
+   ],
+   "damping (0.88)|low": [
+    691,
+    662
+   ],
+   "damping (0.88)|high": [
+    691,
+    661
+   ],
+   "alternate tolerance (0.70)|low": [
+    691,
+    663
+   ],
+   "alternate tolerance (0.70)|high": [
+    691,
+    660
+   ]
+  },
+  "iECB_1328": {
+   "default": [
+    693,
+    662
+   ],
+   "nitrogen weight (0.3)|low": [
+    693,
+    658
+   ],
+   "nitrogen weight (0.3)|high": [
+    693,
+    664
+   ],
+   "phosphorus and sulfur weight (0.12)|low": [
+    693,
+    662
+   ],
+   "phosphorus and sulfur weight (0.12)|high": [
+    693,
+    661
+   ],
+   "damping (0.88)|low": [
+    693,
+    664
+   ],
+   "damping (0.88)|high": [
+    693,
+    663
+   ],
+   "alternate tolerance (0.70)|low": [
+    693,
+    665
+   ],
+   "alternate tolerance (0.70)|high": [
+    693,
+    662
+   ]
+  },
+  "iECDH10B_1368": {
+   "default": [
+    686,
+    656
+   ],
+   "nitrogen weight (0.3)|low": [
+    686,
+    649
+   ],
+   "nitrogen weight (0.3)|high": [
+    686,
+    657
+   ],
+   "phosphorus and sulfur weight (0.12)|low": [
+    686,
+    656
+   ],
+   "phosphorus and sulfur weight (0.12)|high": [
+    686,
+    656
+   ],
+   "damping (0.88)|low": [
+    686,
+    656
+   ],
+   "damping (0.88)|high": [
+    686,
+    656
+   ],
+   "alternate tolerance (0.70)|low": [
+    686,
+    657
+   ],
+   "alternate tolerance (0.70)|high": [
+    686,
+    654
+   ]
+  },
+  "iECDH1ME8569_1439": {
+   "default": [
+    696,
+    664
+   ],
+   "nitrogen weight (0.3)|low": [
+    696,
+    660
+   ],
+   "nitrogen weight (0.3)|high": [
+    696,
+    667
+   ],
+   "phosphorus and sulfur weight (0.12)|low": [
+    696,
+    664
+   ],
+   "phosphorus and sulfur weight (0.12)|high": [
+    696,
+    664
+   ],
+   "damping (0.88)|low": [
+    696,
+    666
+   ],
+   "damping (0.88)|high": [
+    696,
+    665
+   ],
+   "alternate tolerance (0.70)|low": [
+    696,
+    667
+   ],
+   "alternate tolerance (0.70)|high": [
+    696,
+    664
+   ]
+  },
+  "iECD_1391": {
+   "default": [
+    689,
+    658
+   ],
+   "nitrogen weight (0.3)|low": [
+    689,
+    654
+   ],
+   "nitrogen weight (0.3)|high": [
+    689,
+    660
+   ],
+   "phosphorus and sulfur weight (0.12)|low": [
+    689,
+    658
+   ],
+   "phosphorus and sulfur weight (0.12)|high": [
+    689,
+    657
+   ],
+   "damping (0.88)|low": [
+    689,
+    660
+   ],
+   "damping (0.88)|high": [
+    689,
+    659
+   ],
+   "alternate tolerance (0.70)|low": [
+    689,
+    661
+   ],
+   "alternate tolerance (0.70)|high": [
+    689,
+    658
+   ]
+  },
+  "iECED1_1282": {
+   "default": [
+    687,
+    660
+   ],
+   "nitrogen weight (0.3)|low": [
+    687,
+    653
+   ],
+   "nitrogen weight (0.3)|high": [
+    687,
+    658
+   ],
+   "phosphorus and sulfur weight (0.12)|low": [
+    687,
+    660
+   ],
+   "phosphorus and sulfur weight (0.12)|high": [
+    687,
+    659
+   ],
+   "damping (0.88)|low": [
+    687,
+    656
+   ],
+   "damping (0.88)|high": [
+    687,
+    660
+   ],
+   "alternate tolerance (0.70)|low": [
+    687,
+    662
+   ],
+   "alternate tolerance (0.70)|high": [
+    687,
+    658
+   ]
+  },
+  "iECH74115_1262": {
+   "default": [
+    675,
+    650
+   ],
+   "nitrogen weight (0.3)|low": [
+    675,
+    643
+   ],
+   "nitrogen weight (0.3)|high": [
+    675,
+    648
+   ],
+   "phosphorus and sulfur weight (0.12)|low": [
+    675,
+    650
+   ],
+   "phosphorus and sulfur weight (0.12)|high": [
+    675,
+    649
+   ],
+   "damping (0.88)|low": [
+    675,
+    646
+   ],
+   "damping (0.88)|high": [
+    675,
+    647
+   ],
+   "alternate tolerance (0.70)|low": [
+    675,
+    650
+   ],
+   "alternate tolerance (0.70)|high": [
+    675,
+    648
+   ]
+  },
+  "iECIAI1_1343": {
+   "default": [
+    691,
+    645
+   ],
+   "nitrogen weight (0.3)|low": [
+    691,
+    645
+   ],
+   "nitrogen weight (0.3)|high": [
+    691,
+    645
+   ],
+   "phosphorus and sulfur weight (0.12)|low": [
+    691,
+    645
+   ],
+   "phosphorus and sulfur weight (0.12)|high": [
+    691,
+    645
+   ],
+   "damping (0.88)|low": [
+    691,
+    635
+   ],
+   "damping (0.88)|high": [
+    691,
+    646
+   ],
+   "alternate tolerance (0.70)|low": [
+    691,
+    644
+   ],
+   "alternate tolerance (0.70)|high": [
+    691,
+    641
+   ]
+  },
+  "iECIAI39_1322": {
+   "default": [
+    695,
+    667
+   ],
+   "nitrogen weight (0.3)|low": [
+    695,
+    660
+   ],
+   "nitrogen weight (0.3)|high": [
+    695,
+    664
+   ],
+   "phosphorus and sulfur weight (0.12)|low": [
+    695,
+    667
+   ],
+   "phosphorus and sulfur weight (0.12)|high": [
+    695,
+    666
+   ],
+   "damping (0.88)|low": [
+    695,
+    661
+   ],
+   "damping (0.88)|high": [
+    695,
+    668
+   ],
+   "alternate tolerance (0.70)|low": [
+    695,
+    668
+   ],
+   "alternate tolerance (0.70)|high": [
+    695,
+    665
+   ]
+  },
+  "iECNA114_1301": {
+   "default": [
+    691,
+    663
+   ],
+   "nitrogen weight (0.3)|low": [
+    691,
+    656
+   ],
+   "nitrogen weight (0.3)|high": [
+    691,
+    662
+   ],
+   "phosphorus and sulfur weight (0.12)|low": [
+    691,
+    663
+   ],
+   "phosphorus and sulfur weight (0.12)|high": [
+    691,
+    662
+   ],
+   "damping (0.88)|low": [
+    691,
+    660
+   ],
+   "damping (0.88)|high": [
+    691,
+    662
+   ],
+   "alternate tolerance (0.70)|low": [
+    691,
+    664
+   ],
+   "alternate tolerance (0.70)|high": [
+    691,
+    661
+   ]
+  },
+  "iECO103_1326": {
+   "default": [
+    698,
+    668
+   ],
+   "nitrogen weight (0.3)|low": [
+    698,
+    664
+   ],
+   "nitrogen weight (0.3)|high": [
+    698,
+    670
+   ],
+   "phosphorus and sulfur weight (0.12)|low": [
+    698,
+    668
+   ],
+   "phosphorus and sulfur weight (0.12)|high": [
+    698,
+    667
+   ],
+   "damping (0.88)|low": [
+    698,
+    670
+   ],
+   "damping (0.88)|high": [
+    698,
+    668
+   ],
+   "alternate tolerance (0.70)|low": [
+    698,
+    670
+   ],
+   "alternate tolerance (0.70)|high": [
+    698,
+    668
+   ]
+  },
+  "iECO111_1330": {
+   "default": [
+    694,
+    667
+   ],
+   "nitrogen weight (0.3)|low": [
+    694,
+    661
+   ],
+   "nitrogen weight (0.3)|high": [
+    694,
+    667
+   ],
+   "phosphorus and sulfur weight (0.12)|low": [
+    694,
+    667
+   ],
+   "phosphorus and sulfur weight (0.12)|high": [
+    694,
+    666
+   ],
+   "damping (0.88)|low": [
+    694,
+    667
+   ],
+   "damping (0.88)|high": [
+    694,
+    667
+   ],
+   "alternate tolerance (0.70)|low": [
+    694,
+    667
+   ],
+   "alternate tolerance (0.70)|high": [
+    694,
+    665
+   ]
+  },
+  "iECO26_1355": {
+   "default": [
+    697,
+    668
+   ],
+   "nitrogen weight (0.3)|low": [
+    697,
+    664
+   ],
+   "nitrogen weight (0.3)|high": [
+    697,
+    670
+   ],
+   "phosphorus and sulfur weight (0.12)|low": [
+    697,
+    668
+   ],
+   "phosphorus and sulfur weight (0.12)|high": [
+    697,
+    667
+   ],
+   "damping (0.88)|low": [
+    697,
+    670
+   ],
+   "damping (0.88)|high": [
+    697,
+    668
+   ],
+   "alternate tolerance (0.70)|low": [
+    697,
+    670
+   ],
+   "alternate tolerance (0.70)|high": [
+    697,
+    668
+   ]
+  },
+  "iECOK1_1307": {
+   "default": [
+    686,
+    659
+   ],
+   "nitrogen weight (0.3)|low": [
+    686,
+    652
+   ],
+   "nitrogen weight (0.3)|high": [
+    686,
+    656
+   ],
+   "phosphorus and sulfur weight (0.12)|low": [
+    686,
+    659
+   ],
+   "phosphorus and sulfur weight (0.12)|high": [
+    686,
+    658
+   ],
+   "damping (0.88)|low": [
+    686,
+    652
+   ],
+   "damping (0.88)|high": [
+    686,
+    661
+   ],
+   "alternate tolerance (0.70)|low": [
+    686,
+    660
+   ],
+   "alternate tolerance (0.70)|high": [
+    686,
+    656
+   ]
+  },
+  "iECP_1309": {
+   "default": [
+    685,
+    658
+   ],
+   "nitrogen weight (0.3)|low": [
+    685,
+    651
+   ],
+   "nitrogen weight (0.3)|high": [
+    685,
+    655
+   ],
+   "phosphorus and sulfur weight (0.12)|low": [
+    685,
+    658
+   ],
+   "phosphorus and sulfur weight (0.12)|high": [
+    685,
+    657
+   ],
+   "damping (0.88)|low": [
+    685,
+    651
+   ],
+   "damping (0.88)|high": [
+    685,
+    660
+   ],
+   "alternate tolerance (0.70)|low": [
+    685,
+    659
+   ],
+   "alternate tolerance (0.70)|high": [
+    685,
+    655
+   ]
+  },
+  "iECS88_1305": {
+   "default": [
+    682,
+    656
+   ],
+   "nitrogen weight (0.3)|low": [
+    682,
+    650
+   ],
+   "nitrogen weight (0.3)|high": [
+    682,
+    652
+   ],
+   "phosphorus and sulfur weight (0.12)|low": [
+    682,
+    656
+   ],
+   "phosphorus and sulfur weight (0.12)|high": [
+    682,
+    655
+   ],
+   "damping (0.88)|low": [
+    682,
+    651
+   ],
+   "damping (0.88)|high": [
+    682,
+    658
+   ],
+   "alternate tolerance (0.70)|low": [
+    682,
+    657
+   ],
+   "alternate tolerance (0.70)|high": [
+    682,
+    653
+   ]
+  },
+  "iECSE_1348": {
+   "default": [
+    698,
+    670
+   ],
+   "nitrogen weight (0.3)|low": [
+    698,
+    664
+   ],
+   "nitrogen weight (0.3)|high": [
+    698,
+    670
+   ],
+   "phosphorus and sulfur weight (0.12)|low": [
+    698,
+    670
+   ],
+   "phosphorus and sulfur weight (0.12)|high": [
+    698,
+    669
+   ],
+   "damping (0.88)|low": [
+    698,
+    670
+   ],
+   "damping (0.88)|high": [
+    698,
+    670
+   ],
+   "alternate tolerance (0.70)|low": [
+    698,
+    670
+   ],
+   "alternate tolerance (0.70)|high": [
+    698,
+    668
+   ]
+  },
+  "iECSF_1327": {
+   "default": [
+    689,
+    662
+   ],
+   "nitrogen weight (0.3)|low": [
+    689,
+    655
+   ],
+   "nitrogen weight (0.3)|high": [
+    689,
+    660
+   ],
+   "phosphorus and sulfur weight (0.12)|low": [
+    689,
+    662
+   ],
+   "phosphorus and sulfur weight (0.12)|high": [
+    689,
+    661
+   ],
+   "damping (0.88)|low": [
+    689,
+    658
+   ],
+   "damping (0.88)|high": [
+    689,
+    660
+   ],
+   "alternate tolerance (0.70)|low": [
+    689,
+    663
+   ],
+   "alternate tolerance (0.70)|high": [
+    689,
+    660
+   ]
+  },
+  "iECSP_1301": {
+   "default": [
+    681,
+    656
+   ],
+   "nitrogen weight (0.3)|low": [
+    681,
+    649
+   ],
+   "nitrogen weight (0.3)|high": [
+    681,
+    654
+   ],
+   "phosphorus and sulfur weight (0.12)|low": [
+    681,
+    656
+   ],
+   "phosphorus and sulfur weight (0.12)|high": [
+    681,
+    655
+   ],
+   "damping (0.88)|low": [
+    681,
+    652
+   ],
+   "damping (0.88)|high": [
+    681,
+    653
+   ],
+   "alternate tolerance (0.70)|low": [
+    681,
+    656
+   ],
+   "alternate tolerance (0.70)|high": [
+    681,
+    654
+   ]
+  },
+  "iECUMN_1333": {
+   "default": [
+    686,
+    660
+   ],
+   "nitrogen weight (0.3)|low": [
+    686,
+    653
+   ],
+   "nitrogen weight (0.3)|high": [
+    686,
+    658
+   ],
+   "phosphorus and sulfur weight (0.12)|low": [
+    686,
+    660
+   ],
+   "phosphorus and sulfur weight (0.12)|high": [
+    686,
+    659
+   ],
+   "damping (0.88)|low": [
+    686,
+    656
+   ],
+   "damping (0.88)|high": [
+    686,
+    658
+   ],
+   "alternate tolerance (0.70)|low": [
+    686,
+    661
+   ],
+   "alternate tolerance (0.70)|high": [
+    686,
+    658
+   ]
+  },
+  "iECW_1372": {
+   "default": [
+    700,
+    674
+   ],
+   "nitrogen weight (0.3)|low": [
+    700,
+    667
+   ],
+   "nitrogen weight (0.3)|high": [
+    700,
+    673
+   ],
+   "phosphorus and sulfur weight (0.12)|low": [
+    700,
+    674
+   ],
+   "phosphorus and sulfur weight (0.12)|high": [
+    700,
+    673
+   ],
+   "damping (0.88)|low": [
+    700,
+    671
+   ],
+   "damping (0.88)|high": [
+    700,
+    672
+   ],
+   "alternate tolerance (0.70)|low": [
+    700,
+    674
+   ],
+   "alternate tolerance (0.70)|high": [
+    700,
+    672
+   ]
+  },
+  "iECs_1301": {
+   "default": [
+    681,
+    656
+   ],
+   "nitrogen weight (0.3)|low": [
+    681,
+    649
+   ],
+   "nitrogen weight (0.3)|high": [
+    681,
+    654
+   ],
+   "phosphorus and sulfur weight (0.12)|low": [
+    681,
+    656
+   ],
+   "phosphorus and sulfur weight (0.12)|high": [
+    681,
+    655
+   ],
+   "damping (0.88)|low": [
+    681,
+    652
+   ],
+   "damping (0.88)|high": [
+    681,
+    655
+   ],
+   "alternate tolerance (0.70)|low": [
+    681,
+    656
+   ],
+   "alternate tolerance (0.70)|high": [
+    681,
+    654
+   ]
+  },
+  "iEK1008": {
+   "default": [
+    445,
+    426
+   ],
+   "nitrogen weight (0.3)|low": [
+    445,
+    426
+   ],
+   "nitrogen weight (0.3)|high": [
+    445,
+    426
+   ],
+   "phosphorus and sulfur weight (0.12)|low": [
+    445,
+    427
+   ],
+   "phosphorus and sulfur weight (0.12)|high": [
+    445,
+    426
+   ],
+   "damping (0.88)|low": [
+    445,
+    427
+   ],
+   "damping (0.88)|high": [
+    445,
+    427
+   ],
+   "alternate tolerance (0.70)|low": [
+    445,
+    423
+   ],
+   "alternate tolerance (0.70)|high": [
+    445,
+    427
+   ]
+  },
+  "iEKO11_1354": {
+   "default": [
+    700,
+    674
+   ],
+   "nitrogen weight (0.3)|low": [
+    700,
+    668
+   ],
+   "nitrogen weight (0.3)|high": [
+    700,
+    672
+   ],
+   "phosphorus and sulfur weight (0.12)|low": [
+    700,
+    674
+   ],
+   "phosphorus and sulfur weight (0.12)|high": [
+    700,
+    673
+   ],
+   "damping (0.88)|low": [
+    700,
+    670
+   ],
+   "damping (0.88)|high": [
+    700,
+    671
+   ],
+   "alternate tolerance (0.70)|low": [
+    700,
+    675
+   ],
+   "alternate tolerance (0.70)|high": [
+    700,
+    672
+   ]
+  },
+  "iETEC_1333": {
+   "default": [
+    695,
+    664
+   ],
+   "nitrogen weight (0.3)|low": [
+    695,
+    660
+   ],
+   "nitrogen weight (0.3)|high": [
+    695,
+    666
+   ],
+   "phosphorus and sulfur weight (0.12)|low": [
+    695,
+    664
+   ],
+   "phosphorus and sulfur weight (0.12)|high": [
+    695,
+    663
+   ],
+   "damping (0.88)|low": [
+    695,
+    666
+   ],
+   "damping (0.88)|high": [
+    695,
+    665
+   ],
+   "alternate tolerance (0.70)|low": [
+    695,
+    667
+   ],
+   "alternate tolerance (0.70)|high": [
+    695,
+    664
+   ]
+  },
+  "iEcDH1_1363": {
+   "default": [
+    696,
+    664
+   ],
+   "nitrogen weight (0.3)|low": [
+    696,
+    660
+   ],
+   "nitrogen weight (0.3)|high": [
+    696,
+    667
+   ],
+   "phosphorus and sulfur weight (0.12)|low": [
+    696,
+    664
+   ],
+   "phosphorus and sulfur weight (0.12)|high": [
+    696,
+    664
+   ],
+   "damping (0.88)|low": [
+    696,
+    666
+   ],
+   "damping (0.88)|high": [
+    696,
+    665
+   ],
+   "alternate tolerance (0.70)|low": [
+    696,
+    667
+   ],
+   "alternate tolerance (0.70)|high": [
+    696,
+    664
+   ]
+  },
+  "iEcE24377_1341": {
+   "default": [
+    700,
+    674
+   ],
+   "nitrogen weight (0.3)|low": [
+    700,
+    667
+   ],
+   "nitrogen weight (0.3)|high": [
+    700,
+    672
+   ],
+   "phosphorus and sulfur weight (0.12)|low": [
+    700,
+    674
+   ],
+   "phosphorus and sulfur weight (0.12)|high": [
+    700,
+    673
+   ],
+   "damping (0.88)|low": [
+    700,
+    671
+   ],
+   "damping (0.88)|high": [
+    700,
+    671
+   ],
+   "alternate tolerance (0.70)|low": [
+    700,
+    674
+   ],
+   "alternate tolerance (0.70)|high": [
+    700,
+    672
+   ]
+  },
+  "iEcHS_1320": {
+   "default": [
+    693,
+    667
+   ],
+   "nitrogen weight (0.3)|low": [
+    693,
+    660
+   ],
+   "nitrogen weight (0.3)|high": [
+    693,
+    665
+   ],
+   "phosphorus and sulfur weight (0.12)|low": [
+    693,
+    667
+   ],
+   "phosphorus and sulfur weight (0.12)|high": [
+    693,
+    666
+   ],
+   "damping (0.88)|low": [
+    693,
+    663
+   ],
+   "damping (0.88)|high": [
+    693,
+    665
+   ],
+   "alternate tolerance (0.70)|low": [
+    693,
+    668
+   ],
+   "alternate tolerance (0.70)|high": [
+    693,
+    665
+   ]
+  },
+  "iEcSMS35_1347": {
+   "default": [
+    697,
+    670
+   ],
+   "nitrogen weight (0.3)|low": [
+    697,
+    663
+   ],
+   "nitrogen weight (0.3)|high": [
+    697,
+    667
+   ],
+   "phosphorus and sulfur weight (0.12)|low": [
+    697,
+    670
+   ],
+   "phosphorus and sulfur weight (0.12)|high": [
+    697,
+    669
+   ],
+   "damping (0.88)|low": [
+    697,
+    663
+   ],
+   "damping (0.88)|high": [
+    697,
+    672
+   ],
+   "alternate tolerance (0.70)|low": [
+    697,
+    671
+   ],
+   "alternate tolerance (0.70)|high": [
+    697,
+    667
+   ]
+  },
+  "iEcolC_1368": {
+   "default": [
+    699,
+    668
+   ],
+   "nitrogen weight (0.3)|low": [
+    699,
+    664
+   ],
+   "nitrogen weight (0.3)|high": [
+    699,
+    670
+   ],
+   "phosphorus and sulfur weight (0.12)|low": [
+    699,
+    668
+   ],
+   "phosphorus and sulfur weight (0.12)|high": [
+    699,
+    667
+   ],
+   "damping (0.88)|low": [
+    699,
+    671
+   ],
+   "damping (0.88)|high": [
+    699,
+    669
+   ],
+   "alternate tolerance (0.70)|low": [
+    699,
+    671
+   ],
+   "alternate tolerance (0.70)|high": [
+    699,
+    668
+   ]
+  },
+  "iG2583_1286": {
+   "default": [
+    681,
+    656
+   ],
+   "nitrogen weight (0.3)|low": [
+    681,
+    649
+   ],
+   "nitrogen weight (0.3)|high": [
+    681,
+    654
+   ],
+   "phosphorus and sulfur weight (0.12)|low": [
+    681,
+    656
+   ],
+   "phosphorus and sulfur weight (0.12)|high": [
+    681,
+    655
+   ],
+   "damping (0.88)|low": [
+    681,
+    652
+   ],
+   "damping (0.88)|high": [
+    681,
+    655
+   ],
+   "alternate tolerance (0.70)|low": [
+    681,
+    656
+   ],
+   "alternate tolerance (0.70)|high": [
+    681,
+    654
+   ]
+  },
+  "iHN637": {
+   "default": [
+    368,
+    355
+   ],
+   "nitrogen weight (0.3)|low": [
+    368,
+    354
+   ],
+   "nitrogen weight (0.3)|high": [
+    368,
+    355
+   ],
+   "phosphorus and sulfur weight (0.12)|low": [
+    368,
+    356
+   ],
+   "phosphorus and sulfur weight (0.12)|high": [
+    368,
+    356
+   ],
+   "damping (0.88)|low": [
+    368,
+    352
+   ],
+   "damping (0.88)|high": [
+    368,
+    355
+   ],
+   "alternate tolerance (0.70)|low": [
+    368,
+    354
+   ],
+   "alternate tolerance (0.70)|high": [
+    368,
+    355
+   ]
+  },
+  "iIS312": {
+   "default": [
+    150,
+    141
+   ],
+   "nitrogen weight (0.3)|low": [
+    150,
+    141
+   ],
+   "nitrogen weight (0.3)|high": [
+    150,
+    141
+   ],
+   "phosphorus and sulfur weight (0.12)|low": [
+    150,
+    141
+   ],
+   "phosphorus and sulfur weight (0.12)|high": [
+    150,
+    141
+   ],
+   "damping (0.88)|low": [
+    150,
+    143
+   ],
+   "damping (0.88)|high": [
+    150,
+    141
+   ],
+   "alternate tolerance (0.70)|low": [
+    150,
+    141
+   ],
+   "alternate tolerance (0.70)|high": [
+    150,
+    141
+   ]
+  },
+  "iIS312_Amastigote": {
+   "default": [
+    150,
+    141
+   ],
+   "nitrogen weight (0.3)|low": [
+    150,
+    141
+   ],
+   "nitrogen weight (0.3)|high": [
+    150,
+    141
+   ],
+   "phosphorus and sulfur weight (0.12)|low": [
+    150,
+    141
+   ],
+   "phosphorus and sulfur weight (0.12)|high": [
+    150,
+    141
+   ],
+   "damping (0.88)|low": [
+    150,
+    143
+   ],
+   "damping (0.88)|high": [
+    150,
+    141
+   ],
+   "alternate tolerance (0.70)|low": [
+    150,
+    141
+   ],
+   "alternate tolerance (0.70)|high": [
+    150,
+    141
+   ]
+  },
+  "iIS312_Epimastigote": {
+   "default": [
+    150,
+    141
+   ],
+   "nitrogen weight (0.3)|low": [
+    150,
+    141
+   ],
+   "nitrogen weight (0.3)|high": [
+    150,
+    141
+   ],
+   "phosphorus and sulfur weight (0.12)|low": [
+    150,
+    141
+   ],
+   "phosphorus and sulfur weight (0.12)|high": [
+    150,
+    141
+   ],
+   "damping (0.88)|low": [
+    150,
+    143
+   ],
+   "damping (0.88)|high": [
+    150,
+    141
+   ],
+   "alternate tolerance (0.70)|low": [
+    150,
+    141
+   ],
+   "alternate tolerance (0.70)|high": [
+    150,
+    141
+   ]
+  },
+  "iIS312_Trypomastigote": {
+   "default": [
+    150,
+    141
+   ],
+   "nitrogen weight (0.3)|low": [
+    150,
+    141
+   ],
+   "nitrogen weight (0.3)|high": [
+    150,
+    141
+   ],
+   "phosphorus and sulfur weight (0.12)|low": [
+    150,
+    141
+   ],
+   "phosphorus and sulfur weight (0.12)|high": [
+    150,
+    141
+   ],
+   "damping (0.88)|low": [
+    150,
+    143
+   ],
+   "damping (0.88)|high": [
+    150,
+    141
+   ],
+   "alternate tolerance (0.70)|low": [
+    150,
+    141
+   ],
+   "alternate tolerance (0.70)|high": [
+    150,
+    141
+   ]
+  },
+  "iIT341": {
+   "default": [
+    268,
+    255
+   ],
+   "nitrogen weight (0.3)|low": [
+    268,
+    255
+   ],
+   "nitrogen weight (0.3)|high": [
+    268,
+    255
+   ],
+   "phosphorus and sulfur weight (0.12)|low": [
+    268,
+    255
+   ],
+   "phosphorus and sulfur weight (0.12)|high": [
+    268,
+    254
+   ],
+   "damping (0.88)|low": [
+    268,
+    254
+   ],
+   "damping (0.88)|high": [
+    268,
+    255
+   ],
+   "alternate tolerance (0.70)|low": [
+    268,
+    254
+   ],
+   "alternate tolerance (0.70)|high": [
+    268,
+    257
+   ]
+  },
+  "iJB785": {
+   "default": [
+    350,
+    334
+   ],
+   "nitrogen weight (0.3)|low": [
+    350,
+    334
+   ],
+   "nitrogen weight (0.3)|high": [
+    350,
+    335
+   ],
+   "phosphorus and sulfur weight (0.12)|low": [
+    350,
+    334
+   ],
+   "phosphorus and sulfur weight (0.12)|high": [
+    350,
+    334
+   ],
+   "damping (0.88)|low": [
+    350,
+    334
+   ],
+   "damping (0.88)|high": [
+    350,
+    336
+   ],
+   "alternate tolerance (0.70)|low": [
+    350,
+    334
+   ],
+   "alternate tolerance (0.70)|high": [
+    350,
+    337
+   ]
+  },
+  "iJN1463": {
+   "default": [
+    593,
+    572
+   ],
+   "nitrogen weight (0.3)|low": [
+    593,
+    570
+   ],
+   "nitrogen weight (0.3)|high": [
+    593,
+    572
+   ],
+   "phosphorus and sulfur weight (0.12)|low": [
+    593,
+    572
+   ],
+   "phosphorus and sulfur weight (0.12)|high": [
+    593,
+    571
+   ],
+   "damping (0.88)|low": [
+    593,
+    571
+   ],
+   "damping (0.88)|high": [
+    593,
+    571
+   ],
+   "alternate tolerance (0.70)|low": [
+    593,
+    571
+   ],
+   "alternate tolerance (0.70)|high": [
+    593,
+    569
+   ]
+  },
+  "iJN678": {
+   "default": [
+    390,
+    368
+   ],
+   "nitrogen weight (0.3)|low": [
+    390,
+    369
+   ],
+   "nitrogen weight (0.3)|high": [
+    390,
+    369
+   ],
+   "phosphorus and sulfur weight (0.12)|low": [
+    390,
+    368
+   ],
+   "phosphorus and sulfur weight (0.12)|high": [
+    390,
+    368
+   ],
+   "damping (0.88)|low": [
+    390,
+    368
+   ],
+   "damping (0.88)|high": [
+    390,
+    369
+   ],
+   "alternate tolerance (0.70)|low": [
+    390,
+    367
+   ],
+   "alternate tolerance (0.70)|high": [
+    390,
+    371
+   ]
+  },
+  "iJN746": {
+   "default": [
+    437,
+    421
+   ],
+   "nitrogen weight (0.3)|low": [
+    437,
+    419
+   ],
+   "nitrogen weight (0.3)|high": [
+    437,
+    420
+   ],
+   "phosphorus and sulfur weight (0.12)|low": [
+    437,
+    421
+   ],
+   "phosphorus and sulfur weight (0.12)|high": [
+    437,
+    420
+   ],
+   "damping (0.88)|low": [
+    437,
+    420
+   ],
+   "damping (0.88)|high": [
+    437,
+    422
+   ],
+   "alternate tolerance (0.70)|low": [
+    437,
+    420
+   ],
+   "alternate tolerance (0.70)|high": [
+    437,
+    421
+   ]
+  },
+  "iJO1366": {
+   "default": [
+    673,
+    646
+   ],
+   "nitrogen weight (0.3)|low": [
+    673,
+    640
+   ],
+   "nitrogen weight (0.3)|high": [
+    673,
+    644
+   ],
+   "phosphorus and sulfur weight (0.12)|low": [
+    673,
+    646
+   ],
+   "phosphorus and sulfur weight (0.12)|high": [
+    673,
+    647
+   ],
+   "damping (0.88)|low": [
+    673,
+    642
+   ],
+   "damping (0.88)|high": [
+    673,
+    649
+   ],
+   "alternate tolerance (0.70)|low": [
+    673,
+    647
+   ],
+   "alternate tolerance (0.70)|high": [
+    673,
+    643
+   ]
+  },
+  "iJR904": {
+   "default": [
+    502,
+    483
+   ],
+   "nitrogen weight (0.3)|low": [
+    502,
+    479
+   ],
+   "nitrogen weight (0.3)|high": [
+    502,
+    482
+   ],
+   "phosphorus and sulfur weight (0.12)|low": [
+    502,
+    484
+   ],
+   "phosphorus and sulfur weight (0.12)|high": [
+    502,
+    481
+   ],
+   "damping (0.88)|low": [
+    502,
+    476
+   ],
+   "damping (0.88)|high": [
+    502,
+    484
+   ],
+   "alternate tolerance (0.70)|low": [
+    502,
+    481
+   ],
+   "alternate tolerance (0.70)|high": [
+    502,
+    481
+   ]
+  },
+  "iLB1027_lipid": {
+   "default": [
+    486,
+    464
+   ],
+   "nitrogen weight (0.3)|low": [
+    486,
+    463
+   ],
+   "nitrogen weight (0.3)|high": [
+    486,
+    464
+   ],
+   "phosphorus and sulfur weight (0.12)|low": [
+    486,
+    464
+   ],
+   "phosphorus and sulfur weight (0.12)|high": [
+    486,
+    464
+   ],
+   "damping (0.88)|low": [
+    486,
+    461
+   ],
+   "damping (0.88)|high": [
+    486,
+    464
+   ],
+   "alternate tolerance (0.70)|low": [
+    486,
+    461
+   ],
+   "alternate tolerance (0.70)|high": [
+    486,
+    468
+   ]
+  },
+  "iLF82_1304": {
+   "default": [
+    684,
+    657
+   ],
+   "nitrogen weight (0.3)|low": [
+    684,
+    651
+   ],
+   "nitrogen weight (0.3)|high": [
+    684,
+    654
+   ],
+   "phosphorus and sulfur weight (0.12)|low": [
+    684,
+    657
+   ],
+   "phosphorus and sulfur weight (0.12)|high": [
+    684,
+    656
+   ],
+   "damping (0.88)|low": [
+    684,
+    650
+   ],
+   "damping (0.88)|high": [
+    684,
+    657
+   ],
+   "alternate tolerance (0.70)|low": [
+    684,
+    658
+   ],
+   "alternate tolerance (0.70)|high": [
+    684,
+    655
+   ]
+  },
+  "iLJ478": {
+   "default": [
+    337,
+    321
+   ],
+   "nitrogen weight (0.3)|low": [
+    337,
+    321
+   ],
+   "nitrogen weight (0.3)|high": [
+    337,
+    322
+   ],
+   "phosphorus and sulfur weight (0.12)|low": [
+    337,
+    322
+   ],
+   "phosphorus and sulfur weight (0.12)|high": [
+    337,
+    321
+   ],
+   "damping (0.88)|low": [
+    337,
+    322
+   ],
+   "damping (0.88)|high": [
+    337,
+    322
+   ],
+   "alternate tolerance (0.70)|low": [
+    337,
+    320
+   ],
+   "alternate tolerance (0.70)|high": [
+    337,
+    323
+   ]
+  },
+  "iML1515": {
+   "default": [
+    661,
+    632
+   ],
+   "nitrogen weight (0.3)|low": [
+    661,
+    626
+   ],
+   "nitrogen weight (0.3)|high": [
+    661,
+    633
+   ],
+   "phosphorus and sulfur weight (0.12)|low": [
+    661,
+    632
+   ],
+   "phosphorus and sulfur weight (0.12)|high": [
+    661,
+    632
+   ],
+   "damping (0.88)|low": [
+    661,
+    629
+   ],
+   "damping (0.88)|high": [
+    661,
+    633
+   ],
+   "alternate tolerance (0.70)|low": [
+    661,
+    632
+   ],
+   "alternate tolerance (0.70)|high": [
+    661,
+    631
+   ]
+  },
+  "iMM1415": {
+   "default": [
+    626,
+    586
+   ],
+   "nitrogen weight (0.3)|low": [
+    626,
+    586
+   ],
+   "nitrogen weight (0.3)|high": [
+    626,
+    586
+   ],
+   "phosphorus and sulfur weight (0.12)|low": [
+    626,
+    586
+   ],
+   "phosphorus and sulfur weight (0.12)|high": [
+    626,
+    586
+   ],
+   "damping (0.88)|low": [
+    626,
+    582
+   ],
+   "damping (0.88)|high": [
+    626,
+    590
+   ],
+   "alternate tolerance (0.70)|low": [
+    626,
+    589
+   ],
+   "alternate tolerance (0.70)|high": [
+    626,
+    586
+   ]
+  },
+  "iMM904": {
+   "default": [
+    561,
+    541
+   ],
+   "nitrogen weight (0.3)|low": [
+    561,
+    540
+   ],
+   "nitrogen weight (0.3)|high": [
+    561,
+    541
+   ],
+   "phosphorus and sulfur weight (0.12)|low": [
+    561,
+    541
+   ],
+   "phosphorus and sulfur weight (0.12)|high": [
+    561,
+    541
+   ],
+   "damping (0.88)|low": [
+    561,
+    540
+   ],
+   "damping (0.88)|high": [
+    561,
+    542
+   ],
+   "alternate tolerance (0.70)|low": [
+    561,
+    537
+   ],
+   "alternate tolerance (0.70)|high": [
+    561,
+    542
+   ]
+  },
+  "iND750": {
+   "default": [
+    531,
+    508
+   ],
+   "nitrogen weight (0.3)|low": [
+    531,
+    507
+   ],
+   "nitrogen weight (0.3)|high": [
+    531,
+    510
+   ],
+   "phosphorus and sulfur weight (0.12)|low": [
+    531,
+    508
+   ],
+   "phosphorus and sulfur weight (0.12)|high": [
+    531,
+    508
+   ],
+   "damping (0.88)|low": [
+    531,
+    509
+   ],
+   "damping (0.88)|high": [
+    531,
+    509
+   ],
+   "alternate tolerance (0.70)|low": [
+    531,
+    506
+   ],
+   "alternate tolerance (0.70)|high": [
+    531,
+    510
+   ]
+  },
+  "iNF517": {
+   "default": [
+    292,
+    274
+   ],
+   "nitrogen weight (0.3)|low": [
+    292,
+    276
+   ],
+   "nitrogen weight (0.3)|high": [
+    292,
+    276
+   ],
+   "phosphorus and sulfur weight (0.12)|low": [
+    292,
+    274
+   ],
+   "phosphorus and sulfur weight (0.12)|high": [
+    292,
+    274
+   ],
+   "damping (0.88)|low": [
+    292,
+    273
+   ],
+   "damping (0.88)|high": [
+    292,
+    275
+   ],
+   "alternate tolerance (0.70)|low": [
+    292,
+    273
+   ],
+   "alternate tolerance (0.70)|high": [
+    292,
+    277
+   ]
+  },
+  "iNJ661": {
+   "default": [
+    425,
+    403
+   ],
+   "nitrogen weight (0.3)|low": [
+    425,
+    402
+   ],
+   "nitrogen weight (0.3)|high": [
+    425,
+    402
+   ],
+   "phosphorus and sulfur weight (0.12)|low": [
+    425,
+    404
+   ],
+   "phosphorus and sulfur weight (0.12)|high": [
+    425,
+    403
+   ],
+   "damping (0.88)|low": [
+    425,
+    401
+   ],
+   "damping (0.88)|high": [
+    425,
+    404
+   ],
+   "alternate tolerance (0.70)|low": [
+    425,
+    400
+   ],
+   "alternate tolerance (0.70)|high": [
+    425,
+    403
+   ]
+  },
+  "iNRG857_1313": {
+   "default": [
+    685,
+    658
+   ],
+   "nitrogen weight (0.3)|low": [
+    685,
+    652
+   ],
+   "nitrogen weight (0.3)|high": [
+    685,
+    655
+   ],
+   "phosphorus and sulfur weight (0.12)|low": [
+    685,
+    658
+   ],
+   "phosphorus and sulfur weight (0.12)|high": [
+    685,
+    657
+   ],
+   "damping (0.88)|low": [
+    685,
+    651
+   ],
+   "damping (0.88)|high": [
+    685,
+    660
+   ],
+   "alternate tolerance (0.70)|low": [
+    685,
+    659
+   ],
+   "alternate tolerance (0.70)|high": [
+    685,
+    655
+   ]
+  },
+  "iPC815": {
+   "default": [
+    515,
+    494
+   ],
+   "nitrogen weight (0.3)|low": [
+    515,
+    492
+   ],
+   "nitrogen weight (0.3)|high": [
+    515,
+    494
+   ],
+   "phosphorus and sulfur weight (0.12)|low": [
+    515,
+    494
+   ],
+   "phosphorus and sulfur weight (0.12)|high": [
+    515,
+    493
+   ],
+   "damping (0.88)|low": [
+    515,
+    492
+   ],
+   "damping (0.88)|high": [
+    515,
+    494
+   ],
+   "alternate tolerance (0.70)|low": [
+    515,
+    494
+   ],
+   "alternate tolerance (0.70)|high": [
+    515,
+    492
+   ]
+  },
+  "iRC1080": {
+   "default": [
+    787,
+    727
+   ],
+   "nitrogen weight (0.3)|low": [
+    787,
+    727
+   ],
+   "nitrogen weight (0.3)|high": [
+    787,
+    723
+   ],
+   "phosphorus and sulfur weight (0.12)|low": [
+    787,
+    727
+   ],
+   "phosphorus and sulfur weight (0.12)|high": [
+    787,
+    727
+   ],
+   "damping (0.88)|low": [
+    787,
+    727
+   ],
+   "damping (0.88)|high": [
+    787,
+    729
+   ],
+   "alternate tolerance (0.70)|low": [
+    787,
+    726
+   ],
+   "alternate tolerance (0.70)|high": [
+    787,
+    726
+   ]
+  },
+  "iSB619": {
+   "default": [
+    368,
+    350
+   ],
+   "nitrogen weight (0.3)|low": [
+    368,
+    350
+   ],
+   "nitrogen weight (0.3)|high": [
+    368,
+    348
+   ],
+   "phosphorus and sulfur weight (0.12)|low": [
+    368,
+    350
+   ],
+   "phosphorus and sulfur weight (0.12)|high": [
+    368,
+    350
+   ],
+   "damping (0.88)|low": [
+    368,
+    349
+   ],
+   "damping (0.88)|high": [
+    368,
+    350
+   ],
+   "alternate tolerance (0.70)|low": [
+    368,
+    349
+   ],
+   "alternate tolerance (0.70)|high": [
+    368,
+    350
+   ]
+  },
+  "iSBO_1134": {
+   "default": [
+    643,
+    619
+   ],
+   "nitrogen weight (0.3)|low": [
+    643,
+    614
+   ],
+   "nitrogen weight (0.3)|high": [
+    643,
+    615
+   ],
+   "phosphorus and sulfur weight (0.12)|low": [
+    643,
+    619
+   ],
+   "phosphorus and sulfur weight (0.12)|high": [
+    643,
+    619
+   ],
+   "damping (0.88)|low": [
+    643,
+    617
+   ],
+   "damping (0.88)|high": [
+    643,
+    619
+   ],
+   "alternate tolerance (0.70)|low": [
+    643,
+    619
+   ],
+   "alternate tolerance (0.70)|high": [
+    643,
+    615
+   ]
+  },
+  "iSDY_1059": {
+   "default": [
+    624,
+    598
+   ],
+   "nitrogen weight (0.3)|low": [
+    624,
+    590
+   ],
+   "nitrogen weight (0.3)|high": [
+    624,
+    596
+   ],
+   "phosphorus and sulfur weight (0.12)|low": [
+    624,
+    598
+   ],
+   "phosphorus and sulfur weight (0.12)|high": [
+    624,
+    597
+   ],
+   "damping (0.88)|low": [
+    624,
+    595
+   ],
+   "damping (0.88)|high": [
+    624,
+    598
+   ],
+   "alternate tolerance (0.70)|low": [
+    624,
+    598
+   ],
+   "alternate tolerance (0.70)|high": [
+    624,
+    595
+   ]
+  },
+  "iSFV_1184": {
+   "default": [
+    654,
+    628
+   ],
+   "nitrogen weight (0.3)|low": [
+    654,
+    621
+   ],
+   "nitrogen weight (0.3)|high": [
+    654,
+    626
+   ],
+   "phosphorus and sulfur weight (0.12)|low": [
+    654,
+    628
+   ],
+   "phosphorus and sulfur weight (0.12)|high": [
+    654,
+    627
+   ],
+   "damping (0.88)|low": [
+    654,
+    627
+   ],
+   "damping (0.88)|high": [
+    654,
+    625
+   ],
+   "alternate tolerance (0.70)|low": [
+    654,
+    628
+   ],
+   "alternate tolerance (0.70)|high": [
+    654,
+    626
+   ]
+  },
+  "iSF_1195": {
+   "default": [
+    654,
+    627
+   ],
+   "nitrogen weight (0.3)|low": [
+    654,
+    621
+   ],
+   "nitrogen weight (0.3)|high": [
+    654,
+    629
+   ],
+   "phosphorus and sulfur weight (0.12)|low": [
+    654,
+    627
+   ],
+   "phosphorus and sulfur weight (0.12)|high": [
+    654,
+    626
+   ],
+   "damping (0.88)|low": [
+    654,
+    627
+   ],
+   "damping (0.88)|high": [
+    654,
+    627
+   ],
+   "alternate tolerance (0.70)|low": [
+    654,
+    628
+   ],
+   "alternate tolerance (0.70)|high": [
+    654,
+    626
+   ]
+  },
+  "iSFxv_1172": {
+   "default": [
+    646,
+    616
+   ],
+   "nitrogen weight (0.3)|low": [
+    646,
+    611
+   ],
+   "nitrogen weight (0.3)|high": [
+    646,
+    619
+   ],
+   "phosphorus and sulfur weight (0.12)|low": [
+    646,
+    616
+   ],
+   "phosphorus and sulfur weight (0.12)|high": [
+    646,
+    615
+   ],
+   "damping (0.88)|low": [
+    646,
+    617
+   ],
+   "damping (0.88)|high": [
+    646,
+    616
+   ],
+   "alternate tolerance (0.70)|low": [
+    646,
+    617
+   ],
+   "alternate tolerance (0.70)|high": [
+    646,
+    614
+   ]
+  },
+  "iSSON_1240": {
+   "default": [
+    662,
+    636
+   ],
+   "nitrogen weight (0.3)|low": [
+    662,
+    631
+   ],
+   "nitrogen weight (0.3)|high": [
+    662,
+    633
+   ],
+   "phosphorus and sulfur weight (0.12)|low": [
+    662,
+    636
+   ],
+   "phosphorus and sulfur weight (0.12)|high": [
+    662,
+    635
+   ],
+   "damping (0.88)|low": [
+    662,
+    632
+   ],
+   "damping (0.88)|high": [
+    662,
+    637
+   ],
+   "alternate tolerance (0.70)|low": [
+    662,
+    637
+   ],
+   "alternate tolerance (0.70)|high": [
+    662,
+    634
+   ]
+  },
+  "iS_1188": {
+   "default": [
+    650,
+    621
+   ],
+   "nitrogen weight (0.3)|low": [
+    650,
+    616
+   ],
+   "nitrogen weight (0.3)|high": [
+    650,
+    623
+   ],
+   "phosphorus and sulfur weight (0.12)|low": [
+    650,
+    621
+   ],
+   "phosphorus and sulfur weight (0.12)|high": [
+    650,
+    620
+   ],
+   "damping (0.88)|low": [
+    650,
+    623
+   ],
+   "damping (0.88)|high": [
+    650,
+    621
+   ],
+   "alternate tolerance (0.70)|low": [
+    650,
+    622
+   ],
+   "alternate tolerance (0.70)|high": [
+    650,
+    620
+   ]
+  },
+  "iSbBS512_1146": {
+   "default": [
+    643,
+    617
+   ],
+   "nitrogen weight (0.3)|low": [
+    643,
+    612
+   ],
+   "nitrogen weight (0.3)|high": [
+    643,
+    617
+   ],
+   "phosphorus and sulfur weight (0.12)|low": [
+    643,
+    617
+   ],
+   "phosphorus and sulfur weight (0.12)|high": [
+    643,
+    616
+   ],
+   "damping (0.88)|low": [
+    643,
+    617
+   ],
+   "damping (0.88)|high": [
+    643,
+    617
+   ],
+   "alternate tolerance (0.70)|low": [
+    643,
+    617
+   ],
+   "alternate tolerance (0.70)|high": [
+    643,
+    615
+   ]
+  },
+  "iSynCJ816": {
+   "default": [
+    389,
+    352
+   ],
+   "nitrogen weight (0.3)|low": [
+    389,
+    352
+   ],
+   "nitrogen weight (0.3)|high": [
+    389,
+    352
+   ],
+   "phosphorus and sulfur weight (0.12)|low": [
+    389,
+    352
+   ],
+   "phosphorus and sulfur weight (0.12)|high": [
+    389,
+    352
+   ],
+   "damping (0.88)|low": [
+    389,
+    348
+   ],
+   "damping (0.88)|high": [
+    389,
+    354
+   ],
+   "alternate tolerance (0.70)|low": [
+    389,
+    352
+   ],
+   "alternate tolerance (0.70)|high": [
+    389,
+    352
+   ]
+  },
+  "iUMN146_1321": {
+   "default": [
+    685,
+    656
+   ],
+   "nitrogen weight (0.3)|low": [
+    685,
+    651
+   ],
+   "nitrogen weight (0.3)|high": [
+    685,
+    655
+   ],
+   "phosphorus and sulfur weight (0.12)|low": [
+    685,
+    656
+   ],
+   "phosphorus and sulfur weight (0.12)|high": [
+    685,
+    655
+   ],
+   "damping (0.88)|low": [
+    685,
+    651
+   ],
+   "damping (0.88)|high": [
+    685,
+    658
+   ],
+   "alternate tolerance (0.70)|low": [
+    685,
+    660
+   ],
+   "alternate tolerance (0.70)|high": [
+    685,
+    655
+   ]
+  },
+  "iUMNK88_1353": {
+   "default": [
+    701,
+    673
+   ],
+   "nitrogen weight (0.3)|low": [
+    701,
+    666
+   ],
+   "nitrogen weight (0.3)|high": [
+    701,
+    672
+   ],
+   "phosphorus and sulfur weight (0.12)|low": [
+    701,
+    673
+   ],
+   "phosphorus and sulfur weight (0.12)|high": [
+    701,
+    672
+   ],
+   "damping (0.88)|low": [
+    701,
+    670
+   ],
+   "damping (0.88)|high": [
+    701,
+    672
+   ],
+   "alternate tolerance (0.70)|low": [
+    701,
+    674
+   ],
+   "alternate tolerance (0.70)|high": [
+    701,
+    671
+   ]
+  },
+  "iUTI89_1310": {
+   "default": [
+    684,
+    657
+   ],
+   "nitrogen weight (0.3)|low": [
+    684,
+    650
+   ],
+   "nitrogen weight (0.3)|high": [
+    684,
+    654
+   ],
+   "phosphorus and sulfur weight (0.12)|low": [
+    684,
+    657
+   ],
+   "phosphorus and sulfur weight (0.12)|high": [
+    684,
+    656
+   ],
+   "damping (0.88)|low": [
+    684,
+    650
+   ],
+   "damping (0.88)|high": [
+    684,
+    659
+   ],
+   "alternate tolerance (0.70)|low": [
+    684,
+    658
+   ],
+   "alternate tolerance (0.70)|high": [
+    684,
+    654
+   ]
+  },
+  "iWFL_1372": {
+   "default": [
+    700,
+    674
+   ],
+   "nitrogen weight (0.3)|low": [
+    700,
+    667
+   ],
+   "nitrogen weight (0.3)|high": [
+    700,
+    673
+   ],
+   "phosphorus and sulfur weight (0.12)|low": [
+    700,
+    674
+   ],
+   "phosphorus and sulfur weight (0.12)|high": [
+    700,
+    673
+   ],
+   "damping (0.88)|low": [
+    700,
+    671
+   ],
+   "damping (0.88)|high": [
+    700,
+    674
+   ],
+   "alternate tolerance (0.70)|low": [
+    700,
+    674
+   ],
+   "alternate tolerance (0.70)|high": [
+    700,
+    672
+   ]
+  },
+  "iY75_1357": {
+   "default": [
+    697,
+    667
+   ],
+   "nitrogen weight (0.3)|low": [
+    697,
+    661
+   ],
+   "nitrogen weight (0.3)|high": [
+    697,
+    668
+   ],
+   "phosphorus and sulfur weight (0.12)|low": [
+    697,
+    667
+   ],
+   "phosphorus and sulfur weight (0.12)|high": [
+    697,
+    667
+   ],
+   "damping (0.88)|low": [
+    697,
+    668
+   ],
+   "damping (0.88)|high": [
+    697,
+    668
+   ],
+   "alternate tolerance (0.70)|low": [
+    697,
+    668
+   ],
+   "alternate tolerance (0.70)|high": [
+    697,
+    665
+   ]
+  },
+  "iYL1228": {
+   "default": [
+    628,
+    584
+   ],
+   "nitrogen weight (0.3)|low": [
+    628,
+    584
+   ],
+   "nitrogen weight (0.3)|high": [
+    628,
+    584
+   ],
+   "phosphorus and sulfur weight (0.12)|low": [
+    628,
+    584
+   ],
+   "phosphorus and sulfur weight (0.12)|high": [
+    628,
+    584
+   ],
+   "damping (0.88)|low": [
+    628,
+    577
+   ],
+   "damping (0.88)|high": [
+    628,
+    581
+   ],
+   "alternate tolerance (0.70)|low": [
+    628,
+    585
+   ],
+   "alternate tolerance (0.70)|high": [
+    628,
+    581
+   ]
+  },
+  "iYO844": {
+   "default": [
+    453,
+    439
+   ],
+   "nitrogen weight (0.3)|low": [
+    453,
+    437
+   ],
+   "nitrogen weight (0.3)|high": [
+    453,
+    438
+   ],
+   "phosphorus and sulfur weight (0.12)|low": [
+    453,
+    439
+   ],
+   "phosphorus and sulfur weight (0.12)|high": [
+    453,
+    439
+   ],
+   "damping (0.88)|low": [
+    453,
+    440
+   ],
+   "damping (0.88)|high": [
+    453,
+    439
+   ],
+   "alternate tolerance (0.70)|low": [
+    453,
+    438
+   ],
+   "alternate tolerance (0.70)|high": [
+    453,
+    440
+   ]
+  },
+  "iYS1720": {
+   "default": [
+    649,
+    621
+   ],
+   "nitrogen weight (0.3)|low": [
+    649,
+    618
+   ],
+   "nitrogen weight (0.3)|high": [
+    649,
+    621
+   ],
+   "phosphorus and sulfur weight (0.12)|low": [
+    649,
+    621
+   ],
+   "phosphorus and sulfur weight (0.12)|high": [
+    649,
+    621
+   ],
+   "damping (0.88)|low": [
+    649,
+    620
+   ],
+   "damping (0.88)|high": [
+    649,
+    623
+   ],
+   "alternate tolerance (0.70)|low": [
+    649,
+    621
+   ],
+   "alternate tolerance (0.70)|high": [
+    649,
+    620
+   ]
+  },
+  "iYS854": {
+   "default": [
+    367,
+    354
+   ],
+   "nitrogen weight (0.3)|low": [
+    367,
+    354
+   ],
+   "nitrogen weight (0.3)|high": [
+    367,
+    352
+   ],
+   "phosphorus and sulfur weight (0.12)|low": [
+    367,
+    354
+   ],
+   "phosphorus and sulfur weight (0.12)|high": [
+    367,
+    354
+   ],
+   "damping (0.88)|low": [
+    367,
+    353
+   ],
+   "damping (0.88)|high": [
+    367,
+    353
+   ],
+   "alternate tolerance (0.70)|low": [
+    367,
+    353
+   ],
+   "alternate tolerance (0.70)|high": [
+    367,
+    351
+   ]
+  },
+  "iZ_1308": {
+   "default": [
+    681,
+    656
+   ],
+   "nitrogen weight (0.3)|low": [
+    681,
+    649
+   ],
+   "nitrogen weight (0.3)|high": [
+    681,
+    654
+   ],
+   "phosphorus and sulfur weight (0.12)|low": [
+    681,
+    656
+   ],
+   "phosphorus and sulfur weight (0.12)|high": [
+    681,
+    655
+   ],
+   "damping (0.88)|low": [
+    681,
+    652
+   ],
+   "damping (0.88)|high": [
+    681,
+    653
+   ],
+   "alternate tolerance (0.70)|low": [
+    681,
+    656
+   ],
+   "alternate tolerance (0.70)|high": [
+    681,
+    654
+   ]
+  },
+  "ic_1306": {
+   "default": [
+    678,
+    651
+   ],
+   "nitrogen weight (0.3)|low": [
+    678,
+    644
+   ],
+   "nitrogen weight (0.3)|high": [
+    678,
+    648
+   ],
+   "phosphorus and sulfur weight (0.12)|low": [
+    678,
+    651
+   ],
+   "phosphorus and sulfur weight (0.12)|high": [
+    678,
+    650
+   ],
+   "damping (0.88)|low": [
+    678,
+    644
+   ],
+   "damping (0.88)|high": [
+    678,
+    653
+   ],
+   "alternate tolerance (0.70)|low": [
+    678,
+    652
+   ],
+   "alternate tolerance (0.70)|high": [
+    678,
+    648
+   ]
+  }
+ }
+}

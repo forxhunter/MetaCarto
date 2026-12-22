@@ -1,0 +1,9 @@
+{
+  "name": "metacarto-bench-fcose",
+  "private": true,
+  "description": "Headless fCoSE (Balci & Dogrusoz, TVCG 2022) for the MetaCarto layout benchmark",
+  "dependencies": {
+    "cytoscape": "3.30.2",
+    "cytoscape-fcose": "2.2.0"
+  }
+}

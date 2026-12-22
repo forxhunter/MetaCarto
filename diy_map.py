@@ -366,6 +366,9 @@ def main(argv=None):
     parser.add_argument("--pdf", action="store_true")
     parser.add_argument("--png", action="store_true")
     parser.add_argument("--no-fba", action="store_true")
+    parser.add_argument("--pairs", metavar="FILE",
+                        help="lines of `reaction substrate product`: draw these reactions "
+                             "along the pair given instead of the one chosen")
     parser.add_argument("--strict", action="store_true",
                         help="exit 1 when the map breaks a quality gate")
     parser.add_argument("--quiet", action="store_true")
@@ -376,6 +379,9 @@ def main(argv=None):
         parser.error(f"model not found: {args.model}")
     model = load_model(path)
     model_id = model_stem(path)
+    from src.layout import compound as _compound
+    _compound.set_pair_overrides(_compound.read_pair_overrides(args.pairs, model)
+                                 if args.pairs else None)
     catalogue = Catalogue(model)
 
     if args.list == "pathways":

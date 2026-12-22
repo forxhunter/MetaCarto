@@ -42,6 +42,9 @@ REPORTED = ("crossings_per_graph_edge", "axis_aligned", "hairball_index",
             "aspect_ratio", "occupancy", "min_separation_ratio")
 
 METHODS = ("metacarto", "dot", "neato", "fdp", "spring", "kamada_kawai")
+# Not in the default set: the fCoSE arms (adapters.FCOSE_METHODS) need node and
+# `npm install` in src/bench/fcose. Ask for them with --methods, and keep their
+# results apart from the Graphviz ones with --prefix fcose.
 
 
 @contextlib.contextmanager
@@ -128,6 +131,8 @@ def main(argv=None):
     parser.add_argument("--no-fba", action="store_true")
     parser.add_argument("--methods", default=",".join(METHODS))
     parser.add_argument("--out", default=os.path.join("benchmarks", "results"))
+    parser.add_argument("--prefix", default="baselines",
+                        help="result file is <prefix>_<model>.json")
     args = parser.parse_args(argv)
 
     import cobra
@@ -235,7 +240,7 @@ def main(argv=None):
     except Exception:
         sha = "unknown"
     os.makedirs(args.out, exist_ok=True)
-    target = os.path.join(args.out, "baselines_%s.json" % args.model)
+    target = os.path.join(args.out, "%s_%s.json" % (args.prefix, args.model))
     payload = {
         "commit": sha,
         "model": args.model,
@@ -243,6 +248,7 @@ def main(argv=None):
         "clusters_drawn": len(names),
         "sampled": sampled,
         "seed": args.seed if sampled else None,
+        "versions": dict(adapters.VERSIONS),
         "methods": {
             m: {
                 "maps": len(rows[m]),

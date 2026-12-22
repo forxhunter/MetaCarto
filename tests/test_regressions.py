@@ -1407,3 +1407,161 @@ def test_a_head_on_a_segment_with_no_length_follows_the_line_arriving(tmp_path):
     path = tmp_path / "t.svg"
     svgout.render(escher_map, str(path))
     assert path.read_text(encoding="utf-8").count(' Z" fill=') == 2    # b and c
+
+
+def _optional_model(model_id):
+    cobra = pytest.importorskip("cobra")
+    path = os.path.join("data", "bigg", "models", model_id + ".json")
+    if not os.path.exists(path):
+        pytest.skip("%s.json not present; run scripts/fetch_bigg.py" % model_id)
+    return cobra.io.load_json_model(path)
+
+
+def test_reversible_steps_without_flux_carry_direction_through(core_model):
+    """With no flux to go by, glycolysis was drawn glucose -> G6P <- F6P -> FBP
+    <- G3P: each reversible step took whichever way a tie fell, every
+    metabolite became a source or a sink, and RECON1's glycolysis -- a model
+    whose pFBA optimum is zero -- came out as three rows of nodes joined by
+    forty crossing lines. Direction is carried along from the irreversible
+    steps instead."""
+    from src.layout.compound import build_compound_graph
+    from src.layout.direction import orient_compound_graph
+    ids = ["GLCpts", "PGI", "PFK", "FBA", "TPI", "GAPD", "PGK", "PGM", "ENO", "PYK"]
+    cgraph = build_compound_graph(core_model, [core_model.reactions.get_by_id(i) for i in ids])
+    orient_compound_graph(cgraph, model=core_model, use_fba=False)
+    drawn = {rid: (rec.main_sub, rec.main_prod) for rid, rec in cgraph.reactions.items()}
+    assert drawn["PGI"] == ("g6p_c", "f6p_c")
+    assert drawn["FBA"][0] == "fdp_c"
+    assert drawn["GAPD"] == ("g3p_c", "13dpg_c")
+    assert drawn["PGK"] == ("13dpg_c", "3pg_c")
+    assert drawn["PGM"] == ("3pg_c", "2pg_c")
+    assert drawn["ENO"] == ("2pg_c", "pep_c")
+    D = cgraph.D
+    stuck = [n for n in D if D.degree(n) >= 2 and (D.in_degree(n) == 0 or D.out_degree(n) == 0)]
+    assert stuck == [], stuck
+
+
+def test_a_branch_off_the_backbone_leaves_it(core_model):
+    """Acetate overflow is acetyl-CoA -> acetyl phosphate -> acetate -> out.
+    Neither step carries flux in the default solution, and they were drawn
+    acetyl phosphate -> acetyl-CoA (and, one attempt later, acetate feeding
+    acetyl-CoA)."""
+    from src.layout.compound import build_compound_graph
+    from src.layout.direction import orient_compound_graph
+    cgraph = build_compound_graph(core_model, list(core_model.reactions))
+    orient_compound_graph(cgraph, model=core_model, use_fba=True)
+    drawn = {rid: (rec.main_sub, rec.main_prod) for rid, rec in cgraph.reactions.items()}
+    assert drawn["PTAr"] == ("accoa_c", "actp_c")
+    assert drawn["ACKr"] == ("actp_c", "ac_c")
+    assert drawn["ALCD2x"] == ("acald_c", "etoh_c")
+    assert drawn["LDH_D"] == ("pyr_c", "lac__L_c".replace("__L", "__D"))
+
+
+def test_a_nucleotide_being_made_outranks_the_one_paying_for_it():
+    """ATP + CMP <=> ADP + CDP: every participant is a carrier, so the tier said
+    nothing and ATP -> ADP won on its larger shared skeleton. The curators of
+    the Escher maps draw CMP -> CDP. The same for ribonucleotide reductase,
+    drawn along glutaredoxin until glutaredoxin was listed as a carrier."""
+    model = _optional_model("iJO1366")
+    from src.layout.compound import build_compound_graph
+    ids = ["CYTK1", "UMPK", "NDPK2", "NDPK3", "RNDR1b", "PDH", "PGK"]
+    cgraph = build_compound_graph(model, [model.reactions.get_by_id(i) for i in ids])
+    drawn = {rid: {rec.main_sub, rec.main_prod} for rid, rec in cgraph.reactions.items()}
+    assert drawn["CYTK1"] == {"cmp_c", "cdp_c"}
+    assert drawn["UMPK"] == {"ump_c", "udp_c"}
+    assert drawn["NDPK2"] == {"udp_c", "utp_c"}
+    assert drawn["NDPK3"] == {"cdp_c", "ctp_c"}
+    assert drawn["RNDR1b"] == {"adp_c", "dadp_c"}
+    assert drawn["PDH"] == {"pyr_c", "accoa_c"}           # unchanged
+    assert drawn["PGK"] == {"3pg_c", "13dpg_c"}
+
+
+def test_a_main_pair_can_be_set_by_the_user(core_model, tmp_path):
+    """Malate synthase joins glyoxylate and acetyl-CoA into malate, and which
+    of the two it is drawn from depends on what the map is about. `--pairs`
+    takes the reader's word for it."""
+    from src.layout import compound
+    mals = [core_model.reactions.get_by_id("MALS")]
+    before = compound.build_compound_graph(core_model, mals).reactions["MALS"]
+    assert (before.main_sub, before.main_prod) == ("accoa_c", "mal__L_c")
+
+    listing = tmp_path / "pairs.tsv"
+    listing.write_text("# reaction substrate product\nMALS\tmal__L_c\tglx_c\n", encoding="utf-8")
+    try:
+        compound.set_pair_overrides(compound.read_pair_overrides(str(listing), core_model))
+        after = compound.build_compound_graph(core_model, mals).reactions["MALS"]
+        assert (after.main_sub, after.main_prod) == ("glx_c", "mal__L_c")   # put the right way round
+    finally:
+        compound.set_pair_overrides(None)
+
+    listing.write_text("MALS glx_c accoa_c\nNOPE a b\nPGK atp_c h2o_c\n", encoding="utf-8")
+    with pytest.raises(ValueError) as error:
+        compound.read_pair_overrides(str(listing), core_model)
+    message = str(error.value)
+    assert "same side" in message and "NOPE" in message and "h2o_c" in message
+
+
+def test_pfba_is_retried_a_hair_below_the_optimum():
+    """iJN678 grows, and pFBA's second problem -- least total flux at exactly
+    that growth -- came back infeasible from GLPK, so the whole model was drawn
+    with no flux to go by. A billionth off the optimum it solves."""
+    model = _optional_model("iJN678")
+    from src.layout import direction
+    direction._flux_cache.pop(id(model), None)
+    signs = direction.flux_directions(model)
+    assert len(signs) > 400, direction._flux_status.get(id(model))
+    assert direction._flux_status[id(model)].startswith("solved")
+
+
+def test_fast_crossing_counts_agree_with_the_slow_ones(core_model, core_clusters):
+    """The benchmarks count crossings with numpy (`bench.crossings`), because the
+    pairwise loop took over an hour a model on fCoSE's drawings. The two must
+    give the same numbers, on a drawing with curves, lanes and a ring."""
+    from src.bench import crossings
+    for escher_map in _core_maps(core_model, core_clusters):
+        body = escher_map[1]
+        assert crossings.meetings(body) == crossings.slow_meetings(body)
+
+
+def test_a_placeholder_formula_does_not_leave_a_reaction_off_the_map():
+    """iSB619 pools six fatty acids into SA_FREE_FA, whose formula is "X", and
+    iCHOv1 writes peptide-bound lysine as "HX". A formula was there, so the
+    fallback for missing formulae did not fire, every pair scored zero, and the
+    reaction was left off its map -- the only reactions with participants in
+    108 models that were not drawn."""
+    import cobra
+    from src.layout.engine import layout_reactions
+    model = cobra.Model("placeholder")
+    lysine = cobra.Metabolite("lys__L_n", formula="C6H15N2O2", name="L-Lysine", compartment="n")
+    bound = cobra.Metabolite("peplys_n", formula="HX", name="Peptidyl-L-lysine", compartment="n")
+    pool = cobra.Metabolite("pool_n", formula="X", name="Protein pool", compartment="n")
+    made = cobra.Reaction("peplys_synthesis")
+    made.add_metabolites({lysine: -1, bound: 1})
+    pooled = cobra.Reaction("pooling")
+    pooled.add_metabolites({lysine: -2, bound: -1, pool: 1})
+    model.add_reactions([made, pooled])
+    result = layout_reactions(model, list(model.reactions), "placeholder", use_fba=False)
+    assert result is not None
+    drawn = {r["bigg_id"] for r in result.escher_map[1]["reactions"].values()}
+    assert drawn == {"peplys_synthesis", "pooling"}
+
+
+def test_map_files_anchor_labels_where_escher_draws_them(core_model, core_clusters, tmp_path):
+    """Escher sets label_y as the text's baseline; the placer works with its
+    centre line. A file must carry the baseline, so that in the viewer each
+    label sits where it was placed, and must read back to the same map."""
+    from src.layout import metrics, render
+    escher_map = _core_maps(core_model, core_clusters)[0]
+    path = tmp_path / "map.json"
+    render.save(escher_map, str(path))
+    raw = json.loads(path.read_text(encoding="utf-8"))
+    assert raw[0]["label_anchor"] == "baseline"
+    node = next(n for n in escher_map[1]["nodes"].values()
+                if n["node_type"] == "metabolite" and "label_y" in n)
+    key = next(k for k, n in escher_map[1]["nodes"].items() if n is node)
+    size = node.get("font_size_base", render.ESCHER_DEFAULT_FONT_BASE) * render.METABOLITE_FONT_FACTOR
+    assert raw[1]["nodes"][key]["label_y"] == pytest.approx(node["label_y"] + render.BASELINE_DROP * size)
+    back = render.load(str(path))
+    assert back[1]["nodes"][key]["label_y"] == pytest.approx(node["label_y"])
+    assert metrics.score(back)["label_overlaps"] == metrics.score(escher_map)["label_overlaps"]
+    assert render.from_viewer(escher_map) is escher_map       # an unmarked map is left alone

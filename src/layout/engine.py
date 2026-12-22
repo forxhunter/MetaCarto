@@ -7,7 +7,7 @@ the same model always produces the same map.
 
 import math
 
-from .compound import build_compound_graph
+from .compound import SUPPRESSED, build_compound_graph, strip_compartment
 from .direction import flux_directions, orient_compound_graph
 from .motifs import contract_rings, expand_rings, find_rings
 from .render import LANE_GAP, build_escher_map
@@ -19,6 +19,8 @@ X_GAP = 120.0              # minimum horizontal clearance between nodes
 CHAR_WIDTH = 20.0
 MIN_NODE_WIDTH = 160.0
 RING_PITCH = 300.0         # arc length between consecutive ring members
+FAN_PER_LAYER = 6          # cofactors on one side that fit beside a one-layer arrow
+MAX_SPAN = 4               # layers the longest such arrow is given
 
 
 class LayoutResult:
@@ -87,6 +89,24 @@ def layout_reactions(model, reactions, map_name, author="AutoLayout",
             return 1.0
         return 3.0
 
+    # A reaction is given the room its cofactors need. They fan out round the
+    # markers at its middle, and a fan of fifteen reaches as far as the next
+    # layer: e_coli_core's biomass reaction, drawn one layer long between
+    # glutamate and 2-oxoglutarate, ran four of its cofactor curves through
+    # glutamate. Past FAN_PER_LAYER on one side an arrow is a layer longer for
+    # every FAN_PER_LAYER more, up to MAX_SPAN.
+    def min_span(u, v):
+        data = contracted.get_edge_data(u, v) or contracted.get_edge_data(v, u) or {}
+        widest = 0
+        for rid in data.get("rxns", ()):
+            rec = cgraph.reactions.get(rid)
+            if rec is None:
+                continue
+            for side in (rec.consumed, rec.produced):
+                drawn = sum(1 for m in side if strip_compartment(m) not in SUPPRESSED)
+                widest = max(widest, drawn)
+        return min(MAX_SPAN, 1 + max(widest - 1, 0) // FAN_PER_LAYER)
+
     contracted_groups = None
     if groups:
         contracted_groups = {n: groups.get(n, "") for n in contracted.nodes}
@@ -113,7 +133,7 @@ def layout_reactions(model, reactions, map_name, author="AutoLayout",
     pos_contracted, layering = layered_layout(
         contracted, width, height, sinks=sinks, groups=contracted_groups,
         x_gap=X_GAP, y_gap=LAYER_GAP, reversal_cost=reversal_cost,
-        max_width=max_width,
+        max_width=max_width, min_span=min_span,
     )
     pos_contracted = _pack_components(contracted, layering, pos_contracted, width, height)
     pos = expand_rings(pos_contracted, ring_records, ring_of, cgraph.D)

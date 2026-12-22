@@ -1,0 +1,9603 @@
+{
+ "commit": "252e965",
+ "layout_code_modified": true,
+ "max_cluster": 120,
+ "pooled": {
+  "models": 108,
+  "reactions": 251424,
+  "maps": 2751,
+  "two_sided": 217935,
+  "drawn_differently": 3077,
+  "union_whole": {
+   "considered": 61809,
+   "agree": 59137,
+   "rate": 0.956770049669142,
+   "per_model_min": 0.9015317286652079,
+   "per_model_max": 0.973384030418251,
+   "per_model_median": 0.9591198472067484
+  },
+  "union_drawn": {
+   "considered": 61809,
+   "agree": 58807,
+   "rate": 0.9514310213722921,
+   "per_model_min": 0.9059080962800875,
+   "per_model_max": 0.9770992366412213,
+   "per_model_median": 0.9527611717942703
+  },
+  "union_escher_rule": {
+   "considered": 61813,
+   "agree": 51341,
+   "rate": 0.8305857991037484,
+   "per_model_min": 0.4019138755980861,
+   "per_model_max": 0.9487179487179487,
+   "per_model_median": 0.8527696793002916
+  },
+  "union_no_tiebreak": {
+   "considered": 61809,
+   "agree": 59122,
+   "rate": 0.9565273665647398,
+   "per_model_min": 0.899343544857768,
+   "per_model_max": 0.9771863117870723,
+   "per_model_median": 0.9586662963570793
+  },
+  "majority_whole": {
+   "considered": 61802,
+   "agree": 57682,
+   "rate": 0.9333354907608168,
+   "per_model_min": 0.8717948717948718,
+   "per_model_max": 0.9491525423728814,
+   "per_model_median": 0.9358787471032368
+  },
+  "majority_drawn": {
+   "considered": 61802,
+   "agree": 57329,
+   "rate": 0.9276237014983334,
+   "per_model_min": 0.8717948717948718,
+   "per_model_max": 0.9491525423728814,
+   "per_model_median": 0.9293946660853136
+  },
+  "majority_escher_rule": {
+   "considered": 61806,
+   "agree": 49770,
+   "rate": 0.8052616250849433,
+   "per_model_min": 0.3763955342902711,
+   "per_model_max": 0.8974358974358975,
+   "per_model_median": 0.8292326864874489
+  },
+  "majority_no_tiebreak": {
+   "considered": 61802,
+   "agree": 57602,
+   "rate": 0.9320410342707356,
+   "per_model_min": 0.8717948717948718,
+   "per_model_max": 0.9491525423728814,
+   "per_model_median": 0.9342507645259939
+  },
+  "intersection_whole": {
+   "considered": 58794,
+   "agree": 54801,
+   "rate": 0.9320849066231248,
+   "per_model_min": 0.84375,
+   "per_model_max": 0.9484536082474226,
+   "per_model_median": 0.934265868263473
+  },
+  "intersection_drawn": {
+   "considered": 58794,
+   "agree": 54473,
+   "rate": 0.9265061060652447,
+   "per_model_min": 0.875,
+   "per_model_max": 0.9551020408163265,
+   "per_model_median": 0.927963963963964
+  },
+  "intersection_escher_rule": {
+   "considered": 58798,
+   "agree": 47503,
+   "rate": 0.8079016293071193,
+   "per_model_min": 0.36134453781512604,
+   "per_model_max": 0.8512658227848101,
+   "per_model_median": 0.832257963805143
+  },
+  "intersection_no_tiebreak": {
+   "considered": 58794,
+   "agree": 54709,
+   "rate": 0.9305201211007926,
+   "per_model_min": 0.84375,
+   "per_model_max": 0.9512195121951219,
+   "per_model_median": 0.9320688001917776
+  },
+  "single_r_whole": {
+   "considered": 58869,
+   "agree": 56514,
+   "rate": 0.9599959231514039,
+   "per_model_min": 0.9084507042253521,
+   "per_model_max": 0.9802371541501976,
+   "per_model_median": 0.9620095445186368
+  },
+  "single_r_drawn": {
+   "considered": 58869,
+   "agree": 56269,
+   "rate": 0.955834140209618,
+   "per_model_min": 0.9131455399061033,
+   "per_model_max": 0.9841269841269841,
+   "per_model_median": 0.9572844907838391
+  },
+  "single_r_escher_rule": {
+   "considered": 58873,
+   "agree": 48876,
+   "rate": 0.830193807008306,
+   "per_model_min": 0.4020442930153322,
+   "per_model_max": 0.9487179487179487,
+   "per_model_median": 0.8522466774325277
+  },
+  "single_r_no_tiebreak": {
+   "considered": 58869,
+   "agree": 56504,
+   "rate": 0.9598260544599025,
+   "per_model_min": 0.9061032863849765,
+   "per_model_max": 0.9841897233201581,
+   "per_model_median": 0.9617737003058104
+  },
+  "one_to_one_whole": {
+   "considered": 59516,
+   "agree": 55418,
+   "rate": 0.9311445661670811,
+   "per_model_min": 0.8717948717948718,
+   "per_model_max": 0.9494949494949495,
+   "per_model_median": 0.9330783666969973
+  },
+  "one_to_one_drawn": {
+   "considered": 59516,
+   "agree": 55087,
+   "rate": 0.9255830364943881,
+   "per_model_min": 0.8820375335120644,
+   "per_model_max": 0.9516129032258065,
+   "per_model_median": 0.9267734127722957
+  },
+  "one_to_one_escher_rule": {
+   "considered": 59520,
+   "agree": 48110,
+   "rate": 0.8082997311827957,
+   "per_model_min": 0.3684210526315789,
+   "per_model_max": 0.8717948717948718,
+   "per_model_median": 0.8318181818181818
+  },
+  "one_to_one_no_tiebreak": {
+   "considered": 59516,
+   "agree": 55390,
+   "rate": 0.9306741044425029,
+   "per_model_min": 0.8717948717948718,
+   "per_model_max": 0.952020202020202,
+   "per_model_median": 0.9322605315148811
+  },
+  "distinct_reactions_drawn": 2180,
+  "distinct_agree_in_every_model": 1918,
+  "distinct_agree_in_most_models": 2018,
+  "distinct_agree_in_no_model": 113
+ },
+ "per_model": {
+  "RECON1": {
+   "reactions": 3741,
+   "maps": 38,
+   "drawn_differently": 28,
+   "two_sided": 3311,
+   "union_whole": {
+    "considered": 639,
+    "agree": 613
+   },
+   "union_drawn": {
+    "considered": 639,
+    "agree": 614
+   },
+   "union_escher_rule": {
+    "considered": 640,
+    "agree": 550
+   },
+   "union_no_tiebreak": {
+    "considered": 639,
+    "agree": 613
+   },
+   "majority_whole": {
+    "considered": 639,
+    "agree": 599
+   },
+   "majority_drawn": {
+    "considered": 639,
+    "agree": 600
+   },
+   "majority_escher_rule": {
+    "considered": 640,
+    "agree": 534
+   },
+   "majority_no_tiebreak": {
+    "considered": 639,
+    "agree": 599
+   },
+   "intersection_whole": {
+    "considered": 605,
+    "agree": 568
+   },
+   "intersection_drawn": {
+    "considered": 605,
+    "agree": 570
+   },
+   "intersection_escher_rule": {
+    "considered": 606,
+    "agree": 508
+   },
+   "intersection_no_tiebreak": {
+    "considered": 605,
+    "agree": 569
+   },
+   "single_r_whole": {
+    "considered": 599,
+    "agree": 576
+   },
+   "single_r_drawn": {
+    "considered": 599,
+    "agree": 577
+   },
+   "single_r_escher_rule": {
+    "considered": 600,
+    "agree": 513
+   },
+   "single_r_no_tiebreak": {
+    "considered": 599,
+    "agree": 576
+   },
+   "one_to_one_whole": {
+    "considered": 620,
+    "agree": 582
+   },
+   "one_to_one_drawn": {
+    "considered": 620,
+    "agree": 583
+   },
+   "one_to_one_escher_rule": {
+    "considered": 621,
+    "agree": 521
+   },
+   "one_to_one_no_tiebreak": {
+    "considered": 620,
+    "agree": 583
+   }
+  },
+  "Recon3D": {
+   "reactions": 10600,
+   "maps": 96,
+   "drawn_differently": 88,
+   "two_sided": 8794,
+   "union_whole": {
+    "considered": 768,
+    "agree": 737
+   },
+   "union_drawn": {
+    "considered": 768,
+    "agree": 737
+   },
+   "union_escher_rule": {
+    "considered": 769,
+    "agree": 668
+   },
+   "union_no_tiebreak": {
+    "considered": 768,
+    "agree": 739
+   },
+   "majority_whole": {
+    "considered": 768,
+    "agree": 724
+   },
+   "majority_drawn": {
+    "considered": 768,
+    "agree": 725
+   },
+   "majority_escher_rule": {
+    "considered": 769,
+    "agree": 650
+   },
+   "majority_no_tiebreak": {
+    "considered": 768,
+    "agree": 725
+   },
+   "intersection_whole": {
+    "considered": 731,
+    "agree": 689
+   },
+   "intersection_drawn": {
+    "considered": 731,
+    "agree": 691
+   },
+   "intersection_escher_rule": {
+    "considered": 732,
+    "agree": 623
+   },
+   "intersection_no_tiebreak": {
+    "considered": 731,
+    "agree": 691
+   },
+   "single_r_whole": {
+    "considered": 704,
+    "agree": 676
+   },
+   "single_r_drawn": {
+    "considered": 704,
+    "agree": 677
+   },
+   "single_r_escher_rule": {
+    "considered": 705,
+    "agree": 608
+   },
+   "single_r_no_tiebreak": {
+    "considered": 704,
+    "agree": 678
+   },
+   "one_to_one_whole": {
+    "considered": 750,
+    "agree": 705
+   },
+   "one_to_one_drawn": {
+    "considered": 750,
+    "agree": 707
+   },
+   "one_to_one_escher_rule": {
+    "considered": 751,
+    "agree": 639
+   },
+   "one_to_one_no_tiebreak": {
+    "considered": 750,
+    "agree": 708
+   }
+  },
+  "STM_v1_0": {
+   "reactions": 2545,
+   "maps": 25,
+   "drawn_differently": 28,
+   "two_sided": 2200,
+   "union_whole": {
+    "considered": 610,
+    "agree": 585
+   },
+   "union_drawn": {
+    "considered": 610,
+    "agree": 579
+   },
+   "union_escher_rule": {
+    "considered": 610,
+    "agree": 516
+   },
+   "union_no_tiebreak": {
+    "considered": 610,
+    "agree": 584
+   },
+   "majority_whole": {
+    "considered": 610,
+    "agree": 572
+   },
+   "majority_drawn": {
+    "considered": 610,
+    "agree": 566
+   },
+   "majority_escher_rule": {
+    "considered": 610,
+    "agree": 500
+   },
+   "majority_no_tiebreak": {
+    "considered": 610,
+    "agree": 570
+   },
+   "intersection_whole": {
+    "considered": 580,
+    "agree": 541
+   },
+   "intersection_drawn": {
+    "considered": 580,
+    "agree": 536
+   },
+   "intersection_escher_rule": {
+    "considered": 580,
+    "agree": 477
+   },
+   "intersection_no_tiebreak": {
+    "considered": 580,
+    "agree": 539
+   },
+   "single_r_whole": {
+    "considered": 583,
+    "agree": 561
+   },
+   "single_r_drawn": {
+    "considered": 583,
+    "agree": 557
+   },
+   "single_r_escher_rule": {
+    "considered": 583,
+    "agree": 494
+   },
+   "single_r_no_tiebreak": {
+    "considered": 583,
+    "agree": 560
+   },
+   "one_to_one_whole": {
+    "considered": 588,
+    "agree": 548
+   },
+   "one_to_one_drawn": {
+    "considered": 588,
+    "agree": 543
+   },
+   "one_to_one_escher_rule": {
+    "considered": 588,
+    "agree": 484
+   },
+   "one_to_one_no_tiebreak": {
+    "considered": 588,
+    "agree": 547
+   }
+  },
+  "e_coli_core": {
+   "reactions": 95,
+   "maps": 3,
+   "drawn_differently": 3,
+   "two_sided": 75,
+   "union_whole": {
+    "considered": 39,
+    "agree": 37
+   },
+   "union_drawn": {
+    "considered": 39,
+    "agree": 37
+   },
+   "union_escher_rule": {
+    "considered": 39,
+    "agree": 37
+   },
+   "union_no_tiebreak": {
+    "considered": 39,
+    "agree": 37
+   },
+   "majority_whole": {
+    "considered": 39,
+    "agree": 34
+   },
+   "majority_drawn": {
+    "considered": 39,
+    "agree": 34
+   },
+   "majority_escher_rule": {
+    "considered": 39,
+    "agree": 35
+   },
+   "majority_no_tiebreak": {
+    "considered": 39,
+    "agree": 34
+   },
+   "intersection_whole": {
+    "considered": 32,
+    "agree": 27
+   },
+   "intersection_drawn": {
+    "considered": 32,
+    "agree": 28
+   },
+   "intersection_escher_rule": {
+    "considered": 32,
+    "agree": 27
+   },
+   "intersection_no_tiebreak": {
+    "considered": 32,
+    "agree": 27
+   },
+   "single_r_whole": {
+    "considered": 39,
+    "agree": 37
+   },
+   "single_r_drawn": {
+    "considered": 39,
+    "agree": 37
+   },
+   "single_r_escher_rule": {
+    "considered": 39,
+    "agree": 37
+   },
+   "single_r_no_tiebreak": {
+    "considered": 39,
+    "agree": 37
+   },
+   "one_to_one_whole": {
+    "considered": 39,
+    "agree": 34
+   },
+   "one_to_one_drawn": {
+    "considered": 39,
+    "agree": 35
+   },
+   "one_to_one_escher_rule": {
+    "considered": 39,
+    "agree": 34
+   },
+   "one_to_one_no_tiebreak": {
+    "considered": 39,
+    "agree": 34
+   }
+  },
+  "iAB_RBC_283": {
+   "reactions": 469,
+   "maps": 8,
+   "drawn_differently": 10,
+   "two_sided": 370,
+   "union_whole": {
+    "considered": 139,
+    "agree": 132
+   },
+   "union_drawn": {
+    "considered": 139,
+    "agree": 132
+   },
+   "union_escher_rule": {
+    "considered": 139,
+    "agree": 118
+   },
+   "union_no_tiebreak": {
+    "considered": 139,
+    "agree": 131
+   },
+   "majority_whole": {
+    "considered": 139,
+    "agree": 128
+   },
+   "majority_drawn": {
+    "considered": 139,
+    "agree": 128
+   },
+   "majority_escher_rule": {
+    "considered": 139,
+    "agree": 114
+   },
+   "majority_no_tiebreak": {
+    "considered": 139,
+    "agree": 127
+   },
+   "intersection_whole": {
+    "considered": 134,
+    "agree": 123
+   },
+   "intersection_drawn": {
+    "considered": 134,
+    "agree": 123
+   },
+   "intersection_escher_rule": {
+    "considered": 134,
+    "agree": 109
+   },
+   "intersection_no_tiebreak": {
+    "considered": 134,
+    "agree": 122
+   },
+   "single_r_whole": {
+    "considered": 134,
+    "agree": 129
+   },
+   "single_r_drawn": {
+    "considered": 134,
+    "agree": 129
+   },
+   "single_r_escher_rule": {
+    "considered": 134,
+    "agree": 114
+   },
+   "single_r_no_tiebreak": {
+    "considered": 134,
+    "agree": 128
+   },
+   "one_to_one_whole": {
+    "considered": 136,
+    "agree": 125
+   },
+   "one_to_one_drawn": {
+    "considered": 136,
+    "agree": 124
+   },
+   "one_to_one_escher_rule": {
+    "considered": 136,
+    "agree": 111
+   },
+   "one_to_one_no_tiebreak": {
+    "considered": 136,
+    "agree": 124
+   }
+  },
+  "iAF1260": {
+   "reactions": 2382,
+   "maps": 25,
+   "drawn_differently": 28,
+   "two_sided": 2078,
+   "union_whole": {
+    "considered": 643,
+    "agree": 616
+   },
+   "union_drawn": {
+    "considered": 643,
+    "agree": 610
+   },
+   "union_escher_rule": {
+    "considered": 643,
+    "agree": 546
+   },
+   "union_no_tiebreak": {
+    "considered": 643,
+    "agree": 615
+   },
+   "majority_whole": {
+    "considered": 643,
+    "agree": 602
+   },
+   "majority_drawn": {
+    "considered": 643,
+    "agree": 594
+   },
+   "majority_escher_rule": {
+    "considered": 643,
+    "agree": 530
+   },
+   "majority_no_tiebreak": {
+    "considered": 643,
+    "agree": 600
+   },
+   "intersection_whole": {
+    "considered": 613,
+    "agree": 570
+   },
+   "intersection_drawn": {
+    "considered": 613,
+    "agree": 563
+   },
+   "intersection_escher_rule": {
+    "considered": 613,
+    "agree": 507
+   },
+   "intersection_no_tiebreak": {
+    "considered": 613,
+    "agree": 568
+   },
+   "single_r_whole": {
+    "considered": 616,
+    "agree": 592
+   },
+   "single_r_drawn": {
+    "considered": 616,
+    "agree": 587
+   },
+   "single_r_escher_rule": {
+    "considered": 616,
+    "agree": 523
+   },
+   "single_r_no_tiebreak": {
+    "considered": 616,
+    "agree": 591
+   },
+   "one_to_one_whole": {
+    "considered": 619,
+    "agree": 575
+   },
+   "one_to_one_drawn": {
+    "considered": 619,
+    "agree": 568
+   },
+   "one_to_one_escher_rule": {
+    "considered": 619,
+    "agree": 512
+   },
+   "one_to_one_no_tiebreak": {
+    "considered": 619,
+    "agree": 574
+   }
+  },
+  "iAF1260b": {
+   "reactions": 2388,
+   "maps": 26,
+   "drawn_differently": 20,
+   "two_sided": 2084,
+   "union_whole": {
+    "considered": 644,
+    "agree": 617
+   },
+   "union_drawn": {
+    "considered": 644,
+    "agree": 611
+   },
+   "union_escher_rule": {
+    "considered": 644,
+    "agree": 547
+   },
+   "union_no_tiebreak": {
+    "considered": 644,
+    "agree": 616
+   },
+   "majority_whole": {
+    "considered": 644,
+    "agree": 603
+   },
+   "majority_drawn": {
+    "considered": 644,
+    "agree": 596
+   },
+   "majority_escher_rule": {
+    "considered": 644,
+    "agree": 531
+   },
+   "majority_no_tiebreak": {
+    "considered": 644,
+    "agree": 602
+   },
+   "intersection_whole": {
+    "considered": 614,
+    "agree": 571
+   },
+   "intersection_drawn": {
+    "considered": 614,
+    "agree": 565
+   },
+   "intersection_escher_rule": {
+    "considered": 614,
+    "agree": 508
+   },
+   "intersection_no_tiebreak": {
+    "considered": 614,
+    "agree": 570
+   },
+   "single_r_whole": {
+    "considered": 617,
+    "agree": 593
+   },
+   "single_r_drawn": {
+    "considered": 617,
+    "agree": 588
+   },
+   "single_r_escher_rule": {
+    "considered": 617,
+    "agree": 524
+   },
+   "single_r_no_tiebreak": {
+    "considered": 617,
+    "agree": 592
+   },
+   "one_to_one_whole": {
+    "considered": 620,
+    "agree": 576
+   },
+   "one_to_one_drawn": {
+    "considered": 620,
+    "agree": 570
+   },
+   "one_to_one_escher_rule": {
+    "considered": 620,
+    "agree": 513
+   },
+   "one_to_one_no_tiebreak": {
+    "considered": 620,
+    "agree": 576
+   }
+  },
+  "iAF692": {
+   "reactions": 690,
+   "maps": 11,
+   "drawn_differently": 11,
+   "two_sided": 620,
+   "union_whole": {
+    "considered": 284,
+    "agree": 272
+   },
+   "union_drawn": {
+    "considered": 284,
+    "agree": 273
+   },
+   "union_escher_rule": {
+    "considered": 284,
+    "agree": 228
+   },
+   "union_no_tiebreak": {
+    "considered": 284,
+    "agree": 274
+   },
+   "majority_whole": {
+    "considered": 284,
+    "agree": 265
+   },
+   "majority_drawn": {
+    "considered": 284,
+    "agree": 267
+   },
+   "majority_escher_rule": {
+    "considered": 284,
+    "agree": 219
+   },
+   "majority_no_tiebreak": {
+    "considered": 284,
+    "agree": 266
+   },
+   "intersection_whole": {
+    "considered": 266,
+    "agree": 248
+   },
+   "intersection_drawn": {
+    "considered": 266,
+    "agree": 250
+   },
+   "intersection_escher_rule": {
+    "considered": 266,
+    "agree": 205
+   },
+   "intersection_no_tiebreak": {
+    "considered": 266,
+    "agree": 248
+   },
+   "single_r_whole": {
+    "considered": 261,
+    "agree": 251
+   },
+   "single_r_drawn": {
+    "considered": 261,
+    "agree": 252
+   },
+   "single_r_escher_rule": {
+    "considered": 261,
+    "agree": 209
+   },
+   "single_r_no_tiebreak": {
+    "considered": 261,
+    "agree": 253
+   },
+   "one_to_one_whole": {
+    "considered": 276,
+    "agree": 258
+   },
+   "one_to_one_drawn": {
+    "considered": 276,
+    "agree": 260
+   },
+   "one_to_one_escher_rule": {
+    "considered": 276,
+    "agree": 215
+   },
+   "one_to_one_no_tiebreak": {
+    "considered": 276,
+    "agree": 258
+   }
+  },
+  "iAF987": {
+   "reactions": 1285,
+   "maps": 17,
+   "drawn_differently": 20,
+   "two_sided": 1188,
+   "union_whole": {
+    "considered": 413,
+    "agree": 401
+   },
+   "union_drawn": {
+    "considered": 413,
+    "agree": 401
+   },
+   "union_escher_rule": {
+    "considered": 413,
+    "agree": 347
+   },
+   "union_no_tiebreak": {
+    "considered": 413,
+    "agree": 402
+   },
+   "majority_whole": {
+    "considered": 413,
+    "agree": 392
+   },
+   "majority_drawn": {
+    "considered": 413,
+    "agree": 392
+   },
+   "majority_escher_rule": {
+    "considered": 413,
+    "agree": 337
+   },
+   "majority_no_tiebreak": {
+    "considered": 413,
+    "agree": 392
+   },
+   "intersection_whole": {
+    "considered": 388,
+    "agree": 368
+   },
+   "intersection_drawn": {
+    "considered": 388,
+    "agree": 369
+   },
+   "intersection_escher_rule": {
+    "considered": 388,
+    "agree": 316
+   },
+   "intersection_no_tiebreak": {
+    "considered": 388,
+    "agree": 369
+   },
+   "single_r_whole": {
+    "considered": 388,
+    "agree": 378
+   },
+   "single_r_drawn": {
+    "considered": 388,
+    "agree": 378
+   },
+   "single_r_escher_rule": {
+    "considered": 388,
+    "agree": 325
+   },
+   "single_r_no_tiebreak": {
+    "considered": 388,
+    "agree": 379
+   },
+   "one_to_one_whole": {
+    "considered": 396,
+    "agree": 376
+   },
+   "one_to_one_drawn": {
+    "considered": 396,
+    "agree": 376
+   },
+   "one_to_one_escher_rule": {
+    "considered": 396,
+    "agree": 323
+   },
+   "one_to_one_no_tiebreak": {
+    "considered": 396,
+    "agree": 377
+   }
+  },
+  "iAM_Pb448": {
+   "reactions": 1067,
+   "maps": 14,
+   "drawn_differently": 16,
+   "two_sided": 964,
+   "union_whole": {
+    "considered": 260,
+    "agree": 253
+   },
+   "union_drawn": {
+    "considered": 260,
+    "agree": 253
+   },
+   "union_escher_rule": {
+    "considered": 260,
+    "agree": 227
+   },
+   "union_no_tiebreak": {
+    "considered": 260,
+    "agree": 254
+   },
+   "majority_whole": {
+    "considered": 260,
+    "agree": 241
+   },
+   "majority_drawn": {
+    "considered": 260,
+    "agree": 241
+   },
+   "majority_escher_rule": {
+    "considered": 260,
+    "agree": 219
+   },
+   "majority_no_tiebreak": {
+    "considered": 260,
+    "agree": 242
+   },
+   "intersection_whole": {
+    "considered": 243,
+    "agree": 230
+   },
+   "intersection_drawn": {
+    "considered": 243,
+    "agree": 231
+   },
+   "intersection_escher_rule": {
+    "considered": 243,
+    "agree": 205
+   },
+   "intersection_no_tiebreak": {
+    "considered": 243,
+    "agree": 231
+   },
+   "single_r_whole": {
+    "considered": 250,
+    "agree": 245
+   },
+   "single_r_drawn": {
+    "considered": 250,
+    "agree": 245
+   },
+   "single_r_escher_rule": {
+    "considered": 250,
+    "agree": 218
+   },
+   "single_r_no_tiebreak": {
+    "considered": 250,
+    "agree": 246
+   },
+   "one_to_one_whole": {
+    "considered": 247,
+    "agree": 233
+   },
+   "one_to_one_drawn": {
+    "considered": 247,
+    "agree": 234
+   },
+   "one_to_one_escher_rule": {
+    "considered": 247,
+    "agree": 210
+   },
+   "one_to_one_no_tiebreak": {
+    "considered": 247,
+    "agree": 235
+   }
+  },
+  "iAM_Pc455": {
+   "reactions": 1074,
+   "maps": 15,
+   "drawn_differently": 17,
+   "two_sided": 969,
+   "union_whole": {
+    "considered": 262,
+    "agree": 255
+   },
+   "union_drawn": {
+    "considered": 262,
+    "agree": 254
+   },
+   "union_escher_rule": {
+    "considered": 262,
+    "agree": 230
+   },
+   "union_no_tiebreak": {
+    "considered": 262,
+    "agree": 256
+   },
+   "majority_whole": {
+    "considered": 262,
+    "agree": 243
+   },
+   "majority_drawn": {
+    "considered": 262,
+    "agree": 242
+   },
+   "majority_escher_rule": {
+    "considered": 262,
+    "agree": 222
+   },
+   "majority_no_tiebreak": {
+    "considered": 262,
+    "agree": 244
+   },
+   "intersection_whole": {
+    "considered": 245,
+    "agree": 232
+   },
+   "intersection_drawn": {
+    "considered": 245,
+    "agree": 232
+   },
+   "intersection_escher_rule": {
+    "considered": 245,
+    "agree": 208
+   },
+   "intersection_no_tiebreak": {
+    "considered": 245,
+    "agree": 233
+   },
+   "single_r_whole": {
+    "considered": 252,
+    "agree": 247
+   },
+   "single_r_drawn": {
+    "considered": 252,
+    "agree": 246
+   },
+   "single_r_escher_rule": {
+    "considered": 252,
+    "agree": 221
+   },
+   "single_r_no_tiebreak": {
+    "considered": 252,
+    "agree": 248
+   },
+   "one_to_one_whole": {
+    "considered": 248,
+    "agree": 234
+   },
+   "one_to_one_drawn": {
+    "considered": 248,
+    "agree": 234
+   },
+   "one_to_one_escher_rule": {
+    "considered": 248,
+    "agree": 212
+   },
+   "one_to_one_no_tiebreak": {
+    "considered": 248,
+    "agree": 236
+   }
+  },
+  "iAM_Pf480": {
+   "reactions": 1083,
+   "maps": 15,
+   "drawn_differently": 16,
+   "two_sided": 975,
+   "union_whole": {
+    "considered": 263,
+    "agree": 256
+   },
+   "union_drawn": {
+    "considered": 263,
+    "agree": 255
+   },
+   "union_escher_rule": {
+    "considered": 263,
+    "agree": 230
+   },
+   "union_no_tiebreak": {
+    "considered": 263,
+    "agree": 257
+   },
+   "majority_whole": {
+    "considered": 263,
+    "agree": 244
+   },
+   "majority_drawn": {
+    "considered": 263,
+    "agree": 243
+   },
+   "majority_escher_rule": {
+    "considered": 263,
+    "agree": 222
+   },
+   "majority_no_tiebreak": {
+    "considered": 263,
+    "agree": 245
+   },
+   "intersection_whole": {
+    "considered": 246,
+    "agree": 233
+   },
+   "intersection_drawn": {
+    "considered": 246,
+    "agree": 233
+   },
+   "intersection_escher_rule": {
+    "considered": 246,
+    "agree": 208
+   },
+   "intersection_no_tiebreak": {
+    "considered": 246,
+    "agree": 234
+   },
+   "single_r_whole": {
+    "considered": 253,
+    "agree": 248
+   },
+   "single_r_drawn": {
+    "considered": 253,
+    "agree": 247
+   },
+   "single_r_escher_rule": {
+    "considered": 253,
+    "agree": 221
+   },
+   "single_r_no_tiebreak": {
+    "considered": 253,
+    "agree": 249
+   },
+   "one_to_one_whole": {
+    "considered": 249,
+    "agree": 235
+   },
+   "one_to_one_drawn": {
+    "considered": 249,
+    "agree": 235
+   },
+   "one_to_one_escher_rule": {
+    "considered": 249,
+    "agree": 212
+   },
+   "one_to_one_no_tiebreak": {
+    "considered": 249,
+    "agree": 237
+   }
+  },
+  "iAM_Pk459": {
+   "reactions": 1079,
+   "maps": 14,
+   "drawn_differently": 14,
+   "two_sided": 971,
+   "union_whole": {
+    "considered": 263,
+    "agree": 256
+   },
+   "union_drawn": {
+    "considered": 263,
+    "agree": 255
+   },
+   "union_escher_rule": {
+    "considered": 263,
+    "agree": 230
+   },
+   "union_no_tiebreak": {
+    "considered": 263,
+    "agree": 257
+   },
+   "majority_whole": {
+    "considered": 263,
+    "agree": 244
+   },
+   "majority_drawn": {
+    "considered": 263,
+    "agree": 243
+   },
+   "majority_escher_rule": {
+    "considered": 263,
+    "agree": 222
+   },
+   "majority_no_tiebreak": {
+    "considered": 263,
+    "agree": 245
+   },
+   "intersection_whole": {
+    "considered": 246,
+    "agree": 233
+   },
+   "intersection_drawn": {
+    "considered": 246,
+    "agree": 233
+   },
+   "intersection_escher_rule": {
+    "considered": 246,
+    "agree": 208
+   },
+   "intersection_no_tiebreak": {
+    "considered": 246,
+    "agree": 234
+   },
+   "single_r_whole": {
+    "considered": 253,
+    "agree": 248
+   },
+   "single_r_drawn": {
+    "considered": 253,
+    "agree": 247
+   },
+   "single_r_escher_rule": {
+    "considered": 253,
+    "agree": 221
+   },
+   "single_r_no_tiebreak": {
+    "considered": 253,
+    "agree": 249
+   },
+   "one_to_one_whole": {
+    "considered": 249,
+    "agree": 235
+   },
+   "one_to_one_drawn": {
+    "considered": 249,
+    "agree": 235
+   },
+   "one_to_one_escher_rule": {
+    "considered": 249,
+    "agree": 212
+   },
+   "one_to_one_no_tiebreak": {
+    "considered": 249,
+    "agree": 237
+   }
+  },
+  "iAM_Pv461": {
+   "reactions": 1078,
+   "maps": 15,
+   "drawn_differently": 14,
+   "two_sided": 970,
+   "union_whole": {
+    "considered": 262,
+    "agree": 255
+   },
+   "union_drawn": {
+    "considered": 262,
+    "agree": 256
+   },
+   "union_escher_rule": {
+    "considered": 262,
+    "agree": 230
+   },
+   "union_no_tiebreak": {
+    "considered": 262,
+    "agree": 256
+   },
+   "majority_whole": {
+    "considered": 262,
+    "agree": 243
+   },
+   "majority_drawn": {
+    "considered": 262,
+    "agree": 244
+   },
+   "majority_escher_rule": {
+    "considered": 262,
+    "agree": 222
+   },
+   "majority_no_tiebreak": {
+    "considered": 262,
+    "agree": 244
+   },
+   "intersection_whole": {
+    "considered": 245,
+    "agree": 232
+   },
+   "intersection_drawn": {
+    "considered": 245,
+    "agree": 234
+   },
+   "intersection_escher_rule": {
+    "considered": 245,
+    "agree": 208
+   },
+   "intersection_no_tiebreak": {
+    "considered": 245,
+    "agree": 233
+   },
+   "single_r_whole": {
+    "considered": 252,
+    "agree": 247
+   },
+   "single_r_drawn": {
+    "considered": 252,
+    "agree": 248
+   },
+   "single_r_escher_rule": {
+    "considered": 252,
+    "agree": 221
+   },
+   "single_r_no_tiebreak": {
+    "considered": 252,
+    "agree": 248
+   },
+   "one_to_one_whole": {
+    "considered": 248,
+    "agree": 234
+   },
+   "one_to_one_drawn": {
+    "considered": 248,
+    "agree": 236
+   },
+   "one_to_one_escher_rule": {
+    "considered": 248,
+    "agree": 212
+   },
+   "one_to_one_no_tiebreak": {
+    "considered": 248,
+    "agree": 236
+   }
+  },
+  "iAPECO1_1312": {
+   "reactions": 2735,
+   "maps": 29,
+   "drawn_differently": 32,
+   "two_sided": 2344,
+   "union_whole": {
+    "considered": 685,
+    "agree": 658
+   },
+   "union_drawn": {
+    "considered": 685,
+    "agree": 653
+   },
+   "union_escher_rule": {
+    "considered": 685,
+    "agree": 584
+   },
+   "union_no_tiebreak": {
+    "considered": 685,
+    "agree": 657
+   },
+   "majority_whole": {
+    "considered": 685,
+    "agree": 644
+   },
+   "majority_drawn": {
+    "considered": 685,
+    "agree": 638
+   },
+   "majority_escher_rule": {
+    "considered": 685,
+    "agree": 568
+   },
+   "majority_no_tiebreak": {
+    "considered": 685,
+    "agree": 642
+   },
+   "intersection_whole": {
+    "considered": 655,
+    "agree": 613
+   },
+   "intersection_drawn": {
+    "considered": 655,
+    "agree": 608
+   },
+   "intersection_escher_rule": {
+    "considered": 655,
+    "agree": 545
+   },
+   "intersection_no_tiebreak": {
+    "considered": 655,
+    "agree": 611
+   },
+   "single_r_whole": {
+    "considered": 656,
+    "agree": 632
+   },
+   "single_r_drawn": {
+    "considered": 656,
+    "agree": 628
+   },
+   "single_r_escher_rule": {
+    "considered": 656,
+    "agree": 559
+   },
+   "single_r_no_tiebreak": {
+    "considered": 656,
+    "agree": 631
+   },
+   "one_to_one_whole": {
+    "considered": 659,
+    "agree": 616
+   },
+   "one_to_one_drawn": {
+    "considered": 659,
+    "agree": 611
+   },
+   "one_to_one_escher_rule": {
+    "considered": 659,
+    "agree": 548
+   },
+   "one_to_one_no_tiebreak": {
+    "considered": 659,
+    "agree": 615
+   }
+  },
+  "iAT_PLT_636": {
+   "reactions": 1008,
+   "maps": 12,
+   "drawn_differently": 16,
+   "two_sided": 887,
+   "union_whole": {
+    "considered": 229,
+    "agree": 219
+   },
+   "union_drawn": {
+    "considered": 229,
+    "agree": 218
+   },
+   "union_escher_rule": {
+    "considered": 229,
+    "agree": 196
+   },
+   "union_no_tiebreak": {
+    "considered": 229,
+    "agree": 220
+   },
+   "majority_whole": {
+    "considered": 229,
+    "agree": 210
+   },
+   "majority_drawn": {
+    "considered": 229,
+    "agree": 209
+   },
+   "majority_escher_rule": {
+    "considered": 229,
+    "agree": 189
+   },
+   "majority_no_tiebreak": {
+    "considered": 229,
+    "agree": 213
+   },
+   "intersection_whole": {
+    "considered": 210,
+    "agree": 193
+   },
+   "intersection_drawn": {
+    "considered": 210,
+    "agree": 192
+   },
+   "intersection_escher_rule": {
+    "considered": 210,
+    "agree": 174
+   },
+   "intersection_no_tiebreak": {
+    "considered": 210,
+    "agree": 195
+   },
+   "single_r_whole": {
+    "considered": 219,
+    "agree": 209
+   },
+   "single_r_drawn": {
+    "considered": 219,
+    "agree": 208
+   },
+   "single_r_escher_rule": {
+    "considered": 219,
+    "agree": 187
+   },
+   "single_r_no_tiebreak": {
+    "considered": 219,
+    "agree": 210
+   },
+   "one_to_one_whole": {
+    "considered": 223,
+    "agree": 206
+   },
+   "one_to_one_drawn": {
+    "considered": 223,
+    "agree": 205
+   },
+   "one_to_one_escher_rule": {
+    "considered": 223,
+    "agree": 184
+   },
+   "one_to_one_no_tiebreak": {
+    "considered": 223,
+    "agree": 208
+   }
+  },
+  "iB21_1397": {
+   "reactions": 2741,
+   "maps": 30,
+   "drawn_differently": 30,
+   "two_sided": 2350,
+   "union_whole": {
+    "considered": 689,
+    "agree": 656
+   },
+   "union_drawn": {
+    "considered": 689,
+    "agree": 656
+   },
+   "union_escher_rule": {
+    "considered": 689,
+    "agree": 589
+   },
+   "union_no_tiebreak": {
+    "considered": 689,
+    "agree": 659
+   },
+   "majority_whole": {
+    "considered": 689,
+    "agree": 641
+   },
+   "majority_drawn": {
+    "considered": 689,
+    "agree": 639
+   },
+   "majority_escher_rule": {
+    "considered": 689,
+    "agree": 573
+   },
+   "majority_no_tiebreak": {
+    "considered": 689,
+    "agree": 643
+   },
+   "intersection_whole": {
+    "considered": 659,
+    "agree": 611
+   },
+   "intersection_drawn": {
+    "considered": 659,
+    "agree": 609
+   },
+   "intersection_escher_rule": {
+    "considered": 659,
+    "agree": 551
+   },
+   "intersection_no_tiebreak": {
+    "considered": 659,
+    "agree": 613
+   },
+   "single_r_whole": {
+    "considered": 660,
+    "agree": 630
+   },
+   "single_r_drawn": {
+    "considered": 660,
+    "agree": 631
+   },
+   "single_r_escher_rule": {
+    "considered": 660,
+    "agree": 564
+   },
+   "single_r_no_tiebreak": {
+    "considered": 660,
+    "agree": 633
+   },
+   "one_to_one_whole": {
+    "considered": 664,
+    "agree": 616
+   },
+   "one_to_one_drawn": {
+    "considered": 664,
+    "agree": 614
+   },
+   "one_to_one_escher_rule": {
+    "considered": 664,
+    "agree": 555
+   },
+   "one_to_one_no_tiebreak": {
+    "considered": 664,
+    "agree": 618
+   }
+  },
+  "iBWG_1329": {
+   "reactions": 2741,
+   "maps": 30,
+   "drawn_differently": 32,
+   "two_sided": 2350,
+   "union_whole": {
+    "considered": 687,
+    "agree": 658
+   },
+   "union_drawn": {
+    "considered": 687,
+    "agree": 653
+   },
+   "union_escher_rule": {
+    "considered": 687,
+    "agree": 586
+   },
+   "union_no_tiebreak": {
+    "considered": 687,
+    "agree": 657
+   },
+   "majority_whole": {
+    "considered": 687,
+    "agree": 644
+   },
+   "majority_drawn": {
+    "considered": 687,
+    "agree": 638
+   },
+   "majority_escher_rule": {
+    "considered": 687,
+    "agree": 570
+   },
+   "majority_no_tiebreak": {
+    "considered": 687,
+    "agree": 641
+   },
+   "intersection_whole": {
+    "considered": 657,
+    "agree": 614
+   },
+   "intersection_drawn": {
+    "considered": 657,
+    "agree": 608
+   },
+   "intersection_escher_rule": {
+    "considered": 657,
+    "agree": 548
+   },
+   "intersection_no_tiebreak": {
+    "considered": 657,
+    "agree": 611
+   },
+   "single_r_whole": {
+    "considered": 660,
+    "agree": 634
+   },
+   "single_r_drawn": {
+    "considered": 660,
+    "agree": 630
+   },
+   "single_r_escher_rule": {
+    "considered": 660,
+    "agree": 563
+   },
+   "single_r_no_tiebreak": {
+    "considered": 660,
+    "agree": 633
+   },
+   "one_to_one_whole": {
+    "considered": 662,
+    "agree": 618
+   },
+   "one_to_one_drawn": {
+    "considered": 662,
+    "agree": 612
+   },
+   "one_to_one_escher_rule": {
+    "considered": 662,
+    "agree": 552
+   },
+   "one_to_one_no_tiebreak": {
+    "considered": 662,
+    "agree": 616
+   }
+  },
+  "iCHOv1": {
+   "reactions": 6663,
+   "maps": 65,
+   "drawn_differently": 76,
+   "two_sided": 6021,
+   "union_whole": {
+    "considered": 894,
+    "agree": 840
+   },
+   "union_drawn": {
+    "considered": 894,
+    "agree": 839
+   },
+   "union_escher_rule": {
+    "considered": 895,
+    "agree": 766
+   },
+   "union_no_tiebreak": {
+    "considered": 894,
+    "agree": 842
+   },
+   "majority_whole": {
+    "considered": 894,
+    "agree": 825
+   },
+   "majority_drawn": {
+    "considered": 894,
+    "agree": 825
+   },
+   "majority_escher_rule": {
+    "considered": 895,
+    "agree": 748
+   },
+   "majority_no_tiebreak": {
+    "considered": 894,
+    "agree": 827
+   },
+   "intersection_whole": {
+    "considered": 856,
+    "agree": 793
+   },
+   "intersection_drawn": {
+    "considered": 856,
+    "agree": 794
+   },
+   "intersection_escher_rule": {
+    "considered": 857,
+    "agree": 721
+   },
+   "intersection_no_tiebreak": {
+    "considered": 856,
+    "agree": 796
+   },
+   "single_r_whole": {
+    "considered": 830,
+    "agree": 780
+   },
+   "single_r_drawn": {
+    "considered": 830,
+    "agree": 780
+   },
+   "single_r_escher_rule": {
+    "considered": 831,
+    "agree": 707
+   },
+   "single_r_no_tiebreak": {
+    "considered": 830,
+    "agree": 782
+   },
+   "one_to_one_whole": {
+    "considered": 873,
+    "agree": 807
+   },
+   "one_to_one_drawn": {
+    "considered": 873,
+    "agree": 808
+   },
+   "one_to_one_escher_rule": {
+    "considered": 874,
+    "agree": 734
+   },
+   "one_to_one_no_tiebreak": {
+    "considered": 873,
+    "agree": 810
+   }
+  },
+  "iCHOv1_DG44": {
+   "reactions": 3942,
+   "maps": 41,
+   "drawn_differently": 34,
+   "two_sided": 3355,
+   "union_whole": {
+    "considered": 524,
+    "agree": 493
+   },
+   "union_drawn": {
+    "considered": 524,
+    "agree": 491
+   },
+   "union_escher_rule": {
+    "considered": 524,
+    "agree": 450
+   },
+   "union_no_tiebreak": {
+    "considered": 524,
+    "agree": 493
+   },
+   "majority_whole": {
+    "considered": 524,
+    "agree": 480
+   },
+   "majority_drawn": {
+    "considered": 524,
+    "agree": 479
+   },
+   "majority_escher_rule": {
+    "considered": 524,
+    "agree": 435
+   },
+   "majority_no_tiebreak": {
+    "considered": 524,
+    "agree": 480
+   },
+   "intersection_whole": {
+    "considered": 499,
+    "agree": 460
+   },
+   "intersection_drawn": {
+    "considered": 499,
+    "agree": 460
+   },
+   "intersection_escher_rule": {
+    "considered": 499,
+    "agree": 417
+   },
+   "intersection_no_tiebreak": {
+    "considered": 499,
+    "agree": 460
+   },
+   "single_r_whole": {
+    "considered": 485,
+    "agree": 457
+   },
+   "single_r_drawn": {
+    "considered": 485,
+    "agree": 455
+   },
+   "single_r_escher_rule": {
+    "considered": 485,
+    "agree": 414
+   },
+   "single_r_no_tiebreak": {
+    "considered": 485,
+    "agree": 457
+   },
+   "one_to_one_whole": {
+    "considered": 510,
+    "agree": 469
+   },
+   "one_to_one_drawn": {
+    "considered": 510,
+    "agree": 468
+   },
+   "one_to_one_escher_rule": {
+    "considered": 510,
+    "agree": 427
+   },
+   "one_to_one_no_tiebreak": {
+    "considered": 510,
+    "agree": 470
+   }
+  },
+  "iCN718": {
+   "reactions": 1015,
+   "maps": 14,
+   "drawn_differently": 23,
+   "two_sided": 886,
+   "union_whole": {
+    "considered": 457,
+    "agree": 412
+   },
+   "union_drawn": {
+    "considered": 457,
+    "agree": 414
+   },
+   "union_escher_rule": {
+    "considered": 457,
+    "agree": 203
+   },
+   "union_no_tiebreak": {
+    "considered": 457,
+    "agree": 411
+   },
+   "majority_whole": {
+    "considered": 457,
+    "agree": 400
+   },
+   "majority_drawn": {
+    "considered": 457,
+    "agree": 402
+   },
+   "majority_escher_rule": {
+    "considered": 457,
+    "agree": 191
+   },
+   "majority_no_tiebreak": {
+    "considered": 457,
+    "agree": 399
+   },
+   "intersection_whole": {
+    "considered": 433,
+    "agree": 382
+   },
+   "intersection_drawn": {
+    "considered": 433,
+    "agree": 384
+   },
+   "intersection_escher_rule": {
+    "considered": 433,
+    "agree": 174
+   },
+   "intersection_no_tiebreak": {
+    "considered": 433,
+    "agree": 381
+   },
+   "single_r_whole": {
+    "considered": 426,
+    "agree": 387
+   },
+   "single_r_drawn": {
+    "considered": 426,
+    "agree": 389
+   },
+   "single_r_escher_rule": {
+    "considered": 426,
+    "agree": 189
+   },
+   "single_r_no_tiebreak": {
+    "considered": 426,
+    "agree": 386
+   },
+   "one_to_one_whole": {
+    "considered": 439,
+    "agree": 386
+   },
+   "one_to_one_drawn": {
+    "considered": 439,
+    "agree": 388
+   },
+   "one_to_one_escher_rule": {
+    "considered": 439,
+    "agree": 178
+   },
+   "one_to_one_no_tiebreak": {
+    "considered": 439,
+    "agree": 385
+   }
+  },
+  "iCN900": {
+   "reactions": 1229,
+   "maps": 16,
+   "drawn_differently": 39,
+   "two_sided": 1097,
+   "union_whole": {
+    "considered": 436,
+    "agree": 411
+   },
+   "union_drawn": {
+    "considered": 436,
+    "agree": 407
+   },
+   "union_escher_rule": {
+    "considered": 436,
+    "agree": 353
+   },
+   "union_no_tiebreak": {
+    "considered": 436,
+    "agree": 411
+   },
+   "majority_whole": {
+    "considered": 435,
+    "agree": 388
+   },
+   "majority_drawn": {
+    "considered": 435,
+    "agree": 386
+   },
+   "majority_escher_rule": {
+    "considered": 435,
+    "agree": 336
+   },
+   "majority_no_tiebreak": {
+    "considered": 435,
+    "agree": 389
+   },
+   "intersection_whole": {
+    "considered": 406,
+    "agree": 366
+   },
+   "intersection_drawn": {
+    "considered": 406,
+    "agree": 362
+   },
+   "intersection_escher_rule": {
+    "considered": 406,
+    "agree": 315
+   },
+   "intersection_no_tiebreak": {
+    "considered": 406,
+    "agree": 367
+   },
+   "single_r_whole": {
+    "considered": 397,
+    "agree": 376
+   },
+   "single_r_drawn": {
+    "considered": 397,
+    "agree": 375
+   },
+   "single_r_escher_rule": {
+    "considered": 397,
+    "agree": 324
+   },
+   "single_r_no_tiebreak": {
+    "considered": 397,
+    "agree": 376
+   },
+   "one_to_one_whole": {
+    "considered": 423,
+    "agree": 382
+   },
+   "one_to_one_drawn": {
+    "considered": 423,
+    "agree": 377
+   },
+   "one_to_one_escher_rule": {
+    "considered": 423,
+    "agree": 330
+   },
+   "one_to_one_no_tiebreak": {
+    "considered": 423,
+    "agree": 383
+   }
+  },
+  "iE2348C_1286": {
+   "reactions": 2703,
+   "maps": 29,
+   "drawn_differently": 29,
+   "two_sided": 2312,
+   "union_whole": {
+    "considered": 677,
+    "agree": 648
+   },
+   "union_drawn": {
+    "considered": 677,
+    "agree": 645
+   },
+   "union_escher_rule": {
+    "considered": 677,
+    "agree": 576
+   },
+   "union_no_tiebreak": {
+    "considered": 677,
+    "agree": 648
+   },
+   "majority_whole": {
+    "considered": 677,
+    "agree": 633
+   },
+   "majority_drawn": {
+    "considered": 677,
+    "agree": 630
+   },
+   "majority_escher_rule": {
+    "considered": 677,
+    "agree": 560
+   },
+   "majority_no_tiebreak": {
+    "considered": 677,
+    "agree": 632
+   },
+   "intersection_whole": {
+    "considered": 647,
+    "agree": 603
+   },
+   "intersection_drawn": {
+    "considered": 647,
+    "agree": 600
+   },
+   "intersection_escher_rule": {
+    "considered": 647,
+    "agree": 537
+   },
+   "intersection_no_tiebreak": {
+    "considered": 647,
+    "agree": 602
+   },
+   "single_r_whole": {
+    "considered": 649,
+    "agree": 623
+   },
+   "single_r_drawn": {
+    "considered": 649,
+    "agree": 621
+   },
+   "single_r_escher_rule": {
+    "considered": 649,
+    "agree": 552
+   },
+   "single_r_no_tiebreak": {
+    "considered": 649,
+    "agree": 623
+   },
+   "one_to_one_whole": {
+    "considered": 651,
+    "agree": 607
+   },
+   "one_to_one_drawn": {
+    "considered": 651,
+    "agree": 604
+   },
+   "one_to_one_escher_rule": {
+    "considered": 651,
+    "agree": 540
+   },
+   "one_to_one_no_tiebreak": {
+    "considered": 651,
+    "agree": 606
+   }
+  },
+  "iEC042_1314": {
+   "reactions": 2714,
+   "maps": 30,
+   "drawn_differently": 32,
+   "two_sided": 2323,
+   "union_whole": {
+    "considered": 681,
+    "agree": 653
+   },
+   "union_drawn": {
+    "considered": 681,
+    "agree": 650
+   },
+   "union_escher_rule": {
+    "considered": 681,
+    "agree": 580
+   },
+   "union_no_tiebreak": {
+    "considered": 681,
+    "agree": 652
+   },
+   "majority_whole": {
+    "considered": 681,
+    "agree": 638
+   },
+   "majority_drawn": {
+    "considered": 681,
+    "agree": 634
+   },
+   "majority_escher_rule": {
+    "considered": 681,
+    "agree": 564
+   },
+   "majority_no_tiebreak": {
+    "considered": 681,
+    "agree": 636
+   },
+   "intersection_whole": {
+    "considered": 651,
+    "agree": 607
+   },
+   "intersection_drawn": {
+    "considered": 651,
+    "agree": 603
+   },
+   "intersection_escher_rule": {
+    "considered": 651,
+    "agree": 541
+   },
+   "intersection_no_tiebreak": {
+    "considered": 651,
+    "agree": 605
+   },
+   "single_r_whole": {
+    "considered": 652,
+    "agree": 627
+   },
+   "single_r_drawn": {
+    "considered": 652,
+    "agree": 625
+   },
+   "single_r_escher_rule": {
+    "considered": 652,
+    "agree": 555
+   },
+   "single_r_no_tiebreak": {
+    "considered": 652,
+    "agree": 626
+   },
+   "one_to_one_whole": {
+    "considered": 656,
+    "agree": 612
+   },
+   "one_to_one_drawn": {
+    "considered": 656,
+    "agree": 608
+   },
+   "one_to_one_escher_rule": {
+    "considered": 656,
+    "agree": 545
+   },
+   "one_to_one_no_tiebreak": {
+    "considered": 656,
+    "agree": 610
+   }
+  },
+  "iEC1344_C": {
+   "reactions": 2726,
+   "maps": 28,
+   "drawn_differently": 24,
+   "two_sided": 2382,
+   "union_whole": {
+    "considered": 699,
+    "agree": 669
+   },
+   "union_drawn": {
+    "considered": 699,
+    "agree": 666
+   },
+   "union_escher_rule": {
+    "considered": 699,
+    "agree": 600
+   },
+   "union_no_tiebreak": {
+    "considered": 699,
+    "agree": 670
+   },
+   "majority_whole": {
+    "considered": 699,
+    "agree": 654
+   },
+   "majority_drawn": {
+    "considered": 699,
+    "agree": 650
+   },
+   "majority_escher_rule": {
+    "considered": 699,
+    "agree": 584
+   },
+   "majority_no_tiebreak": {
+    "considered": 699,
+    "agree": 655
+   },
+   "intersection_whole": {
+    "considered": 669,
+    "agree": 622
+   },
+   "intersection_drawn": {
+    "considered": 669,
+    "agree": 619
+   },
+   "intersection_escher_rule": {
+    "considered": 669,
+    "agree": 561
+   },
+   "intersection_no_tiebreak": {
+    "considered": 669,
+    "agree": 623
+   },
+   "single_r_whole": {
+    "considered": 668,
+    "agree": 642
+   },
+   "single_r_drawn": {
+    "considered": 668,
+    "agree": 640
+   },
+   "single_r_escher_rule": {
+    "considered": 668,
+    "agree": 575
+   },
+   "single_r_no_tiebreak": {
+    "considered": 668,
+    "agree": 643
+   },
+   "one_to_one_whole": {
+    "considered": 673,
+    "agree": 626
+   },
+   "one_to_one_drawn": {
+    "considered": 673,
+    "agree": 623
+   },
+   "one_to_one_escher_rule": {
+    "considered": 673,
+    "agree": 564
+   },
+   "one_to_one_no_tiebreak": {
+    "considered": 673,
+    "agree": 627
+   }
+  },
+  "iEC1349_Crooks": {
+   "reactions": 2756,
+   "maps": 31,
+   "drawn_differently": 21,
+   "two_sided": 2412,
+   "union_whole": {
+    "considered": 700,
+    "agree": 674
+   },
+   "union_drawn": {
+    "considered": 700,
+    "agree": 669
+   },
+   "union_escher_rule": {
+    "considered": 700,
+    "agree": 601
+   },
+   "union_no_tiebreak": {
+    "considered": 700,
+    "agree": 673
+   },
+   "majority_whole": {
+    "considered": 700,
+    "agree": 660
+   },
+   "majority_drawn": {
+    "considered": 700,
+    "agree": 654
+   },
+   "majority_escher_rule": {
+    "considered": 700,
+    "agree": 585
+   },
+   "majority_no_tiebreak": {
+    "considered": 700,
+    "agree": 658
+   },
+   "intersection_whole": {
+    "considered": 670,
+    "agree": 628
+   },
+   "intersection_drawn": {
+    "considered": 670,
+    "agree": 623
+   },
+   "intersection_escher_rule": {
+    "considered": 670,
+    "agree": 562
+   },
+   "intersection_no_tiebreak": {
+    "considered": 670,
+    "agree": 626
+   },
+   "single_r_whole": {
+    "considered": 670,
+    "agree": 647
+   },
+   "single_r_drawn": {
+    "considered": 670,
+    "agree": 643
+   },
+   "single_r_escher_rule": {
+    "considered": 670,
+    "agree": 576
+   },
+   "single_r_no_tiebreak": {
+    "considered": 670,
+    "agree": 646
+   },
+   "one_to_one_whole": {
+    "considered": 674,
+    "agree": 632
+   },
+   "one_to_one_drawn": {
+    "considered": 674,
+    "agree": 627
+   },
+   "one_to_one_escher_rule": {
+    "considered": 674,
+    "agree": 565
+   },
+   "one_to_one_no_tiebreak": {
+    "considered": 674,
+    "agree": 630
+   }
+  },
+  "iEC1356_Bl21DE3": {
+   "reactions": 2740,
+   "maps": 29,
+   "drawn_differently": 24,
+   "two_sided": 2396,
+   "union_whole": {
+    "considered": 688,
+    "agree": 662
+   },
+   "union_drawn": {
+    "considered": 688,
+    "agree": 657
+   },
+   "union_escher_rule": {
+    "considered": 688,
+    "agree": 590
+   },
+   "union_no_tiebreak": {
+    "considered": 688,
+    "agree": 660
+   },
+   "majority_whole": {
+    "considered": 688,
+    "agree": 649
+   },
+   "majority_drawn": {
+    "considered": 688,
+    "agree": 641
+   },
+   "majority_escher_rule": {
+    "considered": 688,
+    "agree": 574
+   },
+   "majority_no_tiebreak": {
+    "considered": 688,
+    "agree": 645
+   },
+   "intersection_whole": {
+    "considered": 658,
+    "agree": 618
+   },
+   "intersection_drawn": {
+    "considered": 658,
+    "agree": 611
+   },
+   "intersection_escher_rule": {
+    "considered": 658,
+    "agree": 552
+   },
+   "intersection_no_tiebreak": {
+    "considered": 658,
+    "agree": 614
+   },
+   "single_r_whole": {
+    "considered": 659,
+    "agree": 636
+   },
+   "single_r_drawn": {
+    "considered": 659,
+    "agree": 632
+   },
+   "single_r_escher_rule": {
+    "considered": 659,
+    "agree": 565
+   },
+   "single_r_no_tiebreak": {
+    "considered": 659,
+    "agree": 634
+   },
+   "one_to_one_whole": {
+    "considered": 662,
+    "agree": 621
+   },
+   "one_to_one_drawn": {
+    "considered": 662,
+    "agree": 615
+   },
+   "one_to_one_escher_rule": {
+    "considered": 662,
+    "agree": 555
+   },
+   "one_to_one_no_tiebreak": {
+    "considered": 662,
+    "agree": 618
+   }
+  },
+  "iEC1364_W": {
+   "reactions": 2764,
+   "maps": 31,
+   "drawn_differently": 23,
+   "two_sided": 2420,
+   "union_whole": {
+    "considered": 694,
+    "agree": 671
+   },
+   "union_drawn": {
+    "considered": 694,
+    "agree": 665
+   },
+   "union_escher_rule": {
+    "considered": 694,
+    "agree": 599
+   },
+   "union_no_tiebreak": {
+    "considered": 694,
+    "agree": 669
+   },
+   "majority_whole": {
+    "considered": 694,
+    "agree": 657
+   },
+   "majority_drawn": {
+    "considered": 694,
+    "agree": 649
+   },
+   "majority_escher_rule": {
+    "considered": 694,
+    "agree": 583
+   },
+   "majority_no_tiebreak": {
+    "considered": 694,
+    "agree": 654
+   },
+   "intersection_whole": {
+    "considered": 664,
+    "agree": 625
+   },
+   "intersection_drawn": {
+    "considered": 664,
+    "agree": 619
+   },
+   "intersection_escher_rule": {
+    "considered": 664,
+    "agree": 560
+   },
+   "intersection_no_tiebreak": {
+    "considered": 664,
+    "agree": 622
+   },
+   "single_r_whole": {
+    "considered": 665,
+    "agree": 645
+   },
+   "single_r_drawn": {
+    "considered": 665,
+    "agree": 640
+   },
+   "single_r_escher_rule": {
+    "considered": 665,
+    "agree": 574
+   },
+   "single_r_no_tiebreak": {
+    "considered": 665,
+    "agree": 643
+   },
+   "one_to_one_whole": {
+    "considered": 667,
+    "agree": 627
+   },
+   "one_to_one_drawn": {
+    "considered": 667,
+    "agree": 621
+   },
+   "one_to_one_escher_rule": {
+    "considered": 667,
+    "agree": 562
+   },
+   "one_to_one_no_tiebreak": {
+    "considered": 667,
+    "agree": 625
+   }
+  },
+  "iEC1368_DH5a": {
+   "reactions": 2779,
+   "maps": 29,
+   "drawn_differently": 25,
+   "two_sided": 2435,
+   "union_whole": {
+    "considered": 697,
+    "agree": 670
+   },
+   "union_drawn": {
+    "considered": 697,
+    "agree": 665
+   },
+   "union_escher_rule": {
+    "considered": 697,
+    "agree": 597
+   },
+   "union_no_tiebreak": {
+    "considered": 697,
+    "agree": 669
+   },
+   "majority_whole": {
+    "considered": 697,
+    "agree": 657
+   },
+   "majority_drawn": {
+    "considered": 697,
+    "agree": 651
+   },
+   "majority_escher_rule": {
+    "considered": 697,
+    "agree": 581
+   },
+   "majority_no_tiebreak": {
+    "considered": 697,
+    "agree": 654
+   },
+   "intersection_whole": {
+    "considered": 667,
+    "agree": 626
+   },
+   "intersection_drawn": {
+    "considered": 667,
+    "agree": 621
+   },
+   "intersection_escher_rule": {
+    "considered": 667,
+    "agree": 559
+   },
+   "intersection_no_tiebreak": {
+    "considered": 667,
+    "agree": 623
+   },
+   "single_r_whole": {
+    "considered": 669,
+    "agree": 646
+   },
+   "single_r_drawn": {
+    "considered": 669,
+    "agree": 642
+   },
+   "single_r_escher_rule": {
+    "considered": 669,
+    "agree": 575
+   },
+   "single_r_no_tiebreak": {
+    "considered": 669,
+    "agree": 645
+   },
+   "one_to_one_whole": {
+    "considered": 671,
+    "agree": 629
+   },
+   "one_to_one_drawn": {
+    "considered": 671,
+    "agree": 624
+   },
+   "one_to_one_escher_rule": {
+    "considered": 671,
+    "agree": 562
+   },
+   "one_to_one_no_tiebreak": {
+    "considered": 671,
+    "agree": 627
+   }
+  },
+  "iEC1372_W3110": {
+   "reactions": 2758,
+   "maps": 29,
+   "drawn_differently": 21,
+   "two_sided": 2414,
+   "union_whole": {
+    "considered": 696,
+    "agree": 670
+   },
+   "union_drawn": {
+    "considered": 696,
+    "agree": 664
+   },
+   "union_escher_rule": {
+    "considered": 696,
+    "agree": 597
+   },
+   "union_no_tiebreak": {
+    "considered": 696,
+    "agree": 668
+   },
+   "majority_whole": {
+    "considered": 696,
+    "agree": 656
+   },
+   "majority_drawn": {
+    "considered": 696,
+    "agree": 648
+   },
+   "majority_escher_rule": {
+    "considered": 696,
+    "agree": 581
+   },
+   "majority_no_tiebreak": {
+    "considered": 696,
+    "agree": 653
+   },
+   "intersection_whole": {
+    "considered": 666,
+    "agree": 624
+   },
+   "intersection_drawn": {
+    "considered": 666,
+    "agree": 618
+   },
+   "intersection_escher_rule": {
+    "considered": 666,
+    "agree": 558
+   },
+   "intersection_no_tiebreak": {
+    "considered": 666,
+    "agree": 621
+   },
+   "single_r_whole": {
+    "considered": 667,
+    "agree": 644
+   },
+   "single_r_drawn": {
+    "considered": 667,
+    "agree": 639
+   },
+   "single_r_escher_rule": {
+    "considered": 667,
+    "agree": 572
+   },
+   "single_r_no_tiebreak": {
+    "considered": 667,
+    "agree": 642
+   },
+   "one_to_one_whole": {
+    "considered": 670,
+    "agree": 628
+   },
+   "one_to_one_drawn": {
+    "considered": 670,
+    "agree": 621
+   },
+   "one_to_one_escher_rule": {
+    "considered": 670,
+    "agree": 561
+   },
+   "one_to_one_no_tiebreak": {
+    "considered": 670,
+    "agree": 625
+   }
+  },
+  "iEC55989_1330": {
+   "reactions": 2756,
+   "maps": 29,
+   "drawn_differently": 32,
+   "two_sided": 2365,
+   "union_whole": {
+    "considered": 699,
+    "agree": 670
+   },
+   "union_drawn": {
+    "considered": 699,
+    "agree": 668
+   },
+   "union_escher_rule": {
+    "considered": 699,
+    "agree": 600
+   },
+   "union_no_tiebreak": {
+    "considered": 699,
+    "agree": 671
+   },
+   "majority_whole": {
+    "considered": 699,
+    "agree": 655
+   },
+   "majority_drawn": {
+    "considered": 699,
+    "agree": 652
+   },
+   "majority_escher_rule": {
+    "considered": 699,
+    "agree": 584
+   },
+   "majority_no_tiebreak": {
+    "considered": 699,
+    "agree": 655
+   },
+   "intersection_whole": {
+    "considered": 669,
+    "agree": 624
+   },
+   "intersection_drawn": {
+    "considered": 669,
+    "agree": 621
+   },
+   "intersection_escher_rule": {
+    "considered": 669,
+    "agree": 561
+   },
+   "intersection_no_tiebreak": {
+    "considered": 669,
+    "agree": 624
+   },
+   "single_r_whole": {
+    "considered": 670,
+    "agree": 644
+   },
+   "single_r_drawn": {
+    "considered": 670,
+    "agree": 643
+   },
+   "single_r_escher_rule": {
+    "considered": 670,
+    "agree": 575
+   },
+   "single_r_no_tiebreak": {
+    "considered": 670,
+    "agree": 645
+   },
+   "one_to_one_whole": {
+    "considered": 672,
+    "agree": 627
+   },
+   "one_to_one_drawn": {
+    "considered": 672,
+    "agree": 624
+   },
+   "one_to_one_escher_rule": {
+    "considered": 672,
+    "agree": 563
+   },
+   "one_to_one_no_tiebreak": {
+    "considered": 672,
+    "agree": 627
+   }
+  },
+  "iECABU_c1320": {
+   "reactions": 2731,
+   "maps": 29,
+   "drawn_differently": 32,
+   "two_sided": 2340,
+   "union_whole": {
+    "considered": 684,
+    "agree": 657
+   },
+   "union_drawn": {
+    "considered": 684,
+    "agree": 652
+   },
+   "union_escher_rule": {
+    "considered": 684,
+    "agree": 583
+   },
+   "union_no_tiebreak": {
+    "considered": 684,
+    "agree": 656
+   },
+   "majority_whole": {
+    "considered": 684,
+    "agree": 643
+   },
+   "majority_drawn": {
+    "considered": 684,
+    "agree": 637
+   },
+   "majority_escher_rule": {
+    "considered": 684,
+    "agree": 567
+   },
+   "majority_no_tiebreak": {
+    "considered": 684,
+    "agree": 641
+   },
+   "intersection_whole": {
+    "considered": 654,
+    "agree": 612
+   },
+   "intersection_drawn": {
+    "considered": 654,
+    "agree": 607
+   },
+   "intersection_escher_rule": {
+    "considered": 654,
+    "agree": 544
+   },
+   "intersection_no_tiebreak": {
+    "considered": 654,
+    "agree": 610
+   },
+   "single_r_whole": {
+    "considered": 655,
+    "agree": 631
+   },
+   "single_r_drawn": {
+    "considered": 655,
+    "agree": 627
+   },
+   "single_r_escher_rule": {
+    "considered": 655,
+    "agree": 558
+   },
+   "single_r_no_tiebreak": {
+    "considered": 655,
+    "agree": 630
+   },
+   "one_to_one_whole": {
+    "considered": 658,
+    "agree": 615
+   },
+   "one_to_one_drawn": {
+    "considered": 658,
+    "agree": 610
+   },
+   "one_to_one_escher_rule": {
+    "considered": 658,
+    "agree": 547
+   },
+   "one_to_one_no_tiebreak": {
+    "considered": 658,
+    "agree": 614
+   }
+  },
+  "iECBD_1354": {
+   "reactions": 2748,
+   "maps": 30,
+   "drawn_differently": 31,
+   "two_sided": 2357,
+   "union_whole": {
+    "considered": 691,
+    "agree": 660
+   },
+   "union_drawn": {
+    "considered": 691,
+    "agree": 658
+   },
+   "union_escher_rule": {
+    "considered": 691,
+    "agree": 590
+   },
+   "union_no_tiebreak": {
+    "considered": 691,
+    "agree": 661
+   },
+   "majority_whole": {
+    "considered": 691,
+    "agree": 645
+   },
+   "majority_drawn": {
+    "considered": 691,
+    "agree": 641
+   },
+   "majority_escher_rule": {
+    "considered": 691,
+    "agree": 574
+   },
+   "majority_no_tiebreak": {
+    "considered": 691,
+    "agree": 645
+   },
+   "intersection_whole": {
+    "considered": 661,
+    "agree": 615
+   },
+   "intersection_drawn": {
+    "considered": 661,
+    "agree": 611
+   },
+   "intersection_escher_rule": {
+    "considered": 661,
+    "agree": 552
+   },
+   "intersection_no_tiebreak": {
+    "considered": 661,
+    "agree": 615
+   },
+   "single_r_whole": {
+    "considered": 662,
+    "agree": 634
+   },
+   "single_r_drawn": {
+    "considered": 662,
+    "agree": 633
+   },
+   "single_r_escher_rule": {
+    "considered": 662,
+    "agree": 565
+   },
+   "single_r_no_tiebreak": {
+    "considered": 662,
+    "agree": 635
+   },
+   "one_to_one_whole": {
+    "considered": 666,
+    "agree": 620
+   },
+   "one_to_one_drawn": {
+    "considered": 666,
+    "agree": 616
+   },
+   "one_to_one_escher_rule": {
+    "considered": 666,
+    "agree": 556
+   },
+   "one_to_one_no_tiebreak": {
+    "considered": 666,
+    "agree": 620
+   }
+  },
+  "iECB_1328": {
+   "reactions": 2748,
+   "maps": 30,
+   "drawn_differently": 30,
+   "two_sided": 2357,
+   "union_whole": {
+    "considered": 693,
+    "agree": 662
+   },
+   "union_drawn": {
+    "considered": 693,
+    "agree": 659
+   },
+   "union_escher_rule": {
+    "considered": 693,
+    "agree": 592
+   },
+   "union_no_tiebreak": {
+    "considered": 693,
+    "agree": 663
+   },
+   "majority_whole": {
+    "considered": 693,
+    "agree": 647
+   },
+   "majority_drawn": {
+    "considered": 693,
+    "agree": 644
+   },
+   "majority_escher_rule": {
+    "considered": 693,
+    "agree": 576
+   },
+   "majority_no_tiebreak": {
+    "considered": 693,
+    "agree": 647
+   },
+   "intersection_whole": {
+    "considered": 663,
+    "agree": 616
+   },
+   "intersection_drawn": {
+    "considered": 663,
+    "agree": 613
+   },
+   "intersection_escher_rule": {
+    "considered": 663,
+    "agree": 553
+   },
+   "intersection_no_tiebreak": {
+    "considered": 663,
+    "agree": 616
+   },
+   "single_r_whole": {
+    "considered": 664,
+    "agree": 636
+   },
+   "single_r_drawn": {
+    "considered": 664,
+    "agree": 634
+   },
+   "single_r_escher_rule": {
+    "considered": 664,
+    "agree": 567
+   },
+   "single_r_no_tiebreak": {
+    "considered": 664,
+    "agree": 637
+   },
+   "one_to_one_whole": {
+    "considered": 668,
+    "agree": 621
+   },
+   "one_to_one_drawn": {
+    "considered": 668,
+    "agree": 618
+   },
+   "one_to_one_escher_rule": {
+    "considered": 668,
+    "agree": 557
+   },
+   "one_to_one_no_tiebreak": {
+    "considered": 668,
+    "agree": 621
+   }
+  },
+  "iECDH10B_1368": {
+   "reactions": 2742,
+   "maps": 30,
+   "drawn_differently": 32,
+   "two_sided": 2351,
+   "union_whole": {
+    "considered": 686,
+    "agree": 656
+   },
+   "union_drawn": {
+    "considered": 686,
+    "agree": 651
+   },
+   "union_escher_rule": {
+    "considered": 686,
+    "agree": 585
+   },
+   "union_no_tiebreak": {
+    "considered": 686,
+    "agree": 655
+   },
+   "majority_whole": {
+    "considered": 686,
+    "agree": 642
+   },
+   "majority_drawn": {
+    "considered": 686,
+    "agree": 636
+   },
+   "majority_escher_rule": {
+    "considered": 686,
+    "agree": 570
+   },
+   "majority_no_tiebreak": {
+    "considered": 686,
+    "agree": 639
+   },
+   "intersection_whole": {
+    "considered": 657,
+    "agree": 614
+   },
+   "intersection_drawn": {
+    "considered": 657,
+    "agree": 608
+   },
+   "intersection_escher_rule": {
+    "considered": 657,
+    "agree": 548
+   },
+   "intersection_no_tiebreak": {
+    "considered": 657,
+    "agree": 611
+   },
+   "single_r_whole": {
+    "considered": 657,
+    "agree": 630
+   },
+   "single_r_drawn": {
+    "considered": 657,
+    "agree": 626
+   },
+   "single_r_escher_rule": {
+    "considered": 657,
+    "agree": 560
+   },
+   "single_r_no_tiebreak": {
+    "considered": 657,
+    "agree": 629
+   },
+   "one_to_one_whole": {
+    "considered": 661,
+    "agree": 617
+   },
+   "one_to_one_drawn": {
+    "considered": 661,
+    "agree": 611
+   },
+   "one_to_one_escher_rule": {
+    "considered": 661,
+    "agree": 551
+   },
+   "one_to_one_no_tiebreak": {
+    "considered": 661,
+    "agree": 615
+   }
+  },
+  "iECDH1ME8569_1439": {
+   "reactions": 2755,
+   "maps": 29,
+   "drawn_differently": 32,
+   "two_sided": 2364,
+   "union_whole": {
+    "considered": 696,
+    "agree": 664
+   },
+   "union_drawn": {
+    "considered": 696,
+    "agree": 662
+   },
+   "union_escher_rule": {
+    "considered": 696,
+    "agree": 595
+   },
+   "union_no_tiebreak": {
+    "considered": 696,
+    "agree": 665
+   },
+   "majority_whole": {
+    "considered": 696,
+    "agree": 649
+   },
+   "majority_drawn": {
+    "considered": 696,
+    "agree": 646
+   },
+   "majority_escher_rule": {
+    "considered": 696,
+    "agree": 579
+   },
+   "majority_no_tiebreak": {
+    "considered": 696,
+    "agree": 649
+   },
+   "intersection_whole": {
+    "considered": 666,
+    "agree": 618
+   },
+   "intersection_drawn": {
+    "considered": 666,
+    "agree": 615
+   },
+   "intersection_escher_rule": {
+    "considered": 666,
+    "agree": 556
+   },
+   "intersection_no_tiebreak": {
+    "considered": 666,
+    "agree": 618
+   },
+   "single_r_whole": {
+    "considered": 667,
+    "agree": 638
+   },
+   "single_r_drawn": {
+    "considered": 667,
+    "agree": 637
+   },
+   "single_r_escher_rule": {
+    "considered": 667,
+    "agree": 570
+   },
+   "single_r_no_tiebreak": {
+    "considered": 667,
+    "agree": 639
+   },
+   "one_to_one_whole": {
+    "considered": 671,
+    "agree": 623
+   },
+   "one_to_one_drawn": {
+    "considered": 671,
+    "agree": 620
+   },
+   "one_to_one_escher_rule": {
+    "considered": 671,
+    "agree": 560
+   },
+   "one_to_one_no_tiebreak": {
+    "considered": 671,
+    "agree": 623
+   }
+  },
+  "iECD_1391": {
+   "reactions": 2741,
+   "maps": 30,
+   "drawn_differently": 31,
+   "two_sided": 2350,
+   "union_whole": {
+    "considered": 689,
+    "agree": 658
+   },
+   "union_drawn": {
+    "considered": 689,
+    "agree": 656
+   },
+   "union_escher_rule": {
+    "considered": 689,
+    "agree": 589
+   },
+   "union_no_tiebreak": {
+    "considered": 689,
+    "agree": 659
+   },
+   "majority_whole": {
+    "considered": 689,
+    "agree": 643
+   },
+   "majority_drawn": {
+    "considered": 689,
+    "agree": 639
+   },
+   "majority_escher_rule": {
+    "considered": 689,
+    "agree": 573
+   },
+   "majority_no_tiebreak": {
+    "considered": 689,
+    "agree": 643
+   },
+   "intersection_whole": {
+    "considered": 659,
+    "agree": 613
+   },
+   "intersection_drawn": {
+    "considered": 659,
+    "agree": 609
+   },
+   "intersection_escher_rule": {
+    "considered": 659,
+    "agree": 551
+   },
+   "intersection_no_tiebreak": {
+    "considered": 659,
+    "agree": 613
+   },
+   "single_r_whole": {
+    "considered": 660,
+    "agree": 632
+   },
+   "single_r_drawn": {
+    "considered": 660,
+    "agree": 631
+   },
+   "single_r_escher_rule": {
+    "considered": 660,
+    "agree": 564
+   },
+   "single_r_no_tiebreak": {
+    "considered": 660,
+    "agree": 633
+   },
+   "one_to_one_whole": {
+    "considered": 664,
+    "agree": 618
+   },
+   "one_to_one_drawn": {
+    "considered": 664,
+    "agree": 614
+   },
+   "one_to_one_escher_rule": {
+    "considered": 664,
+    "agree": 555
+   },
+   "one_to_one_no_tiebreak": {
+    "considered": 664,
+    "agree": 618
+   }
+  },
+  "iECED1_1282": {
+   "reactions": 2706,
+   "maps": 30,
+   "drawn_differently": 30,
+   "two_sided": 2315,
+   "union_whole": {
+    "considered": 687,
+    "agree": 660
+   },
+   "union_drawn": {
+    "considered": 687,
+    "agree": 653
+   },
+   "union_escher_rule": {
+    "considered": 687,
+    "agree": 585
+   },
+   "union_no_tiebreak": {
+    "considered": 687,
+    "agree": 659
+   },
+   "majority_whole": {
+    "considered": 687,
+    "agree": 645
+   },
+   "majority_drawn": {
+    "considered": 687,
+    "agree": 638
+   },
+   "majority_escher_rule": {
+    "considered": 687,
+    "agree": 569
+   },
+   "majority_no_tiebreak": {
+    "considered": 687,
+    "agree": 643
+   },
+   "intersection_whole": {
+    "considered": 657,
+    "agree": 614
+   },
+   "intersection_drawn": {
+    "considered": 657,
+    "agree": 607
+   },
+   "intersection_escher_rule": {
+    "considered": 657,
+    "agree": 546
+   },
+   "intersection_no_tiebreak": {
+    "considered": 657,
+    "agree": 612
+   },
+   "single_r_whole": {
+    "considered": 659,
+    "agree": 635
+   },
+   "single_r_drawn": {
+    "considered": 659,
+    "agree": 629
+   },
+   "single_r_escher_rule": {
+    "considered": 659,
+    "agree": 561
+   },
+   "single_r_no_tiebreak": {
+    "considered": 659,
+    "agree": 634
+   },
+   "one_to_one_whole": {
+    "considered": 661,
+    "agree": 617
+   },
+   "one_to_one_drawn": {
+    "considered": 661,
+    "agree": 610
+   },
+   "one_to_one_escher_rule": {
+    "considered": 661,
+    "agree": 549
+   },
+   "one_to_one_no_tiebreak": {
+    "considered": 661,
+    "agree": 616
+   }
+  },
+  "iECH74115_1262": {
+   "reactions": 2694,
+   "maps": 29,
+   "drawn_differently": 32,
+   "two_sided": 2303,
+   "union_whole": {
+    "considered": 675,
+    "agree": 650
+   },
+   "union_drawn": {
+    "considered": 675,
+    "agree": 644
+   },
+   "union_escher_rule": {
+    "considered": 675,
+    "agree": 576
+   },
+   "union_no_tiebreak": {
+    "considered": 675,
+    "agree": 649
+   },
+   "majority_whole": {
+    "considered": 675,
+    "agree": 635
+   },
+   "majority_drawn": {
+    "considered": 675,
+    "agree": 629
+   },
+   "majority_escher_rule": {
+    "considered": 675,
+    "agree": 560
+   },
+   "majority_no_tiebreak": {
+    "considered": 675,
+    "agree": 633
+   },
+   "intersection_whole": {
+    "considered": 645,
+    "agree": 604
+   },
+   "intersection_drawn": {
+    "considered": 645,
+    "agree": 598
+   },
+   "intersection_escher_rule": {
+    "considered": 645,
+    "agree": 537
+   },
+   "intersection_no_tiebreak": {
+    "considered": 645,
+    "agree": 602
+   },
+   "single_r_whole": {
+    "considered": 648,
+    "agree": 626
+   },
+   "single_r_drawn": {
+    "considered": 648,
+    "agree": 621
+   },
+   "single_r_escher_rule": {
+    "considered": 648,
+    "agree": 553
+   },
+   "single_r_no_tiebreak": {
+    "considered": 648,
+    "agree": 625
+   },
+   "one_to_one_whole": {
+    "considered": 649,
+    "agree": 607
+   },
+   "one_to_one_drawn": {
+    "considered": 649,
+    "agree": 601
+   },
+   "one_to_one_escher_rule": {
+    "considered": 649,
+    "agree": 540
+   },
+   "one_to_one_no_tiebreak": {
+    "considered": 649,
+    "agree": 606
+   }
+  },
+  "iECIAI1_1343": {
+   "reactions": 2765,
+   "maps": 30,
+   "drawn_differently": 39,
+   "two_sided": 2374,
+   "union_whole": {
+    "considered": 691,
+    "agree": 645
+   },
+   "union_drawn": {
+    "considered": 691,
+    "agree": 644
+   },
+   "union_escher_rule": {
+    "considered": 691,
+    "agree": 317
+   },
+   "union_no_tiebreak": {
+    "considered": 691,
+    "agree": 646
+   },
+   "majority_whole": {
+    "considered": 691,
+    "agree": 628
+   },
+   "majority_drawn": {
+    "considered": 691,
+    "agree": 628
+   },
+   "majority_escher_rule": {
+    "considered": 691,
+    "agree": 303
+   },
+   "majority_no_tiebreak": {
+    "considered": 691,
+    "agree": 628
+   },
+   "intersection_whole": {
+    "considered": 661,
+    "agree": 603
+   },
+   "intersection_drawn": {
+    "considered": 661,
+    "agree": 602
+   },
+   "intersection_escher_rule": {
+    "considered": 661,
+    "agree": 282
+   },
+   "intersection_no_tiebreak": {
+    "considered": 661,
+    "agree": 603
+   },
+   "single_r_whole": {
+    "considered": 662,
+    "agree": 620
+   },
+   "single_r_drawn": {
+    "considered": 662,
+    "agree": 619
+   },
+   "single_r_escher_rule": {
+    "considered": 662,
+    "agree": 301
+   },
+   "single_r_no_tiebreak": {
+    "considered": 662,
+    "agree": 622
+   },
+   "one_to_one_whole": {
+    "considered": 664,
+    "agree": 603
+   },
+   "one_to_one_drawn": {
+    "considered": 664,
+    "agree": 602
+   },
+   "one_to_one_escher_rule": {
+    "considered": 664,
+    "agree": 282
+   },
+   "one_to_one_no_tiebreak": {
+    "considered": 664,
+    "agree": 604
+   }
+  },
+  "iECIAI39_1322": {
+   "reactions": 2721,
+   "maps": 29,
+   "drawn_differently": 33,
+   "two_sided": 2329,
+   "union_whole": {
+    "considered": 695,
+    "agree": 667
+   },
+   "union_drawn": {
+    "considered": 695,
+    "agree": 662
+   },
+   "union_escher_rule": {
+    "considered": 695,
+    "agree": 592
+   },
+   "union_no_tiebreak": {
+    "considered": 695,
+    "agree": 666
+   },
+   "majority_whole": {
+    "considered": 695,
+    "agree": 653
+   },
+   "majority_drawn": {
+    "considered": 695,
+    "agree": 647
+   },
+   "majority_escher_rule": {
+    "considered": 695,
+    "agree": 576
+   },
+   "majority_no_tiebreak": {
+    "considered": 695,
+    "agree": 651
+   },
+   "intersection_whole": {
+    "considered": 665,
+    "agree": 621
+   },
+   "intersection_drawn": {
+    "considered": 665,
+    "agree": 616
+   },
+   "intersection_escher_rule": {
+    "considered": 665,
+    "agree": 553
+   },
+   "intersection_no_tiebreak": {
+    "considered": 665,
+    "agree": 619
+   },
+   "single_r_whole": {
+    "considered": 664,
+    "agree": 640
+   },
+   "single_r_drawn": {
+    "considered": 664,
+    "agree": 636
+   },
+   "single_r_escher_rule": {
+    "considered": 664,
+    "agree": 565
+   },
+   "single_r_no_tiebreak": {
+    "considered": 664,
+    "agree": 639
+   },
+   "one_to_one_whole": {
+    "considered": 668,
+    "agree": 623
+   },
+   "one_to_one_drawn": {
+    "considered": 668,
+    "agree": 618
+   },
+   "one_to_one_escher_rule": {
+    "considered": 668,
+    "agree": 555
+   },
+   "one_to_one_no_tiebreak": {
+    "considered": 668,
+    "agree": 622
+   }
+  },
+  "iECNA114_1301": {
+   "reactions": 2718,
+   "maps": 30,
+   "drawn_differently": 30,
+   "two_sided": 2327,
+   "union_whole": {
+    "considered": 691,
+    "agree": 663
+   },
+   "union_drawn": {
+    "considered": 691,
+    "agree": 656
+   },
+   "union_escher_rule": {
+    "considered": 691,
+    "agree": 588
+   },
+   "union_no_tiebreak": {
+    "considered": 691,
+    "agree": 662
+   },
+   "majority_whole": {
+    "considered": 691,
+    "agree": 648
+   },
+   "majority_drawn": {
+    "considered": 691,
+    "agree": 641
+   },
+   "majority_escher_rule": {
+    "considered": 691,
+    "agree": 572
+   },
+   "majority_no_tiebreak": {
+    "considered": 691,
+    "agree": 646
+   },
+   "intersection_whole": {
+    "considered": 661,
+    "agree": 617
+   },
+   "intersection_drawn": {
+    "considered": 661,
+    "agree": 610
+   },
+   "intersection_escher_rule": {
+    "considered": 661,
+    "agree": 549
+   },
+   "intersection_no_tiebreak": {
+    "considered": 661,
+    "agree": 615
+   },
+   "single_r_whole": {
+    "considered": 662,
+    "agree": 637
+   },
+   "single_r_drawn": {
+    "considered": 662,
+    "agree": 631
+   },
+   "single_r_escher_rule": {
+    "considered": 662,
+    "agree": 563
+   },
+   "single_r_no_tiebreak": {
+    "considered": 662,
+    "agree": 636
+   },
+   "one_to_one_whole": {
+    "considered": 665,
+    "agree": 620
+   },
+   "one_to_one_drawn": {
+    "considered": 665,
+    "agree": 613
+   },
+   "one_to_one_escher_rule": {
+    "considered": 665,
+    "agree": 552
+   },
+   "one_to_one_no_tiebreak": {
+    "considered": 665,
+    "agree": 619
+   }
+  },
+  "iECO103_1326": {
+   "reactions": 2758,
+   "maps": 28,
+   "drawn_differently": 33,
+   "two_sided": 2367,
+   "union_whole": {
+    "considered": 698,
+    "agree": 668
+   },
+   "union_drawn": {
+    "considered": 698,
+    "agree": 666
+   },
+   "union_escher_rule": {
+    "considered": 698,
+    "agree": 598
+   },
+   "union_no_tiebreak": {
+    "considered": 698,
+    "agree": 669
+   },
+   "majority_whole": {
+    "considered": 698,
+    "agree": 653
+   },
+   "majority_drawn": {
+    "considered": 698,
+    "agree": 650
+   },
+   "majority_escher_rule": {
+    "considered": 698,
+    "agree": 582
+   },
+   "majority_no_tiebreak": {
+    "considered": 698,
+    "agree": 653
+   },
+   "intersection_whole": {
+    "considered": 668,
+    "agree": 622
+   },
+   "intersection_drawn": {
+    "considered": 668,
+    "agree": 619
+   },
+   "intersection_escher_rule": {
+    "considered": 668,
+    "agree": 559
+   },
+   "intersection_no_tiebreak": {
+    "considered": 668,
+    "agree": 622
+   },
+   "single_r_whole": {
+    "considered": 669,
+    "agree": 642
+   },
+   "single_r_drawn": {
+    "considered": 669,
+    "agree": 641
+   },
+   "single_r_escher_rule": {
+    "considered": 669,
+    "agree": 573
+   },
+   "single_r_no_tiebreak": {
+    "considered": 669,
+    "agree": 643
+   },
+   "one_to_one_whole": {
+    "considered": 671,
+    "agree": 625
+   },
+   "one_to_one_drawn": {
+    "considered": 671,
+    "agree": 622
+   },
+   "one_to_one_escher_rule": {
+    "considered": 671,
+    "agree": 561
+   },
+   "one_to_one_no_tiebreak": {
+    "considered": 671,
+    "agree": 625
+   }
+  },
+  "iECO111_1330": {
+   "reactions": 2760,
+   "maps": 28,
+   "drawn_differently": 30,
+   "two_sided": 2369,
+   "union_whole": {
+    "considered": 694,
+    "agree": 667
+   },
+   "union_drawn": {
+    "considered": 694,
+    "agree": 662
+   },
+   "union_escher_rule": {
+    "considered": 694,
+    "agree": 595
+   },
+   "union_no_tiebreak": {
+    "considered": 694,
+    "agree": 666
+   },
+   "majority_whole": {
+    "considered": 694,
+    "agree": 652
+   },
+   "majority_drawn": {
+    "considered": 694,
+    "agree": 646
+   },
+   "majority_escher_rule": {
+    "considered": 694,
+    "agree": 579
+   },
+   "majority_no_tiebreak": {
+    "considered": 694,
+    "agree": 650
+   },
+   "intersection_whole": {
+    "considered": 664,
+    "agree": 621
+   },
+   "intersection_drawn": {
+    "considered": 664,
+    "agree": 615
+   },
+   "intersection_escher_rule": {
+    "considered": 664,
+    "agree": 556
+   },
+   "intersection_no_tiebreak": {
+    "considered": 664,
+    "agree": 619
+   },
+   "single_r_whole": {
+    "considered": 666,
+    "agree": 642
+   },
+   "single_r_drawn": {
+    "considered": 666,
+    "agree": 638
+   },
+   "single_r_escher_rule": {
+    "considered": 666,
+    "agree": 571
+   },
+   "single_r_no_tiebreak": {
+    "considered": 666,
+    "agree": 641
+   },
+   "one_to_one_whole": {
+    "considered": 667,
+    "agree": 624
+   },
+   "one_to_one_drawn": {
+    "considered": 667,
+    "agree": 618
+   },
+   "one_to_one_escher_rule": {
+    "considered": 667,
+    "agree": 558
+   },
+   "one_to_one_no_tiebreak": {
+    "considered": 667,
+    "agree": 622
+   }
+  },
+  "iECO26_1355": {
+   "reactions": 2780,
+   "maps": 30,
+   "drawn_differently": 33,
+   "two_sided": 2389,
+   "union_whole": {
+    "considered": 697,
+    "agree": 668
+   },
+   "union_drawn": {
+    "considered": 697,
+    "agree": 666
+   },
+   "union_escher_rule": {
+    "considered": 697,
+    "agree": 598
+   },
+   "union_no_tiebreak": {
+    "considered": 697,
+    "agree": 669
+   },
+   "majority_whole": {
+    "considered": 697,
+    "agree": 653
+   },
+   "majority_drawn": {
+    "considered": 697,
+    "agree": 650
+   },
+   "majority_escher_rule": {
+    "considered": 697,
+    "agree": 582
+   },
+   "majority_no_tiebreak": {
+    "considered": 697,
+    "agree": 653
+   },
+   "intersection_whole": {
+    "considered": 667,
+    "agree": 622
+   },
+   "intersection_drawn": {
+    "considered": 667,
+    "agree": 619
+   },
+   "intersection_escher_rule": {
+    "considered": 667,
+    "agree": 559
+   },
+   "intersection_no_tiebreak": {
+    "considered": 667,
+    "agree": 622
+   },
+   "single_r_whole": {
+    "considered": 668,
+    "agree": 642
+   },
+   "single_r_drawn": {
+    "considered": 668,
+    "agree": 641
+   },
+   "single_r_escher_rule": {
+    "considered": 668,
+    "agree": 573
+   },
+   "single_r_no_tiebreak": {
+    "considered": 668,
+    "agree": 643
+   },
+   "one_to_one_whole": {
+    "considered": 670,
+    "agree": 625
+   },
+   "one_to_one_drawn": {
+    "considered": 670,
+    "agree": 622
+   },
+   "one_to_one_escher_rule": {
+    "considered": 670,
+    "agree": 561
+   },
+   "one_to_one_no_tiebreak": {
+    "considered": 670,
+    "agree": 625
+   }
+  },
+  "iECOK1_1307": {
+   "reactions": 2729,
+   "maps": 29,
+   "drawn_differently": 32,
+   "two_sided": 2338,
+   "union_whole": {
+    "considered": 686,
+    "agree": 659
+   },
+   "union_drawn": {
+    "considered": 686,
+    "agree": 654
+   },
+   "union_escher_rule": {
+    "considered": 686,
+    "agree": 585
+   },
+   "union_no_tiebreak": {
+    "considered": 686,
+    "agree": 658
+   },
+   "majority_whole": {
+    "considered": 686,
+    "agree": 645
+   },
+   "majority_drawn": {
+    "considered": 686,
+    "agree": 639
+   },
+   "majority_escher_rule": {
+    "considered": 686,
+    "agree": 569
+   },
+   "majority_no_tiebreak": {
+    "considered": 686,
+    "agree": 643
+   },
+   "intersection_whole": {
+    "considered": 656,
+    "agree": 614
+   },
+   "intersection_drawn": {
+    "considered": 656,
+    "agree": 609
+   },
+   "intersection_escher_rule": {
+    "considered": 656,
+    "agree": 546
+   },
+   "intersection_no_tiebreak": {
+    "considered": 656,
+    "agree": 612
+   },
+   "single_r_whole": {
+    "considered": 657,
+    "agree": 633
+   },
+   "single_r_drawn": {
+    "considered": 657,
+    "agree": 629
+   },
+   "single_r_escher_rule": {
+    "considered": 657,
+    "agree": 560
+   },
+   "single_r_no_tiebreak": {
+    "considered": 657,
+    "agree": 632
+   },
+   "one_to_one_whole": {
+    "considered": 660,
+    "agree": 617
+   },
+   "one_to_one_drawn": {
+    "considered": 660,
+    "agree": 612
+   },
+   "one_to_one_escher_rule": {
+    "considered": 660,
+    "agree": 549
+   },
+   "one_to_one_no_tiebreak": {
+    "considered": 660,
+    "agree": 616
+   }
+  },
+  "iECP_1309": {
+   "reactions": 2739,
+   "maps": 29,
+   "drawn_differently": 31,
+   "two_sided": 2348,
+   "union_whole": {
+    "considered": 685,
+    "agree": 658
+   },
+   "union_drawn": {
+    "considered": 685,
+    "agree": 653
+   },
+   "union_escher_rule": {
+    "considered": 685,
+    "agree": 584
+   },
+   "union_no_tiebreak": {
+    "considered": 685,
+    "agree": 657
+   },
+   "majority_whole": {
+    "considered": 685,
+    "agree": 644
+   },
+   "majority_drawn": {
+    "considered": 685,
+    "agree": 638
+   },
+   "majority_escher_rule": {
+    "considered": 685,
+    "agree": 568
+   },
+   "majority_no_tiebreak": {
+    "considered": 685,
+    "agree": 642
+   },
+   "intersection_whole": {
+    "considered": 655,
+    "agree": 613
+   },
+   "intersection_drawn": {
+    "considered": 655,
+    "agree": 608
+   },
+   "intersection_escher_rule": {
+    "considered": 655,
+    "agree": 545
+   },
+   "intersection_no_tiebreak": {
+    "considered": 655,
+    "agree": 611
+   },
+   "single_r_whole": {
+    "considered": 656,
+    "agree": 632
+   },
+   "single_r_drawn": {
+    "considered": 656,
+    "agree": 628
+   },
+   "single_r_escher_rule": {
+    "considered": 656,
+    "agree": 559
+   },
+   "single_r_no_tiebreak": {
+    "considered": 656,
+    "agree": 631
+   },
+   "one_to_one_whole": {
+    "considered": 658,
+    "agree": 615
+   },
+   "one_to_one_drawn": {
+    "considered": 658,
+    "agree": 610
+   },
+   "one_to_one_escher_rule": {
+    "considered": 658,
+    "agree": 547
+   },
+   "one_to_one_no_tiebreak": {
+    "considered": 658,
+    "agree": 614
+   }
+  },
+  "iECS88_1305": {
+   "reactions": 2729,
+   "maps": 29,
+   "drawn_differently": 34,
+   "two_sided": 2338,
+   "union_whole": {
+    "considered": 682,
+    "agree": 656
+   },
+   "union_drawn": {
+    "considered": 682,
+    "agree": 651
+   },
+   "union_escher_rule": {
+    "considered": 682,
+    "agree": 581
+   },
+   "union_no_tiebreak": {
+    "considered": 682,
+    "agree": 654
+   },
+   "majority_whole": {
+    "considered": 682,
+    "agree": 642
+   },
+   "majority_drawn": {
+    "considered": 682,
+    "agree": 636
+   },
+   "majority_escher_rule": {
+    "considered": 682,
+    "agree": 565
+   },
+   "majority_no_tiebreak": {
+    "considered": 682,
+    "agree": 639
+   },
+   "intersection_whole": {
+    "considered": 652,
+    "agree": 611
+   },
+   "intersection_drawn": {
+    "considered": 652,
+    "agree": 606
+   },
+   "intersection_escher_rule": {
+    "considered": 652,
+    "agree": 542
+   },
+   "intersection_no_tiebreak": {
+    "considered": 652,
+    "agree": 608
+   },
+   "single_r_whole": {
+    "considered": 654,
+    "agree": 631
+   },
+   "single_r_drawn": {
+    "considered": 654,
+    "agree": 627
+   },
+   "single_r_escher_rule": {
+    "considered": 654,
+    "agree": 557
+   },
+   "single_r_no_tiebreak": {
+    "considered": 654,
+    "agree": 629
+   },
+   "one_to_one_whole": {
+    "considered": 656,
+    "agree": 614
+   },
+   "one_to_one_drawn": {
+    "considered": 656,
+    "agree": 609
+   },
+   "one_to_one_escher_rule": {
+    "considered": 656,
+    "agree": 545
+   },
+   "one_to_one_no_tiebreak": {
+    "considered": 656,
+    "agree": 612
+   }
+  },
+  "iECSE_1348": {
+   "reactions": 2768,
+   "maps": 28,
+   "drawn_differently": 31,
+   "two_sided": 2377,
+   "union_whole": {
+    "considered": 698,
+    "agree": 670
+   },
+   "union_drawn": {
+    "considered": 698,
+    "agree": 665
+   },
+   "union_escher_rule": {
+    "considered": 698,
+    "agree": 598
+   },
+   "union_no_tiebreak": {
+    "considered": 698,
+    "agree": 669
+   },
+   "majority_whole": {
+    "considered": 698,
+    "agree": 655
+   },
+   "majority_drawn": {
+    "considered": 698,
+    "agree": 649
+   },
+   "majority_escher_rule": {
+    "considered": 698,
+    "agree": 582
+   },
+   "majority_no_tiebreak": {
+    "considered": 698,
+    "agree": 653
+   },
+   "intersection_whole": {
+    "considered": 668,
+    "agree": 624
+   },
+   "intersection_drawn": {
+    "considered": 668,
+    "agree": 618
+   },
+   "intersection_escher_rule": {
+    "considered": 668,
+    "agree": 559
+   },
+   "intersection_no_tiebreak": {
+    "considered": 668,
+    "agree": 622
+   },
+   "single_r_whole": {
+    "considered": 669,
+    "agree": 644
+   },
+   "single_r_drawn": {
+    "considered": 669,
+    "agree": 640
+   },
+   "single_r_escher_rule": {
+    "considered": 669,
+    "agree": 573
+   },
+   "single_r_no_tiebreak": {
+    "considered": 669,
+    "agree": 643
+   },
+   "one_to_one_whole": {
+    "considered": 671,
+    "agree": 627
+   },
+   "one_to_one_drawn": {
+    "considered": 671,
+    "agree": 621
+   },
+   "one_to_one_escher_rule": {
+    "considered": 671,
+    "agree": 561
+   },
+   "one_to_one_no_tiebreak": {
+    "considered": 671,
+    "agree": 625
+   }
+  },
+  "iECSF_1327": {
+   "reactions": 2742,
+   "maps": 30,
+   "drawn_differently": 29,
+   "two_sided": 2351,
+   "union_whole": {
+    "considered": 689,
+    "agree": 662
+   },
+   "union_drawn": {
+    "considered": 689,
+    "agree": 655
+   },
+   "union_escher_rule": {
+    "considered": 689,
+    "agree": 587
+   },
+   "union_no_tiebreak": {
+    "considered": 689,
+    "agree": 661
+   },
+   "majority_whole": {
+    "considered": 689,
+    "agree": 647
+   },
+   "majority_drawn": {
+    "considered": 689,
+    "agree": 640
+   },
+   "majority_escher_rule": {
+    "considered": 689,
+    "agree": 571
+   },
+   "majority_no_tiebreak": {
+    "considered": 689,
+    "agree": 645
+   },
+   "intersection_whole": {
+    "considered": 659,
+    "agree": 616
+   },
+   "intersection_drawn": {
+    "considered": 659,
+    "agree": 609
+   },
+   "intersection_escher_rule": {
+    "considered": 659,
+    "agree": 548
+   },
+   "intersection_no_tiebreak": {
+    "considered": 659,
+    "agree": 614
+   },
+   "single_r_whole": {
+    "considered": 660,
+    "agree": 636
+   },
+   "single_r_drawn": {
+    "considered": 660,
+    "agree": 630
+   },
+   "single_r_escher_rule": {
+    "considered": 660,
+    "agree": 562
+   },
+   "single_r_no_tiebreak": {
+    "considered": 660,
+    "agree": 635
+   },
+   "one_to_one_whole": {
+    "considered": 663,
+    "agree": 619
+   },
+   "one_to_one_drawn": {
+    "considered": 663,
+    "agree": 612
+   },
+   "one_to_one_escher_rule": {
+    "considered": 663,
+    "agree": 551
+   },
+   "one_to_one_no_tiebreak": {
+    "considered": 663,
+    "agree": 618
+   }
+  },
+  "iECSP_1301": {
+   "reactions": 2712,
+   "maps": 29,
+   "drawn_differently": 34,
+   "two_sided": 2321,
+   "union_whole": {
+    "considered": 681,
+    "agree": 656
+   },
+   "union_drawn": {
+    "considered": 681,
+    "agree": 651
+   },
+   "union_escher_rule": {
+    "considered": 681,
+    "agree": 582
+   },
+   "union_no_tiebreak": {
+    "considered": 681,
+    "agree": 655
+   },
+   "majority_whole": {
+    "considered": 681,
+    "agree": 641
+   },
+   "majority_drawn": {
+    "considered": 681,
+    "agree": 636
+   },
+   "majority_escher_rule": {
+    "considered": 681,
+    "agree": 566
+   },
+   "majority_no_tiebreak": {
+    "considered": 681,
+    "agree": 639
+   },
+   "intersection_whole": {
+    "considered": 651,
+    "agree": 610
+   },
+   "intersection_drawn": {
+    "considered": 651,
+    "agree": 605
+   },
+   "intersection_escher_rule": {
+    "considered": 651,
+    "agree": 543
+   },
+   "intersection_no_tiebreak": {
+    "considered": 651,
+    "agree": 608
+   },
+   "single_r_whole": {
+    "considered": 653,
+    "agree": 631
+   },
+   "single_r_drawn": {
+    "considered": 653,
+    "agree": 627
+   },
+   "single_r_escher_rule": {
+    "considered": 653,
+    "agree": 558
+   },
+   "single_r_no_tiebreak": {
+    "considered": 653,
+    "agree": 630
+   },
+   "one_to_one_whole": {
+    "considered": 655,
+    "agree": 613
+   },
+   "one_to_one_drawn": {
+    "considered": 655,
+    "agree": 608
+   },
+   "one_to_one_escher_rule": {
+    "considered": 655,
+    "agree": 546
+   },
+   "one_to_one_no_tiebreak": {
+    "considered": 655,
+    "agree": 612
+   }
+  },
+  "iECUMN_1333": {
+   "reactions": 2740,
+   "maps": 29,
+   "drawn_differently": 33,
+   "two_sided": 2349,
+   "union_whole": {
+    "considered": 686,
+    "agree": 660
+   },
+   "union_drawn": {
+    "considered": 686,
+    "agree": 654
+   },
+   "union_escher_rule": {
+    "considered": 686,
+    "agree": 585
+   },
+   "union_no_tiebreak": {
+    "considered": 686,
+    "agree": 659
+   },
+   "majority_whole": {
+    "considered": 686,
+    "agree": 645
+   },
+   "majority_drawn": {
+    "considered": 686,
+    "agree": 639
+   },
+   "majority_escher_rule": {
+    "considered": 686,
+    "agree": 569
+   },
+   "majority_no_tiebreak": {
+    "considered": 686,
+    "agree": 643
+   },
+   "intersection_whole": {
+    "considered": 656,
+    "agree": 614
+   },
+   "intersection_drawn": {
+    "considered": 656,
+    "agree": 608
+   },
+   "intersection_escher_rule": {
+    "considered": 656,
+    "agree": 546
+   },
+   "intersection_no_tiebreak": {
+    "considered": 656,
+    "agree": 612
+   },
+   "single_r_whole": {
+    "considered": 657,
+    "agree": 634
+   },
+   "single_r_drawn": {
+    "considered": 657,
+    "agree": 629
+   },
+   "single_r_escher_rule": {
+    "considered": 657,
+    "agree": 560
+   },
+   "single_r_no_tiebreak": {
+    "considered": 657,
+    "agree": 633
+   },
+   "one_to_one_whole": {
+    "considered": 660,
+    "agree": 617
+   },
+   "one_to_one_drawn": {
+    "considered": 660,
+    "agree": 611
+   },
+   "one_to_one_escher_rule": {
+    "considered": 660,
+    "agree": 549
+   },
+   "one_to_one_no_tiebreak": {
+    "considered": 660,
+    "agree": 616
+   }
+  },
+  "iECW_1372": {
+   "reactions": 2782,
+   "maps": 28,
+   "drawn_differently": 32,
+   "two_sided": 2391,
+   "union_whole": {
+    "considered": 700,
+    "agree": 674
+   },
+   "union_drawn": {
+    "considered": 700,
+    "agree": 669
+   },
+   "union_escher_rule": {
+    "considered": 700,
+    "agree": 599
+   },
+   "union_no_tiebreak": {
+    "considered": 700,
+    "agree": 673
+   },
+   "majority_whole": {
+    "considered": 700,
+    "agree": 659
+   },
+   "majority_drawn": {
+    "considered": 700,
+    "agree": 654
+   },
+   "majority_escher_rule": {
+    "considered": 700,
+    "agree": 583
+   },
+   "majority_no_tiebreak": {
+    "considered": 700,
+    "agree": 657
+   },
+   "intersection_whole": {
+    "considered": 670,
+    "agree": 628
+   },
+   "intersection_drawn": {
+    "considered": 670,
+    "agree": 623
+   },
+   "intersection_escher_rule": {
+    "considered": 670,
+    "agree": 560
+   },
+   "intersection_no_tiebreak": {
+    "considered": 670,
+    "agree": 626
+   },
+   "single_r_whole": {
+    "considered": 670,
+    "agree": 647
+   },
+   "single_r_drawn": {
+    "considered": 670,
+    "agree": 643
+   },
+   "single_r_escher_rule": {
+    "considered": 670,
+    "agree": 573
+   },
+   "single_r_no_tiebreak": {
+    "considered": 670,
+    "agree": 646
+   },
+   "one_to_one_whole": {
+    "considered": 673,
+    "agree": 630
+   },
+   "one_to_one_drawn": {
+    "considered": 673,
+    "agree": 625
+   },
+   "one_to_one_escher_rule": {
+    "considered": 673,
+    "agree": 562
+   },
+   "one_to_one_no_tiebreak": {
+    "considered": 673,
+    "agree": 629
+   }
+  },
+  "iECs_1301": {
+   "reactions": 2720,
+   "maps": 30,
+   "drawn_differently": 30,
+   "two_sided": 2329,
+   "union_whole": {
+    "considered": 681,
+    "agree": 656
+   },
+   "union_drawn": {
+    "considered": 681,
+    "agree": 650
+   },
+   "union_escher_rule": {
+    "considered": 681,
+    "agree": 582
+   },
+   "union_no_tiebreak": {
+    "considered": 681,
+    "agree": 655
+   },
+   "majority_whole": {
+    "considered": 681,
+    "agree": 641
+   },
+   "majority_drawn": {
+    "considered": 681,
+    "agree": 635
+   },
+   "majority_escher_rule": {
+    "considered": 681,
+    "agree": 566
+   },
+   "majority_no_tiebreak": {
+    "considered": 681,
+    "agree": 639
+   },
+   "intersection_whole": {
+    "considered": 651,
+    "agree": 610
+   },
+   "intersection_drawn": {
+    "considered": 651,
+    "agree": 604
+   },
+   "intersection_escher_rule": {
+    "considered": 651,
+    "agree": 543
+   },
+   "intersection_no_tiebreak": {
+    "considered": 651,
+    "agree": 608
+   },
+   "single_r_whole": {
+    "considered": 653,
+    "agree": 631
+   },
+   "single_r_drawn": {
+    "considered": 653,
+    "agree": 626
+   },
+   "single_r_escher_rule": {
+    "considered": 653,
+    "agree": 558
+   },
+   "single_r_no_tiebreak": {
+    "considered": 653,
+    "agree": 630
+   },
+   "one_to_one_whole": {
+    "considered": 655,
+    "agree": 613
+   },
+   "one_to_one_drawn": {
+    "considered": 655,
+    "agree": 607
+   },
+   "one_to_one_escher_rule": {
+    "considered": 655,
+    "agree": 546
+   },
+   "one_to_one_no_tiebreak": {
+    "considered": 655,
+    "agree": 612
+   }
+  },
+  "iEK1008": {
+   "reactions": 1226,
+   "maps": 19,
+   "drawn_differently": 27,
+   "two_sided": 1108,
+   "union_whole": {
+    "considered": 445,
+    "agree": 426
+   },
+   "union_drawn": {
+    "considered": 445,
+    "agree": 427
+   },
+   "union_escher_rule": {
+    "considered": 445,
+    "agree": 387
+   },
+   "union_no_tiebreak": {
+    "considered": 445,
+    "agree": 426
+   },
+   "majority_whole": {
+    "considered": 444,
+    "agree": 413
+   },
+   "majority_drawn": {
+    "considered": 444,
+    "agree": 414
+   },
+   "majority_escher_rule": {
+    "considered": 444,
+    "agree": 373
+   },
+   "majority_no_tiebreak": {
+    "considered": 444,
+    "agree": 413
+   },
+   "intersection_whole": {
+    "considered": 417,
+    "agree": 388
+   },
+   "intersection_drawn": {
+    "considered": 417,
+    "agree": 389
+   },
+   "intersection_escher_rule": {
+    "considered": 417,
+    "agree": 353
+   },
+   "intersection_no_tiebreak": {
+    "considered": 417,
+    "agree": 388
+   },
+   "single_r_whole": {
+    "considered": 419,
+    "agree": 402
+   },
+   "single_r_drawn": {
+    "considered": 419,
+    "agree": 403
+   },
+   "single_r_escher_rule": {
+    "considered": 419,
+    "agree": 364
+   },
+   "single_r_no_tiebreak": {
+    "considered": 419,
+    "agree": 402
+   },
+   "one_to_one_whole": {
+    "considered": 429,
+    "agree": 399
+   },
+   "one_to_one_drawn": {
+    "considered": 429,
+    "agree": 400
+   },
+   "one_to_one_escher_rule": {
+    "considered": 429,
+    "agree": 363
+   },
+   "one_to_one_no_tiebreak": {
+    "considered": 429,
+    "agree": 399
+   }
+  },
+  "iEKO11_1354": {
+   "reactions": 2778,
+   "maps": 28,
+   "drawn_differently": 32,
+   "two_sided": 2387,
+   "union_whole": {
+    "considered": 700,
+    "agree": 674
+   },
+   "union_drawn": {
+    "considered": 700,
+    "agree": 672
+   },
+   "union_escher_rule": {
+    "considered": 700,
+    "agree": 599
+   },
+   "union_no_tiebreak": {
+    "considered": 700,
+    "agree": 673
+   },
+   "majority_whole": {
+    "considered": 700,
+    "agree": 659
+   },
+   "majority_drawn": {
+    "considered": 700,
+    "agree": 657
+   },
+   "majority_escher_rule": {
+    "considered": 700,
+    "agree": 583
+   },
+   "majority_no_tiebreak": {
+    "considered": 700,
+    "agree": 657
+   },
+   "intersection_whole": {
+    "considered": 670,
+    "agree": 628
+   },
+   "intersection_drawn": {
+    "considered": 670,
+    "agree": 626
+   },
+   "intersection_escher_rule": {
+    "considered": 670,
+    "agree": 560
+   },
+   "intersection_no_tiebreak": {
+    "considered": 670,
+    "agree": 626
+   },
+   "single_r_whole": {
+    "considered": 671,
+    "agree": 648
+   },
+   "single_r_drawn": {
+    "considered": 671,
+    "agree": 646
+   },
+   "single_r_escher_rule": {
+    "considered": 671,
+    "agree": 574
+   },
+   "single_r_no_tiebreak": {
+    "considered": 671,
+    "agree": 647
+   },
+   "one_to_one_whole": {
+    "considered": 673,
+    "agree": 630
+   },
+   "one_to_one_drawn": {
+    "considered": 673,
+    "agree": 628
+   },
+   "one_to_one_escher_rule": {
+    "considered": 673,
+    "agree": 562
+   },
+   "one_to_one_no_tiebreak": {
+    "considered": 673,
+    "agree": 629
+   }
+  },
+  "iETEC_1333": {
+   "reactions": 2756,
+   "maps": 29,
+   "drawn_differently": 31,
+   "two_sided": 2365,
+   "union_whole": {
+    "considered": 695,
+    "agree": 664
+   },
+   "union_drawn": {
+    "considered": 695,
+    "agree": 662
+   },
+   "union_escher_rule": {
+    "considered": 695,
+    "agree": 593
+   },
+   "union_no_tiebreak": {
+    "considered": 695,
+    "agree": 665
+   },
+   "majority_whole": {
+    "considered": 695,
+    "agree": 649
+   },
+   "majority_drawn": {
+    "considered": 695,
+    "agree": 646
+   },
+   "majority_escher_rule": {
+    "considered": 695,
+    "agree": 577
+   },
+   "majority_no_tiebreak": {
+    "considered": 695,
+    "agree": 649
+   },
+   "intersection_whole": {
+    "considered": 665,
+    "agree": 618
+   },
+   "intersection_drawn": {
+    "considered": 665,
+    "agree": 615
+   },
+   "intersection_escher_rule": {
+    "considered": 665,
+    "agree": 554
+   },
+   "intersection_no_tiebreak": {
+    "considered": 665,
+    "agree": 618
+   },
+   "single_r_whole": {
+    "considered": 666,
+    "agree": 638
+   },
+   "single_r_drawn": {
+    "considered": 666,
+    "agree": 637
+   },
+   "single_r_escher_rule": {
+    "considered": 666,
+    "agree": 568
+   },
+   "single_r_no_tiebreak": {
+    "considered": 666,
+    "agree": 639
+   },
+   "one_to_one_whole": {
+    "considered": 670,
+    "agree": 623
+   },
+   "one_to_one_drawn": {
+    "considered": 670,
+    "agree": 620
+   },
+   "one_to_one_escher_rule": {
+    "considered": 670,
+    "agree": 558
+   },
+   "one_to_one_no_tiebreak": {
+    "considered": 670,
+    "agree": 623
+   }
+  },
+  "iEcDH1_1363": {
+   "reactions": 2750,
+   "maps": 30,
+   "drawn_differently": 34,
+   "two_sided": 2359,
+   "union_whole": {
+    "considered": 696,
+    "agree": 664
+   },
+   "union_drawn": {
+    "considered": 696,
+    "agree": 662
+   },
+   "union_escher_rule": {
+    "considered": 696,
+    "agree": 594
+   },
+   "union_no_tiebreak": {
+    "considered": 696,
+    "agree": 665
+   },
+   "majority_whole": {
+    "considered": 696,
+    "agree": 649
+   },
+   "majority_drawn": {
+    "considered": 696,
+    "agree": 646
+   },
+   "majority_escher_rule": {
+    "considered": 696,
+    "agree": 578
+   },
+   "majority_no_tiebreak": {
+    "considered": 696,
+    "agree": 649
+   },
+   "intersection_whole": {
+    "considered": 666,
+    "agree": 618
+   },
+   "intersection_drawn": {
+    "considered": 666,
+    "agree": 615
+   },
+   "intersection_escher_rule": {
+    "considered": 666,
+    "agree": 555
+   },
+   "intersection_no_tiebreak": {
+    "considered": 666,
+    "agree": 618
+   },
+   "single_r_whole": {
+    "considered": 667,
+    "agree": 638
+   },
+   "single_r_drawn": {
+    "considered": 667,
+    "agree": 637
+   },
+   "single_r_escher_rule": {
+    "considered": 667,
+    "agree": 569
+   },
+   "single_r_no_tiebreak": {
+    "considered": 667,
+    "agree": 639
+   },
+   "one_to_one_whole": {
+    "considered": 671,
+    "agree": 623
+   },
+   "one_to_one_drawn": {
+    "considered": 671,
+    "agree": 620
+   },
+   "one_to_one_escher_rule": {
+    "considered": 671,
+    "agree": 559
+   },
+   "one_to_one_no_tiebreak": {
+    "considered": 671,
+    "agree": 623
+   }
+  },
+  "iEcE24377_1341": {
+   "reactions": 2763,
+   "maps": 29,
+   "drawn_differently": 31,
+   "two_sided": 2372,
+   "union_whole": {
+    "considered": 700,
+    "agree": 674
+   },
+   "union_drawn": {
+    "considered": 700,
+    "agree": 669
+   },
+   "union_escher_rule": {
+    "considered": 700,
+    "agree": 600
+   },
+   "union_no_tiebreak": {
+    "considered": 700,
+    "agree": 673
+   },
+   "majority_whole": {
+    "considered": 700,
+    "agree": 659
+   },
+   "majority_drawn": {
+    "considered": 700,
+    "agree": 654
+   },
+   "majority_escher_rule": {
+    "considered": 700,
+    "agree": 584
+   },
+   "majority_no_tiebreak": {
+    "considered": 700,
+    "agree": 657
+   },
+   "intersection_whole": {
+    "considered": 670,
+    "agree": 628
+   },
+   "intersection_drawn": {
+    "considered": 670,
+    "agree": 623
+   },
+   "intersection_escher_rule": {
+    "considered": 670,
+    "agree": 561
+   },
+   "intersection_no_tiebreak": {
+    "considered": 670,
+    "agree": 626
+   },
+   "single_r_whole": {
+    "considered": 671,
+    "agree": 648
+   },
+   "single_r_drawn": {
+    "considered": 671,
+    "agree": 644
+   },
+   "single_r_escher_rule": {
+    "considered": 671,
+    "agree": 575
+   },
+   "single_r_no_tiebreak": {
+    "considered": 671,
+    "agree": 647
+   },
+   "one_to_one_whole": {
+    "considered": 673,
+    "agree": 630
+   },
+   "one_to_one_drawn": {
+    "considered": 673,
+    "agree": 625
+   },
+   "one_to_one_escher_rule": {
+    "considered": 673,
+    "agree": 563
+   },
+   "one_to_one_no_tiebreak": {
+    "considered": 673,
+    "agree": 629
+   }
+  },
+  "iEcHS_1320": {
+   "reactions": 2753,
+   "maps": 29,
+   "drawn_differently": 32,
+   "two_sided": 2362,
+   "union_whole": {
+    "considered": 693,
+    "agree": 667
+   },
+   "union_drawn": {
+    "considered": 693,
+    "agree": 662
+   },
+   "union_escher_rule": {
+    "considered": 693,
+    "agree": 594
+   },
+   "union_no_tiebreak": {
+    "considered": 693,
+    "agree": 666
+   },
+   "majority_whole": {
+    "considered": 693,
+    "agree": 652
+   },
+   "majority_drawn": {
+    "considered": 693,
+    "agree": 647
+   },
+   "majority_escher_rule": {
+    "considered": 693,
+    "agree": 578
+   },
+   "majority_no_tiebreak": {
+    "considered": 693,
+    "agree": 650
+   },
+   "intersection_whole": {
+    "considered": 663,
+    "agree": 621
+   },
+   "intersection_drawn": {
+    "considered": 663,
+    "agree": 616
+   },
+   "intersection_escher_rule": {
+    "considered": 663,
+    "agree": 555
+   },
+   "intersection_no_tiebreak": {
+    "considered": 663,
+    "agree": 619
+   },
+   "single_r_whole": {
+    "considered": 665,
+    "agree": 642
+   },
+   "single_r_drawn": {
+    "considered": 665,
+    "agree": 638
+   },
+   "single_r_escher_rule": {
+    "considered": 665,
+    "agree": 570
+   },
+   "single_r_no_tiebreak": {
+    "considered": 665,
+    "agree": 641
+   },
+   "one_to_one_whole": {
+    "considered": 667,
+    "agree": 624
+   },
+   "one_to_one_drawn": {
+    "considered": 667,
+    "agree": 619
+   },
+   "one_to_one_escher_rule": {
+    "considered": 667,
+    "agree": 558
+   },
+   "one_to_one_no_tiebreak": {
+    "considered": 667,
+    "agree": 623
+   }
+  },
+  "iEcSMS35_1347": {
+   "reactions": 2746,
+   "maps": 29,
+   "drawn_differently": 33,
+   "two_sided": 2355,
+   "union_whole": {
+    "considered": 697,
+    "agree": 670
+   },
+   "union_drawn": {
+    "considered": 697,
+    "agree": 664
+   },
+   "union_escher_rule": {
+    "considered": 697,
+    "agree": 594
+   },
+   "union_no_tiebreak": {
+    "considered": 697,
+    "agree": 669
+   },
+   "majority_whole": {
+    "considered": 697,
+    "agree": 656
+   },
+   "majority_drawn": {
+    "considered": 697,
+    "agree": 649
+   },
+   "majority_escher_rule": {
+    "considered": 697,
+    "agree": 578
+   },
+   "majority_no_tiebreak": {
+    "considered": 697,
+    "agree": 654
+   },
+   "intersection_whole": {
+    "considered": 667,
+    "agree": 624
+   },
+   "intersection_drawn": {
+    "considered": 667,
+    "agree": 618
+   },
+   "intersection_escher_rule": {
+    "considered": 667,
+    "agree": 555
+   },
+   "intersection_no_tiebreak": {
+    "considered": 667,
+    "agree": 622
+   },
+   "single_r_whole": {
+    "considered": 668,
+    "agree": 644
+   },
+   "single_r_drawn": {
+    "considered": 668,
+    "agree": 639
+   },
+   "single_r_escher_rule": {
+    "considered": 668,
+    "agree": 569
+   },
+   "single_r_no_tiebreak": {
+    "considered": 668,
+    "agree": 643
+   },
+   "one_to_one_whole": {
+    "considered": 670,
+    "agree": 626
+   },
+   "one_to_one_drawn": {
+    "considered": 670,
+    "agree": 620
+   },
+   "one_to_one_escher_rule": {
+    "considered": 670,
+    "agree": 557
+   },
+   "one_to_one_no_tiebreak": {
+    "considered": 670,
+    "agree": 625
+   }
+  },
+  "iEcolC_1368": {
+   "reactions": 2768,
+   "maps": 30,
+   "drawn_differently": 32,
+   "two_sided": 2377,
+   "union_whole": {
+    "considered": 699,
+    "agree": 668
+   },
+   "union_drawn": {
+    "considered": 699,
+    "agree": 665
+   },
+   "union_escher_rule": {
+    "considered": 699,
+    "agree": 598
+   },
+   "union_no_tiebreak": {
+    "considered": 699,
+    "agree": 669
+   },
+   "majority_whole": {
+    "considered": 699,
+    "agree": 653
+   },
+   "majority_drawn": {
+    "considered": 699,
+    "agree": 649
+   },
+   "majority_escher_rule": {
+    "considered": 699,
+    "agree": 582
+   },
+   "majority_no_tiebreak": {
+    "considered": 699,
+    "agree": 653
+   },
+   "intersection_whole": {
+    "considered": 669,
+    "agree": 622
+   },
+   "intersection_drawn": {
+    "considered": 669,
+    "agree": 618
+   },
+   "intersection_escher_rule": {
+    "considered": 669,
+    "agree": 559
+   },
+   "intersection_no_tiebreak": {
+    "considered": 669,
+    "agree": 622
+   },
+   "single_r_whole": {
+    "considered": 670,
+    "agree": 642
+   },
+   "single_r_drawn": {
+    "considered": 670,
+    "agree": 640
+   },
+   "single_r_escher_rule": {
+    "considered": 670,
+    "agree": 573
+   },
+   "single_r_no_tiebreak": {
+    "considered": 670,
+    "agree": 643
+   },
+   "one_to_one_whole": {
+    "considered": 674,
+    "agree": 627
+   },
+   "one_to_one_drawn": {
+    "considered": 674,
+    "agree": 623
+   },
+   "one_to_one_escher_rule": {
+    "considered": 674,
+    "agree": 563
+   },
+   "one_to_one_no_tiebreak": {
+    "considered": 674,
+    "agree": 627
+   }
+  },
+  "iG2583_1286": {
+   "reactions": 2704,
+   "maps": 30,
+   "drawn_differently": 32,
+   "two_sided": 2313,
+   "union_whole": {
+    "considered": 681,
+    "agree": 656
+   },
+   "union_drawn": {
+    "considered": 681,
+    "agree": 651
+   },
+   "union_escher_rule": {
+    "considered": 681,
+    "agree": 582
+   },
+   "union_no_tiebreak": {
+    "considered": 681,
+    "agree": 655
+   },
+   "majority_whole": {
+    "considered": 681,
+    "agree": 641
+   },
+   "majority_drawn": {
+    "considered": 681,
+    "agree": 636
+   },
+   "majority_escher_rule": {
+    "considered": 681,
+    "agree": 566
+   },
+   "majority_no_tiebreak": {
+    "considered": 681,
+    "agree": 639
+   },
+   "intersection_whole": {
+    "considered": 651,
+    "agree": 610
+   },
+   "intersection_drawn": {
+    "considered": 651,
+    "agree": 605
+   },
+   "intersection_escher_rule": {
+    "considered": 651,
+    "agree": 543
+   },
+   "intersection_no_tiebreak": {
+    "considered": 651,
+    "agree": 608
+   },
+   "single_r_whole": {
+    "considered": 653,
+    "agree": 631
+   },
+   "single_r_drawn": {
+    "considered": 653,
+    "agree": 627
+   },
+   "single_r_escher_rule": {
+    "considered": 653,
+    "agree": 558
+   },
+   "single_r_no_tiebreak": {
+    "considered": 653,
+    "agree": 630
+   },
+   "one_to_one_whole": {
+    "considered": 655,
+    "agree": 613
+   },
+   "one_to_one_drawn": {
+    "considered": 655,
+    "agree": 608
+   },
+   "one_to_one_escher_rule": {
+    "considered": 655,
+    "agree": 546
+   },
+   "one_to_one_no_tiebreak": {
+    "considered": 655,
+    "agree": 612
+   }
+  },
+  "iHN637": {
+   "reactions": 785,
+   "maps": 10,
+   "drawn_differently": 13,
+   "two_sided": 688,
+   "union_whole": {
+    "considered": 368,
+    "agree": 355
+   },
+   "union_drawn": {
+    "considered": 368,
+    "agree": 353
+   },
+   "union_escher_rule": {
+    "considered": 368,
+    "agree": 310
+   },
+   "union_no_tiebreak": {
+    "considered": 368,
+    "agree": 354
+   },
+   "majority_whole": {
+    "considered": 368,
+    "agree": 346
+   },
+   "majority_drawn": {
+    "considered": 368,
+    "agree": 345
+   },
+   "majority_escher_rule": {
+    "considered": 368,
+    "agree": 299
+   },
+   "majority_no_tiebreak": {
+    "considered": 368,
+    "agree": 345
+   },
+   "intersection_whole": {
+    "considered": 343,
+    "agree": 325
+   },
+   "intersection_drawn": {
+    "considered": 343,
+    "agree": 322
+   },
+   "intersection_escher_rule": {
+    "considered": 343,
+    "agree": 281
+   },
+   "intersection_no_tiebreak": {
+    "considered": 343,
+    "agree": 323
+   },
+   "single_r_whole": {
+    "considered": 339,
+    "agree": 327
+   },
+   "single_r_drawn": {
+    "considered": 339,
+    "agree": 328
+   },
+   "single_r_escher_rule": {
+    "considered": 339,
+    "agree": 285
+   },
+   "single_r_no_tiebreak": {
+    "considered": 339,
+    "agree": 327
+   },
+   "one_to_one_whole": {
+    "considered": 351,
+    "agree": 331
+   },
+   "one_to_one_drawn": {
+    "considered": 351,
+    "agree": 329
+   },
+   "one_to_one_escher_rule": {
+    "considered": 351,
+    "agree": 287
+   },
+   "one_to_one_no_tiebreak": {
+    "considered": 351,
+    "agree": 330
+   }
+  },
+  "iIS312": {
+   "reactions": 519,
+   "maps": 8,
+   "drawn_differently": 6,
+   "two_sided": 474,
+   "union_whole": {
+    "considered": 150,
+    "agree": 141
+   },
+   "union_drawn": {
+    "considered": 150,
+    "agree": 140
+   },
+   "union_escher_rule": {
+    "considered": 150,
+    "agree": 99
+   },
+   "union_no_tiebreak": {
+    "considered": 150,
+    "agree": 141
+   },
+   "majority_whole": {
+    "considered": 150,
+    "agree": 137
+   },
+   "majority_drawn": {
+    "considered": 150,
+    "agree": 137
+   },
+   "majority_escher_rule": {
+    "considered": 150,
+    "agree": 89
+   },
+   "majority_no_tiebreak": {
+    "considered": 150,
+    "agree": 137
+   },
+   "intersection_whole": {
+    "considered": 134,
+    "agree": 125
+   },
+   "intersection_drawn": {
+    "considered": 134,
+    "agree": 125
+   },
+   "intersection_escher_rule": {
+    "considered": 134,
+    "agree": 79
+   },
+   "intersection_no_tiebreak": {
+    "considered": 134,
+    "agree": 125
+   },
+   "single_r_whole": {
+    "considered": 139,
+    "agree": 131
+   },
+   "single_r_drawn": {
+    "considered": 139,
+    "agree": 130
+   },
+   "single_r_escher_rule": {
+    "considered": 139,
+    "agree": 89
+   },
+   "single_r_no_tiebreak": {
+    "considered": 139,
+    "agree": 131
+   },
+   "one_to_one_whole": {
+    "considered": 147,
+    "agree": 136
+   },
+   "one_to_one_drawn": {
+    "considered": 147,
+    "agree": 136
+   },
+   "one_to_one_escher_rule": {
+    "considered": 147,
+    "agree": 91
+   },
+   "one_to_one_no_tiebreak": {
+    "considered": 147,
+    "agree": 136
+   }
+  },
+  "iIS312_Amastigote": {
+   "reactions": 519,
+   "maps": 8,
+   "drawn_differently": 7,
+   "two_sided": 474,
+   "union_whole": {
+    "considered": 150,
+    "agree": 141
+   },
+   "union_drawn": {
+    "considered": 150,
+    "agree": 141
+   },
+   "union_escher_rule": {
+    "considered": 150,
+    "agree": 99
+   },
+   "union_no_tiebreak": {
+    "considered": 150,
+    "agree": 141
+   },
+   "majority_whole": {
+    "considered": 150,
+    "agree": 137
+   },
+   "majority_drawn": {
+    "considered": 150,
+    "agree": 138
+   },
+   "majority_escher_rule": {
+    "considered": 150,
+    "agree": 89
+   },
+   "majority_no_tiebreak": {
+    "considered": 150,
+    "agree": 137
+   },
+   "intersection_whole": {
+    "considered": 134,
+    "agree": 125
+   },
+   "intersection_drawn": {
+    "considered": 134,
+    "agree": 125
+   },
+   "intersection_escher_rule": {
+    "considered": 134,
+    "agree": 79
+   },
+   "intersection_no_tiebreak": {
+    "considered": 134,
+    "agree": 125
+   },
+   "single_r_whole": {
+    "considered": 139,
+    "agree": 131
+   },
+   "single_r_drawn": {
+    "considered": 139,
+    "agree": 131
+   },
+   "single_r_escher_rule": {
+    "considered": 139,
+    "agree": 89
+   },
+   "single_r_no_tiebreak": {
+    "considered": 139,
+    "agree": 131
+   },
+   "one_to_one_whole": {
+    "considered": 147,
+    "agree": 136
+   },
+   "one_to_one_drawn": {
+    "considered": 147,
+    "agree": 137
+   },
+   "one_to_one_escher_rule": {
+    "considered": 147,
+    "agree": 91
+   },
+   "one_to_one_no_tiebreak": {
+    "considered": 147,
+    "agree": 136
+   }
+  },
+  "iIS312_Epimastigote": {
+   "reactions": 519,
+   "maps": 8,
+   "drawn_differently": 6,
+   "two_sided": 474,
+   "union_whole": {
+    "considered": 150,
+    "agree": 141
+   },
+   "union_drawn": {
+    "considered": 150,
+    "agree": 140
+   },
+   "union_escher_rule": {
+    "considered": 150,
+    "agree": 99
+   },
+   "union_no_tiebreak": {
+    "considered": 150,
+    "agree": 141
+   },
+   "majority_whole": {
+    "considered": 150,
+    "agree": 137
+   },
+   "majority_drawn": {
+    "considered": 150,
+    "agree": 137
+   },
+   "majority_escher_rule": {
+    "considered": 150,
+    "agree": 89
+   },
+   "majority_no_tiebreak": {
+    "considered": 150,
+    "agree": 137
+   },
+   "intersection_whole": {
+    "considered": 134,
+    "agree": 125
+   },
+   "intersection_drawn": {
+    "considered": 134,
+    "agree": 125
+   },
+   "intersection_escher_rule": {
+    "considered": 134,
+    "agree": 79
+   },
+   "intersection_no_tiebreak": {
+    "considered": 134,
+    "agree": 125
+   },
+   "single_r_whole": {
+    "considered": 139,
+    "agree": 131
+   },
+   "single_r_drawn": {
+    "considered": 139,
+    "agree": 130
+   },
+   "single_r_escher_rule": {
+    "considered": 139,
+    "agree": 89
+   },
+   "single_r_no_tiebreak": {
+    "considered": 139,
+    "agree": 131
+   },
+   "one_to_one_whole": {
+    "considered": 147,
+    "agree": 136
+   },
+   "one_to_one_drawn": {
+    "considered": 147,
+    "agree": 136
+   },
+   "one_to_one_escher_rule": {
+    "considered": 147,
+    "agree": 91
+   },
+   "one_to_one_no_tiebreak": {
+    "considered": 147,
+    "agree": 136
+   }
+  },
+  "iIS312_Trypomastigote": {
+   "reactions": 520,
+   "maps": 8,
+   "drawn_differently": 7,
+   "two_sided": 475,
+   "union_whole": {
+    "considered": 150,
+    "agree": 141
+   },
+   "union_drawn": {
+    "considered": 150,
+    "agree": 141
+   },
+   "union_escher_rule": {
+    "considered": 150,
+    "agree": 99
+   },
+   "union_no_tiebreak": {
+    "considered": 150,
+    "agree": 140
+   },
+   "majority_whole": {
+    "considered": 150,
+    "agree": 137
+   },
+   "majority_drawn": {
+    "considered": 150,
+    "agree": 138
+   },
+   "majority_escher_rule": {
+    "considered": 150,
+    "agree": 89
+   },
+   "majority_no_tiebreak": {
+    "considered": 150,
+    "agree": 136
+   },
+   "intersection_whole": {
+    "considered": 134,
+    "agree": 125
+   },
+   "intersection_drawn": {
+    "considered": 134,
+    "agree": 125
+   },
+   "intersection_escher_rule": {
+    "considered": 134,
+    "agree": 79
+   },
+   "intersection_no_tiebreak": {
+    "considered": 134,
+    "agree": 124
+   },
+   "single_r_whole": {
+    "considered": 139,
+    "agree": 131
+   },
+   "single_r_drawn": {
+    "considered": 139,
+    "agree": 131
+   },
+   "single_r_escher_rule": {
+    "considered": 139,
+    "agree": 89
+   },
+   "single_r_no_tiebreak": {
+    "considered": 139,
+    "agree": 130
+   },
+   "one_to_one_whole": {
+    "considered": 147,
+    "agree": 136
+   },
+   "one_to_one_drawn": {
+    "considered": 147,
+    "agree": 137
+   },
+   "one_to_one_escher_rule": {
+    "considered": 147,
+    "agree": 91
+   },
+   "one_to_one_no_tiebreak": {
+    "considered": 147,
+    "agree": 135
+   }
+  },
+  "iIT341": {
+   "reactions": 554,
+   "maps": 11,
+   "drawn_differently": 12,
+   "two_sided": 477,
+   "union_whole": {
+    "considered": 268,
+    "agree": 255
+   },
+   "union_drawn": {
+    "considered": 268,
+    "agree": 255
+   },
+   "union_escher_rule": {
+    "considered": 268,
+    "agree": 229
+   },
+   "union_no_tiebreak": {
+    "considered": 268,
+    "agree": 257
+   },
+   "majority_whole": {
+    "considered": 268,
+    "agree": 248
+   },
+   "majority_drawn": {
+    "considered": 268,
+    "agree": 246
+   },
+   "majority_escher_rule": {
+    "considered": 268,
+    "agree": 223
+   },
+   "majority_no_tiebreak": {
+    "considered": 268,
+    "agree": 249
+   },
+   "intersection_whole": {
+    "considered": 245,
+    "agree": 230
+   },
+   "intersection_drawn": {
+    "considered": 245,
+    "agree": 228
+   },
+   "intersection_escher_rule": {
+    "considered": 245,
+    "agree": 205
+   },
+   "intersection_no_tiebreak": {
+    "considered": 245,
+    "agree": 229
+   },
+   "single_r_whole": {
+    "considered": 248,
+    "agree": 237
+   },
+   "single_r_drawn": {
+    "considered": 248,
+    "agree": 237
+   },
+   "single_r_escher_rule": {
+    "considered": 248,
+    "agree": 210
+   },
+   "single_r_no_tiebreak": {
+    "considered": 248,
+    "agree": 238
+   },
+   "one_to_one_whole": {
+    "considered": 258,
+    "agree": 242
+   },
+   "one_to_one_drawn": {
+    "considered": 258,
+    "agree": 240
+   },
+   "one_to_one_escher_rule": {
+    "considered": 258,
+    "agree": 216
+   },
+   "one_to_one_no_tiebreak": {
+    "considered": 258,
+    "agree": 242
+   }
+  },
+  "iJB785": {
+   "reactions": 849,
+   "maps": 12,
+   "drawn_differently": 16,
+   "two_sided": 790,
+   "union_whole": {
+    "considered": 350,
+    "agree": 334
+   },
+   "union_drawn": {
+    "considered": 350,
+    "agree": 335
+   },
+   "union_escher_rule": {
+    "considered": 350,
+    "agree": 285
+   },
+   "union_no_tiebreak": {
+    "considered": 350,
+    "agree": 336
+   },
+   "majority_whole": {
+    "considered": 349,
+    "agree": 322
+   },
+   "majority_drawn": {
+    "considered": 349,
+    "agree": 324
+   },
+   "majority_escher_rule": {
+    "considered": 349,
+    "agree": 274
+   },
+   "majority_no_tiebreak": {
+    "considered": 349,
+    "agree": 324
+   },
+   "intersection_whole": {
+    "considered": 324,
+    "agree": 302
+   },
+   "intersection_drawn": {
+    "considered": 324,
+    "agree": 304
+   },
+   "intersection_escher_rule": {
+    "considered": 324,
+    "agree": 256
+   },
+   "intersection_no_tiebreak": {
+    "considered": 324,
+    "agree": 304
+   },
+   "single_r_whole": {
+    "considered": 334,
+    "agree": 321
+   },
+   "single_r_drawn": {
+    "considered": 334,
+    "agree": 322
+   },
+   "single_r_escher_rule": {
+    "considered": 334,
+    "agree": 272
+   },
+   "single_r_no_tiebreak": {
+    "considered": 334,
+    "agree": 323
+   },
+   "one_to_one_whole": {
+    "considered": 336,
+    "agree": 313
+   },
+   "one_to_one_drawn": {
+    "considered": 336,
+    "agree": 315
+   },
+   "one_to_one_escher_rule": {
+    "considered": 336,
+    "agree": 265
+   },
+   "one_to_one_no_tiebreak": {
+    "considered": 336,
+    "agree": 315
+   }
+  },
+  "iJN1463": {
+   "reactions": 2927,
+   "maps": 30,
+   "drawn_differently": 29,
+   "two_sided": 2546,
+   "union_whole": {
+    "considered": 593,
+    "agree": 572
+   },
+   "union_drawn": {
+    "considered": 593,
+    "agree": 569
+   },
+   "union_escher_rule": {
+    "considered": 593,
+    "agree": 500
+   },
+   "union_no_tiebreak": {
+    "considered": 593,
+    "agree": 571
+   },
+   "majority_whole": {
+    "considered": 593,
+    "agree": 559
+   },
+   "majority_drawn": {
+    "considered": 593,
+    "agree": 557
+   },
+   "majority_escher_rule": {
+    "considered": 593,
+    "agree": 486
+   },
+   "majority_no_tiebreak": {
+    "considered": 593,
+    "agree": 558
+   },
+   "intersection_whole": {
+    "considered": 560,
+    "agree": 528
+   },
+   "intersection_drawn": {
+    "considered": 560,
+    "agree": 526
+   },
+   "intersection_escher_rule": {
+    "considered": 560,
+    "agree": 460
+   },
+   "intersection_no_tiebreak": {
+    "considered": 560,
+    "agree": 526
+   },
+   "single_r_whole": {
+    "considered": 552,
+    "agree": 534
+   },
+   "single_r_drawn": {
+    "considered": 552,
+    "agree": 533
+   },
+   "single_r_escher_rule": {
+    "considered": 552,
+    "agree": 465
+   },
+   "single_r_no_tiebreak": {
+    "considered": 552,
+    "agree": 534
+   },
+   "one_to_one_whole": {
+    "considered": 577,
+    "agree": 544
+   },
+   "one_to_one_drawn": {
+    "considered": 577,
+    "agree": 542
+   },
+   "one_to_one_escher_rule": {
+    "considered": 577,
+    "agree": 476
+   },
+   "one_to_one_no_tiebreak": {
+    "considered": 577,
+    "agree": 543
+   }
+  },
+  "iJN678": {
+   "reactions": 863,
+   "maps": 13,
+   "drawn_differently": 25,
+   "two_sided": 806,
+   "union_whole": {
+    "considered": 390,
+    "agree": 368
+   },
+   "union_drawn": {
+    "considered": 390,
+    "agree": 372
+   },
+   "union_escher_rule": {
+    "considered": 390,
+    "agree": 323
+   },
+   "union_no_tiebreak": {
+    "considered": 390,
+    "agree": 372
+   },
+   "majority_whole": {
+    "considered": 390,
+    "agree": 356
+   },
+   "majority_drawn": {
+    "considered": 390,
+    "agree": 361
+   },
+   "majority_escher_rule": {
+    "considered": 390,
+    "agree": 312
+   },
+   "majority_no_tiebreak": {
+    "considered": 390,
+    "agree": 360
+   },
+   "intersection_whole": {
+    "considered": 363,
+    "agree": 334
+   },
+   "intersection_drawn": {
+    "considered": 363,
+    "agree": 338
+   },
+   "intersection_escher_rule": {
+    "considered": 363,
+    "agree": 290
+   },
+   "intersection_no_tiebreak": {
+    "considered": 363,
+    "agree": 337
+   },
+   "single_r_whole": {
+    "considered": 362,
+    "agree": 345
+   },
+   "single_r_drawn": {
+    "considered": 362,
+    "agree": 349
+   },
+   "single_r_escher_rule": {
+    "considered": 362,
+    "agree": 301
+   },
+   "single_r_no_tiebreak": {
+    "considered": 362,
+    "agree": 349
+   },
+   "one_to_one_whole": {
+    "considered": 375,
+    "agree": 343
+   },
+   "one_to_one_drawn": {
+    "considered": 375,
+    "agree": 348
+   },
+   "one_to_one_escher_rule": {
+    "considered": 375,
+    "agree": 300
+   },
+   "one_to_one_no_tiebreak": {
+    "considered": 375,
+    "agree": 347
+   }
+  },
+  "iJN746": {
+   "reactions": 1054,
+   "maps": 16,
+   "drawn_differently": 18,
+   "two_sided": 947,
+   "union_whole": {
+    "considered": 437,
+    "agree": 421
+   },
+   "union_drawn": {
+    "considered": 437,
+    "agree": 421
+   },
+   "union_escher_rule": {
+    "considered": 437,
+    "agree": 365
+   },
+   "union_no_tiebreak": {
+    "considered": 437,
+    "agree": 421
+   },
+   "majority_whole": {
+    "considered": 437,
+    "agree": 406
+   },
+   "majority_drawn": {
+    "considered": 437,
+    "agree": 407
+   },
+   "majority_escher_rule": {
+    "considered": 437,
+    "agree": 350
+   },
+   "majority_no_tiebreak": {
+    "considered": 437,
+    "agree": 405
+   },
+   "intersection_whole": {
+    "considered": 408,
+    "agree": 381
+   },
+   "intersection_drawn": {
+    "considered": 408,
+    "agree": 381
+   },
+   "intersection_escher_rule": {
+    "considered": 408,
+    "agree": 329
+   },
+   "intersection_no_tiebreak": {
+    "considered": 408,
+    "agree": 380
+   },
+   "single_r_whole": {
+    "considered": 413,
+    "agree": 399
+   },
+   "single_r_drawn": {
+    "considered": 413,
+    "agree": 400
+   },
+   "single_r_escher_rule": {
+    "considered": 413,
+    "agree": 344
+   },
+   "single_r_no_tiebreak": {
+    "considered": 413,
+    "agree": 399
+   },
+   "one_to_one_whole": {
+    "considered": 425,
+    "agree": 395
+   },
+   "one_to_one_drawn": {
+    "considered": 425,
+    "agree": 396
+   },
+   "one_to_one_escher_rule": {
+    "considered": 425,
+    "agree": 344
+   },
+   "one_to_one_no_tiebreak": {
+    "considered": 425,
+    "agree": 395
+   }
+  },
+  "iJO1366": {
+   "reactions": 2583,
+   "maps": 27,
+   "drawn_differently": 31,
+   "two_sided": 2253,
+   "union_whole": {
+    "considered": 673,
+    "agree": 646
+   },
+   "union_drawn": {
+    "considered": 673,
+    "agree": 641
+   },
+   "union_escher_rule": {
+    "considered": 673,
+    "agree": 575
+   },
+   "union_no_tiebreak": {
+    "considered": 673,
+    "agree": 644
+   },
+   "majority_whole": {
+    "considered": 673,
+    "agree": 632
+   },
+   "majority_drawn": {
+    "considered": 673,
+    "agree": 627
+   },
+   "majority_escher_rule": {
+    "considered": 673,
+    "agree": 559
+   },
+   "majority_no_tiebreak": {
+    "considered": 673,
+    "agree": 629
+   },
+   "intersection_whole": {
+    "considered": 643,
+    "agree": 600
+   },
+   "intersection_drawn": {
+    "considered": 643,
+    "agree": 596
+   },
+   "intersection_escher_rule": {
+    "considered": 643,
+    "agree": 536
+   },
+   "intersection_no_tiebreak": {
+    "considered": 643,
+    "agree": 597
+   },
+   "single_r_whole": {
+    "considered": 644,
+    "agree": 620
+   },
+   "single_r_drawn": {
+    "considered": 644,
+    "agree": 616
+   },
+   "single_r_escher_rule": {
+    "considered": 644,
+    "agree": 550
+   },
+   "single_r_no_tiebreak": {
+    "considered": 644,
+    "agree": 618
+   },
+   "one_to_one_whole": {
+    "considered": 647,
+    "agree": 603
+   },
+   "one_to_one_drawn": {
+    "considered": 647,
+    "agree": 598
+   },
+   "one_to_one_escher_rule": {
+    "considered": 647,
+    "agree": 539
+   },
+   "one_to_one_no_tiebreak": {
+    "considered": 647,
+    "agree": 601
+   }
+  },
+  "iJR904": {
+   "reactions": 1075,
+   "maps": 14,
+   "drawn_differently": 19,
+   "two_sided": 932,
+   "union_whole": {
+    "considered": 502,
+    "agree": 483
+   },
+   "union_drawn": {
+    "considered": 502,
+    "agree": 482
+   },
+   "union_escher_rule": {
+    "considered": 502,
+    "agree": 434
+   },
+   "union_no_tiebreak": {
+    "considered": 502,
+    "agree": 481
+   },
+   "majority_whole": {
+    "considered": 502,
+    "agree": 467
+   },
+   "majority_drawn": {
+    "considered": 502,
+    "agree": 468
+   },
+   "majority_escher_rule": {
+    "considered": 502,
+    "agree": 418
+   },
+   "majority_no_tiebreak": {
+    "considered": 502,
+    "agree": 466
+   },
+   "intersection_whole": {
+    "considered": 476,
+    "agree": 441
+   },
+   "intersection_drawn": {
+    "considered": 476,
+    "agree": 441
+   },
+   "intersection_escher_rule": {
+    "considered": 476,
+    "agree": 397
+   },
+   "intersection_no_tiebreak": {
+    "considered": 476,
+    "agree": 439
+   },
+   "single_r_whole": {
+    "considered": 479,
+    "agree": 461
+   },
+   "single_r_drawn": {
+    "considered": 479,
+    "agree": 460
+   },
+   "single_r_escher_rule": {
+    "considered": 479,
+    "agree": 413
+   },
+   "single_r_no_tiebreak": {
+    "considered": 479,
+    "agree": 459
+   },
+   "one_to_one_whole": {
+    "considered": 480,
+    "agree": 444
+   },
+   "one_to_one_drawn": {
+    "considered": 480,
+    "agree": 445
+   },
+   "one_to_one_escher_rule": {
+    "considered": 480,
+    "agree": 401
+   },
+   "one_to_one_no_tiebreak": {
+    "considered": 480,
+    "agree": 443
+   }
+  },
+  "iLB1027_lipid": {
+   "reactions": 4456,
+   "maps": 45,
+   "drawn_differently": 139,
+   "two_sided": 4412,
+   "union_whole": {
+    "considered": 486,
+    "agree": 464
+   },
+   "union_drawn": {
+    "considered": 486,
+    "agree": 462
+   },
+   "union_escher_rule": {
+    "considered": 486,
+    "agree": 398
+   },
+   "union_no_tiebreak": {
+    "considered": 486,
+    "agree": 470
+   },
+   "majority_whole": {
+    "considered": 486,
+    "agree": 443
+   },
+   "majority_drawn": {
+    "considered": 486,
+    "agree": 444
+   },
+   "majority_escher_rule": {
+    "considered": 486,
+    "agree": 379
+   },
+   "majority_no_tiebreak": {
+    "considered": 486,
+    "agree": 451
+   },
+   "intersection_whole": {
+    "considered": 452,
+    "agree": 421
+   },
+   "intersection_drawn": {
+    "considered": 452,
+    "agree": 422
+   },
+   "intersection_escher_rule": {
+    "considered": 452,
+    "agree": 357
+   },
+   "intersection_no_tiebreak": {
+    "considered": 452,
+    "agree": 427
+   },
+   "single_r_whole": {
+    "considered": 459,
+    "agree": 441
+   },
+   "single_r_drawn": {
+    "considered": 459,
+    "agree": 438
+   },
+   "single_r_escher_rule": {
+    "considered": 459,
+    "agree": 376
+   },
+   "single_r_no_tiebreak": {
+    "considered": 459,
+    "agree": 446
+   },
+   "one_to_one_whole": {
+    "considered": 465,
+    "agree": 432
+   },
+   "one_to_one_drawn": {
+    "considered": 465,
+    "agree": 431
+   },
+   "one_to_one_escher_rule": {
+    "considered": 465,
+    "agree": 368
+   },
+   "one_to_one_no_tiebreak": {
+    "considered": 465,
+    "agree": 438
+   }
+  },
+  "iLF82_1304": {
+   "reactions": 2726,
+   "maps": 29,
+   "drawn_differently": 30,
+   "two_sided": 2335,
+   "union_whole": {
+    "considered": 684,
+    "agree": 657
+   },
+   "union_drawn": {
+    "considered": 684,
+    "agree": 650
+   },
+   "union_escher_rule": {
+    "considered": 684,
+    "agree": 582
+   },
+   "union_no_tiebreak": {
+    "considered": 684,
+    "agree": 656
+   },
+   "majority_whole": {
+    "considered": 684,
+    "agree": 643
+   },
+   "majority_drawn": {
+    "considered": 684,
+    "agree": 635
+   },
+   "majority_escher_rule": {
+    "considered": 684,
+    "agree": 566
+   },
+   "majority_no_tiebreak": {
+    "considered": 684,
+    "agree": 641
+   },
+   "intersection_whole": {
+    "considered": 654,
+    "agree": 612
+   },
+   "intersection_drawn": {
+    "considered": 654,
+    "agree": 605
+   },
+   "intersection_escher_rule": {
+    "considered": 654,
+    "agree": 543
+   },
+   "intersection_no_tiebreak": {
+    "considered": 654,
+    "agree": 610
+   },
+   "single_r_whole": {
+    "considered": 654,
+    "agree": 630
+   },
+   "single_r_drawn": {
+    "considered": 654,
+    "agree": 624
+   },
+   "single_r_escher_rule": {
+    "considered": 654,
+    "agree": 556
+   },
+   "single_r_no_tiebreak": {
+    "considered": 654,
+    "agree": 629
+   },
+   "one_to_one_whole": {
+    "considered": 658,
+    "agree": 615
+   },
+   "one_to_one_drawn": {
+    "considered": 658,
+    "agree": 608
+   },
+   "one_to_one_escher_rule": {
+    "considered": 658,
+    "agree": 546
+   },
+   "one_to_one_no_tiebreak": {
+    "considered": 658,
+    "agree": 614
+   }
+  },
+  "iLJ478": {
+   "reactions": 652,
+   "maps": 12,
+   "drawn_differently": 10,
+   "two_sided": 568,
+   "union_whole": {
+    "considered": 337,
+    "agree": 321
+   },
+   "union_drawn": {
+    "considered": 337,
+    "agree": 322
+   },
+   "union_escher_rule": {
+    "considered": 337,
+    "agree": 280
+   },
+   "union_no_tiebreak": {
+    "considered": 337,
+    "agree": 323
+   },
+   "majority_whole": {
+    "considered": 336,
+    "agree": 308
+   },
+   "majority_drawn": {
+    "considered": 336,
+    "agree": 308
+   },
+   "majority_escher_rule": {
+    "considered": 336,
+    "agree": 267
+   },
+   "majority_no_tiebreak": {
+    "considered": 336,
+    "agree": 310
+   },
+   "intersection_whole": {
+    "considered": 312,
+    "agree": 289
+   },
+   "intersection_drawn": {
+    "considered": 312,
+    "agree": 290
+   },
+   "intersection_escher_rule": {
+    "considered": 312,
+    "agree": 250
+   },
+   "intersection_no_tiebreak": {
+    "considered": 312,
+    "agree": 291
+   },
+   "single_r_whole": {
+    "considered": 314,
+    "agree": 301
+   },
+   "single_r_drawn": {
+    "considered": 314,
+    "agree": 302
+   },
+   "single_r_escher_rule": {
+    "considered": 314,
+    "agree": 262
+   },
+   "single_r_no_tiebreak": {
+    "considered": 314,
+    "agree": 303
+   },
+   "one_to_one_whole": {
+    "considered": 324,
+    "agree": 298
+   },
+   "one_to_one_drawn": {
+    "considered": 324,
+    "agree": 298
+   },
+   "one_to_one_escher_rule": {
+    "considered": 324,
+    "agree": 260
+   },
+   "one_to_one_no_tiebreak": {
+    "considered": 324,
+    "agree": 301
+   }
+  },
+  "iML1515": {
+   "reactions": 2712,
+   "maps": 29,
+   "drawn_differently": 29,
+   "two_sided": 2375,
+   "union_whole": {
+    "considered": 661,
+    "agree": 632
+   },
+   "union_drawn": {
+    "considered": 661,
+    "agree": 628
+   },
+   "union_escher_rule": {
+    "considered": 661,
+    "agree": 576
+   },
+   "union_no_tiebreak": {
+    "considered": 661,
+    "agree": 633
+   },
+   "majority_whole": {
+    "considered": 661,
+    "agree": 621
+   },
+   "majority_drawn": {
+    "considered": 661,
+    "agree": 617
+   },
+   "majority_escher_rule": {
+    "considered": 661,
+    "agree": 561
+   },
+   "majority_no_tiebreak": {
+    "considered": 661,
+    "agree": 621
+   },
+   "intersection_whole": {
+    "considered": 632,
+    "agree": 590
+   },
+   "intersection_drawn": {
+    "considered": 632,
+    "agree": 587
+   },
+   "intersection_escher_rule": {
+    "considered": 632,
+    "agree": 538
+   },
+   "intersection_no_tiebreak": {
+    "considered": 632,
+    "agree": 590
+   },
+   "single_r_whole": {
+    "considered": 629,
+    "agree": 602
+   },
+   "single_r_drawn": {
+    "considered": 629,
+    "agree": 600
+   },
+   "single_r_escher_rule": {
+    "considered": 629,
+    "agree": 550
+   },
+   "single_r_no_tiebreak": {
+    "considered": 629,
+    "agree": 604
+   },
+   "one_to_one_whole": {
+    "considered": 636,
+    "agree": 593
+   },
+   "one_to_one_drawn": {
+    "considered": 636,
+    "agree": 589
+   },
+   "one_to_one_escher_rule": {
+    "considered": 636,
+    "agree": 541
+   },
+   "one_to_one_no_tiebreak": {
+    "considered": 636,
+    "agree": 594
+   }
+  },
+  "iMM1415": {
+   "reactions": 3726,
+   "maps": 40,
+   "drawn_differently": 41,
+   "two_sided": 3272,
+   "union_whole": {
+    "considered": 626,
+    "agree": 586
+   },
+   "union_drawn": {
+    "considered": 626,
+    "agree": 584
+   },
+   "union_escher_rule": {
+    "considered": 627,
+    "agree": 252
+   },
+   "union_no_tiebreak": {
+    "considered": 626,
+    "agree": 588
+   },
+   "majority_whole": {
+    "considered": 626,
+    "agree": 575
+   },
+   "majority_drawn": {
+    "considered": 626,
+    "agree": 575
+   },
+   "majority_escher_rule": {
+    "considered": 627,
+    "agree": 236
+   },
+   "majority_no_tiebreak": {
+    "considered": 626,
+    "agree": 578
+   },
+   "intersection_whole": {
+    "considered": 594,
+    "agree": 550
+   },
+   "intersection_drawn": {
+    "considered": 594,
+    "agree": 548
+   },
+   "intersection_escher_rule": {
+    "considered": 595,
+    "agree": 215
+   },
+   "intersection_no_tiebreak": {
+    "considered": 594,
+    "agree": 552
+   },
+   "single_r_whole": {
+    "considered": 586,
+    "agree": 549
+   },
+   "single_r_drawn": {
+    "considered": 586,
+    "agree": 547
+   },
+   "single_r_escher_rule": {
+    "considered": 587,
+    "agree": 236
+   },
+   "single_r_no_tiebreak": {
+    "considered": 586,
+    "agree": 551
+   },
+   "one_to_one_whole": {
+    "considered": 607,
+    "agree": 562
+   },
+   "one_to_one_drawn": {
+    "considered": 607,
+    "agree": 559
+   },
+   "one_to_one_escher_rule": {
+    "considered": 608,
+    "agree": 224
+   },
+   "one_to_one_no_tiebreak": {
+    "considered": 607,
+    "agree": 563
+   }
+  },
+  "iMM904": {
+   "reactions": 1577,
+   "maps": 19,
+   "drawn_differently": 32,
+   "two_sided": 1413,
+   "union_whole": {
+    "considered": 561,
+    "agree": 541
+   },
+   "union_drawn": {
+    "considered": 561,
+    "agree": 537
+   },
+   "union_escher_rule": {
+    "considered": 561,
+    "agree": 455
+   },
+   "union_no_tiebreak": {
+    "considered": 561,
+    "agree": 538
+   },
+   "majority_whole": {
+    "considered": 561,
+    "agree": 522
+   },
+   "majority_drawn": {
+    "considered": 561,
+    "agree": 520
+   },
+   "majority_escher_rule": {
+    "considered": 561,
+    "agree": 433
+   },
+   "majority_no_tiebreak": {
+    "considered": 561,
+    "agree": 518
+   },
+   "intersection_whole": {
+    "considered": 521,
+    "agree": 490
+   },
+   "intersection_drawn": {
+    "considered": 521,
+    "agree": 487
+   },
+   "intersection_escher_rule": {
+    "considered": 521,
+    "agree": 405
+   },
+   "intersection_no_tiebreak": {
+    "considered": 521,
+    "agree": 484
+   },
+   "single_r_whole": {
+    "considered": 531,
+    "agree": 514
+   },
+   "single_r_drawn": {
+    "considered": 531,
+    "agree": 511
+   },
+   "single_r_escher_rule": {
+    "considered": 531,
+    "agree": 428
+   },
+   "single_r_no_tiebreak": {
+    "considered": 531,
+    "agree": 511
+   },
+   "one_to_one_whole": {
+    "considered": 539,
+    "agree": 506
+   },
+   "one_to_one_drawn": {
+    "considered": 539,
+    "agree": 503
+   },
+   "one_to_one_escher_rule": {
+    "considered": 539,
+    "agree": 421
+   },
+   "one_to_one_no_tiebreak": {
+    "considered": 539,
+    "agree": 502
+   }
+  },
+  "iND750": {
+   "reactions": 1266,
+   "maps": 15,
+   "drawn_differently": 28,
+   "two_sided": 1150,
+   "union_whole": {
+    "considered": 531,
+    "agree": 508
+   },
+   "union_drawn": {
+    "considered": 531,
+    "agree": 506
+   },
+   "union_escher_rule": {
+    "considered": 531,
+    "agree": 433
+   },
+   "union_no_tiebreak": {
+    "considered": 531,
+    "agree": 509
+   },
+   "majority_whole": {
+    "considered": 531,
+    "agree": 493
+   },
+   "majority_drawn": {
+    "considered": 531,
+    "agree": 490
+   },
+   "majority_escher_rule": {
+    "considered": 531,
+    "agree": 412
+   },
+   "majority_no_tiebreak": {
+    "considered": 531,
+    "agree": 491
+   },
+   "intersection_whole": {
+    "considered": 493,
+    "agree": 461
+   },
+   "intersection_drawn": {
+    "considered": 493,
+    "agree": 459
+   },
+   "intersection_escher_rule": {
+    "considered": 493,
+    "agree": 385
+   },
+   "intersection_no_tiebreak": {
+    "considered": 493,
+    "agree": 459
+   },
+   "single_r_whole": {
+    "considered": 502,
+    "agree": 481
+   },
+   "single_r_drawn": {
+    "considered": 502,
+    "agree": 481
+   },
+   "single_r_escher_rule": {
+    "considered": 502,
+    "agree": 407
+   },
+   "single_r_no_tiebreak": {
+    "considered": 502,
+    "agree": 482
+   },
+   "one_to_one_whole": {
+    "considered": 510,
+    "agree": 475
+   },
+   "one_to_one_drawn": {
+    "considered": 510,
+    "agree": 474
+   },
+   "one_to_one_escher_rule": {
+    "considered": 510,
+    "agree": 400
+   },
+   "one_to_one_no_tiebreak": {
+    "considered": 510,
+    "agree": 476
+   }
+  },
+  "iNF517": {
+   "reactions": 754,
+   "maps": 12,
+   "drawn_differently": 14,
+   "two_sided": 649,
+   "union_whole": {
+    "considered": 292,
+    "agree": 274
+   },
+   "union_drawn": {
+    "considered": 292,
+    "agree": 273
+   },
+   "union_escher_rule": {
+    "considered": 292,
+    "agree": 248
+   },
+   "union_no_tiebreak": {
+    "considered": 292,
+    "agree": 278
+   },
+   "majority_whole": {
+    "considered": 292,
+    "agree": 263
+   },
+   "majority_drawn": {
+    "considered": 292,
+    "agree": 261
+   },
+   "majority_escher_rule": {
+    "considered": 292,
+    "agree": 236
+   },
+   "majority_no_tiebreak": {
+    "considered": 292,
+    "agree": 266
+   },
+   "intersection_whole": {
+    "considered": 274,
+    "agree": 248
+   },
+   "intersection_drawn": {
+    "considered": 274,
+    "agree": 246
+   },
+   "intersection_escher_rule": {
+    "considered": 274,
+    "agree": 221
+   },
+   "intersection_no_tiebreak": {
+    "considered": 274,
+    "agree": 251
+   },
+   "single_r_whole": {
+    "considered": 268,
+    "agree": 251
+   },
+   "single_r_drawn": {
+    "considered": 268,
+    "agree": 252
+   },
+   "single_r_escher_rule": {
+    "considered": 268,
+    "agree": 228
+   },
+   "single_r_no_tiebreak": {
+    "considered": 268,
+    "agree": 255
+   },
+   "one_to_one_whole": {
+    "considered": 282,
+    "agree": 257
+   },
+   "one_to_one_drawn": {
+    "considered": 282,
+    "agree": 255
+   },
+   "one_to_one_escher_rule": {
+    "considered": 282,
+    "agree": 231
+   },
+   "one_to_one_no_tiebreak": {
+    "considered": 282,
+    "agree": 260
+   }
+  },
+  "iNJ661": {
+   "reactions": 1025,
+   "maps": 15,
+   "drawn_differently": 18,
+   "two_sided": 938,
+   "union_whole": {
+    "considered": 425,
+    "agree": 403
+   },
+   "union_drawn": {
+    "considered": 425,
+    "agree": 401
+   },
+   "union_escher_rule": {
+    "considered": 425,
+    "agree": 363
+   },
+   "union_no_tiebreak": {
+    "considered": 425,
+    "agree": 403
+   },
+   "majority_whole": {
+    "considered": 425,
+    "agree": 390
+   },
+   "majority_drawn": {
+    "considered": 425,
+    "agree": 389
+   },
+   "majority_escher_rule": {
+    "considered": 425,
+    "agree": 349
+   },
+   "majority_no_tiebreak": {
+    "considered": 425,
+    "agree": 390
+   },
+   "intersection_whole": {
+    "considered": 398,
+    "agree": 367
+   },
+   "intersection_drawn": {
+    "considered": 398,
+    "agree": 366
+   },
+   "intersection_escher_rule": {
+    "considered": 398,
+    "agree": 330
+   },
+   "intersection_no_tiebreak": {
+    "considered": 398,
+    "agree": 367
+   },
+   "single_r_whole": {
+    "considered": 397,
+    "agree": 377
+   },
+   "single_r_drawn": {
+    "considered": 397,
+    "agree": 376
+   },
+   "single_r_escher_rule": {
+    "considered": 397,
+    "agree": 339
+   },
+   "single_r_no_tiebreak": {
+    "considered": 397,
+    "agree": 377
+   },
+   "one_to_one_whole": {
+    "considered": 410,
+    "agree": 378
+   },
+   "one_to_one_drawn": {
+    "considered": 410,
+    "agree": 376
+   },
+   "one_to_one_escher_rule": {
+    "considered": 410,
+    "agree": 340
+   },
+   "one_to_one_no_tiebreak": {
+    "considered": 410,
+    "agree": 378
+   }
+  },
+  "iNRG857_1313": {
+   "reactions": 2735,
+   "maps": 29,
+   "drawn_differently": 31,
+   "two_sided": 2344,
+   "union_whole": {
+    "considered": 685,
+    "agree": 658
+   },
+   "union_drawn": {
+    "considered": 685,
+    "agree": 651
+   },
+   "union_escher_rule": {
+    "considered": 685,
+    "agree": 583
+   },
+   "union_no_tiebreak": {
+    "considered": 685,
+    "agree": 657
+   },
+   "majority_whole": {
+    "considered": 685,
+    "agree": 644
+   },
+   "majority_drawn": {
+    "considered": 685,
+    "agree": 636
+   },
+   "majority_escher_rule": {
+    "considered": 685,
+    "agree": 567
+   },
+   "majority_no_tiebreak": {
+    "considered": 685,
+    "agree": 642
+   },
+   "intersection_whole": {
+    "considered": 655,
+    "agree": 613
+   },
+   "intersection_drawn": {
+    "considered": 655,
+    "agree": 606
+   },
+   "intersection_escher_rule": {
+    "considered": 655,
+    "agree": 544
+   },
+   "intersection_no_tiebreak": {
+    "considered": 655,
+    "agree": 611
+   },
+   "single_r_whole": {
+    "considered": 655,
+    "agree": 631
+   },
+   "single_r_drawn": {
+    "considered": 655,
+    "agree": 625
+   },
+   "single_r_escher_rule": {
+    "considered": 655,
+    "agree": 557
+   },
+   "single_r_no_tiebreak": {
+    "considered": 655,
+    "agree": 630
+   },
+   "one_to_one_whole": {
+    "considered": 659,
+    "agree": 616
+   },
+   "one_to_one_drawn": {
+    "considered": 659,
+    "agree": 609
+   },
+   "one_to_one_escher_rule": {
+    "considered": 659,
+    "agree": 547
+   },
+   "one_to_one_no_tiebreak": {
+    "considered": 659,
+    "agree": 615
+   }
+  },
+  "iPC815": {
+   "reactions": 1961,
+   "maps": 20,
+   "drawn_differently": 16,
+   "two_sided": 1680,
+   "union_whole": {
+    "considered": 515,
+    "agree": 494
+   },
+   "union_drawn": {
+    "considered": 515,
+    "agree": 491
+   },
+   "union_escher_rule": {
+    "considered": 515,
+    "agree": 432
+   },
+   "union_no_tiebreak": {
+    "considered": 515,
+    "agree": 493
+   },
+   "majority_whole": {
+    "considered": 515,
+    "agree": 482
+   },
+   "majority_drawn": {
+    "considered": 515,
+    "agree": 478
+   },
+   "majority_escher_rule": {
+    "considered": 515,
+    "agree": 418
+   },
+   "majority_no_tiebreak": {
+    "considered": 515,
+    "agree": 480
+   },
+   "intersection_whole": {
+    "considered": 487,
+    "agree": 456
+   },
+   "intersection_drawn": {
+    "considered": 487,
+    "agree": 452
+   },
+   "intersection_escher_rule": {
+    "considered": 487,
+    "agree": 397
+   },
+   "intersection_no_tiebreak": {
+    "considered": 487,
+    "agree": 453
+   },
+   "single_r_whole": {
+    "considered": 495,
+    "agree": 478
+   },
+   "single_r_drawn": {
+    "considered": 495,
+    "agree": 475
+   },
+   "single_r_escher_rule": {
+    "considered": 495,
+    "agree": 414
+   },
+   "single_r_no_tiebreak": {
+    "considered": 495,
+    "agree": 477
+   },
+   "one_to_one_whole": {
+    "considered": 497,
+    "agree": 464
+   },
+   "one_to_one_drawn": {
+    "considered": 497,
+    "agree": 461
+   },
+   "one_to_one_escher_rule": {
+    "considered": 497,
+    "agree": 406
+   },
+   "one_to_one_no_tiebreak": {
+    "considered": 497,
+    "agree": 463
+   }
+  },
+  "iRC1080": {
+   "reactions": 2191,
+   "maps": 25,
+   "drawn_differently": 69,
+   "two_sided": 2119,
+   "union_whole": {
+    "considered": 787,
+    "agree": 727
+   },
+   "union_drawn": {
+    "considered": 787,
+    "agree": 726
+   },
+   "union_escher_rule": {
+    "considered": 787,
+    "agree": 596
+   },
+   "union_no_tiebreak": {
+    "considered": 787,
+    "agree": 722
+   },
+   "majority_whole": {
+    "considered": 785,
+    "agree": 696
+   },
+   "majority_drawn": {
+    "considered": 785,
+    "agree": 697
+   },
+   "majority_escher_rule": {
+    "considered": 785,
+    "agree": 568
+   },
+   "majority_no_tiebreak": {
+    "considered": 785,
+    "agree": 693
+   },
+   "intersection_whole": {
+    "considered": 731,
+    "agree": 653
+   },
+   "intersection_drawn": {
+    "considered": 731,
+    "agree": 655
+   },
+   "intersection_escher_rule": {
+    "considered": 731,
+    "agree": 526
+   },
+   "intersection_no_tiebreak": {
+    "considered": 731,
+    "agree": 650
+   },
+   "single_r_whole": {
+    "considered": 731,
+    "agree": 684
+   },
+   "single_r_drawn": {
+    "considered": 731,
+    "agree": 683
+   },
+   "single_r_escher_rule": {
+    "considered": 731,
+    "agree": 560
+   },
+   "single_r_no_tiebreak": {
+    "considered": 731,
+    "agree": 679
+   },
+   "one_to_one_whole": {
+    "considered": 755,
+    "agree": 675
+   },
+   "one_to_one_drawn": {
+    "considered": 755,
+    "agree": 676
+   },
+   "one_to_one_escher_rule": {
+    "considered": 755,
+    "agree": 549
+   },
+   "one_to_one_no_tiebreak": {
+    "considered": 755,
+    "agree": 671
+   }
+  },
+  "iSB619": {
+   "reactions": 743,
+   "maps": 11,
+   "drawn_differently": 28,
+   "two_sided": 657,
+   "union_whole": {
+    "considered": 368,
+    "agree": 350
+   },
+   "union_drawn": {
+    "considered": 368,
+    "agree": 347
+   },
+   "union_escher_rule": {
+    "considered": 368,
+    "agree": 309
+   },
+   "union_no_tiebreak": {
+    "considered": 368,
+    "agree": 348
+   },
+   "majority_whole": {
+    "considered": 368,
+    "agree": 341
+   },
+   "majority_drawn": {
+    "considered": 368,
+    "agree": 339
+   },
+   "majority_escher_rule": {
+    "considered": 368,
+    "agree": 300
+   },
+   "majority_no_tiebreak": {
+    "considered": 368,
+    "agree": 340
+   },
+   "intersection_whole": {
+    "considered": 345,
+    "agree": 321
+   },
+   "intersection_drawn": {
+    "considered": 345,
+    "agree": 318
+   },
+   "intersection_escher_rule": {
+    "considered": 345,
+    "agree": 282
+   },
+   "intersection_no_tiebreak": {
+    "considered": 345,
+    "agree": 319
+   },
+   "single_r_whole": {
+    "considered": 340,
+    "agree": 323
+   },
+   "single_r_drawn": {
+    "considered": 340,
+    "agree": 323
+   },
+   "single_r_escher_rule": {
+    "considered": 340,
+    "agree": 284
+   },
+   "single_r_no_tiebreak": {
+    "considered": 340,
+    "agree": 322
+   },
+   "one_to_one_whole": {
+    "considered": 354,
+    "agree": 330
+   },
+   "one_to_one_drawn": {
+    "considered": 354,
+    "agree": 327
+   },
+   "one_to_one_escher_rule": {
+    "considered": 354,
+    "agree": 290
+   },
+   "one_to_one_no_tiebreak": {
+    "considered": 354,
+    "agree": 328
+   }
+  },
+  "iSBO_1134": {
+   "reactions": 2591,
+   "maps": 28,
+   "drawn_differently": 33,
+   "two_sided": 2199,
+   "union_whole": {
+    "considered": 643,
+    "agree": 619
+   },
+   "union_drawn": {
+    "considered": 643,
+    "agree": 611
+   },
+   "union_escher_rule": {
+    "considered": 643,
+    "agree": 546
+   },
+   "union_no_tiebreak": {
+    "considered": 643,
+    "agree": 617
+   },
+   "majority_whole": {
+    "considered": 643,
+    "agree": 605
+   },
+   "majority_drawn": {
+    "considered": 643,
+    "agree": 597
+   },
+   "majority_escher_rule": {
+    "considered": 643,
+    "agree": 532
+   },
+   "majority_no_tiebreak": {
+    "considered": 643,
+    "agree": 603
+   },
+   "intersection_whole": {
+    "considered": 614,
+    "agree": 576
+   },
+   "intersection_drawn": {
+    "considered": 614,
+    "agree": 569
+   },
+   "intersection_escher_rule": {
+    "considered": 614,
+    "agree": 511
+   },
+   "intersection_no_tiebreak": {
+    "considered": 614,
+    "agree": 574
+   },
+   "single_r_whole": {
+    "considered": 619,
+    "agree": 598
+   },
+   "single_r_drawn": {
+    "considered": 619,
+    "agree": 591
+   },
+   "single_r_escher_rule": {
+    "considered": 619,
+    "agree": 526
+   },
+   "single_r_no_tiebreak": {
+    "considered": 619,
+    "agree": 596
+   },
+   "one_to_one_whole": {
+    "considered": 618,
+    "agree": 579
+   },
+   "one_to_one_drawn": {
+    "considered": 618,
+    "agree": 572
+   },
+   "one_to_one_escher_rule": {
+    "considered": 618,
+    "agree": 514
+   },
+   "one_to_one_no_tiebreak": {
+    "considered": 618,
+    "agree": 578
+   }
+  },
+  "iSDY_1059": {
+   "reactions": 2539,
+   "maps": 28,
+   "drawn_differently": 29,
+   "two_sided": 2147,
+   "union_whole": {
+    "considered": 624,
+    "agree": 598
+   },
+   "union_drawn": {
+    "considered": 624,
+    "agree": 594
+   },
+   "union_escher_rule": {
+    "considered": 624,
+    "agree": 527
+   },
+   "union_no_tiebreak": {
+    "considered": 624,
+    "agree": 597
+   },
+   "majority_whole": {
+    "considered": 624,
+    "agree": 584
+   },
+   "majority_drawn": {
+    "considered": 624,
+    "agree": 581
+   },
+   "majority_escher_rule": {
+    "considered": 624,
+    "agree": 513
+   },
+   "majority_no_tiebreak": {
+    "considered": 624,
+    "agree": 582
+   },
+   "intersection_whole": {
+    "considered": 596,
+    "agree": 557
+   },
+   "intersection_drawn": {
+    "considered": 596,
+    "agree": 554
+   },
+   "intersection_escher_rule": {
+    "considered": 596,
+    "agree": 492
+   },
+   "intersection_no_tiebreak": {
+    "considered": 596,
+    "agree": 555
+   },
+   "single_r_whole": {
+    "considered": 601,
+    "agree": 578
+   },
+   "single_r_drawn": {
+    "considered": 601,
+    "agree": 575
+   },
+   "single_r_escher_rule": {
+    "considered": 601,
+    "agree": 508
+   },
+   "single_r_no_tiebreak": {
+    "considered": 601,
+    "agree": 577
+   },
+   "one_to_one_whole": {
+    "considered": 600,
+    "agree": 560
+   },
+   "one_to_one_drawn": {
+    "considered": 600,
+    "agree": 557
+   },
+   "one_to_one_escher_rule": {
+    "considered": 600,
+    "agree": 495
+   },
+   "one_to_one_no_tiebreak": {
+    "considered": 600,
+    "agree": 559
+   }
+  },
+  "iSFV_1184": {
+   "reactions": 2621,
+   "maps": 28,
+   "drawn_differently": 30,
+   "two_sided": 2230,
+   "union_whole": {
+    "considered": 654,
+    "agree": 628
+   },
+   "union_drawn": {
+    "considered": 654,
+    "agree": 624
+   },
+   "union_escher_rule": {
+    "considered": 654,
+    "agree": 556
+   },
+   "union_no_tiebreak": {
+    "considered": 654,
+    "agree": 627
+   },
+   "majority_whole": {
+    "considered": 654,
+    "agree": 612
+   },
+   "majority_drawn": {
+    "considered": 654,
+    "agree": 608
+   },
+   "majority_escher_rule": {
+    "considered": 654,
+    "agree": 540
+   },
+   "majority_no_tiebreak": {
+    "considered": 654,
+    "agree": 611
+   },
+   "intersection_whole": {
+    "considered": 625,
+    "agree": 584
+   },
+   "intersection_drawn": {
+    "considered": 625,
+    "agree": 580
+   },
+   "intersection_escher_rule": {
+    "considered": 625,
+    "agree": 519
+   },
+   "intersection_no_tiebreak": {
+    "considered": 625,
+    "agree": 583
+   },
+   "single_r_whole": {
+    "considered": 626,
+    "agree": 603
+   },
+   "single_r_drawn": {
+    "considered": 626,
+    "agree": 600
+   },
+   "single_r_escher_rule": {
+    "considered": 626,
+    "agree": 532
+   },
+   "single_r_no_tiebreak": {
+    "considered": 626,
+    "agree": 602
+   },
+   "one_to_one_whole": {
+    "considered": 628,
+    "agree": 586
+   },
+   "one_to_one_drawn": {
+    "considered": 628,
+    "agree": 583
+   },
+   "one_to_one_escher_rule": {
+    "considered": 628,
+    "agree": 521
+   },
+   "one_to_one_no_tiebreak": {
+    "considered": 628,
+    "agree": 586
+   }
+  },
+  "iSF_1195": {
+   "reactions": 2630,
+   "maps": 28,
+   "drawn_differently": 29,
+   "two_sided": 2238,
+   "union_whole": {
+    "considered": 654,
+    "agree": 627
+   },
+   "union_drawn": {
+    "considered": 654,
+    "agree": 624
+   },
+   "union_escher_rule": {
+    "considered": 654,
+    "agree": 558
+   },
+   "union_no_tiebreak": {
+    "considered": 654,
+    "agree": 627
+   },
+   "majority_whole": {
+    "considered": 654,
+    "agree": 612
+   },
+   "majority_drawn": {
+    "considered": 654,
+    "agree": 608
+   },
+   "majority_escher_rule": {
+    "considered": 654,
+    "agree": 542
+   },
+   "majority_no_tiebreak": {
+    "considered": 654,
+    "agree": 611
+   },
+   "intersection_whole": {
+    "considered": 626,
+    "agree": 585
+   },
+   "intersection_drawn": {
+    "considered": 626,
+    "agree": 581
+   },
+   "intersection_escher_rule": {
+    "considered": 626,
+    "agree": 521
+   },
+   "intersection_no_tiebreak": {
+    "considered": 626,
+    "agree": 584
+   },
+   "single_r_whole": {
+    "considered": 628,
+    "agree": 604
+   },
+   "single_r_drawn": {
+    "considered": 628,
+    "agree": 602
+   },
+   "single_r_escher_rule": {
+    "considered": 628,
+    "agree": 536
+   },
+   "single_r_no_tiebreak": {
+    "considered": 628,
+    "agree": 604
+   },
+   "one_to_one_whole": {
+    "considered": 628,
+    "agree": 586
+   },
+   "one_to_one_drawn": {
+    "considered": 628,
+    "agree": 583
+   },
+   "one_to_one_escher_rule": {
+    "considered": 628,
+    "agree": 523
+   },
+   "one_to_one_no_tiebreak": {
+    "considered": 628,
+    "agree": 586
+   }
+  },
+  "iSFxv_1172": {
+   "reactions": 2638,
+   "maps": 28,
+   "drawn_differently": 23,
+   "two_sided": 2246,
+   "union_whole": {
+    "considered": 646,
+    "agree": 616
+   },
+   "union_drawn": {
+    "considered": 646,
+    "agree": 615
+   },
+   "union_escher_rule": {
+    "considered": 646,
+    "agree": 550
+   },
+   "union_no_tiebreak": {
+    "considered": 646,
+    "agree": 616
+   },
+   "majority_whole": {
+    "considered": 646,
+    "agree": 602
+   },
+   "majority_drawn": {
+    "considered": 646,
+    "agree": 600
+   },
+   "majority_escher_rule": {
+    "considered": 646,
+    "agree": 535
+   },
+   "majority_no_tiebreak": {
+    "considered": 646,
+    "agree": 600
+   },
+   "intersection_whole": {
+    "considered": 618,
+    "agree": 576
+   },
+   "intersection_drawn": {
+    "considered": 618,
+    "agree": 574
+   },
+   "intersection_escher_rule": {
+    "considered": 618,
+    "agree": 514
+   },
+   "intersection_no_tiebreak": {
+    "considered": 618,
+    "agree": 574
+   },
+   "single_r_whole": {
+    "considered": 620,
+    "agree": 594
+   },
+   "single_r_drawn": {
+    "considered": 620,
+    "agree": 593
+   },
+   "single_r_escher_rule": {
+    "considered": 620,
+    "agree": 528
+   },
+   "single_r_no_tiebreak": {
+    "considered": 620,
+    "agree": 594
+   },
+   "one_to_one_whole": {
+    "considered": 620,
+    "agree": 576
+   },
+   "one_to_one_drawn": {
+    "considered": 620,
+    "agree": 575
+   },
+   "one_to_one_escher_rule": {
+    "considered": 620,
+    "agree": 516
+   },
+   "one_to_one_no_tiebreak": {
+    "considered": 620,
+    "agree": 575
+   }
+  },
+  "iSSON_1240": {
+   "reactions": 2693,
+   "maps": 28,
+   "drawn_differently": 30,
+   "two_sided": 2301,
+   "union_whole": {
+    "considered": 662,
+    "agree": 636
+   },
+   "union_drawn": {
+    "considered": 662,
+    "agree": 631
+   },
+   "union_escher_rule": {
+    "considered": 662,
+    "agree": 563
+   },
+   "union_no_tiebreak": {
+    "considered": 662,
+    "agree": 635
+   },
+   "majority_whole": {
+    "considered": 662,
+    "agree": 623
+   },
+   "majority_drawn": {
+    "considered": 662,
+    "agree": 618
+   },
+   "majority_escher_rule": {
+    "considered": 662,
+    "agree": 548
+   },
+   "majority_no_tiebreak": {
+    "considered": 662,
+    "agree": 621
+   },
+   "intersection_whole": {
+    "considered": 632,
+    "agree": 592
+   },
+   "intersection_drawn": {
+    "considered": 632,
+    "agree": 588
+   },
+   "intersection_escher_rule": {
+    "considered": 632,
+    "agree": 526
+   },
+   "intersection_no_tiebreak": {
+    "considered": 632,
+    "agree": 590
+   },
+   "single_r_whole": {
+    "considered": 636,
+    "agree": 613
+   },
+   "single_r_drawn": {
+    "considered": 636,
+    "agree": 609
+   },
+   "single_r_escher_rule": {
+    "considered": 636,
+    "agree": 541
+   },
+   "single_r_no_tiebreak": {
+    "considered": 636,
+    "agree": 612
+   },
+   "one_to_one_whole": {
+    "considered": 635,
+    "agree": 594
+   },
+   "one_to_one_drawn": {
+    "considered": 635,
+    "agree": 589
+   },
+   "one_to_one_escher_rule": {
+    "considered": 635,
+    "agree": 528
+   },
+   "one_to_one_no_tiebreak": {
+    "considered": 635,
+    "agree": 593
+   }
+  },
+  "iS_1188": {
+   "reactions": 2619,
+   "maps": 28,
+   "drawn_differently": 28,
+   "two_sided": 2227,
+   "union_whole": {
+    "considered": 650,
+    "agree": 621
+   },
+   "union_drawn": {
+    "considered": 650,
+    "agree": 619
+   },
+   "union_escher_rule": {
+    "considered": 650,
+    "agree": 553
+   },
+   "union_no_tiebreak": {
+    "considered": 650,
+    "agree": 621
+   },
+   "majority_whole": {
+    "considered": 650,
+    "agree": 606
+   },
+   "majority_drawn": {
+    "considered": 650,
+    "agree": 603
+   },
+   "majority_escher_rule": {
+    "considered": 650,
+    "agree": 537
+   },
+   "majority_no_tiebreak": {
+    "considered": 650,
+    "agree": 605
+   },
+   "intersection_whole": {
+    "considered": 623,
+    "agree": 580
+   },
+   "intersection_drawn": {
+    "considered": 623,
+    "agree": 577
+   },
+   "intersection_escher_rule": {
+    "considered": 623,
+    "agree": 517
+   },
+   "intersection_no_tiebreak": {
+    "considered": 623,
+    "agree": 579
+   },
+   "single_r_whole": {
+    "considered": 625,
+    "agree": 600
+   },
+   "single_r_drawn": {
+    "considered": 625,
+    "agree": 598
+   },
+   "single_r_escher_rule": {
+    "considered": 625,
+    "agree": 532
+   },
+   "single_r_no_tiebreak": {
+    "considered": 625,
+    "agree": 600
+   },
+   "one_to_one_whole": {
+    "considered": 624,
+    "agree": 580
+   },
+   "one_to_one_drawn": {
+    "considered": 624,
+    "agree": 578
+   },
+   "one_to_one_escher_rule": {
+    "considered": 624,
+    "agree": 518
+   },
+   "one_to_one_no_tiebreak": {
+    "considered": 624,
+    "agree": 580
+   }
+  },
+  "iSbBS512_1146": {
+   "reactions": 2591,
+   "maps": 28,
+   "drawn_differently": 28,
+   "two_sided": 2200,
+   "union_whole": {
+    "considered": 643,
+    "agree": 617
+   },
+   "union_drawn": {
+    "considered": 643,
+    "agree": 611
+   },
+   "union_escher_rule": {
+    "considered": 643,
+    "agree": 547
+   },
+   "union_no_tiebreak": {
+    "considered": 643,
+    "agree": 616
+   },
+   "majority_whole": {
+    "considered": 643,
+    "agree": 601
+   },
+   "majority_drawn": {
+    "considered": 643,
+    "agree": 595
+   },
+   "majority_escher_rule": {
+    "considered": 643,
+    "agree": 531
+   },
+   "majority_no_tiebreak": {
+    "considered": 643,
+    "agree": 600
+   },
+   "intersection_whole": {
+    "considered": 613,
+    "agree": 572
+   },
+   "intersection_drawn": {
+    "considered": 613,
+    "agree": 566
+   },
+   "intersection_escher_rule": {
+    "considered": 613,
+    "agree": 509
+   },
+   "intersection_no_tiebreak": {
+    "considered": 613,
+    "agree": 571
+   },
+   "single_r_whole": {
+    "considered": 616,
+    "agree": 593
+   },
+   "single_r_drawn": {
+    "considered": 616,
+    "agree": 588
+   },
+   "single_r_escher_rule": {
+    "considered": 616,
+    "agree": 524
+   },
+   "single_r_no_tiebreak": {
+    "considered": 616,
+    "agree": 592
+   },
+   "one_to_one_whole": {
+    "considered": 618,
+    "agree": 576
+   },
+   "one_to_one_drawn": {
+    "considered": 618,
+    "agree": 571
+   },
+   "one_to_one_escher_rule": {
+    "considered": 618,
+    "agree": 513
+   },
+   "one_to_one_no_tiebreak": {
+    "considered": 618,
+    "agree": 576
+   }
+  },
+  "iSynCJ816": {
+   "reactions": 1044,
+   "maps": 16,
+   "drawn_differently": 15,
+   "two_sided": 987,
+   "union_whole": {
+    "considered": 389,
+    "agree": 352
+   },
+   "union_drawn": {
+    "considered": 389,
+    "agree": 353
+   },
+   "union_escher_rule": {
+    "considered": 389,
+    "agree": 173
+   },
+   "union_no_tiebreak": {
+    "considered": 389,
+    "agree": 356
+   },
+   "majority_whole": {
+    "considered": 388,
+    "agree": 341
+   },
+   "majority_drawn": {
+    "considered": 388,
+    "agree": 342
+   },
+   "majority_escher_rule": {
+    "considered": 388,
+    "agree": 160
+   },
+   "majority_no_tiebreak": {
+    "considered": 388,
+    "agree": 344
+   },
+   "intersection_whole": {
+    "considered": 367,
+    "agree": 322
+   },
+   "intersection_drawn": {
+    "considered": 367,
+    "agree": 323
+   },
+   "intersection_escher_rule": {
+    "considered": 367,
+    "agree": 148
+   },
+   "intersection_no_tiebreak": {
+    "considered": 367,
+    "agree": 326
+   },
+   "single_r_whole": {
+    "considered": 363,
+    "agree": 331
+   },
+   "single_r_drawn": {
+    "considered": 363,
+    "agree": 332
+   },
+   "single_r_escher_rule": {
+    "considered": 363,
+    "agree": 160
+   },
+   "single_r_no_tiebreak": {
+    "considered": 363,
+    "agree": 335
+   },
+   "one_to_one_whole": {
+    "considered": 373,
+    "agree": 328
+   },
+   "one_to_one_drawn": {
+    "considered": 373,
+    "agree": 329
+   },
+   "one_to_one_escher_rule": {
+    "considered": 373,
+    "agree": 151
+   },
+   "one_to_one_no_tiebreak": {
+    "considered": 373,
+    "agree": 331
+   }
+  },
+  "iUMN146_1321": {
+   "reactions": 2735,
+   "maps": 29,
+   "drawn_differently": 34,
+   "two_sided": 2344,
+   "union_whole": {
+    "considered": 685,
+    "agree": 656
+   },
+   "union_drawn": {
+    "considered": 685,
+    "agree": 653
+   },
+   "union_escher_rule": {
+    "considered": 685,
+    "agree": 584
+   },
+   "union_no_tiebreak": {
+    "considered": 685,
+    "agree": 657
+   },
+   "majority_whole": {
+    "considered": 685,
+    "agree": 640
+   },
+   "majority_drawn": {
+    "considered": 685,
+    "agree": 638
+   },
+   "majority_escher_rule": {
+    "considered": 685,
+    "agree": 568
+   },
+   "majority_no_tiebreak": {
+    "considered": 685,
+    "agree": 642
+   },
+   "intersection_whole": {
+    "considered": 655,
+    "agree": 609
+   },
+   "intersection_drawn": {
+    "considered": 655,
+    "agree": 608
+   },
+   "intersection_escher_rule": {
+    "considered": 655,
+    "agree": 545
+   },
+   "intersection_no_tiebreak": {
+    "considered": 655,
+    "agree": 611
+   },
+   "single_r_whole": {
+    "considered": 656,
+    "agree": 630
+   },
+   "single_r_drawn": {
+    "considered": 656,
+    "agree": 628
+   },
+   "single_r_escher_rule": {
+    "considered": 656,
+    "agree": 559
+   },
+   "single_r_no_tiebreak": {
+    "considered": 656,
+    "agree": 631
+   },
+   "one_to_one_whole": {
+    "considered": 659,
+    "agree": 613
+   },
+   "one_to_one_drawn": {
+    "considered": 659,
+    "agree": 611
+   },
+   "one_to_one_escher_rule": {
+    "considered": 659,
+    "agree": 548
+   },
+   "one_to_one_no_tiebreak": {
+    "considered": 659,
+    "agree": 615
+   }
+  },
+  "iUMNK88_1353": {
+   "reactions": 2777,
+   "maps": 30,
+   "drawn_differently": 29,
+   "two_sided": 2386,
+   "union_whole": {
+    "considered": 701,
+    "agree": 673
+   },
+   "union_drawn": {
+    "considered": 701,
+    "agree": 667
+   },
+   "union_escher_rule": {
+    "considered": 701,
+    "agree": 598
+   },
+   "union_no_tiebreak": {
+    "considered": 701,
+    "agree": 672
+   },
+   "majority_whole": {
+    "considered": 701,
+    "agree": 658
+   },
+   "majority_drawn": {
+    "considered": 701,
+    "agree": 651
+   },
+   "majority_escher_rule": {
+    "considered": 701,
+    "agree": 582
+   },
+   "majority_no_tiebreak": {
+    "considered": 701,
+    "agree": 656
+   },
+   "intersection_whole": {
+    "considered": 671,
+    "agree": 627
+   },
+   "intersection_drawn": {
+    "considered": 671,
+    "agree": 620
+   },
+   "intersection_escher_rule": {
+    "considered": 671,
+    "agree": 559
+   },
+   "intersection_no_tiebreak": {
+    "considered": 671,
+    "agree": 625
+   },
+   "single_r_whole": {
+    "considered": 671,
+    "agree": 646
+   },
+   "single_r_drawn": {
+    "considered": 671,
+    "agree": 641
+   },
+   "single_r_escher_rule": {
+    "considered": 671,
+    "agree": 572
+   },
+   "single_r_no_tiebreak": {
+    "considered": 671,
+    "agree": 645
+   },
+   "one_to_one_whole": {
+    "considered": 675,
+    "agree": 630
+   },
+   "one_to_one_drawn": {
+    "considered": 675,
+    "agree": 623
+   },
+   "one_to_one_escher_rule": {
+    "considered": 675,
+    "agree": 562
+   },
+   "one_to_one_no_tiebreak": {
+    "considered": 675,
+    "agree": 629
+   }
+  },
+  "iUTI89_1310": {
+   "reactions": 2725,
+   "maps": 30,
+   "drawn_differently": 33,
+   "two_sided": 2334,
+   "union_whole": {
+    "considered": 684,
+    "agree": 657
+   },
+   "union_drawn": {
+    "considered": 684,
+    "agree": 652
+   },
+   "union_escher_rule": {
+    "considered": 684,
+    "agree": 584
+   },
+   "union_no_tiebreak": {
+    "considered": 684,
+    "agree": 656
+   },
+   "majority_whole": {
+    "considered": 684,
+    "agree": 643
+   },
+   "majority_drawn": {
+    "considered": 684,
+    "agree": 637
+   },
+   "majority_escher_rule": {
+    "considered": 684,
+    "agree": 568
+   },
+   "majority_no_tiebreak": {
+    "considered": 684,
+    "agree": 641
+   },
+   "intersection_whole": {
+    "considered": 654,
+    "agree": 612
+   },
+   "intersection_drawn": {
+    "considered": 654,
+    "agree": 607
+   },
+   "intersection_escher_rule": {
+    "considered": 654,
+    "agree": 545
+   },
+   "intersection_no_tiebreak": {
+    "considered": 654,
+    "agree": 610
+   },
+   "single_r_whole": {
+    "considered": 655,
+    "agree": 631
+   },
+   "single_r_drawn": {
+    "considered": 655,
+    "agree": 627
+   },
+   "single_r_escher_rule": {
+    "considered": 655,
+    "agree": 559
+   },
+   "single_r_no_tiebreak": {
+    "considered": 655,
+    "agree": 630
+   },
+   "one_to_one_whole": {
+    "considered": 658,
+    "agree": 615
+   },
+   "one_to_one_drawn": {
+    "considered": 658,
+    "agree": 610
+   },
+   "one_to_one_escher_rule": {
+    "considered": 658,
+    "agree": 548
+   },
+   "one_to_one_no_tiebreak": {
+    "considered": 658,
+    "agree": 614
+   }
+  },
+  "iWFL_1372": {
+   "reactions": 2782,
+   "maps": 28,
+   "drawn_differently": 32,
+   "two_sided": 2391,
+   "union_whole": {
+    "considered": 700,
+    "agree": 674
+   },
+   "union_drawn": {
+    "considered": 700,
+    "agree": 669
+   },
+   "union_escher_rule": {
+    "considered": 700,
+    "agree": 599
+   },
+   "union_no_tiebreak": {
+    "considered": 700,
+    "agree": 673
+   },
+   "majority_whole": {
+    "considered": 700,
+    "agree": 659
+   },
+   "majority_drawn": {
+    "considered": 700,
+    "agree": 654
+   },
+   "majority_escher_rule": {
+    "considered": 700,
+    "agree": 583
+   },
+   "majority_no_tiebreak": {
+    "considered": 700,
+    "agree": 657
+   },
+   "intersection_whole": {
+    "considered": 670,
+    "agree": 628
+   },
+   "intersection_drawn": {
+    "considered": 670,
+    "agree": 623
+   },
+   "intersection_escher_rule": {
+    "considered": 670,
+    "agree": 560
+   },
+   "intersection_no_tiebreak": {
+    "considered": 670,
+    "agree": 626
+   },
+   "single_r_whole": {
+    "considered": 670,
+    "agree": 647
+   },
+   "single_r_drawn": {
+    "considered": 670,
+    "agree": 643
+   },
+   "single_r_escher_rule": {
+    "considered": 670,
+    "agree": 573
+   },
+   "single_r_no_tiebreak": {
+    "considered": 670,
+    "agree": 646
+   },
+   "one_to_one_whole": {
+    "considered": 673,
+    "agree": 630
+   },
+   "one_to_one_drawn": {
+    "considered": 673,
+    "agree": 625
+   },
+   "one_to_one_escher_rule": {
+    "considered": 673,
+    "agree": 562
+   },
+   "one_to_one_no_tiebreak": {
+    "considered": 673,
+    "agree": 629
+   }
+  },
+  "iY75_1357": {
+   "reactions": 2759,
+   "maps": 31,
+   "drawn_differently": 33,
+   "two_sided": 2368,
+   "union_whole": {
+    "considered": 697,
+    "agree": 667
+   },
+   "union_drawn": {
+    "considered": 697,
+    "agree": 662
+   },
+   "union_escher_rule": {
+    "considered": 697,
+    "agree": 595
+   },
+   "union_no_tiebreak": {
+    "considered": 697,
+    "agree": 666
+   },
+   "majority_whole": {
+    "considered": 697,
+    "agree": 652
+   },
+   "majority_drawn": {
+    "considered": 697,
+    "agree": 646
+   },
+   "majority_escher_rule": {
+    "considered": 697,
+    "agree": 579
+   },
+   "majority_no_tiebreak": {
+    "considered": 697,
+    "agree": 650
+   },
+   "intersection_whole": {
+    "considered": 667,
+    "agree": 621
+   },
+   "intersection_drawn": {
+    "considered": 667,
+    "agree": 615
+   },
+   "intersection_escher_rule": {
+    "considered": 667,
+    "agree": 556
+   },
+   "intersection_no_tiebreak": {
+    "considered": 667,
+    "agree": 619
+   },
+   "single_r_whole": {
+    "considered": 668,
+    "agree": 641
+   },
+   "single_r_drawn": {
+    "considered": 668,
+    "agree": 637
+   },
+   "single_r_escher_rule": {
+    "considered": 668,
+    "agree": 570
+   },
+   "single_r_no_tiebreak": {
+    "considered": 668,
+    "agree": 640
+   },
+   "one_to_one_whole": {
+    "considered": 672,
+    "agree": 626
+   },
+   "one_to_one_drawn": {
+    "considered": 672,
+    "agree": 620
+   },
+   "one_to_one_escher_rule": {
+    "considered": 672,
+    "agree": 560
+   },
+   "one_to_one_no_tiebreak": {
+    "considered": 672,
+    "agree": 624
+   }
+  },
+  "iYL1228": {
+   "reactions": 2262,
+   "maps": 25,
+   "drawn_differently": 31,
+   "two_sided": 1971,
+   "union_whole": {
+    "considered": 628,
+    "agree": 584
+   },
+   "union_drawn": {
+    "considered": 628,
+    "agree": 580
+   },
+   "union_escher_rule": {
+    "considered": 628,
+    "agree": 284
+   },
+   "union_no_tiebreak": {
+    "considered": 628,
+    "agree": 583
+   },
+   "majority_whole": {
+    "considered": 628,
+    "agree": 569
+   },
+   "majority_drawn": {
+    "considered": 628,
+    "agree": 565
+   },
+   "majority_escher_rule": {
+    "considered": 628,
+    "agree": 268
+   },
+   "majority_no_tiebreak": {
+    "considered": 628,
+    "agree": 569
+   },
+   "intersection_whole": {
+    "considered": 596,
+    "agree": 540
+   },
+   "intersection_drawn": {
+    "considered": 596,
+    "agree": 534
+   },
+   "intersection_escher_rule": {
+    "considered": 596,
+    "agree": 250
+   },
+   "intersection_no_tiebreak": {
+    "considered": 596,
+    "agree": 540
+   },
+   "single_r_whole": {
+    "considered": 602,
+    "agree": 562
+   },
+   "single_r_drawn": {
+    "considered": 602,
+    "agree": 558
+   },
+   "single_r_escher_rule": {
+    "considered": 602,
+    "agree": 270
+   },
+   "single_r_no_tiebreak": {
+    "considered": 602,
+    "agree": 562
+   },
+   "one_to_one_whole": {
+    "considered": 604,
+    "agree": 546
+   },
+   "one_to_one_drawn": {
+    "considered": 604,
+    "agree": 540
+   },
+   "one_to_one_escher_rule": {
+    "considered": 604,
+    "agree": 255
+   },
+   "one_to_one_no_tiebreak": {
+    "considered": 604,
+    "agree": 545
+   }
+  },
+  "iYO844": {
+   "reactions": 1250,
+   "maps": 15,
+   "drawn_differently": 10,
+   "two_sided": 1021,
+   "union_whole": {
+    "considered": 453,
+    "agree": 439
+   },
+   "union_drawn": {
+    "considered": 453,
+    "agree": 436
+   },
+   "union_escher_rule": {
+    "considered": 453,
+    "agree": 396
+   },
+   "union_no_tiebreak": {
+    "considered": 453,
+    "agree": 440
+   },
+   "majority_whole": {
+    "considered": 453,
+    "agree": 427
+   },
+   "majority_drawn": {
+    "considered": 453,
+    "agree": 423
+   },
+   "majority_escher_rule": {
+    "considered": 453,
+    "agree": 382
+   },
+   "majority_no_tiebreak": {
+    "considered": 453,
+    "agree": 428
+   },
+   "intersection_whole": {
+    "considered": 428,
+    "agree": 404
+   },
+   "intersection_drawn": {
+    "considered": 428,
+    "agree": 400
+   },
+   "intersection_escher_rule": {
+    "considered": 428,
+    "agree": 362
+   },
+   "intersection_no_tiebreak": {
+    "considered": 428,
+    "agree": 405
+   },
+   "single_r_whole": {
+    "considered": 424,
+    "agree": 414
+   },
+   "single_r_drawn": {
+    "considered": 424,
+    "agree": 411
+   },
+   "single_r_escher_rule": {
+    "considered": 424,
+    "agree": 371
+   },
+   "single_r_no_tiebreak": {
+    "considered": 424,
+    "agree": 415
+   },
+   "one_to_one_whole": {
+    "considered": 440,
+    "agree": 416
+   },
+   "one_to_one_drawn": {
+    "considered": 440,
+    "agree": 412
+   },
+   "one_to_one_escher_rule": {
+    "considered": 440,
+    "agree": 375
+   },
+   "one_to_one_no_tiebreak": {
+    "considered": 440,
+    "agree": 417
+   }
+  },
+  "iYS1720": {
+   "reactions": 3357,
+   "maps": 33,
+   "drawn_differently": 28,
+   "two_sided": 2872,
+   "union_whole": {
+    "considered": 649,
+    "agree": 621
+   },
+   "union_drawn": {
+    "considered": 649,
+    "agree": 616
+   },
+   "union_escher_rule": {
+    "considered": 649,
+    "agree": 551
+   },
+   "union_no_tiebreak": {
+    "considered": 649,
+    "agree": 622
+   },
+   "majority_whole": {
+    "considered": 649,
+    "agree": 608
+   },
+   "majority_drawn": {
+    "considered": 649,
+    "agree": 604
+   },
+   "majority_escher_rule": {
+    "considered": 649,
+    "agree": 535
+   },
+   "majority_no_tiebreak": {
+    "considered": 649,
+    "agree": 608
+   },
+   "intersection_whole": {
+    "considered": 618,
+    "agree": 578
+   },
+   "intersection_drawn": {
+    "considered": 618,
+    "agree": 574
+   },
+   "intersection_escher_rule": {
+    "considered": 618,
+    "agree": 511
+   },
+   "intersection_no_tiebreak": {
+    "considered": 618,
+    "agree": 576
+   },
+   "single_r_whole": {
+    "considered": 621,
+    "agree": 596
+   },
+   "single_r_drawn": {
+    "considered": 621,
+    "agree": 593
+   },
+   "single_r_escher_rule": {
+    "considered": 621,
+    "agree": 528
+   },
+   "single_r_no_tiebreak": {
+    "considered": 621,
+    "agree": 597
+   },
+   "one_to_one_whole": {
+    "considered": 626,
+    "agree": 584
+   },
+   "one_to_one_drawn": {
+    "considered": 626,
+    "agree": 580
+   },
+   "one_to_one_escher_rule": {
+    "considered": 626,
+    "agree": 518
+   },
+   "one_to_one_no_tiebreak": {
+    "considered": 626,
+    "agree": 584
+   }
+  },
+  "iYS854": {
+   "reactions": 1455,
+   "maps": 14,
+   "drawn_differently": 22,
+   "two_sided": 1210,
+   "union_whole": {
+    "considered": 367,
+    "agree": 354
+   },
+   "union_drawn": {
+    "considered": 367,
+    "agree": 353
+   },
+   "union_escher_rule": {
+    "considered": 367,
+    "agree": 315
+   },
+   "union_no_tiebreak": {
+    "considered": 367,
+    "agree": 351
+   },
+   "majority_whole": {
+    "considered": 367,
+    "agree": 346
+   },
+   "majority_drawn": {
+    "considered": 367,
+    "agree": 343
+   },
+   "majority_escher_rule": {
+    "considered": 367,
+    "agree": 307
+   },
+   "majority_no_tiebreak": {
+    "considered": 367,
+    "agree": 343
+   },
+   "intersection_whole": {
+    "considered": 348,
+    "agree": 327
+   },
+   "intersection_drawn": {
+    "considered": 348,
+    "agree": 324
+   },
+   "intersection_escher_rule": {
+    "considered": 348,
+    "agree": 288
+   },
+   "intersection_no_tiebreak": {
+    "considered": 348,
+    "agree": 324
+   },
+   "single_r_whole": {
+    "considered": 333,
+    "agree": 323
+   },
+   "single_r_drawn": {
+    "considered": 333,
+    "agree": 323
+   },
+   "single_r_escher_rule": {
+    "considered": 333,
+    "agree": 284
+   },
+   "single_r_no_tiebreak": {
+    "considered": 333,
+    "agree": 321
+   },
+   "one_to_one_whole": {
+    "considered": 355,
+    "agree": 334
+   },
+   "one_to_one_drawn": {
+    "considered": 355,
+    "agree": 331
+   },
+   "one_to_one_escher_rule": {
+    "considered": 355,
+    "agree": 296
+   },
+   "one_to_one_no_tiebreak": {
+    "considered": 355,
+    "agree": 331
+   }
+  },
+  "iZ_1308": {
+   "reactions": 2721,
+   "maps": 30,
+   "drawn_differently": 30,
+   "two_sided": 2330,
+   "union_whole": {
+    "considered": 681,
+    "agree": 656
+   },
+   "union_drawn": {
+    "considered": 681,
+    "agree": 650
+   },
+   "union_escher_rule": {
+    "considered": 681,
+    "agree": 582
+   },
+   "union_no_tiebreak": {
+    "considered": 681,
+    "agree": 655
+   },
+   "majority_whole": {
+    "considered": 681,
+    "agree": 641
+   },
+   "majority_drawn": {
+    "considered": 681,
+    "agree": 635
+   },
+   "majority_escher_rule": {
+    "considered": 681,
+    "agree": 566
+   },
+   "majority_no_tiebreak": {
+    "considered": 681,
+    "agree": 639
+   },
+   "intersection_whole": {
+    "considered": 651,
+    "agree": 610
+   },
+   "intersection_drawn": {
+    "considered": 651,
+    "agree": 604
+   },
+   "intersection_escher_rule": {
+    "considered": 651,
+    "agree": 543
+   },
+   "intersection_no_tiebreak": {
+    "considered": 651,
+    "agree": 608
+   },
+   "single_r_whole": {
+    "considered": 653,
+    "agree": 631
+   },
+   "single_r_drawn": {
+    "considered": 653,
+    "agree": 626
+   },
+   "single_r_escher_rule": {
+    "considered": 653,
+    "agree": 558
+   },
+   "single_r_no_tiebreak": {
+    "considered": 653,
+    "agree": 630
+   },
+   "one_to_one_whole": {
+    "considered": 655,
+    "agree": 613
+   },
+   "one_to_one_drawn": {
+    "considered": 655,
+    "agree": 607
+   },
+   "one_to_one_escher_rule": {
+    "considered": 655,
+    "agree": 546
+   },
+   "one_to_one_no_tiebreak": {
+    "considered": 655,
+    "agree": 612
+   }
+  },
+  "ic_1306": {
+   "reactions": 2726,
+   "maps": 30,
+   "drawn_differently": 32,
+   "two_sided": 2335,
+   "union_whole": {
+    "considered": 678,
+    "agree": 651
+   },
+   "union_drawn": {
+    "considered": 678,
+    "agree": 645
+   },
+   "union_escher_rule": {
+    "considered": 678,
+    "agree": 578
+   },
+   "union_no_tiebreak": {
+    "considered": 678,
+    "agree": 650
+   },
+   "majority_whole": {
+    "considered": 678,
+    "agree": 637
+   },
+   "majority_drawn": {
+    "considered": 678,
+    "agree": 631
+   },
+   "majority_escher_rule": {
+    "considered": 678,
+    "agree": 562
+   },
+   "majority_no_tiebreak": {
+    "considered": 678,
+    "agree": 635
+   },
+   "intersection_whole": {
+    "considered": 648,
+    "agree": 606
+   },
+   "intersection_drawn": {
+    "considered": 648,
+    "agree": 601
+   },
+   "intersection_escher_rule": {
+    "considered": 648,
+    "agree": 539
+   },
+   "intersection_no_tiebreak": {
+    "considered": 648,
+    "agree": 604
+   },
+   "single_r_whole": {
+    "considered": 649,
+    "agree": 625
+   },
+   "single_r_drawn": {
+    "considered": 649,
+    "agree": 620
+   },
+   "single_r_escher_rule": {
+    "considered": 649,
+    "agree": 553
+   },
+   "single_r_no_tiebreak": {
+    "considered": 649,
+    "agree": 624
+   },
+   "one_to_one_whole": {
+    "considered": 652,
+    "agree": 609
+   },
+   "one_to_one_drawn": {
+    "considered": 652,
+    "agree": 603
+   },
+   "one_to_one_escher_rule": {
+    "considered": 652,
+    "agree": 542
+   },
+   "one_to_one_no_tiebreak": {
+    "considered": 652,
+    "agree": 608
+   }
+  }
+ },
+ "against": {
+  "whole_on_an_escher_map": {
+   "reactions": 28250,
+   "agree_before": 26821,
+   "agree_now": 27289,
+   "rate_before": 0.9494159292035398,
+   "rate_now": 0.9659823008849557,
+   "gained": 475,
+   "lost": 7,
+   "models_better": 101,
+   "models_worse": 0
+  },
+  "whole_on_no_escher_map": {
+   "reactions": 33556,
+   "agree_before": 31682,
+   "agree_now": 31845,
+   "rate_before": 0.9441530575753964,
+   "rate_now": 0.9490106091310049,
+   "gained": 166,
+   "lost": 3,
+   "models_better": 92,
+   "models_worse": 0
+  },
+  "whole_all": {
+   "reactions": 61806,
+   "agree_before": 58503,
+   "agree_now": 59134,
+   "rate_before": 0.9465585865449956,
+   "rate_now": 0.9567679513315859,
+   "gained": 641,
+   "lost": 10,
+   "models_better": 106,
+   "models_worse": 0
+  },
+  "drawn_on_an_escher_map": {
+   "reactions": 28250,
+   "agree_before": 26877,
+   "agree_now": 26939,
+   "rate_before": 0.9513982300884956,
+   "rate_now": 0.9535929203539824,
+   "gained": 138,
+   "lost": 76,
+   "models_better": 37,
+   "models_worse": 23
+  },
+  "drawn_on_no_escher_map": {
+   "reactions": 33556,
+   "agree_before": 31753,
+   "agree_now": 31865,
+   "rate_before": 0.946268923590416,
+   "rate_now": 0.9496066277267851,
+   "gained": 128,
+   "lost": 16,
+   "models_better": 85,
+   "models_worse": 3
+  },
+  "drawn_all": {
+   "reactions": 61806,
+   "agree_before": 58630,
+   "agree_now": 58804,
+   "rate_before": 0.94861340322946,
+   "rate_now": 0.9514286638837653,
+   "gained": 266,
+   "lost": 92,
+   "models_better": 81,
+   "models_worse": 4
+  },
+  "escher_rule_on_an_escher_map": {
+   "reactions": 0,
+   "agree_before": 0,
+   "agree_now": 0,
+   "rate_before": null,
+   "rate_now": null,
+   "gained": 0,
+   "lost": 0,
+   "models_better": 0,
+   "models_worse": 0
+  },
+  "escher_rule_on_no_escher_map": {
+   "reactions": 0,
+   "agree_before": 0,
+   "agree_now": 0,
+   "rate_before": null,
+   "rate_now": null,
+   "gained": 0,
+   "lost": 0,
+   "models_better": 0,
+   "models_worse": 0
+  },
+  "escher_rule_all": {
+   "reactions": 0,
+   "agree_before": 0,
+   "agree_now": 0,
+   "rate_before": null,
+   "rate_now": null,
+   "gained": 0,
+   "lost": 0,
+   "models_better": 0,
+   "models_worse": 0
+  },
+  "no_tiebreak_on_an_escher_map": {
+   "reactions": 0,
+   "agree_before": 0,
+   "agree_now": 0,
+   "rate_before": null,
+   "rate_now": null,
+   "gained": 0,
+   "lost": 0,
+   "models_better": 0,
+   "models_worse": 0
+  },
+  "no_tiebreak_on_no_escher_map": {
+   "reactions": 0,
+   "agree_before": 0,
+   "agree_now": 0,
+   "rate_before": null,
+   "rate_now": null,
+   "gained": 0,
+   "lost": 0,
+   "models_better": 0,
+   "models_worse": 0
+  },
+  "no_tiebreak_all": {
+   "reactions": 0,
+   "agree_before": 0,
+   "agree_now": 0,
+   "rate_before": null,
+   "rate_now": null,
+   "gained": 0,
+   "lost": 0,
+   "models_better": 0,
+   "models_worse": 0
+  },
+  "escher_reaction_ids": 1299,
+  "other_commit": "unknown",
+  "other": "C:/Users/shiel/AppData/Local/Temp/claude/s/309535416655/scratchpad/pre_f3bc9c6/out/pair_audit_outcomes.json"
+ }
+}

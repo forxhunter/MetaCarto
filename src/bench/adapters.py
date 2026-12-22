@@ -67,6 +67,10 @@ def available():
     # FileNotFoundError traceback per cluster instead of skipping it.
     for engine in ("dot", "neato", "fdp"):
         status[engine] = has_py or shutil.which(engine) is not None
+    fcose = (shutil.which("node") is not None
+             and os.path.isdir(os.path.join(FCOSE_DIR, "node_modules", "cytoscape-fcose")))
+    for method in FCOSE_METHODS:
+        status[method] = fcose
     return status
 
 
@@ -173,6 +177,99 @@ def _graphviz(graph, engine):
     return out
 
 
+# fCoSE (Balci & Dogrusoz, IEEE TVCG 2022), the constraint-supporting compound
+# spring embedder, run headless through the authors' cytoscape.js-fcose. Three
+# arms, which differ only in what the layout is told:
+#
+#   fcose             nothing: the graph alone.
+#   fcose_flow        a relative-placement constraint "u above v" for every
+#                     edge of the pathway's flow.
+#   fcose_flow_align  that, plus a vertical-alignment constraint along every
+#                     unbranched run of three or more compounds.
+#
+# fCoSE takes its constraints as input; it has no notion of which way a
+# pathway runs or which compounds form a backbone. Here they are written for it
+# from MetaCarto's own reduced and oriented graph, with its feedback arcs taken
+# out so that the constraints do not contradict each other -- the paper assumes
+# they never do. The constrained arms therefore measure what fCoSE does with
+# the answers MetaCarto computes, not what it does unaided.
+FCOSE_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "fcose")
+FCOSE_METHODS = ("fcose", "fcose_flow", "fcose_flow_align")
+FCOSE_CHAIN = 3            # shortest unbranched run given an alignment constraint
+
+
+def flow_constraints(graph, align=False, gap=TARGET_PITCH):
+    """(relative, vertical alignment) constraints for a directed pathway graph."""
+    from ..layout.sugiyama import greedy_feedback_arc_set
+
+    reverse = greedy_feedback_arc_set(graph)
+    forward = sorted({(u, v) for u, v in graph.edges
+                      if u != v and (u, v) not in reverse}, key=lambda e: (str(e[0]), str(e[1])))
+    # An antiparallel pair that survived would ask for u above v and v above u.
+    kept, seen = [], set()
+    for u, v in forward:
+        if (v, u) in seen:
+            continue
+        seen.add((u, v))
+        kept.append((u, v))
+    relative = [{"top": u, "bottom": v, "gap": gap} for u, v in kept]
+    if not align:
+        return relative, []
+
+    succ, pred = {}, {}
+    for u, v in kept:
+        succ.setdefault(u, []).append(v)
+        pred.setdefault(v, []).append(u)
+    link = {u: vs[0] for u, vs in succ.items()
+            if len(vs) == 1 and len(pred.get(vs[0], ())) == 1}
+    targets = set(link.values())
+    chains = []
+    for start in sorted((u for u in link if u not in targets), key=str):
+        chain, node = [start], start
+        while node in link and link[node] not in chain:
+            node = link[node]
+            chain.append(node)
+        if len(chain) >= FCOSE_CHAIN:
+            chains.append(chain)
+    return relative, chains
+
+
+def fcose_jobs(jobs):
+    """Run a list of fCoSE jobs in one node process; returns their results."""
+    import json
+    proc = subprocess.run(["node", os.path.join(FCOSE_DIR, "layout.js")],
+                          input=json.dumps(jobs).encode("utf-8"),
+                          stdout=subprocess.PIPE, stderr=subprocess.PIPE,
+                          timeout=600)
+    if proc.returncode != 0:
+        raise RuntimeError("fcose failed: %s" % proc.stderr.decode("utf-8", "replace")[-400:])
+    return json.loads(proc.stdout.decode("utf-8"))
+
+
+def fcose_job(graph, method, seed=0):
+    """(job, index -> node) for one graph under one fCoSE arm."""
+    index = {node: "n%d" % i for i, node in enumerate(graph.nodes)}
+    job = {"nodes": list(index.values()),
+           "edges": sorted({(index[u], index[v]) for u, v in graph.edges if u != v}),
+           "seed": seed, "nodeSize": 60, "idealEdgeLength": TARGET_PITCH}
+    if method != "fcose":
+        relative, chains = flow_constraints(graph, align=(method == "fcose_flow_align"))
+        job["relative"] = [{"top": index[c["top"]], "bottom": index[c["bottom"]],
+                            "gap": c["gap"]} for c in relative]
+        job["alignVertical"] = [[index[n] for n in chain] for chain in chains]
+    return job, {v: k for k, v in index.items()}
+
+
+def _fcose(graph, method, seed=0):
+    job, back = fcose_job(graph, method, seed)
+    result = fcose_jobs([job])[0]
+    VERSIONS.update(result.get("versions", {}))
+    return {back[k]: (float(x), float(y)) for k, (x, y) in result["positions"].items()}
+
+
+VERSIONS = {}              # of the fCoSE stack, as the last run reported them
+
+
 def place(graph, method, seed=0):
     """Node positions for `graph` under one layout method.
 
@@ -180,6 +277,8 @@ def place(graph, method, seed=0):
     """
     if method in ("dot", "neato", "fdp"):
         return normalise(_graphviz(graph, method))
+    if method in FCOSE_METHODS:
+        return normalise(_fcose(graph, method, seed))
 
     import networkx as nx
     undirected = nx.Graph(graph)

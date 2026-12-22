@@ -1,0 +1,722 @@
+{
+  "commit": "252e965",
+  "source": "https://escher.github.io/1-0-0/6/maps/%s/%s.json",
+  "summary": {
+    "crossings_per_reaction": {
+      "hand_median": 0.06266339869281046,
+      "metacarto_median": 0.39577187807276304,
+      "maps": 12,
+      "metacarto_better": 0,
+      "equal": 0,
+      "hand_better": 12
+    },
+    "crossings_unrelated_per_reaction": {
+      "hand_median": 0.0,
+      "metacarto_median": 0.02605620696072957,
+      "maps": 12,
+      "metacarto_better": 2,
+      "equal": 4,
+      "hand_better": 6
+    },
+    "lines_on_metabolites_per_reaction": {
+      "hand_median": 0.006566937119675456,
+      "metacarto_median": 0.01130717288826602,
+      "maps": 12,
+      "metacarto_better": 4,
+      "equal": 2,
+      "hand_better": 6
+    },
+    "node_overlaps_per_reaction": {
+      "hand_median": 0.0,
+      "metacarto_median": 0.17182890855457228,
+      "maps": 12,
+      "metacarto_better": 0,
+      "equal": 0,
+      "hand_better": 12
+    },
+    "node_overlaps_unrelated_per_reaction": {
+      "hand_median": 0.0,
+      "metacarto_median": 0.0,
+      "maps": 12,
+      "metacarto_better": 0,
+      "equal": 12,
+      "hand_better": 0
+    },
+    "text_collisions_per_reaction": {
+      "hand_median": 0.47685185185185186,
+      "metacarto_median": 0.0,
+      "maps": 12,
+      "metacarto_better": 12,
+      "equal": 0,
+      "hand_better": 0
+    },
+    "text_collisions_baseline_per_reaction": {
+      "hand_median": 0.33756038647342995,
+      "metacarto_median": 0.0,
+      "maps": 12,
+      "metacarto_better": 12,
+      "equal": 0,
+      "hand_better": 0
+    },
+    "primary_nodes_per_metabolite": {
+      "hand_median": 1.0518272425249169,
+      "metacarto_median": 1.3618070625369896,
+      "maps": 12,
+      "metacarto_better": 1,
+      "equal": 0,
+      "hand_better": 11
+    },
+    "orthogonal_ink": {
+      "hand_median": 0.49614846123874645,
+      "metacarto_median": 0.8899715937122931,
+      "maps": 12,
+      "metacarto_better": 12,
+      "equal": 0,
+      "hand_better": 0
+    },
+    "straight_continuation": {
+      "hand_median": 0.371975916803503,
+      "metacarto_median": 0.3791859742989538,
+      "maps": 12,
+      "metacarto_better": 8,
+      "equal": 0,
+      "hand_better": 4
+    },
+    "flow_agreement": {
+      "hand_median": 0.17462605591215996,
+      "metacarto_median": 0.4021898265792773,
+      "maps": 12,
+      "metacarto_better": 10,
+      "equal": 0,
+      "hand_better": 2
+    },
+    "label_pt_at_180mm": {
+      "hand_median": 1.775095996828088,
+      "metacarto_median": 1.9789743080886633,
+      "maps": 12,
+      "metacarto_better": 11,
+      "equal": 0,
+      "hand_better": 1
+    },
+    "ring": {
+      "maps_where_the_curator_drew_a_ring": 4,
+      "of_those_metacarto_drew_a_ring": 4
+    },
+    "metacarto_seconds_total": 1026.3506338000298,
+    "reactions_total": 1580
+  },
+  "per_map": {
+    "e_coli_core.Core metabolism": {
+      "model": "e_coli_core",
+      "reactions_in_model": 95,
+      "reactions_asked": 94,
+      "metacarto_layout": "canvas of 7 tiles",
+      "metacarto_seconds": 156.9422374999849,
+      "hand": {
+        "reaction_drawings": 95,
+        "distinct_reactions": 95,
+        "crossings_per_reaction": 0.042105263157894736,
+        "crossings_unrelated_per_reaction": 0.0,
+        "junctions_per_reaction": 0.0,
+        "lines_on_metabolites_per_reaction": 0.0,
+        "node_overlaps_per_reaction": 0.0,
+        "node_overlaps_unrelated_per_reaction": 0.0,
+        "text_collisions_per_reaction": 0.22105263157894736,
+        "text_collisions_baseline_per_reaction": 0.18947368421052632,
+        "orthogonal_ink": 0.494394925835238,
+        "straight_continuation": 0.2361111111111111,
+        "flow_agreement": 0.06968667532513095,
+        "primary_nodes_per_metabolite": 1.0571428571428572,
+        "label_pt_at_180mm": 1.8779880691429331,
+        "ring": {
+          "members": 7,
+          "drawn_as_ring": true,
+          "roundness": 0.7998467352780628
+        }
+      },
+      "metacarto": {
+        "reaction_drawings": 94,
+        "distinct_reactions": 94,
+        "crossings_per_reaction": 0.20212765957446807,
+        "crossings_unrelated_per_reaction": 0.0,
+        "junctions_per_reaction": 0.031914893617021274,
+        "lines_on_metabolites_per_reaction": 0.010638297872340425,
+        "node_overlaps_per_reaction": 0.06382978723404255,
+        "node_overlaps_unrelated_per_reaction": 0.0,
+        "text_collisions_per_reaction": 0.0,
+        "text_collisions_baseline_per_reaction": 0.0,
+        "orthogonal_ink": 0.7054919834837844,
+        "straight_continuation": 0.325,
+        "flow_agreement": 0.3015959985700814,
+        "primary_nodes_per_metabolite": 1.8,
+        "label_pt_at_180mm": 1.8328241657650475,
+        "ring": {
+          "members": 7,
+          "drawn_as_ring": true,
+          "roundness": 0.8336841271596453
+        }
+      }
+    },
+    "iJO1366.Central metabolism": {
+      "model": "iJO1366",
+      "reactions_in_model": 2583,
+      "reactions_asked": 199,
+      "metacarto_layout": "canvas of 13 tiles",
+      "metacarto_seconds": 162.21948410000186,
+      "hand": {
+        "reaction_drawings": 205,
+        "distinct_reactions": 201,
+        "crossings_per_reaction": 0.4292682926829268,
+        "crossings_unrelated_per_reaction": 0.07804878048780488,
+        "junctions_per_reaction": 0.0,
+        "lines_on_metabolites_per_reaction": 0.014634146341463415,
+        "node_overlaps_per_reaction": 0.004878048780487805,
+        "node_overlaps_unrelated_per_reaction": 0.0,
+        "text_collisions_per_reaction": 0.14634146341463414,
+        "text_collisions_baseline_per_reaction": 0.09268292682926829,
+        "orthogonal_ink": 0.2784932283416753,
+        "straight_continuation": 0.3165137614678899,
+        "flow_agreement": 0.025678995096786426,
+        "primary_nodes_per_metabolite": 1.5945945945945945,
+        "label_pt_at_180mm": 1.2010446839359281,
+        "ring": {
+          "members": 7,
+          "drawn_as_ring": true,
+          "roundness": 0.8054170432348124
+        }
+      },
+      "metacarto": {
+        "reaction_drawings": 199,
+        "distinct_reactions": 199,
+        "crossings_per_reaction": 0.45226130653266333,
+        "crossings_unrelated_per_reaction": 0.01507537688442211,
+        "junctions_per_reaction": 0.08542713567839195,
+        "lines_on_metabolites_per_reaction": 0.02512562814070352,
+        "node_overlaps_per_reaction": 0.08542713567839195,
+        "node_overlaps_unrelated_per_reaction": 0.0,
+        "text_collisions_per_reaction": 0.0,
+        "text_collisions_baseline_per_reaction": 0.0,
+        "orthogonal_ink": 0.7403783830217351,
+        "straight_continuation": 0.3884297520661157,
+        "flow_agreement": 0.3643745375301996,
+        "primary_nodes_per_metabolite": 1.4462809917355373,
+        "label_pt_at_180mm": 1.5414222979586925,
+        "ring": {
+          "members": 9,
+          "drawn_as_ring": true,
+          "roundness": 0.9999999999999988
+        }
+      }
+    },
+    "iJO1366.Fatty acid beta-oxidation": {
+      "model": "iJO1366",
+      "reactions_in_model": 2583,
+      "reactions_asked": 46,
+      "metacarto_layout": "one drawing",
+      "metacarto_seconds": 1.5848325999686494,
+      "hand": {
+        "reaction_drawings": 46,
+        "distinct_reactions": 46,
+        "crossings_per_reaction": 0.0,
+        "crossings_unrelated_per_reaction": 0.0,
+        "junctions_per_reaction": 0.0,
+        "lines_on_metabolites_per_reaction": 0.0,
+        "node_overlaps_per_reaction": 0.0,
+        "node_overlaps_unrelated_per_reaction": 0.0,
+        "text_collisions_per_reaction": 0.391304347826087,
+        "text_collisions_baseline_per_reaction": 0.3695652173913043,
+        "orthogonal_ink": 0.35163228550025544,
+        "straight_continuation": 0.85,
+        "flow_agreement": 0.05833469732665009,
+        "primary_nodes_per_metabolite": 1.0,
+        "label_pt_at_180mm": 2.212074202386845,
+        "ring": {
+          "members": 0,
+          "drawn_as_ring": false,
+          "roundness": null
+        }
+      },
+      "metacarto": {
+        "reaction_drawings": 46,
+        "distinct_reactions": 46,
+        "crossings_per_reaction": 0.41304347826086957,
+        "crossings_unrelated_per_reaction": 0.2391304347826087,
+        "junctions_per_reaction": 0.17391304347826086,
+        "lines_on_metabolites_per_reaction": 0.021739130434782608,
+        "node_overlaps_per_reaction": 0.21739130434782608,
+        "node_overlaps_unrelated_per_reaction": 0.0,
+        "text_collisions_per_reaction": 0.0,
+        "text_collisions_baseline_per_reaction": 0.021739130434782608,
+        "orthogonal_ink": 0.9789588772163293,
+        "straight_continuation": 0.5,
+        "flow_agreement": 0.2112204958371568,
+        "primary_nodes_per_metabolite": 1.1521739130434783,
+        "label_pt_at_180mm": 2.8568899725286196,
+        "ring": {
+          "members": 0,
+          "drawn_as_ring": false,
+          "roundness": null
+        }
+      }
+    },
+    "iJO1366.Fatty acid biosynthesis (saturated)": {
+      "model": "iJO1366",
+      "reactions_in_model": 2583,
+      "reactions_asked": 54,
+      "metacarto_layout": "one drawing",
+      "metacarto_seconds": 2.1933280000230297,
+      "hand": {
+        "reaction_drawings": 54,
+        "distinct_reactions": 54,
+        "crossings_per_reaction": 0.1111111111111111,
+        "crossings_unrelated_per_reaction": 0.0,
+        "junctions_per_reaction": 0.0,
+        "lines_on_metabolites_per_reaction": 0.0,
+        "node_overlaps_per_reaction": 0.0,
+        "node_overlaps_unrelated_per_reaction": 0.0,
+        "text_collisions_per_reaction": 0.48148148148148145,
+        "text_collisions_baseline_per_reaction": 0.25925925925925924,
+        "orthogonal_ink": 0.44443338680245076,
+        "straight_continuation": 0.7727272727272727,
+        "flow_agreement": 0.7177460830246106,
+        "primary_nodes_per_metabolite": 1.0,
+        "label_pt_at_180mm": 1.9343643170320994,
+        "ring": {
+          "members": 0,
+          "drawn_as_ring": false,
+          "roundness": null
+        }
+      },
+      "metacarto": {
+        "reaction_drawings": 54,
+        "distinct_reactions": 54,
+        "crossings_per_reaction": 0.3888888888888889,
+        "crossings_unrelated_per_reaction": 0.037037037037037035,
+        "junctions_per_reaction": 0.0,
+        "lines_on_metabolites_per_reaction": 0.018518518518518517,
+        "node_overlaps_per_reaction": 0.018518518518518517,
+        "node_overlaps_unrelated_per_reaction": 0.0,
+        "text_collisions_per_reaction": 0.0,
+        "text_collisions_baseline_per_reaction": 0.0,
+        "orthogonal_ink": 0.7957384456222724,
+        "straight_continuation": 0.4772727272727273,
+        "flow_agreement": 0.6367914950151345,
+        "primary_nodes_per_metabolite": 1.697674418604651,
+        "label_pt_at_180mm": 2.467076230855759,
+        "ring": {
+          "members": 0,
+          "drawn_as_ring": false,
+          "roundness": null
+        }
+      }
+    },
+    "iJO1366.Nucleotide and histidine biosynthesis": {
+      "model": "iJO1366",
+      "reactions_in_model": 2583,
+      "reactions_asked": 41,
+      "metacarto_layout": "one drawing",
+      "metacarto_seconds": 1.0941689000464976,
+      "hand": {
+        "reaction_drawings": 41,
+        "distinct_reactions": 41,
+        "crossings_per_reaction": 0.04878048780487805,
+        "crossings_unrelated_per_reaction": 0.0,
+        "junctions_per_reaction": 0.0,
+        "lines_on_metabolites_per_reaction": 0.024390243902439025,
+        "node_overlaps_per_reaction": 0.0,
+        "node_overlaps_unrelated_per_reaction": 0.0,
+        "text_collisions_per_reaction": 0.8536585365853658,
+        "text_collisions_baseline_per_reaction": 0.5609756097560976,
+        "orthogonal_ink": 0.54994623748456,
+        "straight_continuation": 0.4411764705882353,
+        "flow_agreement": 0.5246126090982215,
+        "primary_nodes_per_metabolite": 1.0465116279069768,
+        "label_pt_at_180mm": 2.48047886190444,
+        "ring": {
+          "members": 0,
+          "drawn_as_ring": false,
+          "roundness": null
+        }
+      },
+      "metacarto": {
+        "reaction_drawings": 41,
+        "distinct_reactions": 41,
+        "crossings_per_reaction": 0.2926829268292683,
+        "crossings_unrelated_per_reaction": 0.0,
+        "junctions_per_reaction": 0.0975609756097561,
+        "lines_on_metabolites_per_reaction": 0.0,
+        "node_overlaps_per_reaction": 0.1951219512195122,
+        "node_overlaps_unrelated_per_reaction": 0.0,
+        "text_collisions_per_reaction": 0.0,
+        "text_collisions_baseline_per_reaction": 0.024390243902439025,
+        "orthogonal_ink": 0.8767609470241935,
+        "straight_continuation": 0.34375,
+        "flow_agreement": 0.5986024060581615,
+        "primary_nodes_per_metabolite": 1.3513513513513513,
+        "label_pt_at_180mm": 3.2380375529981835,
+        "ring": {
+          "members": 0,
+          "drawn_as_ring": false,
+          "roundness": null
+        }
+      }
+    },
+    "iJO1366.Nucleotide metabolism": {
+      "model": "iJO1366",
+      "reactions_in_model": 2583,
+      "reactions_asked": 226,
+      "metacarto_layout": "canvas of 10 tiles",
+      "metacarto_seconds": 210.4988506999798,
+      "hand": {
+        "reaction_drawings": 232,
+        "distinct_reactions": 226,
+        "crossings_per_reaction": 0.15948275862068967,
+        "crossings_unrelated_per_reaction": 0.03017241379310345,
+        "junctions_per_reaction": 0.0,
+        "lines_on_metabolites_per_reaction": 0.004310344827586207,
+        "node_overlaps_per_reaction": 0.0,
+        "node_overlaps_unrelated_per_reaction": 0.0,
+        "text_collisions_per_reaction": 0.1810344827586207,
+        "text_collisions_baseline_per_reaction": 0.16810344827586207,
+        "orthogonal_ink": 0.5402166659325974,
+        "straight_continuation": 0.33015873015873015,
+        "flow_agreement": 0.16038551211513022,
+        "primary_nodes_per_metabolite": 1.1301775147928994,
+        "label_pt_at_180mm": 1.1224544642965717,
+        "ring": {
+          "members": 0,
+          "drawn_as_ring": false,
+          "roundness": null
+        }
+      },
+      "metacarto": {
+        "reaction_drawings": 226,
+        "distinct_reactions": 226,
+        "crossings_per_reaction": 0.4026548672566372,
+        "crossings_unrelated_per_reaction": 0.13274336283185842,
+        "junctions_per_reaction": 0.11946902654867257,
+        "lines_on_metabolites_per_reaction": 0.0,
+        "node_overlaps_per_reaction": 0.17699115044247787,
+        "node_overlaps_unrelated_per_reaction": 0.0,
+        "text_collisions_per_reaction": 0.0,
+        "text_collisions_baseline_per_reaction": 0.0,
+        "orthogonal_ink": 0.9301119417624695,
+        "straight_continuation": 0.3699421965317919,
+        "flow_agreement": 0.44000511562835504,
+        "primary_nodes_per_metabolite": 1.5231788079470199,
+        "label_pt_at_180mm": 1.1369768348081657,
+        "ring": {
+          "members": 0,
+          "drawn_as_ring": false,
+          "roundness": null
+        }
+      }
+    },
+    "iMM904.Central carbon metabolism": {
+      "model": "iMM904",
+      "reactions_in_model": 1577,
+      "reactions_asked": 72,
+      "metacarto_layout": "one drawing",
+      "metacarto_seconds": 2.862416199990548,
+      "hand": {
+        "reaction_drawings": 72,
+        "distinct_reactions": 72,
+        "crossings_per_reaction": 0.06944444444444445,
+        "crossings_unrelated_per_reaction": 0.0,
+        "junctions_per_reaction": 0.0,
+        "lines_on_metabolites_per_reaction": 0.0,
+        "node_overlaps_per_reaction": 0.0,
+        "node_overlaps_unrelated_per_reaction": 0.0,
+        "text_collisions_per_reaction": 0.4722222222222222,
+        "text_collisions_baseline_per_reaction": 0.3055555555555556,
+        "orthogonal_ink": 0.2915572116595242,
+        "straight_continuation": 0.21428571428571427,
+        "flow_agreement": 0.18886659970918968,
+        "primary_nodes_per_metabolite": 1.0350877192982457,
+        "label_pt_at_180mm": 1.9623942464123607,
+        "ring": {
+          "members": 0,
+          "drawn_as_ring": false,
+          "roundness": null
+        }
+      },
+      "metacarto": {
+        "reaction_drawings": 72,
+        "distinct_reactions": 72,
+        "crossings_per_reaction": 0.4861111111111111,
+        "crossings_unrelated_per_reaction": 0.18055555555555555,
+        "junctions_per_reaction": 0.16666666666666666,
+        "lines_on_metabolites_per_reaction": 0.013888888888888888,
+        "node_overlaps_per_reaction": 0.16666666666666666,
+        "node_overlaps_unrelated_per_reaction": 0.0,
+        "text_collisions_per_reaction": 0.0,
+        "text_collisions_baseline_per_reaction": 0.0,
+        "orthogonal_ink": 0.9084094411140351,
+        "straight_continuation": 0.30357142857142855,
+        "flow_agreement": 0.12313600785256515,
+        "primary_nodes_per_metabolite": 1.2727272727272727,
+        "label_pt_at_180mm": 2.125124450412279,
+        "ring": {
+          "members": 0,
+          "drawn_as_ring": false,
+          "roundness": null
+        }
+      }
+    },
+    "RECON1.Amino acid metabolism (partial)": {
+      "model": "RECON1",
+      "reactions_in_model": 3741,
+      "reactions_asked": 309,
+      "metacarto_layout": "canvas of 22 tiles",
+      "metacarto_seconds": 277.42309990001377,
+      "hand": {
+        "reaction_drawings": 313,
+        "distinct_reactions": 313,
+        "crossings_per_reaction": 0.07987220447284345,
+        "crossings_unrelated_per_reaction": 0.025559105431309903,
+        "junctions_per_reaction": 0.02875399361022364,
+        "lines_on_metabolites_per_reaction": 0.019169329073482427,
+        "node_overlaps_per_reaction": 0.0,
+        "node_overlaps_unrelated_per_reaction": 0.0,
+        "text_collisions_per_reaction": 1.4696485623003195,
+        "text_collisions_baseline_per_reaction": 1.463258785942492,
+        "orthogonal_ink": 0.5881130330768148,
+        "straight_continuation": 0.41379310344827586,
+        "flow_agreement": 0.33894886959546305,
+        "primary_nodes_per_metabolite": 1.2592592592592593,
+        "label_pt_at_180mm": 0.4599652688651581,
+        "ring": {
+          "members": 0,
+          "drawn_as_ring": false,
+          "roundness": null
+        }
+      },
+      "metacarto": {
+        "reaction_drawings": 309,
+        "distinct_reactions": 309,
+        "crossings_per_reaction": 0.12944983818770225,
+        "crossings_unrelated_per_reaction": 0.0,
+        "junctions_per_reaction": 0.019417475728155338,
+        "lines_on_metabolites_per_reaction": 0.003236245954692557,
+        "node_overlaps_per_reaction": 0.13915857605177995,
+        "node_overlaps_unrelated_per_reaction": 0.0,
+        "text_collisions_per_reaction": 0.0,
+        "text_collisions_baseline_per_reaction": 0.0,
+        "orthogonal_ink": 0.8550111908656818,
+        "straight_continuation": 0.6614173228346457,
+        "flow_agreement": 0.5899155790804128,
+        "primary_nodes_per_metabolite": 1.38,
+        "label_pt_at_180mm": 1.0464620357210663,
+        "ring": {
+          "members": 0,
+          "drawn_as_ring": false,
+          "roundness": null
+        }
+      }
+    },
+    "RECON1.Carbohydrate metabolism": {
+      "model": "RECON1",
+      "reactions_in_model": 3741,
+      "reactions_asked": 334,
+      "metacarto_layout": "canvas of 19 tiles",
+      "metacarto_seconds": 159.95993480004836,
+      "hand": {
+        "reaction_drawings": 340,
+        "distinct_reactions": 338,
+        "crossings_per_reaction": 0.05588235294117647,
+        "crossings_unrelated_per_reaction": 0.014705882352941176,
+        "junctions_per_reaction": 0.0,
+        "lines_on_metabolites_per_reaction": 0.008823529411764706,
+        "node_overlaps_per_reaction": 0.0,
+        "node_overlaps_unrelated_per_reaction": 0.0,
+        "text_collisions_per_reaction": 0.9970588235294118,
+        "text_collisions_baseline_per_reaction": 0.9382352941176471,
+        "orthogonal_ink": 0.5992794381304524,
+        "straight_continuation": 0.29802955665024633,
+        "flow_agreement": 0.3379043300308845,
+        "primary_nodes_per_metabolite": 1.1605839416058394,
+        "label_pt_at_180mm": 1.0312606881729005,
+        "ring": {
+          "members": 8,
+          "drawn_as_ring": true,
+          "roundness": 0.8753122512324765
+        }
+      },
+      "metacarto": {
+        "reaction_drawings": 334,
+        "distinct_reactions": 334,
+        "crossings_per_reaction": 0.6437125748502994,
+        "crossings_unrelated_per_reaction": 0.05089820359281437,
+        "junctions_per_reaction": 0.27844311377245506,
+        "lines_on_metabolites_per_reaction": 0.011976047904191617,
+        "node_overlaps_per_reaction": 0.4820359281437126,
+        "node_overlaps_unrelated_per_reaction": 0.0,
+        "text_collisions_per_reaction": 0.0,
+        "text_collisions_baseline_per_reaction": 0.0,
+        "orthogonal_ink": 0.9031822404003926,
+        "straight_continuation": 0.33974358974358976,
+        "flow_agreement": 0.46399276574927895,
+        "primary_nodes_per_metabolite": 1.3722627737226278,
+        "label_pt_at_180mm": 1.1043438078800738,
+        "ring": {
+          "members": 8,
+          "drawn_as_ring": true,
+          "roundness": 0.9999999999999997
+        }
+      }
+    },
+    "RECON1.Glycolysis TCA PPP": {
+      "model": "RECON1",
+      "reactions_in_model": 3741,
+      "reactions_asked": 43,
+      "metacarto_layout": "one drawing",
+      "metacarto_seconds": 0.6568982999306172,
+      "hand": {
+        "reaction_drawings": 43,
+        "distinct_reactions": 43,
+        "crossings_per_reaction": 0.0,
+        "crossings_unrelated_per_reaction": 0.0,
+        "junctions_per_reaction": 0.0,
+        "lines_on_metabolites_per_reaction": 0.046511627906976744,
+        "node_overlaps_per_reaction": 0.023255813953488372,
+        "node_overlaps_unrelated_per_reaction": 0.0,
+        "text_collisions_per_reaction": 0.32558139534883723,
+        "text_collisions_baseline_per_reaction": 0.16279069767441862,
+        "orthogonal_ink": 0.4979019966422549,
+        "straight_continuation": 0.5,
+        "flow_agreement": 0.15549328827201303,
+        "primary_nodes_per_metabolite": 1.0666666666666667,
+        "label_pt_at_180mm": 1.6722039245132427,
+        "ring": {
+          "members": 8,
+          "drawn_as_ring": true,
+          "roundness": 0.8853835268095559
+        }
+      },
+      "metacarto": {
+        "reaction_drawings": 43,
+        "distinct_reactions": 43,
+        "crossings_per_reaction": 0.06976744186046512,
+        "crossings_unrelated_per_reaction": 0.0,
+        "junctions_per_reaction": 0.06976744186046512,
+        "lines_on_metabolites_per_reaction": 0.0,
+        "node_overlaps_per_reaction": 0.13953488372093023,
+        "node_overlaps_unrelated_per_reaction": 0.0,
+        "text_collisions_per_reaction": 0.0,
+        "text_collisions_baseline_per_reaction": 0.023255813953488372,
+        "orthogonal_ink": 0.8250617040812511,
+        "straight_continuation": 0.6,
+        "flow_agreement": 0.16612751981749918,
+        "primary_nodes_per_metabolite": 1.2702702702702702,
+        "label_pt_at_180mm": 3.6564717648450293,
+        "ring": {
+          "members": 8,
+          "drawn_as_ring": true,
+          "roundness": 0.9999999999999999
+        }
+      }
+    },
+    "RECON1.Inositol retinol metabolism": {
+      "model": "RECON1",
+      "reactions_in_model": 3741,
+      "reactions_asked": 117,
+      "metacarto_layout": "canvas of 3 tiles",
+      "metacarto_seconds": 49.037839199998416,
+      "hand": {
+        "reaction_drawings": 117,
+        "distinct_reactions": 117,
+        "crossings_per_reaction": 0.13675213675213677,
+        "crossings_unrelated_per_reaction": 0.05982905982905983,
+        "junctions_per_reaction": 0.0,
+        "lines_on_metabolites_per_reaction": 0.02564102564102564,
+        "node_overlaps_per_reaction": 0.017094017094017096,
+        "node_overlaps_unrelated_per_reaction": 0.0,
+        "text_collisions_per_reaction": 1.8461538461538463,
+        "text_collisions_baseline_per_reaction": 1.7606837606837606,
+        "orthogonal_ink": 0.3805945484111206,
+        "straight_continuation": 0.18716577540106952,
+        "flow_agreement": 0.14506929412811934,
+        "primary_nodes_per_metabolite": 1.0365853658536586,
+        "label_pt_at_180mm": 1.216750230682203,
+        "ring": {
+          "members": 0,
+          "drawn_as_ring": false,
+          "roundness": null
+        }
+      },
+      "metacarto": {
+        "reaction_drawings": 117,
+        "distinct_reactions": 117,
+        "crossings_per_reaction": 1.1025641025641026,
+        "crossings_unrelated_per_reaction": 0.3333333333333333,
+        "junctions_per_reaction": 0.41025641025641024,
+        "lines_on_metabolites_per_reaction": 0.02564102564102564,
+        "node_overlaps_per_reaction": 0.3504273504273504,
+        "node_overlaps_unrelated_per_reaction": 0.0,
+        "text_collisions_per_reaction": 0.0,
+        "text_collisions_baseline_per_reaction": 0.0,
+        "orthogonal_ink": 0.9477087412878775,
+        "straight_continuation": 0.22413793103448276,
+        "flow_agreement": 0.3597530966037051,
+        "primary_nodes_per_metabolite": 1.1625,
+        "label_pt_at_180mm": 1.5159940722699312,
+        "ring": {
+          "members": 0,
+          "drawn_as_ring": false,
+          "roundness": null
+        }
+      }
+    },
+    "RECON1.Tryptophan metabolism": {
+      "model": "RECON1",
+      "reactions_in_model": 3741,
+      "reactions_asked": 45,
+      "metacarto_layout": "one drawing",
+      "metacarto_seconds": 1.877543600043282,
+      "hand": {
+        "reaction_drawings": 45,
+        "distinct_reactions": 45,
+        "crossings_per_reaction": 0.0,
+        "crossings_unrelated_per_reaction": 0.0,
+        "junctions_per_reaction": 0.0,
+        "lines_on_metabolites_per_reaction": 0.0,
+        "node_overlaps_per_reaction": 0.0,
+        "node_overlaps_unrelated_per_reaction": 0.0,
+        "text_collisions_per_reaction": 1.2444444444444445,
+        "text_collisions_baseline_per_reaction": 1.2,
+        "orthogonal_ink": 0.791874992321067,
+        "straight_continuation": 0.7096774193548387,
+        "flow_agreement": 0.43570473069198307,
+        "primary_nodes_per_metabolite": 1.0,
+        "label_pt_at_180mm": 2.367352587077758,
+        "ring": {
+          "members": 0,
+          "drawn_as_ring": false,
+          "roundness": null
+        }
+      },
+      "metacarto": {
+        "reaction_drawings": 45,
+        "distinct_reactions": 45,
+        "crossings_per_reaction": 0.26666666666666666,
+        "crossings_unrelated_per_reaction": 0.0,
+        "junctions_per_reaction": 0.15555555555555556,
+        "lines_on_metabolites_per_reaction": 0.0,
+        "node_overlaps_per_reaction": 0.17777777777777778,
+        "node_overlaps_unrelated_per_reaction": 0.0,
+        "text_collisions_per_reaction": 0.0,
+        "text_collisions_baseline_per_reaction": 0.0,
+        "orthogonal_ink": 0.9529595472677936,
+        "straight_continuation": 0.45161290322580644,
+        "flow_agreement": 0.7600512177928352,
+        "primary_nodes_per_metabolite": 1.02,
+        "label_pt_at_180mm": 3.178472360148545,
+        "ring": {
+          "members": 0,
+          "drawn_as_ring": false,
+          "roundness": null
+        }
+      }
+    }
+  }
+}

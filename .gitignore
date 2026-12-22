@@ -63,3 +63,7 @@ constraints.md
 # Their models and maps are *.json and already ignored; replies and figures
 # for a user go under data/, which is ignored as a whole.
 suggestions*.md
+
+# The headless fCoSE used by the benchmark: `npm install` in src/bench/fcose.
+node_modules/
+!src/bench/fcose/package.json

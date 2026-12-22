@@ -212,6 +212,62 @@ def evaluate(model, drawn, variant):
     return considered, agree, missed
 
 
+def evaluate_detail(model, drawn, variant="full"):
+    """`evaluate`, and the same on the reactions where agreement is possible.
+
+    `evaluate` counts a reaction as a disagreement whenever the chosen pair is
+    not one KEGG drew. For some reactions no pair could be: none of the model
+    reaction's substrate-product pairs maps to KEGG's drawn pair, because the
+    model's reaction is not quite KEGG's or its metabolites are annotated with
+    other compound entries. Those measure the cross-reference, not the choice.
+    `reachable` counts the reactions where at least one of the reaction's own
+    pairs is a pair KEGG drew, and `agree_reachable` the chosen pair among them
+    (every agreement is reachable, so the two `agree` counts are the same).
+    """
+    compound_of = {}
+    for met in model.metabolites:
+        ids = _annotation(met, "kegg.compound")
+        if ids:
+            compound_of[met.id] = set(ids)
+    chosen = chosen_pairs(model, list(model.reactions), variant)
+
+    def hit(a, b, target):
+        return any(frozenset((x, y)) in target
+                   for x in compound_of.get(a, ()) for y in compound_of.get(b, ()))
+
+    out = {"considered": 0, "agree": 0, "reachable": 0, "agree_reachable": 0,
+           # why a scored reaction cannot match: a participant without a KEGG
+           # compound id (the right pair may simply be invisible), or every
+           # participant annotated and still no pair KEGG drew
+           "cannot_match_missing_id": 0, "cannot_match_all_annotated": 0}
+    for rxn in model.reactions:
+        target = set()
+        for rid in _annotation(rxn, "kegg.reaction"):
+            target |= drawn.get(rid, set())
+        pair = chosen.get(rxn.id)
+        if not target or pair is None:
+            continue
+        a, b = pair
+        if not compound_of.get(a) or not compound_of.get(b):
+            continue
+        out["considered"] += 1
+        ok = hit(a, b, target)
+        out["agree"] += ok
+        subs = [m.id for m, c in rxn.metabolites.items() if c < 0]
+        prods = [m.id for m, c in rxn.metabolites.items() if c > 0]
+        if ok or any(hit(s, p, target) for s in subs for p in prods):
+            out["reachable"] += 1
+            out["agree_reachable"] += ok
+        elif all(compound_of.get(m) for m in subs + prods
+                 if strip_compartment(m) not in ("h", "h2o")):
+            out["cannot_match_all_annotated"] += 1
+        else:
+            out["cannot_match_missing_id"] += 1
+    out["rate"] = out["agree"] / out["considered"] if out["considered"] else None
+    out["rate_reachable"] = out["agree_reachable"] / out["reachable"] if out["reachable"] else None
+    return out
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--model", default="iJO1366")

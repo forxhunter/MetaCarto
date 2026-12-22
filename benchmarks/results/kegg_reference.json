@@ -1,0 +1,20 @@
+{
+ "kgml_files": 1010,
+ "reactions_drawn": 2895,
+ "drawn_as_one_pair": 2529,
+ "share_one_pair": 0.8735751295336788,
+ "pathway_maps": 119,
+ "reactions_per_map": {
+  "min": 1,
+  "p10": 3,
+  "p25": 7,
+  "median": 19,
+  "p75": 32,
+  "p90": 43,
+  "max": 117
+ },
+ "maps_with_at_most_60": 0.9747899159663865,
+ "maps_with_6_to_60": 0.7394957983193278,
+ "maps_with_at_most_120": 1.0,
+ "commit": "252e965"
+}

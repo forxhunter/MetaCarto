@@ -81,6 +81,10 @@ def main(argv=None):
         try:
             with open(source, encoding="utf-8") as handle:
                 doc = json.load(handle)
+            # The writers take a label anchor as its text's centre line; a file
+            # written by render.save anchors it on the baseline, as Escher does.
+            from src.layout.render import from_viewer
+            doc = from_viewer(doc) if isinstance(doc, list) and len(doc) >= 2 else doc
         except Exception as exc:                       # noqa: BLE001
             print("FAILED to read %s: %s" % (source, exc))
             failed += 1

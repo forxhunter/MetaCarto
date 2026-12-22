@@ -1,0 +1,236 @@
+{
+ "commit": "252e965",
+ "layout_code_modified": true,
+ "max_cluster": 120,
+ "pooled": {
+  "models": 3,
+  "reactions": 17413,
+  "maps": 169,
+  "two_sided": 15415,
+  "drawn_differently": 262,
+  "union_whole": {
+   "considered": 2522,
+   "agree": 2188,
+   "rate": 0.8675654242664552,
+   "per_model_min": 0.8482339955849889,
+   "per_model_max": 0.9169014084507042,
+   "per_model_median": 0.8825677020178466
+  },
+  "union_drawn": {
+   "considered": 2520,
+   "agree": 2186,
+   "rate": 0.8674603174603175,
+   "per_model_min": 0.8470458310325787,
+   "per_model_max": 0.919605077574048,
+   "per_model_median": 0.8833254543033133
+  },
+  "majority_whole": {
+   "considered": 2510,
+   "agree": 2150,
+   "rate": 0.8565737051792829,
+   "per_model_min": 0.844062153163152,
+   "per_model_max": 0.8884180790960452,
+   "per_model_median": 0.8662401161295986
+  },
+  "majority_drawn": {
+   "considered": 2508,
+   "agree": 2150,
+   "rate": 0.8572567783094099,
+   "per_model_min": 0.8445308162132149,
+   "per_model_max": 0.8896746817538896,
+   "per_model_median": 0.8671027489835523
+  },
+  "intersection_whole": {
+   "considered": 2415,
+   "agree": 2066,
+   "rate": 0.8554865424430642,
+   "per_model_min": 0.8418046830382638,
+   "per_model_max": 0.891566265060241,
+   "per_model_median": 0.8666854740492524
+  },
+  "intersection_drawn": {
+   "considered": 2413,
+   "agree": 2069,
+   "rate": 0.8574388727724824,
+   "per_model_min": 0.8434285714285714,
+   "per_model_max": 0.8944193061840121,
+   "per_model_median": 0.8689239388062917
+  },
+  "single_r_whole": {
+   "considered": 2360,
+   "agree": 2040,
+   "rate": 0.864406779661017,
+   "per_model_min": 0.8415430267062315,
+   "per_model_max": 0.9214814814814815,
+   "per_model_median": 0.8815122540938565
+  },
+  "single_r_drawn": {
+   "considered": 2358,
+   "agree": 2039,
+   "rate": 0.864715860899067,
+   "per_model_min": 0.8408551068883611,
+   "per_model_max": 0.9243323442136498,
+   "per_model_median": 0.8825937255510055
+  },
+  "one_to_one_whole": {
+   "considered": 2433,
+   "agree": 2085,
+   "rate": 0.8569667077681874,
+   "per_model_min": 0.8400913763563678,
+   "per_model_max": 0.9002932551319648,
+   "per_model_median": 0.8701923157441662
+  },
+  "one_to_one_drawn": {
+   "considered": 2431,
+   "agree": 2087,
+   "rate": 0.8584944467297408,
+   "per_model_min": 0.8422857142857143,
+   "per_model_max": 0.9001468428781204,
+   "per_model_median": 0.8712162785819173
+  },
+  "distinct_reactions_drawn": 2520,
+  "distinct_agree_in_every_model": 2186,
+  "distinct_agree_in_most_models": 2186,
+  "distinct_agree_in_no_model": 334
+ },
+ "per_model": {
+  "Human-GEM": {
+   "reactions": 12748,
+   "maps": 115,
+   "drawn_differently": 122,
+   "two_sided": 11094,
+   "union_whole": {
+    "considered": 1812,
+    "agree": 1537
+   },
+   "union_drawn": {
+    "considered": 1811,
+    "agree": 1534
+   },
+   "majority_whole": {
+    "considered": 1802,
+    "agree": 1521
+   },
+   "majority_drawn": {
+    "considered": 1801,
+    "agree": 1521
+   },
+   "intersection_whole": {
+    "considered": 1751,
+    "agree": 1474
+   },
+   "intersection_drawn": {
+    "considered": 1750,
+    "agree": 1476
+   },
+   "single_r_whole": {
+    "considered": 1685,
+    "agree": 1418
+   },
+   "single_r_drawn": {
+    "considered": 1684,
+    "agree": 1416
+   },
+   "one_to_one_whole": {
+    "considered": 1751,
+    "agree": 1471
+   },
+   "one_to_one_drawn": {
+    "considered": 1750,
+    "agree": 1474
+   }
+  },
+  "MitoMammal": {
+   "reactions": 560,
+   "maps": 11,
+   "drawn_differently": 15,
+   "two_sided": 489,
+   "union_whole": {
+    "considered": 0,
+    "agree": 0
+   },
+   "union_drawn": {
+    "considered": 0,
+    "agree": 0
+   },
+   "majority_whole": {
+    "considered": 0,
+    "agree": 0
+   },
+   "majority_drawn": {
+    "considered": 0,
+    "agree": 0
+   },
+   "intersection_whole": {
+    "considered": 0,
+    "agree": 0
+   },
+   "intersection_drawn": {
+    "considered": 0,
+    "agree": 0
+   },
+   "single_r_whole": {
+    "considered": 0,
+    "agree": 0
+   },
+   "single_r_drawn": {
+    "considered": 0,
+    "agree": 0
+   },
+   "one_to_one_whole": {
+    "considered": 0,
+    "agree": 0
+   },
+   "one_to_one_drawn": {
+    "considered": 0,
+    "agree": 0
+   }
+  },
+  "yeast-GEM": {
+   "reactions": 4105,
+   "maps": 43,
+   "drawn_differently": 125,
+   "two_sided": 3832,
+   "union_whole": {
+    "considered": 710,
+    "agree": 651
+   },
+   "union_drawn": {
+    "considered": 709,
+    "agree": 652
+   },
+   "majority_whole": {
+    "considered": 708,
+    "agree": 629
+   },
+   "majority_drawn": {
+    "considered": 707,
+    "agree": 629
+   },
+   "intersection_whole": {
+    "considered": 664,
+    "agree": 592
+   },
+   "intersection_drawn": {
+    "considered": 663,
+    "agree": 593
+   },
+   "single_r_whole": {
+    "considered": 675,
+    "agree": 622
+   },
+   "single_r_drawn": {
+    "considered": 674,
+    "agree": 623
+   },
+   "one_to_one_whole": {
+    "considered": 682,
+    "agree": 614
+   },
+   "one_to_one_drawn": {
+    "considered": 681,
+    "agree": 613
+   }
+  }
+ }
+}
