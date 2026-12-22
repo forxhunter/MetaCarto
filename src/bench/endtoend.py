@@ -87,7 +87,7 @@ REPORTED = ("flow_agreement", "straight_continuation",
             "text_collisions_per_reaction", "lines_on_metabolites_per_reaction",
             "node_overlaps_per_reaction", "axis_aligned", "longest_run_ratio")
 # Kept in the result file beside those, not in the printed table.
-ALSO = ("backbone_crossings_per_reaction", "passing_crossings_per_reaction",
+ALSO = ("area_per_reaction", "backbone_crossings_per_reaction", "passing_crossings_per_reaction",
         "compound_overlaps_per_reaction", "arrow_overlaps_per_reaction",
         "lines_together_per_reaction", "node_overlaps_unrelated_per_reaction",
         "backbone_crossings", "passing_crossings",

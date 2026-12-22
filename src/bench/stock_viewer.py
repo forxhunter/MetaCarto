@@ -6,7 +6,7 @@ so a map whose labels were placed for the one is not automatically clean in the
 other. This scores one folder of maps both ways, and with `--placed` a second
 folder laid out by `layout_v2.py --stock-labels`, whose labels were placed for it.
 
-    python -m src.bench.stock_viewer --root data/v2_maps_rev3 --placed data/v2_maps_stock
+    python -m src.bench.stock_viewer --root data/v2_maps --placed data/v2_maps_stock
 """
 import argparse
 import glob
@@ -42,7 +42,7 @@ def score(root, stock):
 
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--root", default=os.path.join("data", "v2_maps_rev3"))
+    parser.add_argument("--root", default=os.path.join("data", "v2_maps"))
     parser.add_argument("--placed", help="maps written with --stock-labels")
     parser.add_argument("--out", default=os.path.join("benchmarks", "results", "stock_viewer.json"))
     args = parser.parse_args(argv)
