@@ -57,6 +57,7 @@ import argparse
 import json
 import math
 import os
+import contextlib
 import statistics
 import subprocess
 import sys
@@ -72,8 +73,10 @@ from src.layout.direction import orient_compound_graph            # noqa: E402
 from src.layout.engine import LAYER_GAP, layout_reactions         # noqa: E402
 from src.layout.render import build_escher_map                    # noqa: E402
 
-ARMS = ("metacarto", "fcose_bipartite", "fcose_cloned",
+ARMS = ("metacarto", "fcose_bipartite", "fcose_cloned", "fcose_sides",
+        "fcose_sides_flow", "fcose_sides_flow_align", "fcose_sides_flow_align_rings",
         "fcose_reduced", "fcose_flow", "fcose_flow_align")
+PACK_GAP = 420.0           # between components: what engine._pack_components leaves
 METABOLITE_SIZE = 60.0     # a primary metabolite's drawn diameter
 STUB_SIZE = 32.0           # a cofactor's
 MARKER_SIZE = 22.0         # a reaction midmarker's
@@ -83,27 +86,183 @@ REPORTED = ("flow_agreement", "straight_continuation",
             "crossings_per_reaction", "self_crossings_per_reaction",
             "text_collisions_per_reaction", "lines_on_metabolites_per_reaction",
             "node_overlaps_per_reaction", "axis_aligned", "longest_run_ratio")
+# Kept in the result file beside those, not in the printed table.
+ALSO = ("backbone_crossings_per_reaction", "passing_crossings_per_reaction",
+        "lines_together_per_reaction", "node_overlaps_unrelated_per_reaction",
+        "backbone_crossings", "passing_crossings",
+        # `crossings` is any contact between two reactions' ink away from a
+        # shared end. Orthogonal routes that merge into a trunk touch that way
+        # by design (one ends on the other: a junction), and two routes leaving
+        # one metabolite may cross beside it. So each count is also split:
+        # proper crossings (the lines pass through each other), those between
+        # reactions that share no metabolite, and junctions.
+        "passing_unrelated", "junctions",
+        "backbone_passing", "backbone_passing_unrelated", "backbone_junctions")
 STRAIGHT_WITHIN = math.radians(30.0)
+FCOSE_OPTIONS = {}         # --fcose-repulsion, --fcose-gravity
 ROUTE_FCOSE = False        # --route-fcose: pass fCoSE's coordinates through MetaCarto's router
 
 
+def _pack(boxes, gap=PACK_GAP):
+    """Shelf-pack rectangles (w, h), tallest first; returns their top-left corners."""
+    order = sorted(range(len(boxes)), key=lambda k: (-boxes[k][1], -boxes[k][0], k))
+    area = sum((w + gap) * (h + gap) for w, h in boxes)
+    limit = max(math.sqrt(area) * 1.3, max(w for w, _ in boxes) + gap)
+    corner, x, y, shelf = {}, 0.0, 0.0, 0.0
+    for k in order:
+        w, h = boxes[k]
+        if x > 0.0 and x + w > limit:
+            x, y, shelf = 0.0, y + shelf + gap, 0.0
+        corner[k] = (x, y)
+        x += w + gap
+        shelf = max(shelf, h)
+    return [corner[k] for k in range(len(boxes))]
+
+
 def _fcose_positions(nodes, edges, sizes, ideal, seed, relative=(), chains=()):
-    index = {node: "n%d" % i for i, node in enumerate(nodes)}
-    job = {"nodes": list(index.values()),
-           "edges": sorted({(index[u], index[v]) for u, v in edges if u != v}),
-           "sizes": {index[n]: sizes[n] for n in nodes},
-           "seed": seed, "idealEdgeLength": ideal,
-           "relative": [{"top": index[c["top"]], "bottom": index[c["bottom"]],
-                         "gap": c["gap"]} for c in relative],
-           "alignVertical": [[index[n] for n in chain] for chain in chains]}
-    result = adapters.fcose_jobs([job])[0]
-    adapters.VERSIONS.update(result.get("versions", {}))
-    back = {v: k for k, v in index.items()}
-    return {back[k]: (float(x), float(y)) for k, (x, y) in result["positions"].items()}
+    """fCoSE on each connected component, the components then packed apart.
+
+    fCoSE packs disconnected components only through the layout-utilities
+    extension, and switches packing off whenever a constraint is set
+    (cytoscape-fcose 2.2.0, src/fcose/index.js), so on a disconnected map --
+    26 of iJO1366's 27 are -- one run lays the pieces over one another and the
+    crossings between them are counted against it. MetaCarto packs its own
+    components. Here every arm gets the best case instead: each component is
+    its own fCoSE run and the bounding boxes are shelf-packed with the gap
+    MetaCarto leaves, so no line of one component can cross another's.
+    """
+    import networkx as nx
+    graph = nx.Graph()
+    graph.add_nodes_from(nodes)
+    graph.add_edges_from((u, v) for u, v in edges if u != v)
+    order = {node: i for i, node in enumerate(nodes)}
+    parts = sorted((sorted(c, key=order.get) for c in nx.connected_components(graph)),
+                   key=lambda c: order[c[0]])
+    jobs, backs, placed = [], [], []
+    for part in parts:
+        if len(part) == 1:
+            placed.append({part[0]: (0.0, 0.0)})
+            continue
+        inside = set(part)
+        index = {node: "n%d" % i for i, node in enumerate(part)}
+        jobs.append({
+            "nodes": list(index.values()),
+            "edges": sorted({(index[u], index[v]) for u, v in edges
+                             if u != v and u in inside and v in inside}),
+            "sizes": {index[n]: sizes[n] for n in part},
+            "seed": seed, "idealEdgeLength": ideal,
+            # --fcose-repulsion / --fcose-gravity: library defaults unless set
+            # The library's nodeRepulsion (4500) is tuned to its default ideal edge
+            # length of 50; repulsion balances spring force over length squared,
+            # so it is scaled with the edge length used here unless set.
+            "nodeRepulsion": FCOSE_OPTIONS.get("nodeRepulsion", 4500.0 * (ideal / 50.0) ** 2),
+            "gravity": FCOSE_OPTIONS.get("gravity"),
+            "relative": [{"top": index[c["top"]], "bottom": index[c["bottom"]],
+                          "gap": c["gap"]} for c in relative
+                         if c["top"] in inside and c["bottom"] in inside],
+            "alignVertical": [[index[n] for n in chain] for chain in chains
+                              if all(n in inside for n in chain)]})
+        backs.append({v: k for k, v in index.items()})
+        placed.append(None)
+    results = adapters.fcose_jobs(jobs) if jobs else []
+    done = iter(zip(results, backs))
+    for k, part in enumerate(placed):
+        if part is None:
+            result, back = next(done)
+            adapters.VERSIONS.update(result.get("versions", {}))
+            placed[k] = {back[key]: (float(x), float(y))
+                         for key, (x, y) in result["positions"].items()}
+    if len(placed) == 1:
+        return placed[0]
+    boxes, origins = [], []
+    for part in placed:
+        left = min(x - sizes[n] / 2.0 for n, (x, y) in part.items())
+        top = min(y - sizes[n] / 2.0 for n, (x, y) in part.items())
+        right = max(x + sizes[n] / 2.0 for n, (x, y) in part.items())
+        bottom = max(y + sizes[n] / 2.0 for n, (x, y) in part.items())
+        boxes.append((right - left, bottom - top))
+        origins.append((left, top))
+    out = {}
+    for part, (left, top), (x0, y0) in zip(placed, origins, _pack(boxes)):
+        for node, (x, y) in part.items():
+            out[node] = (x - left + x0, y - top + y0)
+    return out
 
 
-def _bipartite_map(reactions, name, cofactor_score, clone, seed):
-    """fCoSE on metabolites and reactions as nodes; returns an Escher map."""
+def _bipartite_constraints(model, reactions, node_of, align, free_rings=False):
+    """Flow constraints for the bipartite graph, from MetaCarto's skeleton.
+
+    The reduced arms let fCoSE place the main compounds only; every cofactor is
+    then added by MetaCarto's renderer, at offsets made for a layered grid, and
+    the crossings of that ink are counted against a layout fCoSE never saw. In
+    this arm fCoSE places everything it is scored on. For each main connection
+    MetaCarto draws (after its orientation and cycle breaking) the substrate is
+    constrained above the reaction and the reaction above the product; with
+    `align`, every unbranched chain is aligned vertically, reactions included.
+    `node_of(metabolite id, reaction id)` gives the graph node a metabolite has
+    in that reaction, which is its own copy if it was cloned. With `free_rings`
+    the steps of every cycle MetaCarto draws as a ring carry no constraint, so
+    fCoSE is free to draw them round; otherwise each ring is cut at one edge
+    and constrained into a column like any other cycle.
+    """
+    cgraph = build_compound_graph(model, reactions)
+    if cgraph.D.number_of_nodes() == 0:
+        return [], []
+    orient_compound_graph(cgraph, model=model, use_fba=True, verbose=False)
+    constrained = cgraph.D
+    if free_rings:
+        from src.layout.motifs import find_rings
+        rings = find_rings(cgraph.D, preferred=getattr(cgraph, "canonical_rings", ()))
+        steps = {(a, b) for ring in rings for a, b in zip(ring, ring[1:] + ring[:1])}
+        constrained = cgraph.D.copy()
+        constrained.remove_edges_from([(u, v) for u, v in cgraph.D.edges
+                                       if (u, v) in steps or (v, u) in steps])
+    relative, chains = adapters.flow_constraints(constrained, align=align, gap=LAYER_GAP)
+    wanted = {r.id for r in reactions}
+    out, half = [], LAYER_GAP / 2.0
+    for constraint in relative:
+        u, v = constraint["top"], constraint["bottom"]
+        for rid in cgraph.D.edges[u, v]["rxns"]:
+            if rid not in wanted:
+                continue
+            top, bottom = node_of(u, rid), node_of(v, rid)
+            if top is None or bottom is None:
+                continue
+            out.append({"top": top, "bottom": ("r", rid), "gap": half})
+            out.append({"top": ("r", rid), "bottom": bottom, "gap": half})
+    lines = []
+    for chain in chains:
+        line = []
+        for u, v in zip(chain, chain[1:]):
+            rxns = [r for r in cgraph.D.edges[u, v]["rxns"] if r in wanted]
+            top = node_of(u, rxns[0]) if rxns else None
+            if top is not None and top not in line:
+                line.append(top)
+            if len(rxns) == 1:
+                line.append(("r", rxns[0]))
+        if len(chain) > 1:
+            last = [r for r in cgraph.D.edges[chain[-2], chain[-1]]["rxns"] if r in wanted]
+            tail = node_of(chain[-1], last[0]) if last else None
+            if tail is not None and tail not in line:
+                line.append(tail)
+        if len(line) >= 3:
+            lines.append(line)
+    return out, lines
+
+
+def _bipartite_map(reactions, name, cofactor_score, clone, seed, model=None, flow=None,
+                   free_rings=False):
+    """fCoSE on metabolites and reactions as nodes; returns an Escher map.
+
+    `clone` is False, "carriers" (each carrier metabolite gets a node per
+    reaction, the usual preprocessing) or "sides" (every participant that is
+    not on the reaction's main pair does, which is the set MetaCarto itself
+    draws once per reaction: with carriers alone, 512 of iJO1366's 3,266 side
+    participants stayed shared between reactions in fCoSE's graph and were
+    duplicated in MetaCarto's, so the two arms were not drawing one graph).
+    `flow` is None, "flow" or "flow_align": constraints from MetaCarto's skeleton.
+    """
+    pairs = main_pairs(model, reactions) if clone == "sides" else {}
     nodes, edges, sizes, kind = [], [], {}, {}
     for reaction in reactions:
         rnode = ("r", reaction.id)
@@ -113,7 +272,10 @@ def _bipartite_map(reactions, name, cofactor_score, clone, seed):
             # Protons and water are never drawn by MetaCarto either.
             if strip_compartment(met.id) in compound.SUPPRESSED:
                 continue
-            currency = clone and cofactor_score.get(met.id, 0.0) >= CURRENCY_CUTOFF
+            if clone == "sides":
+                currency = reaction.id in pairs and met.id not in pairs[reaction.id]
+            else:
+                currency = bool(clone) and cofactor_score.get(met.id, 0.0) >= CURRENCY_CUTOFF
             mnode = ("m", met.id, reaction.id) if currency else ("m", met.id)
             if mnode not in sizes:
                 nodes.append(mnode)
@@ -122,7 +284,17 @@ def _bipartite_map(reactions, name, cofactor_score, clone, seed):
             edges.append((mnode, rnode))
     if not edges:
         return None
-    pos = _fcose_positions(nodes, edges, sizes, LAYER_GAP / 2.0, seed)
+    relative, chains = [], []
+    if flow:
+        def node_of(met_id, rid):
+            for node in (("m", met_id, rid), ("m", met_id)):
+                if node in sizes:
+                    return node
+            return None
+        relative, chains = _bipartite_constraints(model, reactions, node_of,
+                                                  align=(flow == "flow_align"),
+                                                  free_rings=free_rings)
+    pos = _fcose_positions(nodes, edges, sizes, LAYER_GAP / 2.0, seed, relative, chains)
 
     builder = render.EscherBuilder()
     ids = {}
@@ -153,9 +325,10 @@ def _bipartite_map(reactions, name, cofactor_score, clone, seed):
             "metabolites": entries, "segments": segments,
             "_anchor": (x, y),
         }
-    # The same label placement MetaCarto's own maps get.
+    # Labels stay where they start. Placing them is most of the time a large
+    # map takes (minutes on one with a biomass reaction), and text is not
+    # compared between the arms: `measure(labels=False)` leaves it out.
     render.apply_display_labels(builder)
-    render._place_labels(builder)
     return builder.to_escher(name, "fCoSE on the bipartite graph", render._canvas(builder))
 
 
@@ -174,14 +347,26 @@ def _reduced_map(model, reactions, name, arm, seed):
                            {n: METABOLITE_SIZE for n in nodes}, LAYER_GAP, seed,
                            relative, chains)
     if ROUTE_FCOSE:
-        return build_escher_map(cgraph, pos, name)
+        with _labels_left():
+            return build_escher_map(cgraph, pos, name)
     # Straight edges, which is what fCoSE draws. MetaCarto's router turns any
     # edge whose ends are not already in line into a three-leg dogleg, and on
     # coordinates that were never meant for a grid those legs cross everything:
     # the drawing scored would be the router's, not fCoSE's.
     from src.bench.compare import straight_edges
-    with straight_edges():
+    with straight_edges(), _labels_left():
         return build_escher_map(cgraph, pos, name)
+
+
+@contextlib.contextmanager
+def _labels_left():
+    """Build a map without placing its labels (see `_bipartite_map`)."""
+    kept = render._place_labels
+    render._place_labels = lambda *args, **kwargs: None
+    try:
+        yield
+    finally:
+        render._place_labels = kept
 
 
 def main_pairs(model, reactions):
@@ -199,12 +384,28 @@ def draw(model, reactions, name, arm, cofactor_score, seed=0):
         return None if result is None else result.escher_map
     if arm in ("fcose_bipartite", "fcose_cloned"):
         return _bipartite_map(reactions, name, cofactor_score,
-                              clone=(arm == "fcose_cloned"), seed=seed)
+                              clone=("carriers" if arm == "fcose_cloned" else False), seed=seed)
+    if arm.startswith("fcose_sides"):
+        flow = {"fcose_sides": None, "fcose_sides_flow": "flow"}.get(arm, "flow_align")
+        return _bipartite_map(reactions, name, cofactor_score, clone="sides", seed=seed,
+                              model=model, flow=flow, free_rings=arm.endswith("_rings"))
     return _reduced_map(model, reactions, name, arm, seed)
 
 
-def _crossings(body, steps=10, cell=400.0):
+def _crossings(body, steps=10):
     """(between two reactions, within one reaction) over all ink."""
+    from src.bench import crossings
+    found = crossings.meetings(body, steps)
+    return found["between"], found["within"]
+
+
+def _crossings_slow(body, steps=10, cell=400.0):
+    """The same by a pairwise loop over grid buckets, as first written.
+
+    Kept for the test. It samples a piece every `cell` units to decide which
+    buckets it is in, so two long diagonal pieces that cross between samples
+    can be missed; `crossings.meetings` tests every pair that can meet.
+    """
     nodes, pieces = body["nodes"], []
     for key, reaction in body["reactions"].items():
         for sid, segment in reaction["segments"].items():
@@ -246,6 +447,32 @@ def _crossings(body, steps=10, cell=400.0):
     return between, within
 
 
+def _backbone(body, pairs):
+    """`body` with only the ink of each reaction's main connection.
+
+    A segment is kept unless it touches a metabolite that is not one of the
+    reaction's main pair -- that is, every cofactor and side product is
+    dropped, whoever placed it. What is left is the part of a drawing the
+    layout algorithm itself is responsible for in every arm.
+    """
+    nodes = body["nodes"]
+    reactions = {}
+    for key, reaction in body["reactions"].items():
+        pair = pairs.get(reaction["bigg_id"])
+        if pair is None:
+            continue
+        kept = {}
+        for sid, segment in reaction["segments"].items():
+            ends = [nodes.get(segment["from_node_id"]), nodes.get(segment["to_node_id"])]
+            if any(n is None for n in ends):
+                continue
+            if any(n["node_type"] == "metabolite" and n["bigg_id"] not in pair for n in ends):
+                continue
+            kept[sid] = segment
+        reactions[key] = dict(reaction, segments=kept)
+    return dict(body, reactions=reactions)
+
+
 def _readability(body, pairs):
     """(flow agreement, straight continuation) from where the main pairs sit."""
     nodes = body["nodes"]
@@ -284,29 +511,112 @@ def _readability(body, pairs):
     return flow, (straight / total if total else None)
 
 
-def measure(escher_map, pairs):
+def measure(escher_map, pairs, labels=True):
     body = escher_map[1]
     reactions = max(len(body["reactions"]), 1)
     values = metrics.score(escher_map)
     overlaps = metrics.reaction_overlaps(escher_map)
     ink = metrics.ink_on_nodes(escher_map)
-    crossings, self_crossings = _crossings(body)
+    from src.bench import crossings as _fast
+    met = _fast.meetings(body)
+    spine = _fast.meetings(_backbone(body, pairs))
+    crossings, self_crossings = met["between"], met["within"]
+    backbone, passing = spine["between"], met["cross"]
     flow, straight = _readability(body, pairs)
     return {
         "reactions": len(body["reactions"]),
         "crossings": crossings,
+        "backbone_crossings": backbone,
+        "passing_crossings": passing,
+        "passing_unrelated": met["cross_unrelated"],
+        "junctions": met["junction"],
+        "backbone_passing": spine["cross"],
+        "backbone_passing_unrelated": spine["cross_unrelated"],
+        "backbone_junctions": spine["junction"],
+        "backbone_crossings_per_reaction": backbone / reactions,
+        "passing_crossings_per_reaction": passing / reactions,
+        "lines_together_per_reaction": overlaps["edge_on_edge"] / reactions,
+        "node_overlaps_unrelated_per_reaction": overlaps["node_on_node_unrelated"] / reactions,
         "flow_agreement": flow,
         "straight_continuation": straight,
         "crossings_per_reaction": crossings / reactions,
         "self_crossings_per_reaction": self_crossings / reactions,
-        "text_collisions_per_reaction": (values["label_overlaps"] + values["label_on_node"]
-                                         + values["label_on_edge"]) / reactions,
+        "text_collisions_per_reaction": ((values["label_overlaps"] + values["label_on_node"]
+                                          + values["label_on_edge"]) / reactions
+                                         if labels else None),
         "lines_on_metabolites_per_reaction": (ink["line_on_node"] + ink["own_line_on_stub"]
                                               + ink["stub_through_end"]) / reactions,
         "node_overlaps_per_reaction": overlaps["node_on_node"] / reactions,
         "axis_aligned": values["axis_aligned"],
         "longest_run_ratio": values["longest_run_ratio"],
     }
+
+
+_STATE = {}
+
+
+def _load(path, max_cluster, group_function):
+    """Model, cofactor scores and the released decomposition; once per process."""
+    import layout_v2
+    from src.layout.compound import compute_cofactor_scores
+    from src.layout.decompose import clusters
+    model = layout_v2.load_model(path)
+    cofactor_score = compute_cofactor_scores(model)
+    limits = {"max_size": max_cluster} if max_cluster else {}
+    groups = clusters(model, cofactor_score, **limits)
+    if group_function:
+        groups = layout_v2.merge_by_function(groups, max_size=max_cluster)
+    _STATE.update(model=model, score=cofactor_score, groups=groups,
+                  model_id=layout_v2.model_stem(path))
+
+
+def _start(path, max_cluster, group_function, route, options=None):
+    global ROUTE_FCOSE
+    ROUTE_FCOSE = route
+    FCOSE_OPTIONS.update(options or {})
+    _load(path, max_cluster, group_function)
+
+
+def _one_map(task):
+    """Every arm on one map: ({arm: row}, lines to print)."""
+    name, arms, n_seeds, save_maps = task
+    import layout_v2
+    model, groups, cofactor_score = _STATE["model"], _STATE["groups"], _STATE["score"]
+    pairs = main_pairs(model, groups[name])
+    out, said = {}, []
+    for arm in arms:
+        seeds = [0] if arm == "metacarto" else list(range(n_seeds))
+        per_seed, seconds = [], 0.0
+        for seed in seeds:
+            start = time.perf_counter()
+            try:
+                chart = draw(model, groups[name], name, arm, cofactor_score, seed)
+            except Exception as exc:                          # noqa: BLE001
+                said.append("  %-18s %-40s FAILED %s" % (arm, name[:40], exc))
+                chart = None
+            seconds += time.perf_counter() - start
+            if chart is None:
+                continue
+            per_seed.append(measure(chart, pairs, labels=(arm == "metacarto")))
+            if save_maps:                 # every seed, so a measure can be added without a rerun
+                folder = os.path.join(save_maps, _STATE["model_id"], arm)
+                os.makedirs(folder, exist_ok=True)
+                render.save(chart, os.path.join(
+                    folder, "%s.seed%d.json" % (layout_v2.file_stem(name), seed)))
+        if not per_seed:
+            continue
+        # The median over the seeds, measure by measure. (This reported
+        # seed 0 until a reader of the code noticed the text said median.)
+        row = {}
+        for key in per_seed[0]:
+            values = [r[key] for r in per_seed if r[key] is not None]
+            row[key] = statistics.median(values) if values else None
+        row["cluster"] = name
+        row["seconds"] = seconds / len(seeds)
+        counts = [r["crossings"] for r in per_seed]
+        row["crossings_min"], row["crossings_max"] = min(counts), max(counts)
+        out[arm] = row
+    return name, out, said
 
 
 def _median(values):
@@ -331,15 +641,23 @@ def main(argv=None):
     parser.add_argument("--route-fcose", action="store_true",
                         help="route the fcose_reduced/flow arms orthogonally instead "
                              "of drawing their edges straight")
+    parser.add_argument("--fcose-repulsion", type=float, default=None,
+                        help="fCoSE nodeRepulsion (library default 4500)")
+    parser.add_argument("--fcose-gravity", type=float, default=None,
+                        help="fCoSE gravity (library default 0.25)")
+    parser.add_argument("--name", default=None, help="result file name (default endtoend_<model>)")
+    parser.add_argument("--jobs", type=int, default=1,
+                        help="worker processes, one map each at a time")
     parser.add_argument("--save-maps", default=None,
                         help="also write each drawing as Escher JSON under this folder")
     args = parser.parse_args(argv)
     global ROUTE_FCOSE
     ROUTE_FCOSE = args.route_fcose
+    for key, value in (("nodeRepulsion", args.fcose_repulsion), ("gravity", args.fcose_gravity)):
+        if value is not None:
+            FCOSE_OPTIONS[key] = value
 
     import layout_v2
-    from src.layout.compound import compute_cofactor_scores
-    from src.layout.decompose import clusters
 
     # The model file the released collection is drawn from: BiGG's JSON export,
     # which carries the subsystems, so the maps compared are the maps published.
@@ -351,50 +669,41 @@ def main(argv=None):
         if not found:
             parser.error("model not found: %s" % args.model)
         path = found[0]
-    model = layout_v2.load_model(path)
-    model_id = layout_v2.model_stem(path)
-    cofactor_score = compute_cofactor_scores(model)
-    limits = {"max_size": args.max_cluster} if args.max_cluster else {}
-    groups = clusters(model, cofactor_score, **limits)
-    if args.group_function:
-        groups = layout_v2.merge_by_function(groups, max_size=args.max_cluster)
+    _load(path, args.max_cluster, args.group_function)
+    model_id, groups = _STATE["model_id"], _STATE["groups"]
     names = sorted(groups)
     if args.limit and args.limit < len(names):
         import random
         names = sorted(random.Random(0).sample(names, args.limit))
     arms = [a for a in args.arms.split(",") if a]
-    print("%s: %d maps, arms %s, %d seed(s)" % (model_id, len(names), ", ".join(arms), args.seeds))
+    print("%s: %d maps, arms %s, %d seed(s)" % (model_id, len(names), ", ".join(arms), args.seeds),
+          flush=True)
 
     rows = {arm: [] for arm in arms}
-    for i, name in enumerate(names, 1):
-        pairs = main_pairs(model, groups[name])
+    tasks = [(name, arms, args.seeds, args.save_maps) for name in names]
+    if args.jobs > 1:
+        import multiprocessing
+        # Largest maps first, so one of them is not what the pool ends on.
+        tasks.sort(key=lambda t: -len(groups[t[0]]))
+        pool = multiprocessing.Pool(min(args.jobs, len(tasks)), _start,
+                                    (path, args.max_cluster, args.group_function, ROUTE_FCOSE,
+                                     dict(FCOSE_OPTIONS)))
+        results = pool.imap_unordered(_one_map, tasks)
+    else:
+        pool, results = None, map(_one_map, tasks)
+    done = {}
+    for i, (name, out, said) in enumerate(results, 1):
+        done[name] = out
+        for line in said:
+            print(line)
+        print("  [%d/%d] %s" % (i, len(names), name[:60]), flush=True)
+    if pool is not None:
+        pool.close()
+        pool.join()
+    for name in names:                      # in name order, whatever order they finished in
         for arm in arms:
-            seeds = [0] if arm == "metacarto" else list(range(args.seeds))
-            per_seed, seconds = [], 0.0
-            for seed in seeds:
-                start = time.perf_counter()
-                try:
-                    chart = draw(model, groups[name], name, arm, cofactor_score, seed)
-                except Exception as exc:                          # noqa: BLE001
-                    print("  %-18s %-40s FAILED %s" % (arm, name[:40], exc))
-                    chart = None
-                seconds += time.perf_counter() - start
-                if chart is None:
-                    continue
-                per_seed.append(measure(chart, pairs))
-                if args.save_maps and seed == 0:
-                    folder = os.path.join(args.save_maps, model_id, arm)
-                    os.makedirs(folder, exist_ok=True)
-                    render.save(chart, os.path.join(folder, layout_v2.file_stem(name) + ".json"))
-            if not per_seed:
-                continue
-            row = dict(per_seed[0])
-            row["cluster"] = name
-            row["seconds"] = seconds / len(seeds)
-            counts = [r["crossings"] for r in per_seed]
-            row["crossings_min"], row["crossings_max"] = min(counts), max(counts)
-            rows[arm].append(row)
-        print("  [%d/%d] %s" % (i, len(names), name[:60]))
+            if arm in done[name]:
+                rows[arm].append(done[name][arm])
 
     # Only maps every arm drew, so the medians are over the same pathways.
     shared = None
@@ -421,12 +730,19 @@ def main(argv=None):
         pooled = {
             "maps": len(kept), "reactions": reactions,
             "crossings_per_reaction_pooled": sum(r["crossings"] for r in kept) / max(reactions, 1),
+            "backbone_crossings_per_reaction_pooled":
+                sum(r["backbone_crossings"] for r in kept) / max(reactions, 1),
+            "passing_crossings_per_reaction_pooled":
+                sum(r["passing_crossings"] for r in kept) / max(reactions, 1),
+            "worst_map_crossings_per_reaction": max(r["crossings_per_reaction"] for r in kept),
+            "median_also": {k: _median(r[k] for r in kept) for k in ALSO},
             "median": {k: _median(r[k] for r in kept) for k in REPORTED},
             "median_seconds": statistics.median(r["seconds"] for r in kept),
             # Maps whose crossing count is not the same under every seed.
             "maps_changing_with_seed": sum(1 for r in kept if r["crossings_min"] != r["crossings_max"]),
             "per_map": [{k: r[k] for k in ("cluster", "reactions", "crossings", "crossings_min",
-                                           "crossings_max", "seconds") + REPORTED} for r in kept],
+                                           "crossings_max", "seconds") + REPORTED + ALSO}
+                        for r in kept],
         }
         summary[arm] = pooled
         spread = ("-" if arm == "metacarto" or args.seeds < 2
@@ -440,12 +756,13 @@ def main(argv=None):
     except Exception:                                             # noqa: BLE001
         sha = "unknown"
     os.makedirs(args.out, exist_ok=True)
-    target = os.path.join(args.out, "endtoend_%s.json" % model_id)
+    target = os.path.join(args.out, (args.name or "endtoend_%s" % model_id) + ".json")
     with open(target, "w", encoding="utf-8") as handle:
         json.dump({"commit": sha, "model": model_id, "maps_in_model": len(groups),
                    "maps_compared": len(shared), "seeds": args.seeds,
                    "group_function": bool(args.group_function), "max_cluster": args.max_cluster,
                    "fcose_edges": "routed" if ROUTE_FCOSE else "straight",
+                   "fcose_options": dict(FCOSE_OPTIONS),
                    "versions": dict(adapters.VERSIONS), "arms": summary}, handle, indent=2)
     print("\nwrote %s (commit %s)" % (target, sha))
     return 0

@@ -24,6 +24,11 @@ Scored for every reaction KEGG draws, with compounds matched through
                    the pair transferring the most carbon, then the most heavy
                    atoms, then by name. This is FindPrimaryPairs made to answer
                    the map's question without a carrier rule.
+  fpp_top_no_carrier
+                   the same, after setting aside every predicted pair with a
+                   carrier in it (MetaCarto's list) where another is left:
+                   FindPrimaryPairs' chemistry with MetaCarto's carrier tier,
+                   which separates what the tier adds from what the scoring adds.
 
 PSAMM runs in an interpreter of its own (`--psamm-python`, or $PSAMM_PYTHON):
 
@@ -104,6 +109,11 @@ def top_pair(pairs):
     return best[0], best[1]
 
 
+def top_pair_without_carriers(pairs):
+    kept = [p for p in pairs or () if not (is_carrier(p[0]) or is_carrier(p[1]))]
+    return top_pair(kept or pairs)
+
+
 def is_carrier(met_id):
     key = identity.canonical(met_id)
     return key in compound.CURATED_COFACTORS or key in compound.NEVER_PRIMARY
@@ -127,7 +137,8 @@ def score(model, drawn, predicted):
 
     sets = {name: {"reactions": 0, "recalled": 0, "pairs": 0, "pairs_right": 0}
             for name in ("fpp_all", "fpp_carbon")}
-    single = {name: {"considered": 0, "agree": 0} for name in ("metacarto", "fpp_top")}
+    single = {name: {"considered": 0, "agree": 0}
+              for name in ("metacarto", "fpp_top", "fpp_top_no_carrier")}
     common = {"both": 0, "metacarto_only": 0, "fpp_only": 0, "neither": 0}
     same_pair = different_pair = 0
     carrier_when_fpp_wrong = fpp_wrong_metacarto_right = 0
@@ -167,6 +178,11 @@ def score(model, drawn, predicted):
             top_ok = hit(top[0], top[1], target)
             single["fpp_top"]["considered"] += 1
             single["fpp_top"]["agree"] += top_ok
+
+        tiered = top_pair_without_carriers(predicted_pairs)
+        if tiered is not None and usable(*tiered):
+            single["fpp_top_no_carrier"]["considered"] += 1
+            single["fpp_top_no_carrier"]["agree"] += hit(tiered[0], tiered[1], target)
 
         if mc_ok is not None and top_ok is not None:
             if frozenset(mc) == frozenset(top):
@@ -240,7 +256,7 @@ def main(argv=None):
 
     import cobra
     drawn = correctness.kegg_drawn_pairs(args.kegg)
-    paths = correctness_all.model_paths(args.model_dir, None if args.all else args.models)
+    paths = correctness_all.released_paths(args.model_dir, None if args.all else args.models)
 
     rows, version = {}, None
     for model_id, path in sorted(paths.items()):
@@ -278,6 +294,9 @@ def main(argv=None):
             "models": len(usable),
             "metacarto": total(("single", "metacarto", "agree")) / max(total(("single", "metacarto", "considered")), 1),
             "fpp_top": total(("single", "fpp_top", "agree")) / max(total(("single", "fpp_top", "considered")), 1),
+            "fpp_top_no_carrier": total(("single", "fpp_top_no_carrier", "agree")) / max(total(("single", "fpp_top_no_carrier", "considered")), 1),
+            "fpp_top_no_carrier_reactions": total(("single", "fpp_top_no_carrier", "considered")),
+            "metacarto_reactions": total(("single", "metacarto", "considered")),
             "common_reactions": total(("common", "reactions")),
             "common_metacarto": (total(("common", "both")) + total(("common", "metacarto_only"))) / max(total(("common", "reactions")), 1),
             "common_fpp_top": (total(("common", "both")) + total(("common", "fpp_only"))) / max(total(("common", "reactions")), 1),
@@ -300,6 +319,10 @@ def main(argv=None):
               % (pooled["metacarto_only"], pooled["fpp_only"]))
         print("  of the %d where only MetaCarto is right, FindPrimaryPairs' top pair has a carrier in %d"
               % (pooled["fpp_top_wrong_metacarto_right"], pooled["of_which_fpp_top_has_carrier"]))
+        print("  each over the reactions it can be scored on: MetaCarto %s (%d), FindPrimaryPairs top-1 "
+              "%s, with carrier pairs set aside %s (%d)"
+              % (_pct(pooled["metacarto"]), pooled["metacarto_reactions"], _pct(pooled["fpp_top"]),
+                 _pct(pooled["fpp_top_no_carrier"]), pooled["fpp_top_no_carrier_reactions"]))
         for name in ("fpp_all", "fpp_carbon"):
             print("  %-11s recall %s  precision %s  %.2f pairs per reaction"
                   % (name, _pct(pooled[name]["recall"]), _pct(pooled[name]["precision"]),

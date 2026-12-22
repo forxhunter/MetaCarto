@@ -62,6 +62,8 @@ function run(job) {
     idealEdgeLength: job.idealEdgeLength || 180,
     nodeSeparation: 75,
   };
+  if (job.nodeRepulsion) options.nodeRepulsion = job.nodeRepulsion;
+  if (job.gravity !== undefined && job.gravity !== null) options.gravity = job.gravity;
   if (job.relative && job.relative.length) {
     options.relativePlacementConstraint = job.relative;
   }

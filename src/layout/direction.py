@@ -6,15 +6,21 @@ glycolysis is stored partly backwards. Drawn as stored, the pathway fragments
 into three short chains instead of one spine. Orientation therefore has to be
 decided, not read off the model.
 
-Two sources, in priority order:
+Three steps, each used only where the one before is silent:
 
   1. parsimonious FBA flux sign -- the direction the reaction actually carries
-     flux in under the model's own medium and objective. This is the
-     biologically correct answer and it is cheap (one LP per model, cached).
-  2. a linear arrangement of the compound graph, used for reactions that carry
-     no flux. Every reversible reaction is offered to the feedback-arc-set
-     solver in *both* directions and the arrangement picks one, which maximises
-     the length of the chains the layered drawing can then straighten.
+     flux in under the model's own medium and objective (one LP per model,
+     cached; retried a hair below the optimum if the second problem fails).
+  2. a linear arrangement of the compound graph for the connections with no
+     flux: a minimum-cost feedback arc set in which a flux edge costs 6 to
+     turn, an irreversible one 3 and a reversible one 1 in either direction.
+     It settles the irreversible steps (and may turn one against its bounds
+     where that is cheaper elsewhere in the order).
+  3. `_follow_through` for the reversible ones, which the arrangement cannot
+     settle: direction is carried along the pathway from the edges already
+     decided, never closing a directed cycle.
+
+Canonical cycles are oriented before all three (`motifs.CANONICAL_CYCLES`).
 """
 
 FLUX_TOLERANCE = 1e-9
@@ -28,6 +34,8 @@ PFBA_FRACTIONS = (1.0, 1.0 - 1e-9, 1.0 - 1e-6)
 
 _flux_cache = {}
 _flux_status = {}      # id(model) -> 'solved' | 'solved at <fraction>' | 'failed: ...'
+_flux_near_zero = {}   # id(model) -> fluxes between FLUX_TOLERANCE and NEAR_ZERO
+NEAR_ZERO = 1e-6       # a solver's feasibility tolerance; a flux below it could be noise
 
 
 def flux_directions(model, verbose=False):
@@ -48,6 +56,8 @@ def flux_directions(model, verbose=False):
         for rid, flux in solution.fluxes.items():
             if abs(flux) > FLUX_TOLERANCE:
                 directions[rid] = 1 if flux > 0 else -1
+        _flux_near_zero[key] = sum(1 for flux in solution.fluxes
+                                   if FLUX_TOLERANCE < abs(flux) < NEAR_ZERO)
         status = "solved" if fraction == 1.0 else f"solved at {fraction!r} of the optimum"
         break
     if verbose:
@@ -133,6 +143,11 @@ def orient_compound_graph(cgraph, model=None, use_fba=True, verbose=False):
             continue
         if turned:
             flipped_reactions.update(data["rxns"])
+        # Bookkeeping only: how often the arrangement drew a step against the
+        # one direction its bounds allow (benchmarks report it).
+        counts = cgraph.__dict__.setdefault("orientation_counts", {})
+        key = "irreversible_turned" if turned else "irreversible_kept"
+        counts[key] = counts.get(key, 0) + 1
         drawn.append(back if turned else stored)
 
     for (a, b), rxns in _follow_through(D.nodes, drawn, free):

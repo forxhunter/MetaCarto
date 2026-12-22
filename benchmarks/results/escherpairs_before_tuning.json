@@ -1,0 +1,2979 @@
+{
+ "commit": "f3bc9c6",
+ "source": "https://escher.github.io/1-0-0/6/maps/%s/%s.json",
+ "maps": [
+  "e_coli_core.Core metabolism",
+  "iJO1366.Central metabolism",
+  "iJO1366.Fatty acid beta-oxidation",
+  "iJO1366.Fatty acid biosynthesis (saturated)",
+  "iJO1366.Nucleotide and histidine biosynthesis",
+  "iJO1366.Nucleotide metabolism",
+  "iMM904.Central carbon metabolism",
+  "RECON1.Amino acid metabolism (partial)",
+  "RECON1.Carbohydrate metabolism",
+  "RECON1.Glycolysis TCA PPP",
+  "RECON1.Inositol retinol metabolism",
+  "RECON1.Tryptophan metabolism"
+ ],
+ "escher_cofactors": [
+  "atp",
+  "adp",
+  "nad",
+  "nadh",
+  "nadp",
+  "nadph",
+  "gtp",
+  "gdp",
+  "h",
+  "coa",
+  "ump",
+  "h2o",
+  "ppi"
+ ],
+ "pooled": {
+  "reactions_drawn_with_a_pair": 1389,
+  "of_which_one_primary_each_side": 1182,
+  "rates": {
+   "metacarto": {
+    "considered": 1389,
+    "agree": 1340,
+    "rate": 0.9647228221742261
+   },
+   "no_cofactor_tiering": {
+    "considered": 1389,
+    "agree": 1300,
+    "rate": 0.9359251259899208
+   },
+   "no_cofactor_handling": {
+    "considered": 1389,
+    "agree": 878,
+    "rate": 0.6321094312455003
+   },
+   "escher_rule": {
+    "considered": 1389,
+    "agree": 1246,
+    "rate": 0.8970482361411087
+   },
+   "fpp_top": {
+    "considered": 1389,
+    "agree": 913,
+    "rate": 0.6573074154067674
+   },
+   "random_pair": {
+    "considered": 1389,
+    "agree": 557.5944444444438,
+    "rate": 0.40143588512918915
+   }
+  },
+  "by_kind": {
+   "metabolic": {
+    "metacarto": {
+     "considered": 1088,
+     "agree": 1040,
+     "rate": 0.9558823529411765
+    },
+    "no_cofactor_tiering": {
+     "considered": 1088,
+     "agree": 1002,
+     "rate": 0.9209558823529411
+    },
+    "no_cofactor_handling": {
+     "considered": 1088,
+     "agree": 594,
+     "rate": 0.5459558823529411
+    },
+    "escher_rule": {
+     "considered": 1088,
+     "agree": 949,
+     "rate": 0.8722426470588235
+    },
+    "fpp_top": {
+     "considered": 1088,
+     "agree": 629,
+     "rate": 0.578125
+    },
+    "random_pair": {
+     "considered": 1088,
+     "agree": 352.1361111111111,
+     "rate": 0.3236545138888889
+    }
+   },
+   "transport": {
+    "metacarto": {
+     "considered": 301,
+     "agree": 300,
+     "rate": 0.9966777408637874
+    },
+    "no_cofactor_tiering": {
+     "considered": 301,
+     "agree": 298,
+     "rate": 0.9900332225913622
+    },
+    "no_cofactor_handling": {
+     "considered": 301,
+     "agree": 284,
+     "rate": 0.9435215946843853
+    },
+    "escher_rule": {
+     "considered": 301,
+     "agree": 297,
+     "rate": 0.9867109634551495
+    },
+    "fpp_top": {
+     "considered": 301,
+     "agree": 284,
+     "rate": 0.9435215946843853
+    },
+    "random_pair": {
+     "considered": 301,
+     "agree": 205.45833333333331,
+     "rate": 0.6825858250276854
+    }
+   }
+  },
+  "by_target": {
+   "one_pair": {
+    "metacarto": {
+     "considered": 1180,
+     "agree": 1131,
+     "rate": 0.9584745762711865
+    },
+    "no_cofactor_tiering": {
+     "considered": 1180,
+     "agree": 1095,
+     "rate": 0.9279661016949152
+    },
+    "no_cofactor_handling": {
+     "considered": 1180,
+     "agree": 699,
+     "rate": 0.5923728813559322
+    },
+    "escher_rule": {
+     "considered": 1180,
+     "agree": 1041,
+     "rate": 0.8822033898305085
+    },
+    "fpp_top": {
+     "considered": 1180,
+     "agree": 731,
+     "rate": 0.6194915254237288
+    },
+    "random_pair": {
+     "considered": 1180,
+     "agree": 419.2944444444441,
+     "rate": 0.3553342749529187
+    }
+   },
+   "several_pairs": {
+    "metacarto": {
+     "considered": 209,
+     "agree": 209,
+     "rate": 1.0
+    },
+    "no_cofactor_tiering": {
+     "considered": 209,
+     "agree": 205,
+     "rate": 0.9808612440191388
+    },
+    "no_cofactor_handling": {
+     "considered": 209,
+     "agree": 179,
+     "rate": 0.8564593301435407
+    },
+    "escher_rule": {
+     "considered": 209,
+     "agree": 205,
+     "rate": 0.9808612440191388
+    },
+    "fpp_top": {
+     "considered": 209,
+     "agree": 182,
+     "rate": 0.8708133971291866
+    },
+    "random_pair": {
+     "considered": 209,
+     "agree": 138.29999999999993,
+     "rate": 0.6617224880382772
+    }
+   }
+  },
+  "by_origin": {
+   "default_both_sides": {
+    "metacarto": {
+     "considered": 1041,
+     "agree": 1021,
+     "rate": 0.9807877041306436
+    },
+    "fpp_top": {
+     "considered": 1041,
+     "agree": 707,
+     "rate": 0.6791546589817483
+    },
+    "random_pair": {
+     "considered": 1041,
+     "agree": 391.3777777777777,
+     "rate": 0.375963283167894
+    }
+   },
+   "default_one_side": {
+    "metacarto": {
+     "considered": 74,
+     "agree": 57,
+     "rate": 0.7702702702702703
+    },
+    "fpp_top": {
+     "considered": 74,
+     "agree": 14,
+     "rate": 0.1891891891891892
+    },
+    "random_pair": {
+     "considered": 74,
+     "agree": 14.62777777777778,
+     "rate": 0.1976726726726727
+    }
+   },
+   "default_neither": {
+    "metacarto": {
+     "considered": 65,
+     "agree": 53,
+     "rate": 0.8153846153846154
+    },
+    "fpp_top": {
+     "considered": 65,
+     "agree": 10,
+     "rate": 0.15384615384615385
+    },
+    "random_pair": {
+     "considered": 65,
+     "agree": 13.288888888888888,
+     "rate": 0.20444444444444443
+    }
+   },
+   "several_primaries": {
+    "metacarto": {
+     "considered": 209,
+     "agree": 209,
+     "rate": 1.0
+    },
+    "fpp_top": {
+     "considered": 209,
+     "agree": 182,
+     "rate": 0.8708133971291866
+    },
+    "random_pair": {
+     "considered": 209,
+     "agree": 138.29999999999993,
+     "rate": 0.6617224880382772
+    }
+   }
+  },
+  "sets": {
+   "fpp_all": {
+    "reactions": 1389,
+    "recalled": 1389,
+    "pairs": 4668,
+    "pairs_right": 1692,
+    "recall": 1.0,
+    "precision": 0.36246786632390743,
+    "pairs_per_reaction": 3.360691144708423
+   },
+   "fpp_carbon": {
+    "reactions": 1377,
+    "recalled": 1367,
+    "pairs": 2403,
+    "pairs_right": 1574,
+    "recall": 0.9927378358750908,
+    "precision": 0.6550145651269247,
+    "pairs_per_reaction": 1.7450980392156863
+   }
+  },
+  "versus": {
+   "no_cofactor_tiering": {
+    "both": 1291,
+    "metacarto_only": 49,
+    "other_only": 9,
+    "neither": 40,
+    "mcnemar_p": 8.959402428981855e-08
+   },
+   "no_cofactor_handling": {
+    "both": 862,
+    "metacarto_only": 478,
+    "other_only": 16,
+    "neither": 33,
+    "mcnemar_p": 1.9025117530405364e-119
+   },
+   "escher_rule": {
+    "both": 1226,
+    "metacarto_only": 114,
+    "other_only": 20,
+    "neither": 29,
+    "mcnemar_p": 3.5713250859377064e-17
+   },
+   "fpp_top": {
+    "both": 897,
+    "metacarto_only": 443,
+    "other_only": 16,
+    "neither": 33,
+    "mcnemar_p": 1.9847437845764213e-109
+   }
+  },
+  "references": {
+   "both_draw": 632,
+   "escher_pair_in_kegg": 625,
+   "metacarto_vs_kegg": {
+    "considered": 632,
+    "agree": 607,
+    "rate": 0.9604430379746836
+   },
+   "metacarto_vs_escher": {
+    "considered": 632,
+    "agree": 608,
+    "rate": 0.9620253164556962
+   },
+   "metacarto_when_references_agree": {
+    "considered": 625,
+    "agree": 596,
+    "rate": 0.9536
+   },
+   "metacarto_when_references_differ": {
+    "considered": 7,
+    "agree": 5,
+    "rate": 0.7142857142857143
+   },
+   "metacarto_with_kegg_when_they_differ": 0
+  },
+  "metacarto_on_reactions_kegg_does_not_draw": {
+   "metabolic": {
+    "considered": 456,
+    "agree": 432,
+    "rate": 0.9473684210526315
+   },
+   "transport": {
+    "considered": 301,
+    "agree": 300,
+    "rate": 0.9966777408637874
+   }
+  }
+ },
+ "per_model": {
+  "e_coli_core": {
+   "reactions_in_model": 95,
+   "maps": [
+    "e_coli_core.Core metabolism"
+   ],
+   "reactions_drawn_with_a_pair": 73,
+   "of_which_one_primary_each_side": 60,
+   "drawn_without_a_primary_on_one_side": 21,
+   "drawn_but_not_in_this_model": 1,
+   "drawn_twice_with_different_pairs": 0,
+   "rates": {
+    "metacarto": {
+     "considered": 73,
+     "agree": 72,
+     "rate": 0.9863013698630136
+    },
+    "no_cofactor_tiering": {
+     "considered": 73,
+     "agree": 67,
+     "rate": 0.9178082191780822
+    },
+    "no_cofactor_handling": {
+     "considered": 73,
+     "agree": 44,
+     "rate": 0.6027397260273972
+    },
+    "escher_rule": {
+     "considered": 73,
+     "agree": 67,
+     "rate": 0.9178082191780822
+    },
+    "fpp_top": {
+     "considered": 73,
+     "agree": 44,
+     "rate": 0.6027397260273972
+    },
+    "random_pair": {
+     "considered": 73,
+     "agree": 29.805555555555554,
+     "rate": 0.4082952815829528
+    }
+   },
+   "by_kind": {
+    "metabolic": {
+     "metacarto": {
+      "considered": 49,
+      "agree": 48,
+      "rate": 0.9795918367346939
+     },
+     "no_cofactor_tiering": {
+      "considered": 49,
+      "agree": 43,
+      "rate": 0.8775510204081632
+     },
+     "no_cofactor_handling": {
+      "considered": 49,
+      "agree": 21,
+      "rate": 0.42857142857142855
+     },
+     "escher_rule": {
+      "considered": 49,
+      "agree": 45,
+      "rate": 0.9183673469387755
+     },
+     "fpp_top": {
+      "considered": 49,
+      "agree": 21,
+      "rate": 0.42857142857142855
+     },
+     "random_pair": {
+      "considered": 49,
+      "agree": 19.999999999999996,
+      "rate": 0.4081632653061224
+     }
+    },
+    "transport": {
+     "metacarto": {
+      "considered": 24,
+      "agree": 24,
+      "rate": 1.0
+     },
+     "no_cofactor_tiering": {
+      "considered": 24,
+      "agree": 24,
+      "rate": 1.0
+     },
+     "no_cofactor_handling": {
+      "considered": 24,
+      "agree": 23,
+      "rate": 0.9583333333333334
+     },
+     "escher_rule": {
+      "considered": 24,
+      "agree": 22,
+      "rate": 0.9166666666666666
+     },
+     "fpp_top": {
+      "considered": 24,
+      "agree": 23,
+      "rate": 0.9583333333333334
+     },
+     "random_pair": {
+      "considered": 24,
+      "agree": 9.805555555555555,
+      "rate": 0.4085648148148148
+     }
+    }
+   },
+   "by_target": {
+    "one_pair": {
+     "metacarto": {
+      "considered": 60,
+      "agree": 59,
+      "rate": 0.9833333333333333
+     },
+     "no_cofactor_tiering": {
+      "considered": 60,
+      "agree": 55,
+      "rate": 0.9166666666666666
+     },
+     "no_cofactor_handling": {
+      "considered": 60,
+      "agree": 34,
+      "rate": 0.5666666666666667
+     },
+     "escher_rule": {
+      "considered": 60,
+      "agree": 55,
+      "rate": 0.9166666666666666
+     },
+     "fpp_top": {
+      "considered": 60,
+      "agree": 34,
+      "rate": 0.5666666666666667
+     },
+     "random_pair": {
+      "considered": 60,
+      "agree": 20.722222222222214,
+      "rate": 0.3453703703703702
+     }
+    },
+    "several_pairs": {
+     "metacarto": {
+      "considered": 13,
+      "agree": 13,
+      "rate": 1.0
+     },
+     "no_cofactor_tiering": {
+      "considered": 13,
+      "agree": 12,
+      "rate": 0.9230769230769231
+     },
+     "no_cofactor_handling": {
+      "considered": 13,
+      "agree": 10,
+      "rate": 0.7692307692307693
+     },
+     "escher_rule": {
+      "considered": 13,
+      "agree": 12,
+      "rate": 0.9230769230769231
+     },
+     "fpp_top": {
+      "considered": 13,
+      "agree": 10,
+      "rate": 0.7692307692307693
+     },
+     "random_pair": {
+      "considered": 13,
+      "agree": 9.083333333333334,
+      "rate": 0.6987179487179488
+     }
+    }
+   },
+   "by_origin": {
+    "default_both_sides": {
+     "metacarto": {
+      "considered": 55,
+      "agree": 55,
+      "rate": 1.0
+     },
+     "fpp_top": {
+      "considered": 55,
+      "agree": 33,
+      "rate": 0.6
+     },
+     "random_pair": {
+      "considered": 55,
+      "agree": 19.777777777777768,
+      "rate": 0.3595959595959594
+     }
+    },
+    "default_one_side": {
+     "metacarto": {
+      "considered": 2,
+      "agree": 1,
+      "rate": 0.5
+     },
+     "fpp_top": {
+      "considered": 2,
+      "agree": 0,
+      "rate": 0.0
+     },
+     "random_pair": {
+      "considered": 2,
+      "agree": 0.19444444444444442,
+      "rate": 0.09722222222222221
+     }
+    },
+    "default_neither": {
+     "metacarto": {
+      "considered": 3,
+      "agree": 3,
+      "rate": 1.0
+     },
+     "fpp_top": {
+      "considered": 3,
+      "agree": 1,
+      "rate": 0.3333333333333333
+     },
+     "random_pair": {
+      "considered": 3,
+      "agree": 0.75,
+      "rate": 0.25
+     }
+    },
+    "several_primaries": {
+     "metacarto": {
+      "considered": 13,
+      "agree": 13,
+      "rate": 1.0
+     },
+     "fpp_top": {
+      "considered": 13,
+      "agree": 10,
+      "rate": 0.7692307692307693
+     },
+     "random_pair": {
+      "considered": 13,
+      "agree": 9.083333333333334,
+      "rate": 0.6987179487179488
+     }
+    }
+   },
+   "by_map": {
+    "e_coli_core.Core metabolism": {
+     "metacarto": {
+      "considered": 73,
+      "agree": 72,
+      "rate": 0.9863013698630136
+     },
+     "no_cofactor_tiering": {
+      "considered": 73,
+      "agree": 67,
+      "rate": 0.9178082191780822
+     },
+     "no_cofactor_handling": {
+      "considered": 73,
+      "agree": 44,
+      "rate": 0.6027397260273972
+     },
+     "escher_rule": {
+      "considered": 73,
+      "agree": 67,
+      "rate": 0.9178082191780822
+     },
+     "fpp_top": {
+      "considered": 73,
+      "agree": 44,
+      "rate": 0.6027397260273972
+     },
+     "random_pair": {
+      "considered": 73,
+      "agree": 29.805555555555554,
+      "rate": 0.4082952815829528
+     }
+    }
+   },
+   "sets": {
+    "fpp_all": {
+     "reactions": 73,
+     "recalled": 73,
+     "pairs": 235,
+     "pairs_right": 91,
+     "recall": 1.0,
+     "precision": 0.3872340425531915,
+     "pairs_per_reaction": 3.219178082191781
+    },
+    "fpp_carbon": {
+     "reactions": 69,
+     "recalled": 69,
+     "pairs": 128,
+     "pairs_right": 84,
+     "recall": 1.0,
+     "precision": 0.65625,
+     "pairs_per_reaction": 1.855072463768116
+    }
+   },
+   "versus": {
+    "no_cofactor_tiering": {
+     "both": 67,
+     "metacarto_only": 5,
+     "other_only": 0,
+     "neither": 1,
+     "mcnemar_p": 0.0625
+    },
+    "no_cofactor_handling": {
+     "both": 44,
+     "metacarto_only": 28,
+     "other_only": 0,
+     "neither": 1,
+     "mcnemar_p": 7.450580596923828e-09
+    },
+    "escher_rule": {
+     "both": 67,
+     "metacarto_only": 5,
+     "other_only": 0,
+     "neither": 1,
+     "mcnemar_p": 0.0625
+    },
+    "fpp_top": {
+     "both": 44,
+     "metacarto_only": 28,
+     "other_only": 0,
+     "neither": 1,
+     "mcnemar_p": 7.450580596923828e-09
+    }
+   },
+   "references": {
+    "both_draw": 39,
+    "escher_pair_in_kegg": 39,
+    "metacarto_vs_kegg": {
+     "considered": 39,
+     "agree": 37,
+     "rate": 0.9487179487179487
+    },
+    "metacarto_vs_escher": {
+     "considered": 39,
+     "agree": 38,
+     "rate": 0.9743589743589743
+    },
+    "metacarto_when_references_agree": {
+     "considered": 39,
+     "agree": 36,
+     "rate": 0.9230769230769231
+    },
+    "metacarto_when_references_differ": {
+     "considered": 0,
+     "agree": 0,
+     "rate": null
+    },
+    "metacarto_with_kegg_when_they_differ": 0
+   },
+   "metacarto_on_reactions_kegg_does_not_draw": {
+    "metabolic": {
+     "considered": 10,
+     "agree": 10,
+     "rate": 1.0
+    },
+    "transport": {
+     "considered": 24,
+     "agree": 24,
+     "rate": 1.0
+    }
+   },
+   "misses": [
+    {
+     "reaction": "MALS",
+     "kind": "metabolic",
+     "origin": "default_one_side",
+     "equation": "accoa_c + glx_c + h2o_c --> coa_c + h_c + mal__L_c",
+     "metacarto": [
+      "accoa_c",
+      "mal__L_c"
+     ],
+     "escher": [
+      [
+       "glx_c",
+       "mal__L_c"
+      ]
+     ],
+     "escher_rule_agrees": false,
+     "fpp_top_agrees": false
+    }
+   ]
+  },
+  "iJO1366": {
+   "reactions_in_model": 2583,
+   "maps": [
+    "iJO1366.Central metabolism",
+    "iJO1366.Fatty acid beta-oxidation",
+    "iJO1366.Fatty acid biosynthesis (saturated)",
+    "iJO1366.Nucleotide and histidine biosynthesis",
+    "iJO1366.Nucleotide metabolism"
+   ],
+   "reactions_drawn_with_a_pair": 536,
+   "of_which_one_primary_each_side": 443,
+   "drawn_without_a_primary_on_one_side": 2,
+   "drawn_but_not_in_this_model": 2,
+   "drawn_twice_with_different_pairs": 10,
+   "rates": {
+    "metacarto": {
+     "considered": 536,
+     "agree": 515,
+     "rate": 0.960820895522388
+    },
+    "no_cofactor_tiering": {
+     "considered": 536,
+     "agree": 502,
+     "rate": 0.9365671641791045
+    },
+    "no_cofactor_handling": {
+     "considered": 536,
+     "agree": 385,
+     "rate": 0.7182835820895522
+    },
+    "escher_rule": {
+     "considered": 536,
+     "agree": 482,
+     "rate": 0.8992537313432836
+    },
+    "fpp_top": {
+     "considered": 536,
+     "agree": 401,
+     "rate": 0.7481343283582089
+    },
+    "random_pair": {
+     "considered": 536,
+     "agree": 230.20555555555526,
+     "rate": 0.42948797678275236
+    }
+   },
+   "by_kind": {
+    "metabolic": {
+     "metacarto": {
+      "considered": 379,
+      "agree": 358,
+      "rate": 0.9445910290237467
+     },
+     "no_cofactor_tiering": {
+      "considered": 379,
+      "agree": 346,
+      "rate": 0.9129287598944591
+     },
+     "no_cofactor_handling": {
+      "considered": 379,
+      "agree": 241,
+      "rate": 0.6358839050131926
+     },
+     "escher_rule": {
+      "considered": 379,
+      "agree": 325,
+      "rate": 0.8575197889182058
+     },
+     "fpp_top": {
+      "considered": 379,
+      "agree": 257,
+      "rate": 0.6781002638522428
+     },
+     "random_pair": {
+      "considered": 379,
+      "agree": 126.91388888888918,
+      "rate": 0.33486514218704266
+     }
+    },
+    "transport": {
+     "metacarto": {
+      "considered": 157,
+      "agree": 157,
+      "rate": 1.0
+     },
+     "no_cofactor_tiering": {
+      "considered": 157,
+      "agree": 156,
+      "rate": 0.9936305732484076
+     },
+     "no_cofactor_handling": {
+      "considered": 157,
+      "agree": 144,
+      "rate": 0.9171974522292994
+     },
+     "escher_rule": {
+      "considered": 157,
+      "agree": 157,
+      "rate": 1.0
+     },
+     "fpp_top": {
+      "considered": 157,
+      "agree": 144,
+      "rate": 0.9171974522292994
+     },
+     "random_pair": {
+      "considered": 157,
+      "agree": 103.29166666666664,
+      "rate": 0.6579087048832271
+     }
+    }
+   },
+   "by_target": {
+    "one_pair": {
+     "metacarto": {
+      "considered": 441,
+      "agree": 420,
+      "rate": 0.9523809523809523
+     },
+     "no_cofactor_tiering": {
+      "considered": 441,
+      "agree": 409,
+      "rate": 0.927437641723356
+     },
+     "no_cofactor_handling": {
+      "considered": 441,
+      "agree": 298,
+      "rate": 0.6757369614512472
+     },
+     "escher_rule": {
+      "considered": 441,
+      "agree": 387,
+      "rate": 0.8775510204081632
+     },
+     "fpp_top": {
+      "considered": 441,
+      "agree": 312,
+      "rate": 0.7074829931972789
+     },
+     "random_pair": {
+      "considered": 441,
+      "agree": 170.0666666666666,
+      "rate": 0.3856386999244141
+     }
+    },
+    "several_pairs": {
+     "metacarto": {
+      "considered": 95,
+      "agree": 95,
+      "rate": 1.0
+     },
+     "no_cofactor_tiering": {
+      "considered": 95,
+      "agree": 93,
+      "rate": 0.9789473684210527
+     },
+     "no_cofactor_handling": {
+      "considered": 95,
+      "agree": 87,
+      "rate": 0.9157894736842105
+     },
+     "escher_rule": {
+      "considered": 95,
+      "agree": 95,
+      "rate": 1.0
+     },
+     "fpp_top": {
+      "considered": 95,
+      "agree": 89,
+      "rate": 0.9368421052631579
+     },
+     "random_pair": {
+      "considered": 95,
+      "agree": 60.13888888888884,
+      "rate": 0.6330409356725142
+     }
+    }
+   },
+   "by_origin": {
+    "default_both_sides": {
+     "metacarto": {
+      "considered": 387,
+      "agree": 375,
+      "rate": 0.9689922480620154
+     },
+     "fpp_top": {
+      "considered": 387,
+      "agree": 294,
+      "rate": 0.7596899224806202
+     },
+     "random_pair": {
+      "considered": 387,
+      "agree": 158.5166666666668,
+      "rate": 0.4096037898363483
+     }
+    },
+    "default_one_side": {
+     "metacarto": {
+      "considered": 31,
+      "agree": 25,
+      "rate": 0.8064516129032258
+     },
+     "fpp_top": {
+      "considered": 31,
+      "agree": 10,
+      "rate": 0.3225806451612903
+     },
+     "random_pair": {
+      "considered": 31,
+      "agree": 6.4944444444444445,
+      "rate": 0.20949820788530465
+     }
+    },
+    "default_neither": {
+     "metacarto": {
+      "considered": 23,
+      "agree": 20,
+      "rate": 0.8695652173913043
+     },
+     "fpp_top": {
+      "considered": 23,
+      "agree": 8,
+      "rate": 0.34782608695652173
+     },
+     "random_pair": {
+      "considered": 23,
+      "agree": 5.055555555555555,
+      "rate": 0.21980676328502416
+     }
+    },
+    "several_primaries": {
+     "metacarto": {
+      "considered": 95,
+      "agree": 95,
+      "rate": 1.0
+     },
+     "fpp_top": {
+      "considered": 95,
+      "agree": 89,
+      "rate": 0.9368421052631579
+     },
+     "random_pair": {
+      "considered": 95,
+      "agree": 60.13888888888884,
+      "rate": 0.6330409356725142
+     }
+    }
+   },
+   "by_map": {
+    "iJO1366.Central metabolism": {
+     "metacarto": {
+      "considered": 199,
+      "agree": 195,
+      "rate": 0.9798994974874372
+     },
+     "no_cofactor_tiering": {
+      "considered": 199,
+      "agree": 177,
+      "rate": 0.8894472361809045
+     },
+     "no_cofactor_handling": {
+      "considered": 199,
+      "agree": 146,
+      "rate": 0.7336683417085427
+     },
+     "escher_rule": {
+      "considered": 199,
+      "agree": 185,
+      "rate": 0.9296482412060302
+     },
+     "fpp_top": {
+      "considered": 199,
+      "agree": 148,
+      "rate": 0.7437185929648241
+     },
+     "random_pair": {
+      "considered": 199,
+      "agree": 109.94444444444451,
+      "rate": 0.55248464544947
+     }
+    },
+    "iJO1366.Fatty acid beta-oxidation": {
+     "metacarto": {
+      "considered": 46,
+      "agree": 45,
+      "rate": 0.9782608695652174
+     },
+     "no_cofactor_tiering": {
+      "considered": 46,
+      "agree": 45,
+      "rate": 0.9782608695652174
+     },
+     "no_cofactor_handling": {
+      "considered": 46,
+      "agree": 21,
+      "rate": 0.45652173913043476
+     },
+     "escher_rule": {
+      "considered": 46,
+      "agree": 43,
+      "rate": 0.9347826086956522
+     },
+     "fpp_top": {
+      "considered": 46,
+      "agree": 34,
+      "rate": 0.7391304347826086
+     },
+     "random_pair": {
+      "considered": 46,
+      "agree": 15.208333333333329,
+      "rate": 0.3306159420289854
+     }
+    },
+    "iJO1366.Fatty acid biosynthesis (saturated)": {
+     "metacarto": {
+      "considered": 54,
+      "agree": 54,
+      "rate": 1.0
+     },
+     "no_cofactor_tiering": {
+      "considered": 54,
+      "agree": 53,
+      "rate": 0.9814814814814815
+     },
+     "no_cofactor_handling": {
+      "considered": 54,
+      "agree": 24,
+      "rate": 0.4444444444444444
+     },
+     "escher_rule": {
+      "considered": 54,
+      "agree": 50,
+      "rate": 0.9259259259259259
+     },
+     "fpp_top": {
+      "considered": 54,
+      "agree": 36,
+      "rate": 0.6666666666666666
+     },
+     "random_pair": {
+      "considered": 54,
+      "agree": 11.916666666666654,
+      "rate": 0.22067901234567877
+     }
+    },
+    "iJO1366.Nucleotide and histidine biosynthesis": {
+     "metacarto": {
+      "considered": 41,
+      "agree": 37,
+      "rate": 0.9024390243902439
+     },
+     "no_cofactor_tiering": {
+      "considered": 41,
+      "agree": 36,
+      "rate": 0.8780487804878049
+     },
+     "no_cofactor_handling": {
+      "considered": 41,
+      "agree": 21,
+      "rate": 0.5121951219512195
+     },
+     "escher_rule": {
+      "considered": 41,
+      "agree": 35,
+      "rate": 0.8536585365853658
+     },
+     "fpp_top": {
+      "considered": 41,
+      "agree": 21,
+      "rate": 0.5121951219512195
+     },
+     "random_pair": {
+      "considered": 41,
+      "agree": 13.302777777777775,
+      "rate": 0.32445799457994573
+     }
+    },
+    "iJO1366.Nucleotide metabolism": {
+     "metacarto": {
+      "considered": 224,
+      "agree": 208,
+      "rate": 0.9285714285714286
+     },
+     "no_cofactor_tiering": {
+      "considered": 224,
+      "agree": 214,
+      "rate": 0.9553571428571429
+     },
+     "no_cofactor_handling": {
+      "considered": 224,
+      "agree": 185,
+      "rate": 0.8258928571428571
+     },
+     "escher_rule": {
+      "considered": 224,
+      "agree": 191,
+      "rate": 0.8526785714285714
+     },
+     "fpp_top": {
+      "considered": 224,
+      "agree": 174,
+      "rate": 0.7767857142857143
+     },
+     "random_pair": {
+      "considered": 224,
+      "agree": 88.19166666666682,
+      "rate": 0.3937127976190483
+     }
+    }
+   },
+   "sets": {
+    "fpp_all": {
+     "reactions": 536,
+     "recalled": 536,
+     "pairs": 1722,
+     "pairs_right": 670,
+     "recall": 1.0,
+     "precision": 0.389082462253194,
+     "pairs_per_reaction": 3.212686567164179
+    },
+    "fpp_carbon": {
+     "reactions": 529,
+     "recalled": 526,
+     "pairs": 867,
+     "pairs_right": 603,
+     "recall": 0.994328922495274,
+     "precision": 0.6955017301038062,
+     "pairs_per_reaction": 1.6389413988657846
+    }
+   },
+   "versus": {
+    "no_cofactor_tiering": {
+     "both": 493,
+     "metacarto_only": 22,
+     "other_only": 9,
+     "neither": 12,
+     "mcnemar_p": 0.029449373483657837
+    },
+    "no_cofactor_handling": {
+     "both": 376,
+     "metacarto_only": 139,
+     "other_only": 9,
+     "neither": 12,
+     "mcnemar_p": 4.386133898244458e-31
+    },
+    "escher_rule": {
+     "both": 470,
+     "metacarto_only": 45,
+     "other_only": 12,
+     "neither": 9,
+     "mcnemar_p": 1.3127443164284713e-05
+    },
+    "fpp_top": {
+     "both": 391,
+     "metacarto_only": 124,
+     "other_only": 10,
+     "neither": 11,
+     "mcnemar_p": 3.6370082549903253e-26
+    }
+   },
+   "references": {
+    "both_draw": 241,
+    "escher_pair_in_kegg": 241,
+    "metacarto_vs_kegg": {
+     "considered": 241,
+     "agree": 233,
+     "rate": 0.966804979253112
+    },
+    "metacarto_vs_escher": {
+     "considered": 241,
+     "agree": 234,
+     "rate": 0.970954356846473
+    },
+    "metacarto_when_references_agree": {
+     "considered": 241,
+     "agree": 233,
+     "rate": 0.966804979253112
+    },
+    "metacarto_when_references_differ": {
+     "considered": 0,
+     "agree": 0,
+     "rate": null
+    },
+    "metacarto_with_kegg_when_they_differ": 0
+   },
+   "metacarto_on_reactions_kegg_does_not_draw": {
+    "metabolic": {
+     "considered": 138,
+     "agree": 124,
+     "rate": 0.8985507246376812
+    },
+    "transport": {
+     "considered": 157,
+     "agree": 157,
+     "rate": 1.0
+    }
+   },
+   "misses": [
+    {
+     "reaction": "BUTCT",
+     "kind": "metabolic",
+     "origin": "default_one_side",
+     "equation": "accoa_c + but_c --> ac_c + btcoa_c",
+     "metacarto": [
+      "accoa_c",
+      "btcoa_c"
+     ],
+     "escher": [
+      [
+       "btcoa_c",
+       "but_c"
+      ]
+     ],
+     "escher_rule_agrees": false,
+     "fpp_top_agrees": false
+    },
+    {
+     "reaction": "CTPS2",
+     "kind": "metabolic",
+     "origin": "default_both_sides",
+     "equation": "atp_c + gln__L_c + h2o_c + utp_c --> adp_c + ctp_c + glu__L_c + 2.0 h_c + pi_c",
+     "metacarto": [
+      "gln__L_c",
+      "glu__L_c"
+     ],
+     "escher": [
+      [
+       "ctp_c",
+       "utp_c"
+      ]
+     ],
+     "escher_rule_agrees": true,
+     "fpp_top_agrees": false
+    },
+    {
+     "reaction": "CYTK1",
+     "kind": "metabolic",
+     "origin": "default_both_sides",
+     "equation": "atp_c + cmp_c <=> adp_c + cdp_c",
+     "metacarto": [
+      "adp_c",
+      "atp_c"
+     ],
+     "escher": [
+      [
+       "cdp_c",
+       "cmp_c"
+      ]
+     ],
+     "escher_rule_agrees": true,
+     "fpp_top_agrees": false
+    },
+    {
+     "reaction": "DURIPP",
+     "kind": "metabolic",
+     "origin": "default_one_side",
+     "equation": "duri_c + pi_c <=> 2dr1p_c + ura_c",
+     "metacarto": [
+      "2dr1p_c",
+      "duri_c"
+     ],
+     "escher": [
+      [
+       "duri_c",
+       "ura_c"
+      ]
+     ],
+     "escher_rule_agrees": false,
+     "fpp_top_agrees": false
+    },
+    {
+     "reaction": "FHL",
+     "kind": "metabolic",
+     "origin": "default_one_side",
+     "equation": "for_c + h_c --> co2_c + h2_c",
+     "metacarto": [
+      "co2_c",
+      "for_c"
+     ],
+     "escher": [
+      [
+       "for_c",
+       "h2_c"
+      ]
+     ],
+     "escher_rule_agrees": false,
+     "fpp_top_agrees": false
+    },
+    {
+     "reaction": "FRD3",
+     "kind": "metabolic",
+     "origin": "default_neither",
+     "equation": "2dmmql8_c + fum_c --> 2dmmq8_c + succ_c",
+     "metacarto": [
+      "2dmmq8_c",
+      "2dmmql8_c"
+     ],
+     "escher": [
+      [
+       "fum_c",
+       "succ_c"
+      ]
+     ],
+     "escher_rule_agrees": false,
+     "fpp_top_agrees": false
+    },
+    {
+     "reaction": "GMPS2",
+     "kind": "metabolic",
+     "origin": "default_one_side",
+     "equation": "atp_c + gln__L_c + h2o_c + xmp_c --> amp_c + glu__L_c + gmp_c + 2.0 h_c + ppi_c",
+     "metacarto": [
+      "glu__L_c",
+      "xmp_c"
+     ],
+     "escher": [
+      [
+       "gmp_c",
+       "xmp_c"
+      ]
+     ],
+     "escher_rule_agrees": false,
+     "fpp_top_agrees": false
+    },
+    {
+     "reaction": "NDPK2",
+     "kind": "metabolic",
+     "origin": "default_both_sides",
+     "equation": "atp_c + udp_c <=> adp_c + utp_c",
+     "metacarto": [
+      "adp_c",
+      "atp_c"
+     ],
+     "escher": [
+      [
+       "udp_c",
+       "utp_c"
+      ]
+     ],
+     "escher_rule_agrees": true,
+     "fpp_top_agrees": false
+    },
+    {
+     "reaction": "NDPK3",
+     "kind": "metabolic",
+     "origin": "default_both_sides",
+     "equation": "atp_c + cdp_c <=> adp_c + ctp_c",
+     "metacarto": [
+      "adp_c",
+      "atp_c"
+     ],
+     "escher": [
+      [
+       "cdp_c",
+       "ctp_c"
+      ]
+     ],
+     "escher_rule_agrees": true,
+     "fpp_top_agrees": false
+    },
+    {
+     "reaction": "PPA",
+     "kind": "metabolic",
+     "origin": "default_neither",
+     "equation": "h2o_c + ppi_c --> h_c + 2.0 pi_c",
+     "metacarto": [
+      "h2o_c",
+      "pi_c"
+     ],
+     "escher": [
+      [
+       "pi_c",
+       "ppi_c"
+      ]
+     ],
+     "escher_rule_agrees": false,
+     "fpp_top_agrees": true
+    },
+    {
+     "reaction": "QMO2",
+     "kind": "metabolic",
+     "origin": "default_both_sides",
+     "equation": "2.0 o2_c + q8h2_c --> 2.0 h_c + 2.0 o2s_c + q8_c",
+     "metacarto": [
+      "o2_c",
+      "o2s_c"
+     ],
+     "escher": [
+      [
+       "q8_c",
+       "q8h2_c"
+      ]
+     ],
+     "escher_rule_agrees": true,
+     "fpp_top_agrees": true
+    },
+    {
+     "reaction": "RNDR1b",
+     "kind": "metabolic",
+     "origin": "default_both_sides",
+     "equation": "adp_c + grxrd_c --> dadp_c + grxox_c + h2o_c",
+     "metacarto": [
+      "grxox_c",
+      "grxrd_c"
+     ],
+     "escher": [
+      [
+       "adp_c",
+       "dadp_c"
+      ]
+     ],
+     "escher_rule_agrees": true,
+     "fpp_top_agrees": true
+    },
+    {
+     "reaction": "RNDR2b",
+     "kind": "metabolic",
+     "origin": "default_both_sides",
+     "equation": "gdp_c + grxrd_c --> dgdp_c + grxox_c + h2o_c",
+     "metacarto": [
+      "grxox_c",
+      "grxrd_c"
+     ],
+     "escher": [
+      [
+       "dgdp_c",
+       "gdp_c"
+      ]
+     ],
+     "escher_rule_agrees": true,
+     "fpp_top_agrees": true
+    },
+    {
+     "reaction": "RNDR3b",
+     "kind": "metabolic",
+     "origin": "default_both_sides",
+     "equation": "cdp_c + grxrd_c --> dcdp_c + grxox_c + h2o_c",
+     "metacarto": [
+      "grxox_c",
+      "grxrd_c"
+     ],
+     "escher": [
+      [
+       "cdp_c",
+       "dcdp_c"
+      ]
+     ],
+     "escher_rule_agrees": true,
+     "fpp_top_agrees": true
+    },
+    {
+     "reaction": "RNDR4b",
+     "kind": "metabolic",
+     "origin": "default_both_sides",
+     "equation": "grxrd_c + udp_c --> dudp_c + grxox_c + h2o_c",
+     "metacarto": [
+      "grxox_c",
+      "grxrd_c"
+     ],
+     "escher": [
+      [
+       "dudp_c",
+       "udp_c"
+      ]
+     ],
+     "escher_rule_agrees": true,
+     "fpp_top_agrees": true
+    },
+    {
+     "reaction": "RNTR1c2",
+     "kind": "metabolic",
+     "origin": "default_both_sides",
+     "equation": "atp_c + 2.0 flxr_c + 2.0 h_c --> datp_c + 2.0 flxso_c + h2o_c",
+     "metacarto": [
+      "flxr_c",
+      "flxso_c"
+     ],
+     "escher": [
+      [
+       "atp_c",
+       "datp_c"
+      ]
+     ],
+     "escher_rule_agrees": true,
+     "fpp_top_agrees": true
+    },
+    {
+     "reaction": "RNTR2c2",
+     "kind": "metabolic",
+     "origin": "default_one_side",
+     "equation": "2.0 flxr_c + gtp_c + 2.0 h_c --> dgtp_c + 2.0 flxso_c + h2o_c",
+     "metacarto": [
+      "flxr_c",
+      "flxso_c"
+     ],
+     "escher": [
+      [
+       "dgtp_c",
+       "gtp_c"
+      ]
+     ],
+     "escher_rule_agrees": false,
+     "fpp_top_agrees": true
+    },
+    {
+     "reaction": "RNTR3c2",
+     "kind": "metabolic",
+     "origin": "default_both_sides",
+     "equation": "ctp_c + 2.0 flxr_c + 2.0 h_c --> dctp_c + 2.0 flxso_c + h2o_c",
+     "metacarto": [
+      "flxr_c",
+      "flxso_c"
+     ],
+     "escher": [
+      [
+       "ctp_c",
+       "dctp_c"
+      ]
+     ],
+     "escher_rule_agrees": true,
+     "fpp_top_agrees": true
+    },
+    {
+     "reaction": "RNTR4c2",
+     "kind": "metabolic",
+     "origin": "default_both_sides",
+     "equation": "2.0 flxr_c + 2.0 h_c + utp_c --> dutp_c + 2.0 flxso_c + h2o_c",
+     "metacarto": [
+      "flxr_c",
+      "flxso_c"
+     ],
+     "escher": [
+      [
+       "dutp_c",
+       "utp_c"
+      ]
+     ],
+     "escher_rule_agrees": true,
+     "fpp_top_agrees": true
+    },
+    {
+     "reaction": "TRDR",
+     "kind": "metabolic",
+     "origin": "default_neither",
+     "equation": "h_c + nadph_c + trdox_c --> nadp_c + trdrd_c",
+     "metacarto": [
+      "nadp_c",
+      "nadph_c"
+     ],
+     "escher": [
+      [
+       "trdox_c",
+       "trdrd_c"
+      ]
+     ],
+     "escher_rule_agrees": false,
+     "fpp_top_agrees": false
+    },
+    {
+     "reaction": "UMPK",
+     "kind": "metabolic",
+     "origin": "default_one_side",
+     "equation": "atp_c + ump_c <=> adp_c + udp_c",
+     "metacarto": [
+      "adp_c",
+      "atp_c"
+     ],
+     "escher": [
+      [
+       "udp_c",
+       "ump_c"
+      ]
+     ],
+     "escher_rule_agrees": false,
+     "fpp_top_agrees": false
+    }
+   ]
+  },
+  "iMM904": {
+   "reactions_in_model": 1577,
+   "maps": [
+    "iMM904.Central carbon metabolism"
+   ],
+   "reactions_drawn_with_a_pair": 64,
+   "of_which_one_primary_each_side": 54,
+   "drawn_without_a_primary_on_one_side": 8,
+   "drawn_but_not_in_this_model": 0,
+   "drawn_twice_with_different_pairs": 0,
+   "rates": {
+    "metacarto": {
+     "considered": 64,
+     "agree": 63,
+     "rate": 0.984375
+    },
+    "no_cofactor_tiering": {
+     "considered": 64,
+     "agree": 62,
+     "rate": 0.96875
+    },
+    "no_cofactor_handling": {
+     "considered": 64,
+     "agree": 35,
+     "rate": 0.546875
+    },
+    "escher_rule": {
+     "considered": 64,
+     "agree": 59,
+     "rate": 0.921875
+    },
+    "fpp_top": {
+     "considered": 64,
+     "agree": 35,
+     "rate": 0.546875
+    },
+    "random_pair": {
+     "considered": 64,
+     "agree": 29.750000000000004,
+     "rate": 0.46484375000000006
+    }
+   },
+   "by_kind": {
+    "metabolic": {
+     "metacarto": {
+      "considered": 47,
+      "agree": 46,
+      "rate": 0.9787234042553191
+     },
+     "no_cofactor_tiering": {
+      "considered": 47,
+      "agree": 45,
+      "rate": 0.9574468085106383
+     },
+     "no_cofactor_handling": {
+      "considered": 47,
+      "agree": 18,
+      "rate": 0.3829787234042553
+     },
+     "escher_rule": {
+      "considered": 47,
+      "agree": 42,
+      "rate": 0.8936170212765957
+     },
+     "fpp_top": {
+      "considered": 47,
+      "agree": 18,
+      "rate": 0.3829787234042553
+     },
+     "random_pair": {
+      "considered": 47,
+      "agree": 19.499999999999993,
+      "rate": 0.4148936170212764
+     }
+    },
+    "transport": {
+     "metacarto": {
+      "considered": 17,
+      "agree": 17,
+      "rate": 1.0
+     },
+     "no_cofactor_tiering": {
+      "considered": 17,
+      "agree": 17,
+      "rate": 1.0
+     },
+     "no_cofactor_handling": {
+      "considered": 17,
+      "agree": 17,
+      "rate": 1.0
+     },
+     "escher_rule": {
+      "considered": 17,
+      "agree": 17,
+      "rate": 1.0
+     },
+     "fpp_top": {
+      "considered": 17,
+      "agree": 17,
+      "rate": 1.0
+     },
+     "random_pair": {
+      "considered": 17,
+      "agree": 10.25,
+      "rate": 0.6029411764705882
+     }
+    }
+   },
+   "by_target": {
+    "one_pair": {
+     "metacarto": {
+      "considered": 54,
+      "agree": 53,
+      "rate": 0.9814814814814815
+     },
+     "no_cofactor_tiering": {
+      "considered": 54,
+      "agree": 52,
+      "rate": 0.9629629629629629
+     },
+     "no_cofactor_handling": {
+      "considered": 54,
+      "agree": 27,
+      "rate": 0.5
+     },
+     "escher_rule": {
+      "considered": 54,
+      "agree": 49,
+      "rate": 0.9074074074074074
+     },
+     "fpp_top": {
+      "considered": 54,
+      "agree": 27,
+      "rate": 0.5
+     },
+     "random_pair": {
+      "considered": 54,
+      "agree": 20.91666666666666,
+      "rate": 0.38734567901234557
+     }
+    },
+    "several_pairs": {
+     "metacarto": {
+      "considered": 10,
+      "agree": 10,
+      "rate": 1.0
+     },
+     "no_cofactor_tiering": {
+      "considered": 10,
+      "agree": 10,
+      "rate": 1.0
+     },
+     "no_cofactor_handling": {
+      "considered": 10,
+      "agree": 8,
+      "rate": 0.8
+     },
+     "escher_rule": {
+      "considered": 10,
+      "agree": 10,
+      "rate": 1.0
+     },
+     "fpp_top": {
+      "considered": 10,
+      "agree": 8,
+      "rate": 0.8
+     },
+     "random_pair": {
+      "considered": 10,
+      "agree": 8.833333333333332,
+      "rate": 0.8833333333333332
+     }
+    }
+   },
+   "by_origin": {
+    "default_both_sides": {
+     "metacarto": {
+      "considered": 49,
+      "agree": 49,
+      "rate": 1.0
+     },
+     "fpp_top": {
+      "considered": 49,
+      "agree": 27,
+      "rate": 0.5510204081632653
+     },
+     "random_pair": {
+      "considered": 49,
+      "agree": 19.888888888888882,
+      "rate": 0.4058956916099772
+     }
+    },
+    "default_one_side": {
+     "metacarto": {
+      "considered": 2,
+      "agree": 1,
+      "rate": 0.5
+     },
+     "fpp_top": {
+      "considered": 2,
+      "agree": 0,
+      "rate": 0.0
+     },
+     "random_pair": {
+      "considered": 2,
+      "agree": 0.2777777777777778,
+      "rate": 0.1388888888888889
+     }
+    },
+    "default_neither": {
+     "metacarto": {
+      "considered": 3,
+      "agree": 3,
+      "rate": 1.0
+     },
+     "fpp_top": {
+      "considered": 3,
+      "agree": 0,
+      "rate": 0.0
+     },
+     "random_pair": {
+      "considered": 3,
+      "agree": 0.75,
+      "rate": 0.25
+     }
+    },
+    "several_primaries": {
+     "metacarto": {
+      "considered": 10,
+      "agree": 10,
+      "rate": 1.0
+     },
+     "fpp_top": {
+      "considered": 10,
+      "agree": 8,
+      "rate": 0.8
+     },
+     "random_pair": {
+      "considered": 10,
+      "agree": 8.833333333333332,
+      "rate": 0.8833333333333332
+     }
+    }
+   },
+   "by_map": {
+    "iMM904.Central carbon metabolism": {
+     "metacarto": {
+      "considered": 64,
+      "agree": 63,
+      "rate": 0.984375
+     },
+     "no_cofactor_tiering": {
+      "considered": 64,
+      "agree": 62,
+      "rate": 0.96875
+     },
+     "no_cofactor_handling": {
+      "considered": 64,
+      "agree": 35,
+      "rate": 0.546875
+     },
+     "escher_rule": {
+      "considered": 64,
+      "agree": 59,
+      "rate": 0.921875
+     },
+     "fpp_top": {
+      "considered": 64,
+      "agree": 35,
+      "rate": 0.546875
+     },
+     "random_pair": {
+      "considered": 64,
+      "agree": 29.750000000000004,
+      "rate": 0.46484375000000006
+     }
+    }
+   },
+   "sets": {
+    "fpp_all": {
+     "reactions": 64,
+     "recalled": 64,
+     "pairs": 187,
+     "pairs_right": 78,
+     "recall": 1.0,
+     "precision": 0.41711229946524064,
+     "pairs_per_reaction": 2.921875
+    },
+    "fpp_carbon": {
+     "reactions": 64,
+     "recalled": 64,
+     "pairs": 116,
+     "pairs_right": 76,
+     "recall": 1.0,
+     "precision": 0.6551724137931034,
+     "pairs_per_reaction": 1.8125
+    }
+   },
+   "versus": {
+    "no_cofactor_tiering": {
+     "both": 62,
+     "metacarto_only": 1,
+     "other_only": 0,
+     "neither": 1,
+     "mcnemar_p": 1.0
+    },
+    "no_cofactor_handling": {
+     "both": 35,
+     "metacarto_only": 28,
+     "other_only": 0,
+     "neither": 1,
+     "mcnemar_p": 7.450580596923828e-09
+    },
+    "escher_rule": {
+     "both": 59,
+     "metacarto_only": 4,
+     "other_only": 0,
+     "neither": 1,
+     "mcnemar_p": 0.125
+    },
+    "fpp_top": {
+     "both": 35,
+     "metacarto_only": 28,
+     "other_only": 0,
+     "neither": 1,
+     "mcnemar_p": 7.450580596923828e-09
+    }
+   },
+   "references": {
+    "both_draw": 31,
+    "escher_pair_in_kegg": 31,
+    "metacarto_vs_kegg": {
+     "considered": 31,
+     "agree": 31,
+     "rate": 1.0
+    },
+    "metacarto_vs_escher": {
+     "considered": 31,
+     "agree": 31,
+     "rate": 1.0
+    },
+    "metacarto_when_references_agree": {
+     "considered": 31,
+     "agree": 31,
+     "rate": 1.0
+    },
+    "metacarto_when_references_differ": {
+     "considered": 0,
+     "agree": 0,
+     "rate": null
+    },
+    "metacarto_with_kegg_when_they_differ": 0
+   },
+   "metacarto_on_reactions_kegg_does_not_draw": {
+    "metabolic": {
+     "considered": 16,
+     "agree": 15,
+     "rate": 0.9375
+    },
+    "transport": {
+     "considered": 17,
+     "agree": 17,
+     "rate": 1.0
+    }
+   },
+   "misses": [
+    {
+     "reaction": "AKGDam",
+     "kind": "metabolic",
+     "origin": "default_one_side",
+     "equation": "akg_m + h_m + lpam_m <=> co2_m + sdhlam_m",
+     "metacarto": [
+      "lpam_m",
+      "sdhlam_m"
+     ],
+     "escher": [
+      [
+       "akg_m",
+       "sdhlam_m"
+      ]
+     ],
+     "escher_rule_agrees": false,
+     "fpp_top_agrees": false
+    }
+   ]
+  },
+  "RECON1": {
+   "reactions_in_model": 3741,
+   "maps": [
+    "RECON1.Amino acid metabolism (partial)",
+    "RECON1.Carbohydrate metabolism",
+    "RECON1.Glycolysis TCA PPP",
+    "RECON1.Inositol retinol metabolism",
+    "RECON1.Tryptophan metabolism"
+   ],
+   "reactions_drawn_with_a_pair": 716,
+   "of_which_one_primary_each_side": 625,
+   "drawn_without_a_primary_on_one_side": 6,
+   "drawn_but_not_in_this_model": 15,
+   "drawn_twice_with_different_pairs": 8,
+   "rates": {
+    "metacarto": {
+     "considered": 716,
+     "agree": 690,
+     "rate": 0.9636871508379888
+    },
+    "no_cofactor_tiering": {
+     "considered": 716,
+     "agree": 669,
+     "rate": 0.9343575418994413
+    },
+    "no_cofactor_handling": {
+     "considered": 716,
+     "agree": 414,
+     "rate": 0.5782122905027933
+    },
+    "escher_rule": {
+     "considered": 716,
+     "agree": 638,
+     "rate": 0.8910614525139665
+    },
+    "fpp_top": {
+     "considered": 716,
+     "agree": 433,
+     "rate": 0.6047486033519553
+    },
+    "random_pair": {
+     "considered": 716,
+     "agree": 267.83333333333286,
+     "rate": 0.37406890130353754
+    }
+   },
+   "by_kind": {
+    "metabolic": {
+     "metacarto": {
+      "considered": 613,
+      "agree": 588,
+      "rate": 0.9592169657422512
+     },
+     "no_cofactor_tiering": {
+      "considered": 613,
+      "agree": 568,
+      "rate": 0.9265905383360522
+     },
+     "no_cofactor_handling": {
+      "considered": 613,
+      "agree": 314,
+      "rate": 0.5122349102773246
+     },
+     "escher_rule": {
+      "considered": 613,
+      "agree": 537,
+      "rate": 0.8760195758564437
+     },
+     "fpp_top": {
+      "considered": 613,
+      "agree": 333,
+      "rate": 0.5432300163132137
+     },
+     "random_pair": {
+      "considered": 613,
+      "agree": 185.72222222222194,
+      "rate": 0.30297263005256436
+     }
+    },
+    "transport": {
+     "metacarto": {
+      "considered": 103,
+      "agree": 102,
+      "rate": 0.9902912621359223
+     },
+     "no_cofactor_tiering": {
+      "considered": 103,
+      "agree": 101,
+      "rate": 0.9805825242718447
+     },
+     "no_cofactor_handling": {
+      "considered": 103,
+      "agree": 100,
+      "rate": 0.970873786407767
+     },
+     "escher_rule": {
+      "considered": 103,
+      "agree": 101,
+      "rate": 0.9805825242718447
+     },
+     "fpp_top": {
+      "considered": 103,
+      "agree": 100,
+      "rate": 0.970873786407767
+     },
+     "random_pair": {
+      "considered": 103,
+      "agree": 82.11111111111111,
+      "rate": 0.7971952535059331
+     }
+    }
+   },
+   "by_target": {
+    "one_pair": {
+     "metacarto": {
+      "considered": 625,
+      "agree": 599,
+      "rate": 0.9584
+     },
+     "no_cofactor_tiering": {
+      "considered": 625,
+      "agree": 579,
+      "rate": 0.9264
+     },
+     "no_cofactor_handling": {
+      "considered": 625,
+      "agree": 340,
+      "rate": 0.544
+     },
+     "escher_rule": {
+      "considered": 625,
+      "agree": 550,
+      "rate": 0.88
+     },
+     "fpp_top": {
+      "considered": 625,
+      "agree": 358,
+      "rate": 0.5728
+     },
+     "random_pair": {
+      "considered": 625,
+      "agree": 207.5888888888886,
+      "rate": 0.33214222222222173
+     }
+    },
+    "several_pairs": {
+     "metacarto": {
+      "considered": 91,
+      "agree": 91,
+      "rate": 1.0
+     },
+     "no_cofactor_tiering": {
+      "considered": 91,
+      "agree": 90,
+      "rate": 0.989010989010989
+     },
+     "no_cofactor_handling": {
+      "considered": 91,
+      "agree": 74,
+      "rate": 0.8131868131868132
+     },
+     "escher_rule": {
+      "considered": 91,
+      "agree": 88,
+      "rate": 0.967032967032967
+     },
+     "fpp_top": {
+      "considered": 91,
+      "agree": 75,
+      "rate": 0.8241758241758241
+     },
+     "random_pair": {
+      "considered": 91,
+      "agree": 60.24444444444442,
+      "rate": 0.6620268620268618
+     }
+    }
+   },
+   "by_origin": {
+    "default_both_sides": {
+     "metacarto": {
+      "considered": 550,
+      "agree": 542,
+      "rate": 0.9854545454545455
+     },
+     "fpp_top": {
+      "considered": 550,
+      "agree": 353,
+      "rate": 0.6418181818181818
+     },
+     "random_pair": {
+      "considered": 550,
+      "agree": 193.19444444444423,
+      "rate": 0.3512626262626259
+     }
+    },
+    "default_one_side": {
+     "metacarto": {
+      "considered": 39,
+      "agree": 30,
+      "rate": 0.7692307692307693
+     },
+     "fpp_top": {
+      "considered": 39,
+      "agree": 4,
+      "rate": 0.10256410256410256
+     },
+     "random_pair": {
+      "considered": 39,
+      "agree": 7.661111111111112,
+      "rate": 0.19643874643874648
+     }
+    },
+    "default_neither": {
+     "metacarto": {
+      "considered": 36,
+      "agree": 27,
+      "rate": 0.75
+     },
+     "fpp_top": {
+      "considered": 36,
+      "agree": 1,
+      "rate": 0.027777777777777776
+     },
+     "random_pair": {
+      "considered": 36,
+      "agree": 6.733333333333333,
+      "rate": 0.18703703703703703
+     }
+    },
+    "several_primaries": {
+     "metacarto": {
+      "considered": 91,
+      "agree": 91,
+      "rate": 1.0
+     },
+     "fpp_top": {
+      "considered": 91,
+      "agree": 75,
+      "rate": 0.8241758241758241
+     },
+     "random_pair": {
+      "considered": 91,
+      "agree": 60.24444444444442,
+      "rate": 0.6620268620268618
+     }
+    }
+   },
+   "by_map": {
+    "RECON1.Amino acid metabolism (partial)": {
+     "metacarto": {
+      "considered": 303,
+      "agree": 288,
+      "rate": 0.9504950495049505
+     },
+     "no_cofactor_tiering": {
+      "considered": 303,
+      "agree": 280,
+      "rate": 0.9240924092409241
+     },
+     "no_cofactor_handling": {
+      "considered": 303,
+      "agree": 188,
+      "rate": 0.6204620462046204
+     },
+     "escher_rule": {
+      "considered": 303,
+      "agree": 257,
+      "rate": 0.8481848184818482
+     },
+     "fpp_top": {
+      "considered": 303,
+      "agree": 193,
+      "rate": 0.636963696369637
+     },
+     "random_pair": {
+      "considered": 303,
+      "agree": 122.027777777778,
+      "rate": 0.4027319398606535
+     }
+    },
+    "RECON1.Carbohydrate metabolism": {
+     "metacarto": {
+      "considered": 329,
+      "agree": 320,
+      "rate": 0.9726443768996961
+     },
+     "no_cofactor_tiering": {
+      "considered": 329,
+      "agree": 307,
+      "rate": 0.9331306990881459
+     },
+     "no_cofactor_handling": {
+      "considered": 329,
+      "agree": 172,
+      "rate": 0.5227963525835866
+     },
+     "escher_rule": {
+      "considered": 329,
+      "agree": 302,
+      "rate": 0.9179331306990881
+     },
+     "fpp_top": {
+      "considered": 329,
+      "agree": 182,
+      "rate": 0.5531914893617021
+     },
+     "random_pair": {
+      "considered": 329,
+      "agree": 110.69444444444471,
+      "rate": 0.3364572779466405
+     }
+    },
+    "RECON1.Glycolysis TCA PPP": {
+     "metacarto": {
+      "considered": 41,
+      "agree": 40,
+      "rate": 0.975609756097561
+     },
+     "no_cofactor_tiering": {
+      "considered": 41,
+      "agree": 38,
+      "rate": 0.926829268292683
+     },
+     "no_cofactor_handling": {
+      "considered": 41,
+      "agree": 23,
+      "rate": 0.5609756097560976
+     },
+     "escher_rule": {
+      "considered": 41,
+      "agree": 38,
+      "rate": 0.926829268292683
+     },
+     "fpp_top": {
+      "considered": 41,
+      "agree": 25,
+      "rate": 0.6097560975609756
+     },
+     "random_pair": {
+      "considered": 41,
+      "agree": 22.888888888888882,
+      "rate": 0.5582655826558264
+     }
+    },
+    "RECON1.Inositol retinol metabolism": {
+     "metacarto": {
+      "considered": 117,
+      "agree": 114,
+      "rate": 0.9743589743589743
+     },
+     "no_cofactor_tiering": {
+      "considered": 117,
+      "agree": 114,
+      "rate": 0.9743589743589743
+     },
+     "no_cofactor_handling": {
+      "considered": 117,
+      "agree": 77,
+      "rate": 0.6581196581196581
+     },
+     "escher_rule": {
+      "considered": 117,
+      "agree": 116,
+      "rate": 0.9914529914529915
+     },
+     "fpp_top": {
+      "considered": 117,
+      "agree": 93,
+      "rate": 0.7948717948717948
+     },
+     "random_pair": {
+      "considered": 117,
+      "agree": 43.38888888888889,
+      "rate": 0.37084520417853756
+     }
+    },
+    "RECON1.Tryptophan metabolism": {
+     "metacarto": {
+      "considered": 45,
+      "agree": 44,
+      "rate": 0.9777777777777777
+     },
+     "no_cofactor_tiering": {
+      "considered": 45,
+      "agree": 44,
+      "rate": 0.9777777777777777
+     },
+     "no_cofactor_handling": {
+      "considered": 45,
+      "agree": 28,
+      "rate": 0.6222222222222222
+     },
+     "escher_rule": {
+      "considered": 45,
+      "agree": 40,
+      "rate": 0.8888888888888888
+     },
+     "fpp_top": {
+      "considered": 45,
+      "agree": 31,
+      "rate": 0.6888888888888889
+     },
+     "random_pair": {
+      "considered": 45,
+      "agree": 12.36111111111111,
+      "rate": 0.27469135802469136
+     }
+    }
+   },
+   "sets": {
+    "fpp_all": {
+     "reactions": 716,
+     "recalled": 716,
+     "pairs": 2524,
+     "pairs_right": 853,
+     "recall": 1.0,
+     "precision": 0.3379556259904913,
+     "pairs_per_reaction": 3.525139664804469
+    },
+    "fpp_carbon": {
+     "reactions": 715,
+     "recalled": 708,
+     "pairs": 1292,
+     "pairs_right": 811,
+     "recall": 0.9902097902097902,
+     "precision": 0.6277089783281734,
+     "pairs_per_reaction": 1.806993006993007
+    }
+   },
+   "versus": {
+    "no_cofactor_tiering": {
+     "both": 669,
+     "metacarto_only": 21,
+     "other_only": 0,
+     "neither": 26,
+     "mcnemar_p": 9.5367431640625e-07
+    },
+    "no_cofactor_handling": {
+     "both": 407,
+     "metacarto_only": 283,
+     "other_only": 7,
+     "neither": 19,
+     "mcnemar_p": 3.279431781474881e-74
+    },
+    "escher_rule": {
+     "both": 630,
+     "metacarto_only": 60,
+     "other_only": 8,
+     "neither": 18,
+     "mcnemar_p": 5.7477609314866146e-11
+    },
+    "fpp_top": {
+     "both": 427,
+     "metacarto_only": 263,
+     "other_only": 6,
+     "neither": 20,
+     "mcnemar_p": 1.0732554432781595e-69
+    }
+   },
+   "references": {
+    "both_draw": 321,
+    "escher_pair_in_kegg": 314,
+    "metacarto_vs_kegg": {
+     "considered": 321,
+     "agree": 306,
+     "rate": 0.9532710280373832
+    },
+    "metacarto_vs_escher": {
+     "considered": 321,
+     "agree": 305,
+     "rate": 0.9501557632398754
+    },
+    "metacarto_when_references_agree": {
+     "considered": 314,
+     "agree": 296,
+     "rate": 0.9426751592356688
+    },
+    "metacarto_when_references_differ": {
+     "considered": 7,
+     "agree": 5,
+     "rate": 0.7142857142857143
+    },
+    "metacarto_with_kegg_when_they_differ": 0
+   },
+   "metacarto_on_reactions_kegg_does_not_draw": {
+    "metabolic": {
+     "considered": 292,
+     "agree": 283,
+     "rate": 0.9691780821917808
+    },
+    "transport": {
+     "considered": 103,
+     "agree": 102,
+     "rate": 0.9902912621359223
+    }
+   },
+   "misses": [
+    {
+     "reaction": "ADSL1r",
+     "kind": "metabolic",
+     "origin": "default_both_sides",
+     "equation": "dcamp_c --> amp_c + fum_c",
+     "metacarto": [
+      "dcamp_c",
+      "fum_c"
+     ],
+     "escher": [
+      [
+       "amp_c",
+       "dcamp_c"
+      ]
+     ],
+     "escher_rule_agrees": true,
+     "fpp_top_agrees": true
+    },
+    {
+     "reaction": "AHCi",
+     "kind": "metabolic",
+     "origin": "default_one_side",
+     "equation": "ahcys_c + h2o_c <=> adn_c + hcys__L_c",
+     "metacarto": [
+      "adn_c",
+      "ahcys_c"
+     ],
+     "escher": [
+      [
+       "ahcys_c",
+       "hcys__L_c"
+      ]
+     ],
+     "escher_rule_agrees": false,
+     "fpp_top_agrees": false
+    },
+    {
+     "reaction": "ALASm",
+     "kind": "metabolic",
+     "origin": "default_one_side",
+     "equation": "gly_m + h_m + succoa_m --> 5aop_m + co2_m + coa_m",
+     "metacarto": [
+      "5aop_m",
+      "succoa_m"
+     ],
+     "escher": [
+      [
+       "5aop_m",
+       "gly_m"
+      ]
+     ],
+     "escher_rule_agrees": false,
+     "fpp_top_agrees": false
+    },
+    {
+     "reaction": "CBPS",
+     "kind": "metabolic",
+     "origin": "default_one_side",
+     "equation": "2.0 atp_c + gln__L_c + h2o_c + hco3_c --> 2.0 adp_c + cbp_c + glu__L_c + 2.0 h_c + pi_c",
+     "metacarto": [
+      "gln__L_c",
+      "glu__L_c"
+     ],
+     "escher": [
+      [
+       "cbp_c",
+       "gln__L_c"
+      ]
+     ],
+     "escher_rule_agrees": false,
+     "fpp_top_agrees": false
+    },
+    {
+     "reaction": "CDIPTr",
+     "kind": "metabolic",
+     "origin": "default_neither",
+     "equation": "cdpdag_hs_c + inost_c <=> cmp_c + h_c + pail_hs_c",
+     "metacarto": [
+      "cdpdag_hs_c",
+      "pail_hs_c"
+     ],
+     "escher": [
+      [
+       "inost_c",
+       "pail_hs_c"
+      ]
+     ],
+     "escher_rule_agrees": false,
+     "fpp_top_agrees": false
+    },
+    {
+     "reaction": "CITMCOALm",
+     "kind": "metabolic",
+     "origin": "default_one_side",
+     "equation": "citmcoa__L_m --> accoa_m + pyr_m",
+     "metacarto": [
+      "accoa_m",
+      "citmcoa__L_m"
+     ],
+     "escher": [
+      [
+       "citmcoa__L_m",
+       "pyr_m"
+      ]
+     ],
+     "escher_rule_agrees": false,
+     "fpp_top_agrees": false
+    },
+    {
+     "reaction": "EHGLAT2m",
+     "kind": "metabolic",
+     "origin": "default_both_sides",
+     "equation": "e4hglu_m + oaa_m --> 4h2oglt_m + asp__L_m",
+     "metacarto": [
+      "asp__L_m",
+      "oaa_m"
+     ],
+     "escher": [
+      [
+       "4h2oglt_m",
+       "e4hglu_m"
+      ]
+     ],
+     "escher_rule_agrees": true,
+     "fpp_top_agrees": true
+    },
+    {
+     "reaction": "FBA4",
+     "kind": "metabolic",
+     "origin": "default_one_side",
+     "equation": "xu1p__D_c <=> dhap_c + gcald_c",
+     "metacarto": [
+      "dhap_c",
+      "xu1p__D_c"
+     ],
+     "escher": [
+      [
+       "gcald_c",
+       "xu1p__D_c"
+      ]
+     ],
+     "escher_rule_agrees": false,
+     "fpp_top_agrees": false
+    },
+    {
+     "reaction": "GCCbim",
+     "kind": "metabolic",
+     "origin": "default_neither",
+     "equation": "alpro_m + thf_m --> dhlpro_m + mlthf_m + nh4_m",
+     "metacarto": [
+      "mlthf_m",
+      "thf_m"
+     ],
+     "escher": [
+      [
+       "alpro_m",
+       "dhlpro_m"
+      ]
+     ],
+     "escher_rule_agrees": false,
+     "fpp_top_agrees": false
+    },
+    {
+     "reaction": "GGNG",
+     "kind": "metabolic",
+     "origin": "default_one_side",
+     "equation": "Tyr_ggn_c + 8.0 udpg_c --> ggn_c + 8.0 h_c + 8.0 udp_c",
+     "metacarto": [
+      "ggn_c",
+      "udpg_c"
+     ],
+     "escher": [
+      [
+       "Tyr_ggn_c",
+       "ggn_c"
+      ]
+     ],
+     "escher_rule_agrees": false,
+     "fpp_top_agrees": false
+    },
+    {
+     "reaction": "GHMT2r",
+     "kind": "metabolic",
+     "origin": "default_neither",
+     "equation": "ser__L_c + thf_c <=> gly_c + h2o_c + mlthf_c",
+     "metacarto": [
+      "mlthf_c",
+      "thf_c"
+     ],
+     "escher": [
+      [
+       "gly_c",
+       "ser__L_c"
+      ]
+     ],
+     "escher_rule_agrees": false,
+     "fpp_top_agrees": false
+    },
+    {
+     "reaction": "GLUPRT",
+     "kind": "metabolic",
+     "origin": "default_one_side",
+     "equation": "gln__L_c + h2o_c + prpp_c --> glu__L_c + ppi_c + pram_c",
+     "metacarto": [
+      "pram_c",
+      "prpp_c"
+     ],
+     "escher": [
+      [
+       "gln__L_c",
+       "pram_c"
+      ]
+     ],
+     "escher_rule_agrees": false,
+     "fpp_top_agrees": false
+    },
+    {
+     "reaction": "GMPS2",
+     "kind": "metabolic",
+     "origin": "default_neither",
+     "equation": "atp_c + gln__L_c + h2o_c + xmp_c --> amp_c + glu__L_c + gmp_c + 2.0 h_c + ppi_c",
+     "metacarto": [
+      "glu__L_c",
+      "xmp_c"
+     ],
+     "escher": [
+      [
+       "gln__L_c",
+       "gmp_c"
+      ]
+     ],
+     "escher_rule_agrees": false,
+     "fpp_top_agrees": false
+    },
+    {
+     "reaction": "GTHOm",
+     "kind": "metabolic",
+     "origin": "default_both_sides",
+     "equation": "gthox_m + h_m + nadph_m --> 2.0 gthrd_m + nadp_m",
+     "metacarto": [
+      "nadp_m",
+      "nadph_m"
+     ],
+     "escher": [
+      [
+       "gthox_m",
+       "gthrd_m"
+      ]
+     ],
+     "escher_rule_agrees": true,
+     "fpp_top_agrees": false
+    },
+    {
+     "reaction": "GTHOr",
+     "kind": "metabolic",
+     "origin": "default_both_sides",
+     "equation": "gthox_c + h_c + nadph_c --> 2.0 gthrd_c + nadp_c",
+     "metacarto": [
+      "gthox_c",
+      "nadp_c"
+     ],
+     "escher": [
+      [
+       "gthox_c",
+       "gthrd_c"
+      ]
+     ],
+     "escher_rule_agrees": true,
+     "fpp_top_agrees": false
+    },
+    {
+     "reaction": "L_LACDcm",
+     "kind": "transport",
+     "origin": "default_neither",
+     "equation": "2.0 ficytC_m + lac__L_c --> 2.0 focytC_m + 2.0 h_c + pyr_c",
+     "metacarto": [
+      "ficytC_m",
+      "focytC_m"
+     ],
+     "escher": [
+      [
+       "lac__L_c",
+       "pyr_c"
+      ]
+     ],
+     "escher_rule_agrees": false,
+     "fpp_top_agrees": false
+    },
+    {
+     "reaction": "MESCOALm",
+     "kind": "metabolic",
+     "origin": "default_one_side",
+     "equation": "h2o_m + mescoa_m --> accoa_m + pyr_m",
+     "metacarto": [
+      "accoa_m",
+      "mescoa_m"
+     ],
+     "escher": [
+      [
+       "mescoa_m",
+       "pyr_m"
+      ]
+     ],
+     "escher_rule_agrees": false,
+     "fpp_top_agrees": false
+    },
+    {
+     "reaction": "NADS2",
+     "kind": "metabolic",
+     "origin": "default_neither",
+     "equation": "atp_c + dnad_c + gln__L_c + h2o_c --> amp_c + glu__L_c + h_c + nad_c + ppi_c",
+     "metacarto": [
+      "dnad_c",
+      "glu__L_c"
+     ],
+     "escher": [
+      [
+       "gln__L_c",
+       "nad_c"
+      ]
+     ],
+     "escher_rule_agrees": false,
+     "fpp_top_agrees": false
+    },
+    {
+     "reaction": "NDPK1m",
+     "kind": "metabolic",
+     "origin": "default_neither",
+     "equation": "atp_m + gdp_m <=> adp_m + gtp_m",
+     "metacarto": [
+      "atp_m",
+      "gtp_m"
+     ],
+     "escher": [
+      [
+       "gdp_m",
+       "gtp_m"
+      ]
+     ],
+     "escher_rule_agrees": false,
+     "fpp_top_agrees": true
+    },
+    {
+     "reaction": "PHETHPTOX2",
+     "kind": "metabolic",
+     "origin": "default_one_side",
+     "equation": "o2_c + phe__L_c + thbpt_c --> thbpt4acam_c + tyr__L_c",
+     "metacarto": [
+      "thbpt4acam_c",
+      "thbpt_c"
+     ],
+     "escher": [
+      [
+       "phe__L_c",
+       "tyr__L_c"
+      ]
+     ],
+     "escher_rule_agrees": false,
+     "fpp_top_agrees": false
+    },
+    {
+     "reaction": "PI4PLCn",
+     "kind": "metabolic",
+     "origin": "default_both_sides",
+     "equation": "h2o_n + pail4p_hs_n --> dag_hs_n + h_n + mi14p_n",
+     "metacarto": [
+      "dag_hs_n",
+      "pail4p_hs_n"
+     ],
+     "escher": [
+      [
+       "mi14p_n",
+       "pail4p_hs_n"
+      ]
+     ],
+     "escher_rule_agrees": true,
+     "fpp_top_agrees": true
+    },
+    {
+     "reaction": "PIPLCn",
+     "kind": "metabolic",
+     "origin": "default_both_sides",
+     "equation": "h2o_n + pail_hs_n --> dag_hs_n + h_n + mi1p__D_n",
+     "metacarto": [
+      "dag_hs_n",
+      "pail_hs_n"
+     ],
+     "escher": [
+      [
+       "mi1p__D_n",
+       "pail_hs_n"
+      ]
+     ],
+     "escher_rule_agrees": true,
+     "fpp_top_agrees": true
+    },
+    {
+     "reaction": "SPMS",
+     "kind": "metabolic",
+     "origin": "default_neither",
+     "equation": "ametam_c + ptrc_c --> 5mta_c + h_c + spmd_c",
+     "metacarto": [
+      "5mta_c",
+      "ametam_c"
+     ],
+     "escher": [
+      [
+       "ptrc_c",
+       "spmd_c"
+      ]
+     ],
+     "escher_rule_agrees": false,
+     "fpp_top_agrees": false
+    },
+    {
+     "reaction": "SPRMS",
+     "kind": "metabolic",
+     "origin": "default_neither",
+     "equation": "ametam_c + spmd_c --> 5mta_c + h_c + sprm_c",
+     "metacarto": [
+      "5mta_c",
+      "ametam_c"
+     ],
+     "escher": [
+      [
+       "spmd_c",
+       "sprm_c"
+      ]
+     ],
+     "escher_rule_agrees": false,
+     "fpp_top_agrees": false
+    },
+    {
+     "reaction": "TRPHYDRO2",
+     "kind": "metabolic",
+     "origin": "default_both_sides",
+     "equation": "o2_c + thbpt_c + trp__L_c --> 5htrp_c + thbpt4acam_c",
+     "metacarto": [
+      "thbpt4acam_c",
+      "thbpt_c"
+     ],
+     "escher": [
+      [
+       "5htrp_c",
+       "trp__L_c"
+      ]
+     ],
+     "escher_rule_agrees": true,
+     "fpp_top_agrees": true
+    },
+    {
+     "reaction": "UGALGTg",
+     "kind": "metabolic",
+     "origin": "default_both_sides",
+     "equation": "glc__D_g + udpgal_g --> h_g + lcts_g + udp_g",
+     "metacarto": [
+      "glc__D_g",
+      "lcts_g"
+     ],
+     "escher": [
+      [
+       "lcts_g",
+       "udpgal_g"
+      ]
+     ],
+     "escher_rule_agrees": true,
+     "fpp_top_agrees": false
+    }
+   ]
+  }
+ },
+ "note": "src/layout as of commit f3bc9c6, before the carrier list was extended and nucleoside-phosphate kinases were given their own tier weight; benchmark scripts as in the working tree. Run from an extracted copy of that tree."
+}

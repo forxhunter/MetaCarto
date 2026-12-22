@@ -2473,8 +2473,71 @@ def annotate_pathways(escher_map, parts, region=None):
     return escher_map
 
 
+# Escher sets a label's (label_x, label_y) as the start of its text's
+# *baseline* (Draw.js translates the <text> there with no dominant-baseline;
+# the viewer fork's labels.js measures a box from y - 0.8 em to y + 0.25 em).
+# Everything here -- the label placer, `metrics`, `compose`, the SVG and PDF
+# writers -- takes it as the left end of the text's *centre line*. In memory
+# that is one consistent convention; in a file it put every label about a
+# quarter of an em higher in the viewer than where it was placed, and a label
+# placed to just clear a line could land on it: 0.095 collisions per reaction
+# on the twelve hand-drawn comparison maps, where the centre reading gives
+# none. So a file is written in Escher's convention and read back into ours.
+BASELINE_DROP = 0.275      # em from the centre of Escher's text box down to its baseline
+LABEL_ANCHOR_KEY = "label_anchor"
+
+
+def _label_holders(body):
+    for node in body.get("nodes", {}).values():
+        if node.get("node_type") == "metabolite" and "label_y" in node:
+            yield node, "label_y", METABOLITE_FONT_FACTOR
+    for reaction in body.get("reactions", {}).values():
+        if "label_y" in reaction:
+            yield reaction, "label_y", REACTION_FONT_FACTOR
+    for label in body.get("text_labels", {}).values():
+        if "y" in label:
+            yield label, "y", TEXT_LABEL_FONT_FACTOR
+
+
+def _shift_labels(escher_map, sign):
+    import copy
+    out = copy.deepcopy(escher_map)
+    for holder, key, factor in _label_holders(out[1]):
+        size = holder.get("font_size_base", ESCHER_DEFAULT_FONT_BASE) * factor
+        holder[key] = holder[key] + sign * BASELINE_DROP * size
+    return out
+
+
+def to_viewer(escher_map):
+    """A copy with every label anchor moved to Escher's baseline convention."""
+    if escher_map[0].get(LABEL_ANCHOR_KEY) == "baseline":
+        return escher_map
+    out = _shift_labels(escher_map, +1.0)
+    out[0][LABEL_ANCHOR_KEY] = "baseline"
+    return out
+
+
+def from_viewer(escher_map):
+    """A map read from a file, with its label anchors back on the text's centre line.
+
+    Only a file this writer marked is moved; a hand-drawn or older map is
+    returned as it is, since nothing says which convention it was drawn under.
+    """
+    if escher_map[0].get(LABEL_ANCHOR_KEY) != "baseline":
+        return escher_map
+    out = _shift_labels(escher_map, -1.0)
+    del out[0][LABEL_ANCHOR_KEY]
+    return out
+
+
+def load(path):
+    """Read one Escher map written by `save`, in the in-memory convention."""
+    with open(path, encoding="utf-8") as handle:
+        return from_viewer(json.load(handle))
+
+
 def save(escher_map, path):
-    """Write one Escher map, compactly.
+    """Write one Escher map, compactly, with labels anchored as Escher draws them.
 
     These files are read by software, not by people -- Escher loads them, and
     the map picker fetches them over HTTP one at a time. Indenting them costs
@@ -2483,4 +2546,4 @@ def save(escher_map, path):
     viewer makes.
     """
     with open(path, "w", encoding="utf-8") as handle:
-        json.dump(escher_map, handle, separators=(",", ":"))
+        json.dump(to_viewer(escher_map), handle, separators=(",", ":"))

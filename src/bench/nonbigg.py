@@ -70,7 +70,7 @@ def run(path, kegg_drawn, max_cluster):
     groups = layout_v2.merge_by_function(groups, max_size=max_cluster)
     signs = direction._flux_cache[id(model)]
     drawn, maps, started = set(), [], time.perf_counter()
-    canonical, canonical_drawn = set(), 0
+    canonical, canonical_drawn, canonical_round = set(), 0, set()
     totals = {"text": 0, "node_on_node_unrelated": 0, "crossings": 0, "reactions": 0}
     for name in sorted(groups):
         result = layout_reactions(model, groups[name], name)
@@ -84,6 +84,7 @@ def run(path, kegg_drawn, max_cluster):
         crossings, _ = endtoend._crossings(body)
         cycles = census.census_map(model, groups[name], signs)
         canonical |= set(cycles["canonical"])
+        canonical_round |= set(cycles.get("canonical_drawn_round", ()))
         canonical_drawn += cycles.get("canonical_drawn", 0)
         text = values["label_overlaps"] + values["label_on_node"] + values["label_on_edge"]
         totals["text"] += text
@@ -91,6 +92,8 @@ def run(path, kegg_drawn, max_cluster):
         totals["crossings"] += crossings
         totals["reactions"] += len(on_map)
         maps.append({"name": name, "reactions": len(on_map), "text": text,
+                     "node_on_node_unrelated": overlaps["node_on_node_unrelated"],
+                     "crossings": crossings,
                      "crossings_per_reaction": crossings / max(len(on_map), 1)})
     known = {r.id for r in model.reactions}
     row.update({
@@ -103,6 +106,7 @@ def run(path, kegg_drawn, max_cluster):
         "crossings_per_reaction_median": (statistics.median(m["crossings_per_reaction"] for m in maps)
                                           if maps else None),
         "canonical_cycles": sorted(canonical), "canonical_cycles_drawn_round": canonical_drawn,
+        "canonical_cycles_round": sorted(canonical_round),
         "seconds": time.perf_counter() - started, "per_map": maps,
     })
     return row
@@ -140,6 +144,10 @@ def main(argv=None):
                  % (100 * k["rate"], 100 * (k["rate_reachable"] or 0.0), k["reachable"]),
                  k["considered"],
                  ", ".join(row["canonical_cycles"]) or "none", row["canonical_cycles_drawn_round"]))
+        print("             drawn round: %s | cannot match KEGG: %d with a participant lacking a "
+              "KEGG id, %d with every participant annotated"
+              % (", ".join(row["canonical_cycles_round"]) or "none",
+                 k["cannot_match_missing_id"], k["cannot_match_all_annotated"]))
         print("             text collisions %d, unrelated node overlaps %d, crossings/reaction "
               "%.2f pooled %.2f median, %.0f s"
               % (row["text_collisions"], row["node_on_node_unrelated"],

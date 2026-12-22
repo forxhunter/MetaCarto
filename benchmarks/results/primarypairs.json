@@ -1,19 +1,22 @@
 {
-  "commit": "2f48251",
+  "commit": "252e965",
   "psamm": "1.2.1",
   "kegg_reactions_drawn": 2895,
   "min_reactions": 20,
   "pooled": {
     "models": 99,
-    "metacarto": 0.9487802790379184,
+    "metacarto": 0.9585038089531799,
     "fpp_top": 0.6009379148635369,
+    "fpp_top_no_carrier": 0.8948293994931122,
+    "fpp_top_no_carrier_reactions": 58001,
+    "metacarto_reactions": 58415,
     "common_reactions": 58001,
-    "common_metacarto": 0.9498284512335994,
+    "common_metacarto": 0.9596213858381752,
     "common_fpp_top": 0.6009379148635369,
-    "metacarto_only": 20637,
-    "fpp_only": 401,
-    "fpp_top_wrong_metacarto_right": 20637,
-    "of_which_fpp_top_has_carrier": 19478,
+    "metacarto_only": 21172,
+    "fpp_only": 368,
+    "fpp_top_wrong_metacarto_right": 21172,
+    "of_which_fpp_top_has_carrier": 19958,
     "fpp_all": {
       "recall": 0.9941747238164176,
       "precision": 0.3145266218762878,
@@ -36,13 +39,18 @@
       "single": {
         "metacarto": {
           "considered": 639,
-          "agree": 601,
-          "rate": 0.9405320813771518
+          "agree": 613,
+          "rate": 0.9593114241001565
         },
         "fpp_top": {
           "considered": 639,
           "agree": 351,
           "rate": 0.5492957746478874
+        },
+        "fpp_top_no_carrier": {
+          "considered": 639,
+          "agree": 541,
+          "rate": 0.8466353677621283
         }
       },
       "sets": {
@@ -66,17 +74,17 @@
         }
       },
       "common": {
-        "both": 344,
-        "metacarto_only": 257,
-        "fpp_only": 7,
-        "neither": 31,
+        "both": 346,
+        "metacarto_only": 267,
+        "fpp_only": 5,
+        "neither": 21,
         "reactions": 639,
-        "same_pair": 340,
-        "different_pair": 299,
-        "mcnemar_p": 1.1349374541135807e-66
+        "same_pair": 334,
+        "different_pair": 305,
+        "mcnemar_p": 3.210897184475638e-72
       },
-      "fpp_top_wrong_metacarto_right": 257,
-      "of_which_fpp_top_has_carrier": 239,
+      "fpp_top_wrong_metacarto_right": 267,
+      "of_which_fpp_top_has_carrier": 249,
       "examples": [
         {
           "reaction": "2HBO",
@@ -123,6 +131,30 @@
           "fpp_top": [
             "nad",
             "nadh"
+          ],
+          "fpp_top_has_carrier": true
+        },
+        {
+          "reaction": "CYTK1m",
+          "metacarto": [
+            "cmp",
+            "cdp"
+          ],
+          "fpp_top": [
+            "atp",
+            "adp"
+          ],
+          "fpp_top_has_carrier": true
+        },
+        {
+          "reaction": "CYTK1n",
+          "metacarto": [
+            "cmp",
+            "cdp"
+          ],
+          "fpp_top": [
+            "atp",
+            "adp"
           ],
           "fpp_top_has_carrier": true
         },
@@ -197,30 +229,6 @@
             "nadp"
           ],
           "fpp_top_has_carrier": true
-        },
-        {
-          "reaction": "3HPCOAHYD",
-          "metacarto": [
-            "3hpcoa",
-            "3hpp"
-          ],
-          "fpp_top": [
-            "3hpcoa",
-            "coa"
-          ],
-          "fpp_top_has_carrier": true
-        },
-        {
-          "reaction": "ABUTD",
-          "metacarto": [
-            "4abutn",
-            "4abut"
-          ],
-          "fpp_top": [
-            "nad",
-            "nadh"
-          ],
-          "fpp_top_has_carrier": true
         }
       ]
     },
@@ -234,13 +242,18 @@
       "single": {
         "metacarto": {
           "considered": 768,
-          "agree": 728,
-          "rate": 0.9479166666666666
+          "agree": 737,
+          "rate": 0.9596354166666666
         },
         "fpp_top": {
           "considered": 768,
           "agree": 423,
           "rate": 0.55078125
+        },
+        "fpp_top_no_carrier": {
+          "considered": 768,
+          "agree": 663,
+          "rate": 0.86328125
         }
       },
       "sets": {
@@ -264,17 +277,17 @@
         }
       },
       "common": {
-        "both": 414,
-        "metacarto_only": 314,
-        "fpp_only": 9,
-        "neither": 31,
+        "both": 415,
+        "metacarto_only": 322,
+        "fpp_only": 8,
+        "neither": 23,
         "reactions": 768,
-        "same_pair": 412,
-        "different_pair": 356,
-        "mcnemar_p": 1.1353064319887717e-80
+        "same_pair": 405,
+        "different_pair": 363,
+        "mcnemar_p": 3.00225287750724e-84
       },
-      "fpp_top_wrong_metacarto_right": 314,
-      "of_which_fpp_top_has_carrier": 298,
+      "fpp_top_wrong_metacarto_right": 322,
+      "of_which_fpp_top_has_carrier": 306,
       "examples": [
         {
           "reaction": "2OXOADOXm",
@@ -432,13 +445,18 @@
       "single": {
         "metacarto": {
           "considered": 610,
-          "agree": 578,
-          "rate": 0.9475409836065574
+          "agree": 585,
+          "rate": 0.9590163934426229
         },
         "fpp_top": {
           "considered": 610,
           "agree": 374,
           "rate": 0.6131147540983607
+        },
+        "fpp_top_no_carrier": {
+          "considered": 610,
+          "agree": 548,
+          "rate": 0.898360655737705
         }
       },
       "sets": {
@@ -463,16 +481,16 @@
       },
       "common": {
         "both": 371,
-        "metacarto_only": 207,
+        "metacarto_only": 214,
         "fpp_only": 3,
-        "neither": 29,
+        "neither": 22,
         "reactions": 610,
-        "same_pair": 365,
-        "different_pair": 245,
-        "mcnemar_p": 1.8762342445444484e-57
+        "same_pair": 359,
+        "different_pair": 251,
+        "mcnemar_p": 1.6173173833881445e-59
       },
-      "fpp_top_wrong_metacarto_right": 207,
-      "of_which_fpp_top_has_carrier": 196,
+      "fpp_top_wrong_metacarto_right": 214,
+      "of_which_fpp_top_has_carrier": 201,
       "examples": [
         {
           "reaction": "3KGK",
@@ -637,6 +655,11 @@
           "considered": 39,
           "agree": 15,
           "rate": 0.38461538461538464
+        },
+        "fpp_top_no_carrier": {
+          "considered": 39,
+          "agree": 37,
+          "rate": 0.9487179487179487
         }
       },
       "sets": {
@@ -828,13 +851,18 @@
       "single": {
         "metacarto": {
           "considered": 139,
-          "agree": 129,
-          "rate": 0.9280575539568345
+          "agree": 132,
+          "rate": 0.9496402877697842
         },
         "fpp_top": {
           "considered": 136,
           "agree": 80,
           "rate": 0.5882352941176471
+        },
+        "fpp_top_no_carrier": {
+          "considered": 136,
+          "agree": 115,
+          "rate": 0.8455882352941176
         }
       },
       "sets": {
@@ -858,17 +886,17 @@
         }
       },
       "common": {
-        "both": 77,
-        "metacarto_only": 49,
-        "fpp_only": 3,
-        "neither": 7,
+        "both": 78,
+        "metacarto_only": 51,
+        "fpp_only": 2,
+        "neither": 5,
         "reactions": 136,
-        "same_pair": 76,
-        "different_pair": 60,
-        "mcnemar_p": 1.042677055806962e-11
+        "same_pair": 77,
+        "different_pair": 59,
+        "mcnemar_p": 3.1796787425264483e-13
       },
-      "fpp_top_wrong_metacarto_right": 49,
-      "of_which_fpp_top_has_carrier": 48,
+      "fpp_top_wrong_metacarto_right": 51,
+      "of_which_fpp_top_has_carrier": 50,
       "examples": [
         {
           "reaction": "UNK3",
@@ -979,6 +1007,18 @@
           "fpp_top_has_carrier": true
         },
         {
+          "reaction": "CYTK1",
+          "metacarto": [
+            "cmp",
+            "cdp"
+          ],
+          "fpp_top": [
+            "atp",
+            "adp"
+          ],
+          "fpp_top_has_carrier": true
+        },
+        {
           "reaction": "GTHS",
           "metacarto": [
             "glucys",
@@ -1001,18 +1041,6 @@
             "gmp"
           ],
           "fpp_top_has_carrier": true
-        },
-        {
-          "reaction": "GULND",
-          "metacarto": [
-            "glcur",
-            "guln__L"
-          ],
-          "fpp_top": [
-            "nadph",
-            "nadp"
-          ],
-          "fpp_top_has_carrier": true
         }
       ]
     },
@@ -1026,13 +1054,18 @@
       "single": {
         "metacarto": {
           "considered": 643,
-          "agree": 611,
-          "rate": 0.9502332814930016
+          "agree": 616,
+          "rate": 0.9580093312597201
         },
         "fpp_top": {
           "considered": 643,
           "agree": 385,
           "rate": 0.5987558320373251
+        },
+        "fpp_top_no_carrier": {
+          "considered": 643,
+          "agree": 578,
+          "rate": 0.8989113530326595
         }
       },
       "sets": {
@@ -1057,16 +1090,16 @@
       },
       "common": {
         "both": 382,
-        "metacarto_only": 229,
+        "metacarto_only": 234,
         "fpp_only": 3,
-        "neither": 29,
+        "neither": 24,
         "reactions": 643,
-        "same_pair": 374,
-        "different_pair": 269,
-        "mcnemar_p": 6.0314850631040166e-64
+        "same_pair": 369,
+        "different_pair": 274,
+        "mcnemar_p": 2.0093410860352543e-65
       },
-      "fpp_top_wrong_metacarto_right": 229,
-      "of_which_fpp_top_has_carrier": 215,
+      "fpp_top_wrong_metacarto_right": 234,
+      "of_which_fpp_top_has_carrier": 219,
       "examples": [
         {
           "reaction": "3OAR60",
@@ -1224,13 +1257,18 @@
       "single": {
         "metacarto": {
           "considered": 644,
-          "agree": 612,
-          "rate": 0.9503105590062112
+          "agree": 617,
+          "rate": 0.9580745341614907
         },
         "fpp_top": {
           "considered": 644,
           "agree": 386,
           "rate": 0.5993788819875776
+        },
+        "fpp_top_no_carrier": {
+          "considered": 644,
+          "agree": 579,
+          "rate": 0.8990683229813664
         }
       },
       "sets": {
@@ -1255,16 +1293,16 @@
       },
       "common": {
         "both": 383,
-        "metacarto_only": 229,
+        "metacarto_only": 234,
         "fpp_only": 3,
-        "neither": 29,
+        "neither": 24,
         "reactions": 644,
-        "same_pair": 375,
-        "different_pair": 269,
-        "mcnemar_p": 6.0314850631040166e-64
+        "same_pair": 370,
+        "different_pair": 274,
+        "mcnemar_p": 2.0093410860352543e-65
       },
-      "fpp_top_wrong_metacarto_right": 229,
-      "of_which_fpp_top_has_carrier": 215,
+      "fpp_top_wrong_metacarto_right": 234,
+      "of_which_fpp_top_has_carrier": 219,
       "examples": [
         {
           "reaction": "2DGLCNRy",
@@ -1422,13 +1460,18 @@
       "single": {
         "metacarto": {
           "considered": 284,
-          "agree": 263,
-          "rate": 0.926056338028169
+          "agree": 272,
+          "rate": 0.9577464788732394
         },
         "fpp_top": {
           "considered": 284,
           "agree": 153,
           "rate": 0.5387323943661971
+        },
+        "fpp_top_no_carrier": {
+          "considered": 284,
+          "agree": 243,
+          "rate": 0.8556338028169014
         }
       },
       "sets": {
@@ -1452,17 +1495,17 @@
         }
       },
       "common": {
-        "both": 150,
-        "metacarto_only": 113,
-        "fpp_only": 3,
-        "neither": 18,
+        "both": 151,
+        "metacarto_only": 121,
+        "fpp_only": 2,
+        "neither": 10,
         "reactions": 284,
-        "same_pair": 146,
-        "different_pair": 138,
-        "mcnemar_p": 6.265218627961812e-30
+        "same_pair": 140,
+        "different_pair": 144,
+        "mcnemar_p": 1.4344792661954539e-33
       },
-      "fpp_top_wrong_metacarto_right": 113,
-      "of_which_fpp_top_has_carrier": 109,
+      "fpp_top_wrong_metacarto_right": 121,
+      "of_which_fpp_top_has_carrier": 117,
       "examples": [
         {
           "reaction": "ASPK",
@@ -1620,13 +1663,18 @@
       "single": {
         "metacarto": {
           "considered": 413,
-          "agree": 393,
-          "rate": 0.9515738498789347
+          "agree": 401,
+          "rate": 0.9709443099273608
         },
         "fpp_top": {
           "considered": 412,
           "agree": 240,
           "rate": 0.5825242718446602
+        },
+        "fpp_top_no_carrier": {
+          "considered": 412,
+          "agree": 374,
+          "rate": 0.9077669902912622
         }
       },
       "sets": {
@@ -1650,17 +1698,17 @@
         }
       },
       "common": {
-        "both": 235,
-        "metacarto_only": 157,
-        "fpp_only": 5,
-        "neither": 15,
+        "both": 237,
+        "metacarto_only": 163,
+        "fpp_only": 3,
+        "neither": 9,
         "reactions": 412,
-        "same_pair": 227,
-        "different_pair": 185,
-        "mcnemar_p": 3.0858614624862575e-40
+        "same_pair": 224,
+        "different_pair": 188,
+        "mcnemar_p": 1.630433513815137e-44
       },
-      "fpp_top_wrong_metacarto_right": 157,
-      "of_which_fpp_top_has_carrier": 151,
+      "fpp_top_wrong_metacarto_right": 163,
+      "of_which_fpp_top_has_carrier": 157,
       "examples": [
         {
           "reaction": "3OAR100",
@@ -1818,13 +1866,18 @@
       "single": {
         "metacarto": {
           "considered": 260,
-          "agree": 252,
-          "rate": 0.9692307692307692
+          "agree": 253,
+          "rate": 0.9730769230769231
         },
         "fpp_top": {
           "considered": 260,
           "agree": 152,
           "rate": 0.5846153846153846
+        },
+        "fpp_top_no_carrier": {
+          "considered": 260,
+          "agree": 225,
+          "rate": 0.8653846153846154
         }
       },
       "sets": {
@@ -1848,14 +1901,14 @@
         }
       },
       "common": {
-        "both": 149,
+        "both": 150,
         "metacarto_only": 103,
-        "fpp_only": 3,
+        "fpp_only": 2,
         "neither": 5,
         "reactions": 260,
-        "same_pair": 135,
-        "different_pair": 125,
-        "mcnemar_p": 4.895670777801599e-27
+        "same_pair": 136,
+        "different_pair": 124,
+        "mcnemar_p": 2.744249874037595e-28
       },
       "fpp_top_wrong_metacarto_right": 103,
       "of_which_fpp_top_has_carrier": 97,
@@ -2016,13 +2069,18 @@
       "single": {
         "metacarto": {
           "considered": 262,
-          "agree": 254,
-          "rate": 0.9694656488549618
+          "agree": 255,
+          "rate": 0.9732824427480916
         },
         "fpp_top": {
           "considered": 262,
           "agree": 154,
           "rate": 0.5877862595419847
+        },
+        "fpp_top_no_carrier": {
+          "considered": 262,
+          "agree": 227,
+          "rate": 0.8664122137404581
         }
       },
       "sets": {
@@ -2046,14 +2104,14 @@
         }
       },
       "common": {
-        "both": 151,
+        "both": 152,
         "metacarto_only": 103,
-        "fpp_only": 3,
+        "fpp_only": 2,
         "neither": 5,
         "reactions": 262,
-        "same_pair": 137,
-        "different_pair": 125,
-        "mcnemar_p": 4.895670777801599e-27
+        "same_pair": 138,
+        "different_pair": 124,
+        "mcnemar_p": 2.744249874037595e-28
       },
       "fpp_top_wrong_metacarto_right": 103,
       "of_which_fpp_top_has_carrier": 97,
@@ -2214,13 +2272,18 @@
       "single": {
         "metacarto": {
           "considered": 263,
-          "agree": 255,
-          "rate": 0.9695817490494296
+          "agree": 256,
+          "rate": 0.973384030418251
         },
         "fpp_top": {
           "considered": 263,
           "agree": 155,
           "rate": 0.5893536121673004
+        },
+        "fpp_top_no_carrier": {
+          "considered": 263,
+          "agree": 228,
+          "rate": 0.8669201520912547
         }
       },
       "sets": {
@@ -2244,14 +2307,14 @@
         }
       },
       "common": {
-        "both": 152,
+        "both": 153,
         "metacarto_only": 103,
-        "fpp_only": 3,
+        "fpp_only": 2,
         "neither": 5,
         "reactions": 263,
-        "same_pair": 137,
-        "different_pair": 126,
-        "mcnemar_p": 4.895670777801599e-27
+        "same_pair": 138,
+        "different_pair": 125,
+        "mcnemar_p": 2.744249874037595e-28
       },
       "fpp_top_wrong_metacarto_right": 103,
       "of_which_fpp_top_has_carrier": 97,
@@ -2412,13 +2475,18 @@
       "single": {
         "metacarto": {
           "considered": 263,
-          "agree": 255,
-          "rate": 0.9695817490494296
+          "agree": 256,
+          "rate": 0.973384030418251
         },
         "fpp_top": {
           "considered": 263,
           "agree": 155,
           "rate": 0.5893536121673004
+        },
+        "fpp_top_no_carrier": {
+          "considered": 263,
+          "agree": 228,
+          "rate": 0.8669201520912547
         }
       },
       "sets": {
@@ -2442,14 +2510,14 @@
         }
       },
       "common": {
-        "both": 152,
+        "both": 153,
         "metacarto_only": 103,
-        "fpp_only": 3,
+        "fpp_only": 2,
         "neither": 5,
         "reactions": 263,
-        "same_pair": 137,
-        "different_pair": 126,
-        "mcnemar_p": 4.895670777801599e-27
+        "same_pair": 138,
+        "different_pair": 125,
+        "mcnemar_p": 2.744249874037595e-28
       },
       "fpp_top_wrong_metacarto_right": 103,
       "of_which_fpp_top_has_carrier": 97,
@@ -2617,6 +2685,11 @@
           "considered": 262,
           "agree": 154,
           "rate": 0.5877862595419847
+        },
+        "fpp_top_no_carrier": {
+          "considered": 262,
+          "agree": 227,
+          "rate": 0.8664122137404581
         }
       },
       "sets": {
@@ -2808,13 +2881,18 @@
       "single": {
         "metacarto": {
           "considered": 685,
-          "agree": 653,
-          "rate": 0.9532846715328467
+          "agree": 658,
+          "rate": 0.9605839416058394
         },
         "fpp_top": {
           "considered": 680,
           "agree": 417,
           "rate": 0.6132352941176471
+        },
+        "fpp_top_no_carrier": {
+          "considered": 680,
+          "agree": 614,
+          "rate": 0.9029411764705882
         }
       },
       "sets": {
@@ -2839,16 +2917,16 @@
       },
       "common": {
         "both": 414,
-        "metacarto_only": 235,
+        "metacarto_only": 240,
         "fpp_only": 3,
-        "neither": 28,
+        "neither": 23,
         "reactions": 680,
-        "same_pair": 408,
-        "different_pair": 272,
-        "mcnemar_p": 1.0174408616545886e-65
+        "same_pair": 404,
+        "different_pair": 276,
+        "mcnemar_p": 3.384118591356391e-67
       },
-      "fpp_top_wrong_metacarto_right": 235,
-      "of_which_fpp_top_has_carrier": 221,
+      "fpp_top_wrong_metacarto_right": 240,
+      "of_which_fpp_top_has_carrier": 226,
       "examples": [
         {
           "reaction": "3OAR60",
@@ -3006,13 +3084,18 @@
       "single": {
         "metacarto": {
           "considered": 229,
-          "agree": 216,
-          "rate": 0.9432314410480349
+          "agree": 219,
+          "rate": 0.9563318777292577
         },
         "fpp_top": {
           "considered": 229,
           "agree": 127,
           "rate": 0.5545851528384279
+        },
+        "fpp_top_no_carrier": {
+          "considered": 229,
+          "agree": 196,
+          "rate": 0.8558951965065502
         }
       },
       "sets": {
@@ -3036,17 +3119,17 @@
         }
       },
       "common": {
-        "both": 126,
-        "metacarto_only": 90,
-        "fpp_only": 1,
-        "neither": 12,
+        "both": 127,
+        "metacarto_only": 92,
+        "fpp_only": 0,
+        "neither": 10,
         "reactions": 229,
-        "same_pair": 120,
-        "different_pair": 109,
-        "mcnemar_p": 7.431700815906108e-26
+        "same_pair": 121,
+        "different_pair": 108,
+        "mcnemar_p": 4.0389678347315804e-28
       },
-      "fpp_top_wrong_metacarto_right": 90,
-      "of_which_fpp_top_has_carrier": 87,
+      "fpp_top_wrong_metacarto_right": 92,
+      "of_which_fpp_top_has_carrier": 89,
       "examples": [
         {
           "reaction": "XYLUR",
@@ -3204,13 +3287,18 @@
       "single": {
         "metacarto": {
           "considered": 689,
-          "agree": 650,
-          "rate": 0.9433962264150944
+          "agree": 656,
+          "rate": 0.9521044992743106
         },
         "fpp_top": {
           "considered": 687,
           "agree": 415,
           "rate": 0.604075691411936
+        },
+        "fpp_top_no_carrier": {
+          "considered": 687,
+          "agree": 620,
+          "rate": 0.9024745269286754
         }
       },
       "sets": {
@@ -3235,16 +3323,16 @@
       },
       "common": {
         "both": 410,
-        "metacarto_only": 239,
+        "metacarto_only": 245,
         "fpp_only": 5,
-        "neither": 33,
+        "neither": 27,
         "reactions": 687,
-        "same_pair": 408,
-        "different_pair": 279,
-        "mcnemar_p": 4.996585460613888e-64
+        "same_pair": 403,
+        "different_pair": 284,
+        "mcnemar_p": 8.819690233198441e-66
       },
-      "fpp_top_wrong_metacarto_right": 239,
-      "of_which_fpp_top_has_carrier": 227,
+      "fpp_top_wrong_metacarto_right": 245,
+      "of_which_fpp_top_has_carrier": 232,
       "examples": [
         {
           "reaction": "3HCINNMH",
@@ -3402,13 +3490,18 @@
       "single": {
         "metacarto": {
           "considered": 687,
-          "agree": 651,
-          "rate": 0.9475982532751092
+          "agree": 658,
+          "rate": 0.9577874818049491
         },
         "fpp_top": {
           "considered": 685,
           "agree": 416,
           "rate": 0.6072992700729927
+        },
+        "fpp_top_no_carrier": {
+          "considered": 685,
+          "agree": 618,
+          "rate": 0.9021897810218978
         }
       },
       "sets": {
@@ -3433,16 +3526,16 @@
       },
       "common": {
         "both": 411,
-        "metacarto_only": 239,
+        "metacarto_only": 246,
         "fpp_only": 5,
-        "neither": 30,
+        "neither": 23,
         "reactions": 685,
-        "same_pair": 407,
-        "different_pair": 278,
-        "mcnemar_p": 4.996585460613888e-64
+        "same_pair": 401,
+        "different_pair": 284,
+        "mcnemar_p": 4.499101439134502e-66
       },
-      "fpp_top_wrong_metacarto_right": 239,
-      "of_which_fpp_top_has_carrier": 226,
+      "fpp_top_wrong_metacarto_right": 246,
+      "of_which_fpp_top_has_carrier": 231,
       "examples": [
         {
           "reaction": "ABTA",
@@ -3600,13 +3693,18 @@
       "single": {
         "metacarto": {
           "considered": 891,
-          "agree": 823,
-          "rate": 0.9236812570145904
+          "agree": 837,
+          "rate": 0.9393939393939394
         },
         "fpp_top": {
           "considered": 891,
           "agree": 493,
           "rate": 0.55331088664422
+        },
+        "fpp_top_no_carrier": {
+          "considered": 891,
+          "agree": 755,
+          "rate": 0.8473625140291807
         }
       },
       "sets": {
@@ -3630,17 +3728,17 @@
         }
       },
       "common": {
-        "both": 478,
-        "metacarto_only": 345,
-        "fpp_only": 15,
-        "neither": 53,
+        "both": 481,
+        "metacarto_only": 356,
+        "fpp_only": 12,
+        "neither": 42,
         "reactions": 891,
-        "same_pair": 493,
-        "different_pair": 398,
-        "mcnemar_p": 1.1195698462494995e-82
+        "same_pair": 488,
+        "different_pair": 403,
+        "mcnemar_p": 3.697589630834001e-89
       },
-      "fpp_top_wrong_metacarto_right": 345,
-      "of_which_fpp_top_has_carrier": 327,
+      "fpp_top_wrong_metacarto_right": 356,
+      "of_which_fpp_top_has_carrier": 338,
       "examples": [
         {
           "reaction": "2HBO",
@@ -3798,13 +3896,18 @@
       "single": {
         "metacarto": {
           "considered": 524,
-          "agree": 486,
-          "rate": 0.9274809160305344
+          "agree": 493,
+          "rate": 0.9408396946564885
         },
         "fpp_top": {
           "considered": 524,
           "agree": 294,
           "rate": 0.5610687022900763
+        },
+        "fpp_top_no_carrier": {
+          "considered": 524,
+          "agree": 451,
+          "rate": 0.8606870229007634
         }
       },
       "sets": {
@@ -3828,17 +3931,17 @@
         }
       },
       "common": {
-        "both": 287,
-        "metacarto_only": 199,
-        "fpp_only": 7,
-        "neither": 31,
+        "both": 288,
+        "metacarto_only": 205,
+        "fpp_only": 6,
+        "neither": 25,
         "reactions": 524,
-        "same_pair": 286,
-        "different_pair": 238,
-        "mcnemar_p": 5.677205882862376e-50
+        "same_pair": 285,
+        "different_pair": 239,
+        "mcnemar_p": 7.139841502916385e-53
       },
-      "fpp_top_wrong_metacarto_right": 199,
-      "of_which_fpp_top_has_carrier": 192,
+      "fpp_top_wrong_metacarto_right": 205,
+      "of_which_fpp_top_has_carrier": 198,
       "examples": [
         {
           "reaction": "PRO1x",
@@ -3996,10 +4099,15 @@
       "single": {
         "metacarto": {
           "considered": 457,
-          "agree": 404,
-          "rate": 0.8840262582056893
+          "agree": 412,
+          "rate": 0.9015317286652079
         },
         "fpp_top": {
+          "considered": 1,
+          "agree": 1,
+          "rate": 1.0
+        },
+        "fpp_top_no_carrier": {
           "considered": 1,
           "agree": 1,
           "rate": 1.0
@@ -4049,13 +4157,18 @@
       "single": {
         "metacarto": {
           "considered": 436,
-          "agree": 404,
-          "rate": 0.926605504587156
+          "agree": 411,
+          "rate": 0.9426605504587156
         },
         "fpp_top": {
           "considered": 436,
           "agree": 235,
           "rate": 0.5389908256880734
+        },
+        "fpp_top_no_carrier": {
+          "considered": 436,
+          "agree": 376,
+          "rate": 0.8623853211009175
         }
       },
       "sets": {
@@ -4080,16 +4193,16 @@
       },
       "common": {
         "both": 231,
-        "metacarto_only": 173,
+        "metacarto_only": 180,
         "fpp_only": 4,
-        "neither": 28,
+        "neither": 21,
         "reactions": 436,
-        "same_pair": 227,
-        "different_pair": 209,
-        "mcnemar_p": 4.223015641757325e-46
+        "same_pair": 224,
+        "different_pair": 212,
+        "mcnemar_p": 3.85449987780221e-48
       },
-      "fpp_top_wrong_metacarto_right": 173,
-      "of_which_fpp_top_has_carrier": 167,
+      "fpp_top_wrong_metacarto_right": 180,
+      "of_which_fpp_top_has_carrier": 174,
       "examples": [
         {
           "reaction": "ASNS2",
@@ -4247,13 +4360,18 @@
       "single": {
         "metacarto": {
           "considered": 677,
-          "agree": 642,
-          "rate": 0.948301329394387
+          "agree": 648,
+          "rate": 0.9571639586410635
         },
         "fpp_top": {
           "considered": 670,
           "agree": 409,
           "rate": 0.6104477611940299
+        },
+        "fpp_top_no_carrier": {
+          "considered": 670,
+          "agree": 604,
+          "rate": 0.9014925373134328
         }
       },
       "sets": {
@@ -4278,16 +4396,16 @@
       },
       "common": {
         "both": 405,
-        "metacarto_only": 231,
+        "metacarto_only": 237,
         "fpp_only": 4,
-        "neither": 30,
+        "neither": 24,
         "reactions": 670,
-        "same_pair": 400,
-        "different_pair": 270,
-        "mcnemar_p": 4.5647499802206254e-63
+        "same_pair": 395,
+        "different_pair": 275,
+        "mcnemar_p": 7.89082115703587e-65
       },
-      "fpp_top_wrong_metacarto_right": 231,
-      "of_which_fpp_top_has_carrier": 218,
+      "fpp_top_wrong_metacarto_right": 237,
+      "of_which_fpp_top_has_carrier": 223,
       "examples": [
         {
           "reaction": "ACALD",
@@ -4445,13 +4563,18 @@
       "single": {
         "metacarto": {
           "considered": 681,
-          "agree": 647,
-          "rate": 0.9500734214390602
+          "agree": 653,
+          "rate": 0.9588839941262849
         },
         "fpp_top": {
           "considered": 678,
           "agree": 410,
           "rate": 0.6047197640117994
+        },
+        "fpp_top_no_carrier": {
+          "considered": 678,
+          "agree": 612,
+          "rate": 0.9026548672566371
         }
       },
       "sets": {
@@ -4476,16 +4599,16 @@
       },
       "common": {
         "both": 405,
-        "metacarto_only": 240,
+        "metacarto_only": 246,
         "fpp_only": 5,
-        "neither": 28,
+        "neither": 22,
         "reactions": 678,
-        "same_pair": 400,
-        "different_pair": 278,
-        "mcnemar_p": 2.550117333197226e-64
+        "same_pair": 395,
+        "different_pair": 283,
+        "mcnemar_p": 4.499101439134502e-66
       },
-      "fpp_top_wrong_metacarto_right": 240,
-      "of_which_fpp_top_has_carrier": 226,
+      "fpp_top_wrong_metacarto_right": 246,
+      "of_which_fpp_top_has_carrier": 231,
       "examples": [
         {
           "reaction": "3HCINNMH",
@@ -4643,13 +4766,18 @@
       "single": {
         "metacarto": {
           "considered": 699,
-          "agree": 664,
-          "rate": 0.949928469241774
+          "agree": 669,
+          "rate": 0.9570815450643777
         },
         "fpp_top": {
           "considered": 699,
           "agree": 426,
           "rate": 0.6094420600858369
+        },
+        "fpp_top_no_carrier": {
+          "considered": 699,
+          "agree": 633,
+          "rate": 0.9055793991416309
         }
       },
       "sets": {
@@ -4674,16 +4802,16 @@
       },
       "common": {
         "both": 422,
-        "metacarto_only": 242,
+        "metacarto_only": 247,
         "fpp_only": 4,
-        "neither": 31,
+        "neither": 26,
         "reactions": 699,
-        "same_pair": 418,
-        "different_pair": 281,
-        "mcnemar_p": 2.6774105130844226e-66
+        "same_pair": 412,
+        "different_pair": 287,
+        "mcnemar_p": 9.06957996627595e-68
       },
-      "fpp_top_wrong_metacarto_right": 242,
-      "of_which_fpp_top_has_carrier": 229,
+      "fpp_top_wrong_metacarto_right": 247,
+      "of_which_fpp_top_has_carrier": 233,
       "examples": [
         {
           "reaction": "3HCINNMH",
@@ -4841,13 +4969,18 @@
       "single": {
         "metacarto": {
           "considered": 700,
-          "agree": 669,
-          "rate": 0.9557142857142857
+          "agree": 674,
+          "rate": 0.9628571428571429
         },
         "fpp_top": {
           "considered": 700,
           "agree": 425,
           "rate": 0.6071428571428571
+        },
+        "fpp_top_no_carrier": {
+          "considered": 700,
+          "agree": 633,
+          "rate": 0.9042857142857142
         }
       },
       "sets": {
@@ -4872,16 +5005,16 @@
       },
       "common": {
         "both": 422,
-        "metacarto_only": 247,
+        "metacarto_only": 252,
         "fpp_only": 3,
-        "neither": 28,
+        "neither": 23,
         "reactions": 700,
-        "same_pair": 416,
-        "different_pair": 284,
-        "mcnemar_p": 2.878954254955859e-69
+        "same_pair": 411,
+        "different_pair": 289,
+        "mcnemar_p": 9.547374153809882e-71
       },
-      "fpp_top_wrong_metacarto_right": 247,
-      "of_which_fpp_top_has_carrier": 232,
+      "fpp_top_wrong_metacarto_right": 252,
+      "of_which_fpp_top_has_carrier": 236,
       "examples": [
         {
           "reaction": "3HCINNMH",
@@ -5039,13 +5172,18 @@
       "single": {
         "metacarto": {
           "considered": 688,
-          "agree": 656,
-          "rate": 0.9534883720930233
+          "agree": 662,
+          "rate": 0.9622093023255814
         },
         "fpp_top": {
           "considered": 688,
           "agree": 417,
           "rate": 0.6061046511627907
+        },
+        "fpp_top_no_carrier": {
+          "considered": 688,
+          "agree": 621,
+          "rate": 0.9026162790697675
         }
       },
       "sets": {
@@ -5070,16 +5208,16 @@
       },
       "common": {
         "both": 414,
-        "metacarto_only": 242,
+        "metacarto_only": 248,
         "fpp_only": 3,
-        "neither": 29,
+        "neither": 23,
         "reactions": 688,
-        "same_pair": 407,
-        "different_pair": 281,
-        "mcnemar_p": 8.670904689717221e-68
+        "same_pair": 401,
+        "different_pair": 287,
+        "mcnemar_p": 1.4568191066513467e-69
       },
-      "fpp_top_wrong_metacarto_right": 242,
-      "of_which_fpp_top_has_carrier": 227,
+      "fpp_top_wrong_metacarto_right": 248,
+      "of_which_fpp_top_has_carrier": 231,
       "examples": [
         {
           "reaction": "ACS",
@@ -5237,13 +5375,18 @@
       "single": {
         "metacarto": {
           "considered": 694,
-          "agree": 665,
-          "rate": 0.9582132564841499
+          "agree": 671,
+          "rate": 0.9668587896253602
         },
         "fpp_top": {
           "considered": 694,
           "agree": 426,
           "rate": 0.6138328530259366
+        },
+        "fpp_top_no_carrier": {
+          "considered": 694,
+          "agree": 630,
+          "rate": 0.9077809798270894
         }
       },
       "sets": {
@@ -5268,16 +5411,16 @@
       },
       "common": {
         "both": 423,
-        "metacarto_only": 242,
+        "metacarto_only": 248,
         "fpp_only": 3,
-        "neither": 26,
+        "neither": 20,
         "reactions": 694,
-        "same_pair": 413,
-        "different_pair": 281,
-        "mcnemar_p": 8.670904689717221e-68
+        "same_pair": 407,
+        "different_pair": 287,
+        "mcnemar_p": 1.4568191066513467e-69
       },
-      "fpp_top_wrong_metacarto_right": 242,
-      "of_which_fpp_top_has_carrier": 228,
+      "fpp_top_wrong_metacarto_right": 248,
+      "of_which_fpp_top_has_carrier": 232,
       "examples": [
         {
           "reaction": "ACGAMK",
@@ -5435,13 +5578,18 @@
       "single": {
         "metacarto": {
           "considered": 697,
-          "agree": 664,
-          "rate": 0.9526542324246772
+          "agree": 670,
+          "rate": 0.9612625538020086
         },
         "fpp_top": {
           "considered": 697,
           "agree": 426,
           "rate": 0.6111908177905309
+        },
+        "fpp_top_no_carrier": {
+          "considered": 697,
+          "agree": 631,
+          "rate": 0.9053084648493543
         }
       },
       "sets": {
@@ -5466,16 +5614,16 @@
       },
       "common": {
         "both": 422,
-        "metacarto_only": 242,
+        "metacarto_only": 248,
         "fpp_only": 4,
-        "neither": 29,
+        "neither": 23,
         "reactions": 697,
-        "same_pair": 416,
-        "different_pair": 281,
-        "mcnemar_p": 2.6774105130844226e-66
+        "same_pair": 410,
+        "different_pair": 287,
+        "mcnemar_p": 4.607630938470542e-68
       },
-      "fpp_top_wrong_metacarto_right": 242,
-      "of_which_fpp_top_has_carrier": 229,
+      "fpp_top_wrong_metacarto_right": 248,
+      "of_which_fpp_top_has_carrier": 233,
       "examples": [
         {
           "reaction": "3OAR100",
@@ -5633,13 +5781,18 @@
       "single": {
         "metacarto": {
           "considered": 696,
-          "agree": 665,
-          "rate": 0.9554597701149425
+          "agree": 670,
+          "rate": 0.9626436781609196
         },
         "fpp_top": {
           "considered": 696,
           "agree": 423,
           "rate": 0.6077586206896551
+        },
+        "fpp_top_no_carrier": {
+          "considered": 696,
+          "agree": 629,
+          "rate": 0.9037356321839081
         }
       },
       "sets": {
@@ -5664,16 +5817,16 @@
       },
       "common": {
         "both": 420,
-        "metacarto_only": 245,
+        "metacarto_only": 250,
         "fpp_only": 3,
-        "neither": 28,
+        "neither": 23,
         "reactions": 696,
-        "same_pair": 413,
-        "different_pair": 283,
-        "mcnemar_p": 1.1241657220055618e-68
+        "same_pair": 409,
+        "different_pair": 287,
+        "mcnemar_p": 3.729799529869939e-70
       },
-      "fpp_top_wrong_metacarto_right": 245,
-      "of_which_fpp_top_has_carrier": 230,
+      "fpp_top_wrong_metacarto_right": 250,
+      "of_which_fpp_top_has_carrier": 234,
       "examples": [
         {
           "reaction": "3HCINNMH",
@@ -5831,13 +5984,18 @@
       "single": {
         "metacarto": {
           "considered": 699,
-          "agree": 664,
-          "rate": 0.949928469241774
+          "agree": 670,
+          "rate": 0.9585121602288984
         },
         "fpp_top": {
           "considered": 694,
           "agree": 423,
           "rate": 0.6095100864553314
+        },
+        "fpp_top_no_carrier": {
+          "considered": 694,
+          "agree": 629,
+          "rate": 0.9063400576368876
         }
       },
       "sets": {
@@ -5862,16 +6020,16 @@
       },
       "common": {
         "both": 418,
-        "metacarto_only": 242,
+        "metacarto_only": 248,
         "fpp_only": 5,
-        "neither": 29,
+        "neither": 23,
         "reactions": 694,
-        "same_pair": 412,
-        "different_pair": 282,
-        "mcnemar_p": 6.640866658129078e-65
+        "same_pair": 407,
+        "different_pair": 287,
+        "mcnemar_p": 1.1704874643916681e-66
       },
-      "fpp_top_wrong_metacarto_right": 242,
-      "of_which_fpp_top_has_carrier": 229,
+      "fpp_top_wrong_metacarto_right": 248,
+      "of_which_fpp_top_has_carrier": 234,
       "examples": [
         {
           "reaction": "RBK_L1",
@@ -5896,6 +6054,18 @@
             "adp"
           ],
           "fpp_top_has_carrier": true
+        },
+        {
+          "reaction": "RHCCE",
+          "metacarto": [
+            "rhcys",
+            "hcys__L"
+          ],
+          "fpp_top": [
+            "rhcys",
+            "dhptd"
+          ],
+          "fpp_top_has_carrier": false
         },
         {
           "reaction": "SELNPS",
@@ -6004,18 +6174,6 @@
             "nadp"
           ],
           "fpp_top_has_carrier": true
-        },
-        {
-          "reaction": "3OAR60",
-          "metacarto": [
-            "3ohexACP",
-            "3hhexACP"
-          ],
-          "fpp_top": [
-            "nadph",
-            "nadp"
-          ],
-          "fpp_top_has_carrier": true
         }
       ]
     },
@@ -6029,13 +6187,18 @@
       "single": {
         "metacarto": {
           "considered": 684,
-          "agree": 652,
-          "rate": 0.9532163742690059
+          "agree": 657,
+          "rate": 0.9605263157894737
         },
         "fpp_top": {
           "considered": 681,
           "agree": 417,
           "rate": 0.6123348017621145
+        },
+        "fpp_top_no_carrier": {
+          "considered": 681,
+          "agree": 615,
+          "rate": 0.9030837004405287
         }
       },
       "sets": {
@@ -6060,16 +6223,16 @@
       },
       "common": {
         "both": 414,
-        "metacarto_only": 236,
+        "metacarto_only": 241,
         "fpp_only": 3,
-        "neither": 28,
+        "neither": 23,
         "reactions": 681,
-        "same_pair": 408,
-        "different_pair": 273,
-        "mcnemar_p": 5.15159471436294e-66
+        "same_pair": 404,
+        "different_pair": 277,
+        "mcnemar_p": 1.7130338048695998e-67
       },
-      "fpp_top_wrong_metacarto_right": 236,
-      "of_which_fpp_top_has_carrier": 222,
+      "fpp_top_wrong_metacarto_right": 241,
+      "of_which_fpp_top_has_carrier": 227,
       "examples": [
         {
           "reaction": "3KGK",
@@ -6227,13 +6390,18 @@
       "single": {
         "metacarto": {
           "considered": 691,
-          "agree": 654,
-          "rate": 0.9464544138929089
+          "agree": 660,
+          "rate": 0.9551374819102749
         },
         "fpp_top": {
           "considered": 688,
           "agree": 415,
           "rate": 0.6031976744186046
+        },
+        "fpp_top_no_carrier": {
+          "considered": 688,
+          "agree": 621,
+          "rate": 0.9026162790697675
         }
       },
       "sets": {
@@ -6258,16 +6426,16 @@
       },
       "common": {
         "both": 410,
-        "metacarto_only": 242,
+        "metacarto_only": 248,
         "fpp_only": 5,
-        "neither": 31,
+        "neither": 25,
         "reactions": 688,
-        "same_pair": 408,
-        "different_pair": 280,
-        "mcnemar_p": 6.640866658129078e-65
+        "same_pair": 403,
+        "different_pair": 285,
+        "mcnemar_p": 1.1704874643916681e-66
       },
-      "fpp_top_wrong_metacarto_right": 242,
-      "of_which_fpp_top_has_carrier": 229,
+      "fpp_top_wrong_metacarto_right": 248,
+      "of_which_fpp_top_has_carrier": 234,
       "examples": [
         {
           "reaction": "3HCINNMH",
@@ -6425,13 +6593,18 @@
       "single": {
         "metacarto": {
           "considered": 693,
-          "agree": 656,
-          "rate": 0.9466089466089466
+          "agree": 662,
+          "rate": 0.9552669552669553
         },
         "fpp_top": {
           "considered": 690,
           "agree": 417,
           "rate": 0.6043478260869565
+        },
+        "fpp_top_no_carrier": {
+          "considered": 690,
+          "agree": 623,
+          "rate": 0.9028985507246376
         }
       },
       "sets": {
@@ -6456,16 +6629,16 @@
       },
       "common": {
         "both": 412,
-        "metacarto_only": 242,
+        "metacarto_only": 248,
         "fpp_only": 5,
-        "neither": 31,
+        "neither": 25,
         "reactions": 690,
-        "same_pair": 410,
-        "different_pair": 280,
-        "mcnemar_p": 6.640866658129078e-65
+        "same_pair": 405,
+        "different_pair": 285,
+        "mcnemar_p": 1.1704874643916681e-66
       },
-      "fpp_top_wrong_metacarto_right": 242,
-      "of_which_fpp_top_has_carrier": 229,
+      "fpp_top_wrong_metacarto_right": 248,
+      "of_which_fpp_top_has_carrier": 234,
       "examples": [
         {
           "reaction": "3HCINNMH",
@@ -6623,13 +6796,18 @@
       "single": {
         "metacarto": {
           "considered": 686,
-          "agree": 649,
-          "rate": 0.9460641399416909
+          "agree": 656,
+          "rate": 0.956268221574344
         },
         "fpp_top": {
           "considered": 684,
           "agree": 413,
           "rate": 0.6038011695906432
+        },
+        "fpp_top_no_carrier": {
+          "considered": 684,
+          "agree": 616,
+          "rate": 0.9005847953216374
         }
       },
       "sets": {
@@ -6654,16 +6832,16 @@
       },
       "common": {
         "both": 408,
-        "metacarto_only": 240,
+        "metacarto_only": 247,
         "fpp_only": 5,
-        "neither": 31,
+        "neither": 24,
         "reactions": 684,
-        "same_pair": 406,
-        "different_pair": 278,
-        "mcnemar_p": 2.550117333197226e-64
+        "same_pair": 400,
+        "different_pair": 284,
+        "mcnemar_p": 2.2948986193986309e-66
       },
-      "fpp_top_wrong_metacarto_right": 240,
-      "of_which_fpp_top_has_carrier": 227,
+      "fpp_top_wrong_metacarto_right": 247,
+      "of_which_fpp_top_has_carrier": 232,
       "examples": [
         {
           "reaction": "3OAR80",
@@ -6821,13 +6999,18 @@
       "single": {
         "metacarto": {
           "considered": 696,
-          "agree": 659,
-          "rate": 0.9468390804597702
+          "agree": 664,
+          "rate": 0.9540229885057471
         },
         "fpp_top": {
           "considered": 694,
           "agree": 420,
           "rate": 0.6051873198847262
+        },
+        "fpp_top_no_carrier": {
+          "considered": 694,
+          "agree": 626,
+          "rate": 0.9020172910662824
         }
       },
       "sets": {
@@ -6852,16 +7035,16 @@
       },
       "common": {
         "both": 415,
-        "metacarto_only": 243,
+        "metacarto_only": 248,
         "fpp_only": 5,
-        "neither": 31,
+        "neither": 26,
         "reactions": 694,
-        "same_pair": 413,
-        "different_pair": 281,
-        "mcnemar_p": 3.388465780268134e-65
+        "same_pair": 409,
+        "different_pair": 285,
+        "mcnemar_p": 1.1704874643916681e-66
       },
-      "fpp_top_wrong_metacarto_right": 243,
-      "of_which_fpp_top_has_carrier": 229,
+      "fpp_top_wrong_metacarto_right": 248,
+      "of_which_fpp_top_has_carrier": 234,
       "examples": [
         {
           "reaction": "3OAR100",
@@ -7019,13 +7202,18 @@
       "single": {
         "metacarto": {
           "considered": 689,
-          "agree": 652,
-          "rate": 0.9462989840348331
+          "agree": 658,
+          "rate": 0.9550072568940493
         },
         "fpp_top": {
           "considered": 687,
           "agree": 415,
           "rate": 0.604075691411936
+        },
+        "fpp_top_no_carrier": {
+          "considered": 687,
+          "agree": 620,
+          "rate": 0.9024745269286754
         }
       },
       "sets": {
@@ -7050,16 +7238,16 @@
       },
       "common": {
         "both": 410,
-        "metacarto_only": 241,
+        "metacarto_only": 247,
         "fpp_only": 5,
-        "neither": 31,
+        "neither": 25,
         "reactions": 687,
-        "same_pair": 408,
-        "different_pair": 279,
-        "mcnemar_p": 1.3013992264949714e-64
+        "same_pair": 403,
+        "different_pair": 284,
+        "mcnemar_p": 2.2948986193986309e-66
       },
-      "fpp_top_wrong_metacarto_right": 241,
-      "of_which_fpp_top_has_carrier": 228,
+      "fpp_top_wrong_metacarto_right": 247,
+      "of_which_fpp_top_has_carrier": 233,
       "examples": [
         {
           "reaction": "3HCINNMH",
@@ -7217,13 +7405,18 @@
       "single": {
         "metacarto": {
           "considered": 687,
-          "agree": 655,
-          "rate": 0.9534206695778749
+          "agree": 660,
+          "rate": 0.9606986899563319
         },
         "fpp_top": {
           "considered": 680,
           "agree": 417,
           "rate": 0.6132352941176471
+        },
+        "fpp_top_no_carrier": {
+          "considered": 680,
+          "agree": 614,
+          "rate": 0.9029411764705882
         }
       },
       "sets": {
@@ -7248,16 +7441,16 @@
       },
       "common": {
         "both": 414,
-        "metacarto_only": 235,
+        "metacarto_only": 240,
         "fpp_only": 3,
-        "neither": 28,
+        "neither": 23,
         "reactions": 680,
-        "same_pair": 408,
-        "different_pair": 272,
-        "mcnemar_p": 1.0174408616545886e-65
+        "same_pair": 404,
+        "different_pair": 276,
+        "mcnemar_p": 3.384118591356391e-67
       },
-      "fpp_top_wrong_metacarto_right": 235,
-      "of_which_fpp_top_has_carrier": 221,
+      "fpp_top_wrong_metacarto_right": 240,
+      "of_which_fpp_top_has_carrier": 226,
       "examples": [
         {
           "reaction": "ABTA",
@@ -7415,13 +7608,18 @@
       "single": {
         "metacarto": {
           "considered": 675,
-          "agree": 645,
-          "rate": 0.9555555555555556
+          "agree": 650,
+          "rate": 0.9629629629629629
         },
         "fpp_top": {
           "considered": 672,
           "agree": 410,
           "rate": 0.6101190476190477
+        },
+        "fpp_top_no_carrier": {
+          "considered": 672,
+          "agree": 607,
+          "rate": 0.9032738095238095
         }
       },
       "sets": {
@@ -7446,16 +7644,16 @@
       },
       "common": {
         "both": 407,
-        "metacarto_only": 236,
+        "metacarto_only": 241,
         "fpp_only": 3,
-        "neither": 26,
+        "neither": 21,
         "reactions": 672,
-        "same_pair": 397,
-        "different_pair": 275,
-        "mcnemar_p": 5.15159471436294e-66
+        "same_pair": 393,
+        "different_pair": 279,
+        "mcnemar_p": 1.7130338048695998e-67
       },
-      "fpp_top_wrong_metacarto_right": 236,
-      "of_which_fpp_top_has_carrier": 221,
+      "fpp_top_wrong_metacarto_right": 241,
+      "of_which_fpp_top_has_carrier": 226,
       "examples": [
         {
           "reaction": "3HCINNMH",
@@ -7613,10 +7811,15 @@
       "single": {
         "metacarto": {
           "considered": 691,
-          "agree": 628,
-          "rate": 0.9088277858176556
+          "agree": 645,
+          "rate": 0.9334298118668596
         },
         "fpp_top": {
+          "considered": 0,
+          "agree": 0,
+          "rate": null
+        },
+        "fpp_top_no_carrier": {
           "considered": 0,
           "agree": 0,
           "rate": null
@@ -7666,13 +7869,18 @@
       "single": {
         "metacarto": {
           "considered": 695,
-          "agree": 662,
-          "rate": 0.9525179856115108
+          "agree": 667,
+          "rate": 0.9597122302158273
         },
         "fpp_top": {
           "considered": 687,
           "agree": 421,
           "rate": 0.6128093158660844
+        },
+        "fpp_top_no_carrier": {
+          "considered": 687,
+          "agree": 620,
+          "rate": 0.9024745269286754
         }
       },
       "sets": {
@@ -7697,16 +7905,16 @@
       },
       "common": {
         "both": 418,
-        "metacarto_only": 238,
+        "metacarto_only": 243,
         "fpp_only": 3,
-        "neither": 28,
+        "neither": 23,
         "reactions": 687,
-        "same_pair": 411,
-        "different_pair": 276,
-        "mcnemar_p": 1.320500255234396e-66
+        "same_pair": 407,
+        "different_pair": 280,
+        "mcnemar_p": 4.388753505936642e-68
       },
-      "fpp_top_wrong_metacarto_right": 238,
-      "of_which_fpp_top_has_carrier": 223,
+      "fpp_top_wrong_metacarto_right": 243,
+      "of_which_fpp_top_has_carrier": 228,
       "examples": [
         {
           "reaction": "3HCINNMH",
@@ -7864,13 +8072,18 @@
       "single": {
         "metacarto": {
           "considered": 691,
-          "agree": 658,
-          "rate": 0.9522431259044862
+          "agree": 663,
+          "rate": 0.959479015918958
         },
         "fpp_top": {
           "considered": 686,
           "agree": 417,
           "rate": 0.607871720116618
+        },
+        "fpp_top_no_carrier": {
+          "considered": 686,
+          "agree": 620,
+          "rate": 0.9037900874635568
         }
       },
       "sets": {
@@ -7895,16 +8108,16 @@
       },
       "common": {
         "both": 413,
-        "metacarto_only": 241,
+        "metacarto_only": 246,
         "fpp_only": 4,
-        "neither": 28,
+        "neither": 23,
         "reactions": 686,
-        "same_pair": 406,
-        "different_pair": 280,
-        "mcnemar_p": 5.268111979271673e-66
+        "same_pair": 402,
+        "different_pair": 284,
+        "mcnemar_p": 1.7851264507056314e-67
       },
-      "fpp_top_wrong_metacarto_right": 241,
-      "of_which_fpp_top_has_carrier": 227,
+      "fpp_top_wrong_metacarto_right": 246,
+      "of_which_fpp_top_has_carrier": 232,
       "examples": [
         {
           "reaction": "3HCINNMH",
@@ -8062,13 +8275,18 @@
       "single": {
         "metacarto": {
           "considered": 698,
-          "agree": 662,
-          "rate": 0.9484240687679083
+          "agree": 668,
+          "rate": 0.9570200573065902
         },
         "fpp_top": {
           "considered": 695,
           "agree": 423,
           "rate": 0.6086330935251798
+        },
+        "fpp_top_no_carrier": {
+          "considered": 695,
+          "agree": 629,
+          "rate": 0.9050359712230216
         }
       },
       "sets": {
@@ -8093,16 +8311,16 @@
       },
       "common": {
         "both": 418,
-        "metacarto_only": 242,
+        "metacarto_only": 248,
         "fpp_only": 5,
-        "neither": 30,
+        "neither": 24,
         "reactions": 695,
-        "same_pair": 413,
-        "different_pair": 282,
-        "mcnemar_p": 6.640866658129078e-65
+        "same_pair": 408,
+        "different_pair": 287,
+        "mcnemar_p": 1.1704874643916681e-66
       },
-      "fpp_top_wrong_metacarto_right": 242,
-      "of_which_fpp_top_has_carrier": 229,
+      "fpp_top_wrong_metacarto_right": 248,
+      "of_which_fpp_top_has_carrier": 234,
       "examples": [
         {
           "reaction": "3KGK",
@@ -8260,13 +8478,18 @@
       "single": {
         "metacarto": {
           "considered": 694,
-          "agree": 661,
-          "rate": 0.952449567723343
+          "agree": 667,
+          "rate": 0.9610951008645533
         },
         "fpp_top": {
           "considered": 692,
           "agree": 423,
           "rate": 0.611271676300578
+        },
+        "fpp_top_no_carrier": {
+          "considered": 692,
+          "agree": 627,
+          "rate": 0.9060693641618497
         }
       },
       "sets": {
@@ -8291,16 +8514,16 @@
       },
       "common": {
         "both": 418,
-        "metacarto_only": 242,
+        "metacarto_only": 248,
         "fpp_only": 5,
-        "neither": 27,
+        "neither": 21,
         "reactions": 692,
-        "same_pair": 410,
-        "different_pair": 282,
-        "mcnemar_p": 6.640866658129078e-65
+        "same_pair": 405,
+        "different_pair": 287,
+        "mcnemar_p": 1.1704874643916681e-66
       },
-      "fpp_top_wrong_metacarto_right": 242,
-      "of_which_fpp_top_has_carrier": 228,
+      "fpp_top_wrong_metacarto_right": 248,
+      "of_which_fpp_top_has_carrier": 233,
       "examples": [
         {
           "reaction": "3HCINNMH",
@@ -8458,13 +8681,18 @@
       "single": {
         "metacarto": {
           "considered": 697,
-          "agree": 662,
-          "rate": 0.9497847919655668
+          "agree": 668,
+          "rate": 0.9583931133428981
         },
         "fpp_top": {
           "considered": 695,
           "agree": 424,
           "rate": 0.6100719424460431
+        },
+        "fpp_top_no_carrier": {
+          "considered": 695,
+          "agree": 630,
+          "rate": 0.9064748201438849
         }
       },
       "sets": {
@@ -8489,16 +8717,16 @@
       },
       "common": {
         "both": 419,
-        "metacarto_only": 242,
+        "metacarto_only": 248,
         "fpp_only": 5,
-        "neither": 29,
+        "neither": 23,
         "reactions": 695,
-        "same_pair": 413,
-        "different_pair": 282,
-        "mcnemar_p": 6.640866658129078e-65
+        "same_pair": 408,
+        "different_pair": 287,
+        "mcnemar_p": 1.1704874643916681e-66
       },
-      "fpp_top_wrong_metacarto_right": 242,
-      "of_which_fpp_top_has_carrier": 229,
+      "fpp_top_wrong_metacarto_right": 248,
+      "of_which_fpp_top_has_carrier": 234,
       "examples": [
         {
           "reaction": "3HCINNMH",
@@ -8656,13 +8884,18 @@
       "single": {
         "metacarto": {
           "considered": 686,
-          "agree": 654,
-          "rate": 0.9533527696793003
+          "agree": 659,
+          "rate": 0.9606413994169096
         },
         "fpp_top": {
           "considered": 681,
           "agree": 418,
           "rate": 0.6138032305433186
+        },
+        "fpp_top_no_carrier": {
+          "considered": 681,
+          "agree": 615,
+          "rate": 0.9030837004405287
         }
       },
       "sets": {
@@ -8687,16 +8920,16 @@
       },
       "common": {
         "both": 415,
-        "metacarto_only": 235,
+        "metacarto_only": 240,
         "fpp_only": 3,
-        "neither": 28,
+        "neither": 23,
         "reactions": 681,
-        "same_pair": 409,
-        "different_pair": 272,
-        "mcnemar_p": 1.0174408616545886e-65
+        "same_pair": 405,
+        "different_pair": 276,
+        "mcnemar_p": 3.384118591356391e-67
       },
-      "fpp_top_wrong_metacarto_right": 235,
-      "of_which_fpp_top_has_carrier": 221,
+      "fpp_top_wrong_metacarto_right": 240,
+      "of_which_fpp_top_has_carrier": 226,
       "examples": [
         {
           "reaction": "3KGK",
@@ -8854,13 +9087,18 @@
       "single": {
         "metacarto": {
           "considered": 685,
-          "agree": 653,
-          "rate": 0.9532846715328467
+          "agree": 658,
+          "rate": 0.9605839416058394
         },
         "fpp_top": {
           "considered": 681,
           "agree": 418,
           "rate": 0.6138032305433186
+        },
+        "fpp_top_no_carrier": {
+          "considered": 681,
+          "agree": 615,
+          "rate": 0.9030837004405287
         }
       },
       "sets": {
@@ -8885,16 +9123,16 @@
       },
       "common": {
         "both": 415,
-        "metacarto_only": 235,
+        "metacarto_only": 240,
         "fpp_only": 3,
-        "neither": 28,
+        "neither": 23,
         "reactions": 681,
-        "same_pair": 407,
-        "different_pair": 274,
-        "mcnemar_p": 1.0174408616545886e-65
+        "same_pair": 403,
+        "different_pair": 278,
+        "mcnemar_p": 3.384118591356391e-67
       },
-      "fpp_top_wrong_metacarto_right": 235,
-      "of_which_fpp_top_has_carrier": 221,
+      "fpp_top_wrong_metacarto_right": 240,
+      "of_which_fpp_top_has_carrier": 226,
       "examples": [
         {
           "reaction": "3OAR60",
@@ -9052,13 +9290,18 @@
       "single": {
         "metacarto": {
           "considered": 682,
-          "agree": 650,
-          "rate": 0.9530791788856305
+          "agree": 656,
+          "rate": 0.9618768328445748
         },
         "fpp_top": {
           "considered": 677,
           "agree": 415,
           "rate": 0.6129985228951256
+        },
+        "fpp_top_no_carrier": {
+          "considered": 677,
+          "agree": 611,
+          "rate": 0.9025110782865583
         }
       },
       "sets": {
@@ -9083,16 +9326,16 @@
       },
       "common": {
         "both": 412,
-        "metacarto_only": 234,
+        "metacarto_only": 240,
         "fpp_only": 3,
-        "neither": 28,
+        "neither": 22,
         "reactions": 677,
-        "same_pair": 406,
-        "different_pair": 271,
-        "mcnemar_p": 2.0093410860352543e-65
+        "same_pair": 401,
+        "different_pair": 276,
+        "mcnemar_p": 3.384118591356391e-67
       },
-      "fpp_top_wrong_metacarto_right": 234,
-      "of_which_fpp_top_has_carrier": 220,
+      "fpp_top_wrong_metacarto_right": 240,
+      "of_which_fpp_top_has_carrier": 225,
       "examples": [
         {
           "reaction": "3OAR100",
@@ -9250,13 +9493,18 @@
       "single": {
         "metacarto": {
           "considered": 698,
-          "agree": 664,
-          "rate": 0.9512893982808023
+          "agree": 670,
+          "rate": 0.9598853868194842
         },
         "fpp_top": {
           "considered": 696,
           "agree": 424,
           "rate": 0.6091954022988506
+        },
+        "fpp_top_no_carrier": {
+          "considered": 696,
+          "agree": 630,
+          "rate": 0.9051724137931034
         }
       },
       "sets": {
@@ -9281,16 +9529,16 @@
       },
       "common": {
         "both": 419,
-        "metacarto_only": 244,
+        "metacarto_only": 250,
         "fpp_only": 5,
-        "neither": 28,
+        "neither": 22,
         "reactions": 696,
-        "same_pair": 412,
-        "different_pair": 284,
-        "mcnemar_p": 1.7288044269563762e-65
+        "same_pair": 407,
+        "different_pair": 289,
+        "mcnemar_p": 3.044184759094947e-67
       },
-      "fpp_top_wrong_metacarto_right": 244,
-      "of_which_fpp_top_has_carrier": 230,
+      "fpp_top_wrong_metacarto_right": 250,
+      "of_which_fpp_top_has_carrier": 235,
       "examples": [
         {
           "reaction": "3HCINNMH",
@@ -9448,13 +9696,18 @@
       "single": {
         "metacarto": {
           "considered": 689,
-          "agree": 657,
-          "rate": 0.95355587808418
+          "agree": 662,
+          "rate": 0.9608127721335269
         },
         "fpp_top": {
           "considered": 685,
           "agree": 419,
           "rate": 0.6116788321167883
+        },
+        "fpp_top_no_carrier": {
+          "considered": 685,
+          "agree": 619,
+          "rate": 0.9036496350364963
         }
       },
       "sets": {
@@ -9479,16 +9732,16 @@
       },
       "common": {
         "both": 416,
-        "metacarto_only": 238,
+        "metacarto_only": 243,
         "fpp_only": 3,
-        "neither": 28,
+        "neither": 23,
         "reactions": 685,
-        "same_pair": 408,
-        "different_pair": 277,
-        "mcnemar_p": 1.320500255234396e-66
+        "same_pair": 404,
+        "different_pair": 281,
+        "mcnemar_p": 4.388753505936642e-68
       },
-      "fpp_top_wrong_metacarto_right": 238,
-      "of_which_fpp_top_has_carrier": 224,
+      "fpp_top_wrong_metacarto_right": 243,
+      "of_which_fpp_top_has_carrier": 229,
       "examples": [
         {
           "reaction": "3HCINNMH",
@@ -9646,13 +9899,18 @@
       "single": {
         "metacarto": {
           "considered": 681,
-          "agree": 651,
-          "rate": 0.9559471365638766
+          "agree": 656,
+          "rate": 0.9632892804698973
         },
         "fpp_top": {
           "considered": 677,
           "agree": 414,
           "rate": 0.6115214180206795
+        },
+        "fpp_top_no_carrier": {
+          "considered": 677,
+          "agree": 612,
+          "rate": 0.9039881831610044
         }
       },
       "sets": {
@@ -9677,16 +9935,16 @@
       },
       "common": {
         "both": 411,
-        "metacarto_only": 237,
+        "metacarto_only": 242,
         "fpp_only": 3,
-        "neither": 26,
+        "neither": 21,
         "reactions": 677,
-        "same_pair": 401,
-        "different_pair": 276,
-        "mcnemar_p": 2.6082630986389487e-66
+        "same_pair": 397,
+        "different_pair": 280,
+        "mcnemar_p": 8.670904689717221e-68
       },
-      "fpp_top_wrong_metacarto_right": 237,
-      "of_which_fpp_top_has_carrier": 222,
+      "fpp_top_wrong_metacarto_right": 242,
+      "of_which_fpp_top_has_carrier": 227,
       "examples": [
         {
           "reaction": "3OAR60",
@@ -9844,13 +10102,18 @@
       "single": {
         "metacarto": {
           "considered": 686,
-          "agree": 655,
-          "rate": 0.9548104956268222
+          "agree": 660,
+          "rate": 0.9620991253644315
         },
         "fpp_top": {
           "considered": 683,
           "agree": 416,
           "rate": 0.6090775988286969
+        },
+        "fpp_top_no_carrier": {
+          "considered": 683,
+          "agree": 617,
+          "rate": 0.9033674963396779
         }
       },
       "sets": {
@@ -9875,16 +10138,16 @@
       },
       "common": {
         "both": 413,
-        "metacarto_only": 240,
+        "metacarto_only": 245,
         "fpp_only": 3,
-        "neither": 27,
+        "neither": 22,
         "reactions": 683,
-        "same_pair": 404,
-        "different_pair": 279,
-        "mcnemar_p": 3.384118591356391e-67
+        "same_pair": 400,
+        "different_pair": 283,
+        "mcnemar_p": 1.1241657220055618e-68
       },
-      "fpp_top_wrong_metacarto_right": 240,
-      "of_which_fpp_top_has_carrier": 225,
+      "fpp_top_wrong_metacarto_right": 245,
+      "of_which_fpp_top_has_carrier": 230,
       "examples": [
         {
           "reaction": "3HCINNMH",
@@ -10042,13 +10305,18 @@
       "single": {
         "metacarto": {
           "considered": 700,
-          "agree": 669,
-          "rate": 0.9557142857142857
+          "agree": 674,
+          "rate": 0.9628571428571429
         },
         "fpp_top": {
           "considered": 696,
           "agree": 424,
           "rate": 0.6091954022988506
+        },
+        "fpp_top_no_carrier": {
+          "considered": 696,
+          "agree": 631,
+          "rate": 0.9066091954022989
         }
       },
       "sets": {
@@ -10073,16 +10341,16 @@
       },
       "common": {
         "both": 420,
-        "metacarto_only": 246,
+        "metacarto_only": 251,
         "fpp_only": 4,
-        "neither": 26,
+        "neither": 21,
         "reactions": 696,
-        "same_pair": 410,
-        "different_pair": 286,
-        "mcnemar_p": 1.7851264507056314e-67
+        "same_pair": 406,
+        "different_pair": 290,
+        "mcnemar_p": 6.039282377631001e-69
       },
-      "fpp_top_wrong_metacarto_right": 246,
-      "of_which_fpp_top_has_carrier": 231,
+      "fpp_top_wrong_metacarto_right": 251,
+      "of_which_fpp_top_has_carrier": 236,
       "examples": [
         {
           "reaction": "3HCINNMH",
@@ -10240,13 +10508,18 @@
       "single": {
         "metacarto": {
           "considered": 681,
-          "agree": 651,
-          "rate": 0.9559471365638766
+          "agree": 656,
+          "rate": 0.9632892804698973
         },
         "fpp_top": {
           "considered": 678,
           "agree": 415,
           "rate": 0.612094395280236
+        },
+        "fpp_top_no_carrier": {
+          "considered": 678,
+          "agree": 613,
+          "rate": 0.9041297935103245
         }
       },
       "sets": {
@@ -10271,16 +10544,16 @@
       },
       "common": {
         "both": 412,
-        "metacarto_only": 237,
+        "metacarto_only": 242,
         "fpp_only": 3,
-        "neither": 26,
+        "neither": 21,
         "reactions": 678,
-        "same_pair": 402,
-        "different_pair": 276,
-        "mcnemar_p": 2.6082630986389487e-66
+        "same_pair": 398,
+        "different_pair": 280,
+        "mcnemar_p": 8.670904689717221e-68
       },
-      "fpp_top_wrong_metacarto_right": 237,
-      "of_which_fpp_top_has_carrier": 222,
+      "fpp_top_wrong_metacarto_right": 242,
+      "of_which_fpp_top_has_carrier": 227,
       "examples": [
         {
           "reaction": "3HCINNMH",
@@ -10438,13 +10711,18 @@
       "single": {
         "metacarto": {
           "considered": 445,
-          "agree": 418,
-          "rate": 0.9393258426966292
+          "agree": 426,
+          "rate": 0.9573033707865168
         },
         "fpp_top": {
           "considered": 445,
           "agree": 272,
           "rate": 0.6112359550561798
+        },
+        "fpp_top_no_carrier": {
+          "considered": 445,
+          "agree": 391,
+          "rate": 0.8786516853932584
         }
       },
       "sets": {
@@ -10468,17 +10746,17 @@
         }
       },
       "common": {
-        "both": 266,
-        "metacarto_only": 152,
-        "fpp_only": 6,
-        "neither": 21,
+        "both": 267,
+        "metacarto_only": 159,
+        "fpp_only": 5,
+        "neither": 14,
         "reactions": 445,
-        "same_pair": 257,
-        "different_pair": 188,
-        "mcnemar_p": 1.1179820081105092e-37
+        "same_pair": 252,
+        "different_pair": 193,
+        "mcnemar_p": 8.205758237740989e-41
       },
-      "fpp_top_wrong_metacarto_right": 152,
-      "of_which_fpp_top_has_carrier": 144,
+      "fpp_top_wrong_metacarto_right": 159,
+      "of_which_fpp_top_has_carrier": 150,
       "examples": [
         {
           "reaction": "ABTA",
@@ -10636,13 +10914,18 @@
       "single": {
         "metacarto": {
           "considered": 700,
-          "agree": 669,
-          "rate": 0.9557142857142857
+          "agree": 674,
+          "rate": 0.9628571428571429
         },
         "fpp_top": {
           "considered": 697,
           "agree": 425,
           "rate": 0.6097560975609756
+        },
+        "fpp_top_no_carrier": {
+          "considered": 697,
+          "agree": 631,
+          "rate": 0.9053084648493543
         }
       },
       "sets": {
@@ -10667,16 +10950,16 @@
       },
       "common": {
         "both": 422,
-        "metacarto_only": 245,
+        "metacarto_only": 250,
         "fpp_only": 3,
-        "neither": 27,
+        "neither": 22,
         "reactions": 697,
-        "same_pair": 413,
-        "different_pair": 284,
-        "mcnemar_p": 1.1241657220055618e-68
+        "same_pair": 409,
+        "different_pair": 288,
+        "mcnemar_p": 3.729799529869939e-70
       },
-      "fpp_top_wrong_metacarto_right": 245,
-      "of_which_fpp_top_has_carrier": 230,
+      "fpp_top_wrong_metacarto_right": 250,
+      "of_which_fpp_top_has_carrier": 235,
       "examples": [
         {
           "reaction": "3HCINNMH",
@@ -10834,13 +11117,18 @@
       "single": {
         "metacarto": {
           "considered": 695,
-          "agree": 658,
-          "rate": 0.9467625899280575
+          "agree": 664,
+          "rate": 0.9553956834532374
         },
         "fpp_top": {
           "considered": 691,
           "agree": 418,
           "rate": 0.6049204052098408
+        },
+        "fpp_top_no_carrier": {
+          "considered": 691,
+          "agree": 624,
+          "rate": 0.9030390738060782
         }
       },
       "sets": {
@@ -10865,16 +11153,16 @@
       },
       "common": {
         "both": 413,
-        "metacarto_only": 242,
+        "metacarto_only": 248,
         "fpp_only": 5,
-        "neither": 31,
+        "neither": 25,
         "reactions": 691,
-        "same_pair": 411,
-        "different_pair": 280,
-        "mcnemar_p": 6.640866658129078e-65
+        "same_pair": 406,
+        "different_pair": 285,
+        "mcnemar_p": 1.1704874643916681e-66
       },
-      "fpp_top_wrong_metacarto_right": 242,
-      "of_which_fpp_top_has_carrier": 229,
+      "fpp_top_wrong_metacarto_right": 248,
+      "of_which_fpp_top_has_carrier": 234,
       "examples": [
         {
           "reaction": "3HCINNMH",
@@ -11032,13 +11320,18 @@
       "single": {
         "metacarto": {
           "considered": 696,
-          "agree": 658,
-          "rate": 0.9454022988505747
+          "agree": 664,
+          "rate": 0.9540229885057471
         },
         "fpp_top": {
           "considered": 694,
           "agree": 419,
           "rate": 0.6037463976945245
+        },
+        "fpp_top_no_carrier": {
+          "considered": 694,
+          "agree": 626,
+          "rate": 0.9020172910662824
         }
       },
       "sets": {
@@ -11063,16 +11356,16 @@
       },
       "common": {
         "both": 414,
-        "metacarto_only": 243,
+        "metacarto_only": 249,
         "fpp_only": 5,
-        "neither": 32,
+        "neither": 26,
         "reactions": 694,
-        "same_pair": 413,
-        "different_pair": 281,
-        "mcnemar_p": 3.388465780268134e-65
+        "same_pair": 408,
+        "different_pair": 286,
+        "mcnemar_p": 5.96947097019165e-67
       },
-      "fpp_top_wrong_metacarto_right": 243,
-      "of_which_fpp_top_has_carrier": 230,
+      "fpp_top_wrong_metacarto_right": 249,
+      "of_which_fpp_top_has_carrier": 235,
       "examples": [
         {
           "reaction": "3HCINNMH",
@@ -11230,13 +11523,18 @@
       "single": {
         "metacarto": {
           "considered": 700,
-          "agree": 669,
-          "rate": 0.9557142857142857
+          "agree": 674,
+          "rate": 0.9628571428571429
         },
         "fpp_top": {
           "considered": 697,
           "agree": 425,
           "rate": 0.6097560975609756
+        },
+        "fpp_top_no_carrier": {
+          "considered": 697,
+          "agree": 631,
+          "rate": 0.9053084648493543
         }
       },
       "sets": {
@@ -11261,16 +11559,16 @@
       },
       "common": {
         "both": 422,
-        "metacarto_only": 245,
+        "metacarto_only": 250,
         "fpp_only": 3,
-        "neither": 27,
+        "neither": 22,
         "reactions": 697,
-        "same_pair": 413,
-        "different_pair": 284,
-        "mcnemar_p": 1.1241657220055618e-68
+        "same_pair": 409,
+        "different_pair": 288,
+        "mcnemar_p": 3.729799529869939e-70
       },
-      "fpp_top_wrong_metacarto_right": 245,
-      "of_which_fpp_top_has_carrier": 230,
+      "fpp_top_wrong_metacarto_right": 250,
+      "of_which_fpp_top_has_carrier": 235,
       "examples": [
         {
           "reaction": "3HCINNMH",
@@ -11428,13 +11726,18 @@
       "single": {
         "metacarto": {
           "considered": 693,
-          "agree": 661,
-          "rate": 0.9538239538239538
+          "agree": 667,
+          "rate": 0.9624819624819625
         },
         "fpp_top": {
           "considered": 691,
           "agree": 421,
           "rate": 0.6092619392185239
+        },
+        "fpp_top_no_carrier": {
+          "considered": 691,
+          "agree": 625,
+          "rate": 0.9044862518089725
         }
       },
       "sets": {
@@ -11459,16 +11762,16 @@
       },
       "common": {
         "both": 418,
-        "metacarto_only": 242,
+        "metacarto_only": 248,
         "fpp_only": 3,
-        "neither": 28,
+        "neither": 22,
         "reactions": 691,
-        "same_pair": 412,
-        "different_pair": 279,
-        "mcnemar_p": 8.670904689717221e-68
+        "same_pair": 407,
+        "different_pair": 284,
+        "mcnemar_p": 1.4568191066513467e-69
       },
-      "fpp_top_wrong_metacarto_right": 242,
-      "of_which_fpp_top_has_carrier": 228,
+      "fpp_top_wrong_metacarto_right": 248,
+      "of_which_fpp_top_has_carrier": 233,
       "examples": [
         {
           "reaction": "3HCINNMH",
@@ -11626,13 +11929,18 @@
       "single": {
         "metacarto": {
           "considered": 697,
-          "agree": 665,
-          "rate": 0.9540889526542324
+          "agree": 670,
+          "rate": 0.9612625538020086
         },
         "fpp_top": {
           "considered": 691,
           "agree": 422,
           "rate": 0.6107091172214182
+        },
+        "fpp_top_no_carrier": {
+          "considered": 691,
+          "agree": 624,
+          "rate": 0.9030390738060782
         }
       },
       "sets": {
@@ -11657,16 +11965,16 @@
       },
       "common": {
         "both": 419,
-        "metacarto_only": 241,
+        "metacarto_only": 246,
         "fpp_only": 3,
-        "neither": 28,
+        "neither": 23,
         "reactions": 691,
-        "same_pair": 411,
-        "different_pair": 280,
-        "mcnemar_p": 1.7130338048695998e-67
+        "same_pair": 407,
+        "different_pair": 284,
+        "mcnemar_p": 5.689093308005576e-69
       },
-      "fpp_top_wrong_metacarto_right": 241,
-      "of_which_fpp_top_has_carrier": 226,
+      "fpp_top_wrong_metacarto_right": 246,
+      "of_which_fpp_top_has_carrier": 231,
       "examples": [
         {
           "reaction": "3OAR60",
@@ -11824,13 +12132,18 @@
       "single": {
         "metacarto": {
           "considered": 699,
-          "agree": 662,
-          "rate": 0.9470672389127325
+          "agree": 668,
+          "rate": 0.9556509298998569
         },
         "fpp_top": {
           "considered": 695,
           "agree": 421,
           "rate": 0.6057553956834533
+        },
+        "fpp_top_no_carrier": {
+          "considered": 695,
+          "agree": 628,
+          "rate": 0.9035971223021583
         }
       },
       "sets": {
@@ -11855,16 +12168,16 @@
       },
       "common": {
         "both": 416,
-        "metacarto_only": 243,
+        "metacarto_only": 249,
         "fpp_only": 5,
-        "neither": 31,
+        "neither": 25,
         "reactions": 695,
-        "same_pair": 414,
-        "different_pair": 281,
-        "mcnemar_p": 3.388465780268134e-65
+        "same_pair": 409,
+        "different_pair": 286,
+        "mcnemar_p": 5.96947097019165e-67
       },
-      "fpp_top_wrong_metacarto_right": 243,
-      "of_which_fpp_top_has_carrier": 230,
+      "fpp_top_wrong_metacarto_right": 249,
+      "of_which_fpp_top_has_carrier": 235,
       "examples": [
         {
           "reaction": "3HPPPNH",
@@ -12022,13 +12335,18 @@
       "single": {
         "metacarto": {
           "considered": 681,
-          "agree": 651,
-          "rate": 0.9559471365638766
+          "agree": 656,
+          "rate": 0.9632892804698973
         },
         "fpp_top": {
           "considered": 676,
           "agree": 414,
           "rate": 0.6124260355029586
+        },
+        "fpp_top_no_carrier": {
+          "considered": 676,
+          "agree": 611,
+          "rate": 0.9038461538461539
         }
       },
       "sets": {
@@ -12053,16 +12371,16 @@
       },
       "common": {
         "both": 411,
-        "metacarto_only": 236,
+        "metacarto_only": 241,
         "fpp_only": 3,
-        "neither": 26,
+        "neither": 21,
         "reactions": 676,
-        "same_pair": 401,
-        "different_pair": 275,
-        "mcnemar_p": 5.15159471436294e-66
+        "same_pair": 397,
+        "different_pair": 279,
+        "mcnemar_p": 1.7130338048695998e-67
       },
-      "fpp_top_wrong_metacarto_right": 236,
-      "of_which_fpp_top_has_carrier": 221,
+      "fpp_top_wrong_metacarto_right": 241,
+      "of_which_fpp_top_has_carrier": 226,
       "examples": [
         {
           "reaction": "3OAR60",
@@ -12220,13 +12538,18 @@
       "single": {
         "metacarto": {
           "considered": 368,
-          "agree": 344,
-          "rate": 0.9347826086956522
+          "agree": 355,
+          "rate": 0.9646739130434783
         },
         "fpp_top": {
           "considered": 368,
           "agree": 217,
           "rate": 0.5896739130434783
+        },
+        "fpp_top_no_carrier": {
+          "considered": 368,
+          "agree": 326,
+          "rate": 0.8858695652173914
         }
       },
       "sets": {
@@ -12250,17 +12573,17 @@
         }
       },
       "common": {
-        "both": 212,
-        "metacarto_only": 132,
-        "fpp_only": 5,
-        "neither": 19,
+        "both": 214,
+        "metacarto_only": 141,
+        "fpp_only": 3,
+        "neither": 10,
         "reactions": 368,
-        "same_pair": 205,
-        "different_pair": 163,
-        "mcnemar_p": 4.4544748407127356e-33
+        "same_pair": 201,
+        "different_pair": 167,
+        "mcnemar_p": 4.464290278809146e-38
       },
-      "fpp_top_wrong_metacarto_right": 132,
-      "of_which_fpp_top_has_carrier": 125,
+      "fpp_top_wrong_metacarto_right": 141,
+      "of_which_fpp_top_has_carrier": 134,
       "examples": [
         {
           "reaction": "ABUTD",
@@ -12418,13 +12741,18 @@
       "single": {
         "metacarto": {
           "considered": 150,
-          "agree": 140,
-          "rate": 0.9333333333333333
+          "agree": 141,
+          "rate": 0.94
         },
         "fpp_top": {
           "considered": 17,
           "agree": 8,
           "rate": 0.47058823529411764
+        },
+        "fpp_top_no_carrier": {
+          "considered": 17,
+          "agree": 9,
+          "rate": 0.5294117647058824
         }
       },
       "sets": {
@@ -12448,14 +12776,14 @@
         }
       },
       "common": {
-        "both": 7,
+        "both": 8,
         "metacarto_only": 9,
-        "fpp_only": 1,
+        "fpp_only": 0,
         "neither": 0,
         "reactions": 17,
-        "same_pair": 6,
-        "different_pair": 11,
-        "mcnemar_p": 0.021484375
+        "same_pair": 7,
+        "different_pair": 10,
+        "mcnemar_p": 0.00390625
       },
       "fpp_top_wrong_metacarto_right": 9,
       "of_which_fpp_top_has_carrier": 9,
@@ -12580,13 +12908,18 @@
       "single": {
         "metacarto": {
           "considered": 150,
-          "agree": 140,
-          "rate": 0.9333333333333333
+          "agree": 141,
+          "rate": 0.94
         },
         "fpp_top": {
           "considered": 17,
           "agree": 8,
           "rate": 0.47058823529411764
+        },
+        "fpp_top_no_carrier": {
+          "considered": 17,
+          "agree": 9,
+          "rate": 0.5294117647058824
         }
       },
       "sets": {
@@ -12610,14 +12943,14 @@
         }
       },
       "common": {
-        "both": 7,
+        "both": 8,
         "metacarto_only": 9,
-        "fpp_only": 1,
+        "fpp_only": 0,
         "neither": 0,
         "reactions": 17,
-        "same_pair": 6,
-        "different_pair": 11,
-        "mcnemar_p": 0.021484375
+        "same_pair": 7,
+        "different_pair": 10,
+        "mcnemar_p": 0.00390625
       },
       "fpp_top_wrong_metacarto_right": 9,
       "of_which_fpp_top_has_carrier": 9,
@@ -12742,13 +13075,18 @@
       "single": {
         "metacarto": {
           "considered": 150,
-          "agree": 140,
-          "rate": 0.9333333333333333
+          "agree": 141,
+          "rate": 0.94
         },
         "fpp_top": {
           "considered": 17,
           "agree": 8,
           "rate": 0.47058823529411764
+        },
+        "fpp_top_no_carrier": {
+          "considered": 17,
+          "agree": 9,
+          "rate": 0.5294117647058824
         }
       },
       "sets": {
@@ -12772,14 +13110,14 @@
         }
       },
       "common": {
-        "both": 7,
+        "both": 8,
         "metacarto_only": 9,
-        "fpp_only": 1,
+        "fpp_only": 0,
         "neither": 0,
         "reactions": 17,
-        "same_pair": 6,
-        "different_pair": 11,
-        "mcnemar_p": 0.021484375
+        "same_pair": 7,
+        "different_pair": 10,
+        "mcnemar_p": 0.00390625
       },
       "fpp_top_wrong_metacarto_right": 9,
       "of_which_fpp_top_has_carrier": 9,
@@ -12904,13 +13242,18 @@
       "single": {
         "metacarto": {
           "considered": 150,
-          "agree": 140,
-          "rate": 0.9333333333333333
+          "agree": 141,
+          "rate": 0.94
         },
         "fpp_top": {
           "considered": 17,
           "agree": 8,
           "rate": 0.47058823529411764
+        },
+        "fpp_top_no_carrier": {
+          "considered": 17,
+          "agree": 9,
+          "rate": 0.5294117647058824
         }
       },
       "sets": {
@@ -12934,14 +13277,14 @@
         }
       },
       "common": {
-        "both": 7,
+        "both": 8,
         "metacarto_only": 9,
-        "fpp_only": 1,
+        "fpp_only": 0,
         "neither": 0,
         "reactions": 17,
-        "same_pair": 6,
-        "different_pair": 11,
-        "mcnemar_p": 0.021484375
+        "same_pair": 7,
+        "different_pair": 10,
+        "mcnemar_p": 0.00390625
       },
       "fpp_top_wrong_metacarto_right": 9,
       "of_which_fpp_top_has_carrier": 9,
@@ -13066,13 +13409,18 @@
       "single": {
         "metacarto": {
           "considered": 268,
-          "agree": 248,
-          "rate": 0.9253731343283582
+          "agree": 255,
+          "rate": 0.9514925373134329
         },
         "fpp_top": {
           "considered": 268,
           "agree": 156,
           "rate": 0.582089552238806
+        },
+        "fpp_top_no_carrier": {
+          "considered": 268,
+          "agree": 230,
+          "rate": 0.8582089552238806
         }
       },
       "sets": {
@@ -13096,17 +13444,17 @@
         }
       },
       "common": {
-        "both": 153,
-        "metacarto_only": 95,
-        "fpp_only": 3,
-        "neither": 17,
+        "both": 154,
+        "metacarto_only": 101,
+        "fpp_only": 2,
+        "neither": 11,
         "reactions": 268,
-        "same_pair": 153,
-        "different_pair": 115,
-        "mcnemar_p": 9.904811308210189e-25
+        "same_pair": 148,
+        "different_pair": 120,
+        "mcnemar_p": 1.05648196731724e-27
       },
-      "fpp_top_wrong_metacarto_right": 95,
-      "of_which_fpp_top_has_carrier": 89,
+      "fpp_top_wrong_metacarto_right": 101,
+      "of_which_fpp_top_has_carrier": 95,
       "examples": [
         {
           "reaction": "CS",
@@ -13117,6 +13465,30 @@
           "fpp_top": [
             "accoa",
             "coa"
+          ],
+          "fpp_top_has_carrier": true
+        },
+        {
+          "reaction": "CTPS1",
+          "metacarto": [
+            "utp",
+            "ctp"
+          ],
+          "fpp_top": [
+            "atp",
+            "adp"
+          ],
+          "fpp_top_has_carrier": true
+        },
+        {
+          "reaction": "CYTK1",
+          "metacarto": [
+            "cmp",
+            "cdp"
+          ],
+          "fpp_top": [
+            "atp",
+            "adp"
           ],
           "fpp_top_has_carrier": true
         },
@@ -13227,30 +13599,6 @@
             "adp"
           ],
           "fpp_top_has_carrier": true
-        },
-        {
-          "reaction": "DGK1",
-          "metacarto": [
-            "dgmp",
-            "dgdp"
-          ],
-          "fpp_top": [
-            "atp",
-            "adp"
-          ],
-          "fpp_top_has_carrier": true
-        },
-        {
-          "reaction": "ACS",
-          "metacarto": [
-            "ac",
-            "accoa"
-          ],
-          "fpp_top": [
-            "coa",
-            "accoa"
-          ],
-          "fpp_top_has_carrier": true
         }
       ]
     },
@@ -13264,13 +13612,18 @@
       "single": {
         "metacarto": {
           "considered": 350,
-          "agree": 327,
-          "rate": 0.9342857142857143
+          "agree": 334,
+          "rate": 0.9542857142857143
         },
         "fpp_top": {
           "considered": 350,
           "agree": 196,
           "rate": 0.56
+        },
+        "fpp_top_no_carrier": {
+          "considered": 350,
+          "agree": 309,
+          "rate": 0.8828571428571429
         }
       },
       "sets": {
@@ -13294,17 +13647,17 @@
         }
       },
       "common": {
-        "both": 193,
-        "metacarto_only": 134,
-        "fpp_only": 3,
-        "neither": 20,
+        "both": 194,
+        "metacarto_only": 140,
+        "fpp_only": 2,
+        "neither": 14,
         "reactions": 350,
-        "same_pair": 187,
-        "different_pair": 163,
-        "mcnemar_p": 4.9209361850038406e-36
+        "same_pair": 183,
+        "different_pair": 167,
+        "mcnemar_p": 3.642568859329073e-39
       },
-      "fpp_top_wrong_metacarto_right": 134,
-      "of_which_fpp_top_has_carrier": 128,
+      "fpp_top_wrong_metacarto_right": 140,
+      "of_which_fpp_top_has_carrier": 134,
       "examples": [
         {
           "reaction": "ADPT",
@@ -13462,13 +13815,18 @@
       "single": {
         "metacarto": {
           "considered": 593,
-          "agree": 567,
-          "rate": 0.9561551433389545
+          "agree": 572,
+          "rate": 0.9645868465430016
         },
         "fpp_top": {
           "considered": 593,
           "agree": 351,
           "rate": 0.5919055649241147
+        },
+        "fpp_top_no_carrier": {
+          "considered": 593,
+          "agree": 528,
+          "rate": 0.8903878583473862
         }
       },
       "sets": {
@@ -13493,16 +13851,16 @@
       },
       "common": {
         "both": 348,
-        "metacarto_only": 219,
+        "metacarto_only": 224,
         "fpp_only": 3,
-        "neither": 23,
+        "neither": 18,
         "reactions": 593,
-        "same_pair": 343,
-        "different_pair": 250,
-        "mcnemar_p": 5.411565601417397e-61
+        "same_pair": 338,
+        "different_pair": 255,
+        "mcnemar_p": 1.807963517204967e-62
       },
-      "fpp_top_wrong_metacarto_right": 219,
-      "of_which_fpp_top_has_carrier": 203,
+      "fpp_top_wrong_metacarto_right": 224,
+      "of_which_fpp_top_has_carrier": 208,
       "examples": [
         {
           "reaction": "ACOATA",
@@ -13660,13 +14018,18 @@
       "single": {
         "metacarto": {
           "considered": 390,
-          "agree": 362,
-          "rate": 0.9282051282051282
+          "agree": 368,
+          "rate": 0.9435897435897436
         },
         "fpp_top": {
           "considered": 390,
           "agree": 215,
           "rate": 0.5512820512820513
+        },
+        "fpp_top_no_carrier": {
+          "considered": 390,
+          "agree": 339,
+          "rate": 0.8692307692307693
         }
       },
       "sets": {
@@ -13691,16 +14054,16 @@
       },
       "common": {
         "both": 211,
-        "metacarto_only": 151,
+        "metacarto_only": 157,
         "fpp_only": 4,
-        "neither": 24,
+        "neither": 18,
         "reactions": 390,
-        "same_pair": 210,
-        "different_pair": 180,
-        "mcnemar_p": 1.0400614991961454e-39
+        "same_pair": 205,
+        "different_pair": 185,
+        "mcnemar_p": 1.8925714000919334e-41
       },
-      "fpp_top_wrong_metacarto_right": 151,
-      "of_which_fpp_top_has_carrier": 146,
+      "fpp_top_wrong_metacarto_right": 157,
+      "of_which_fpp_top_has_carrier": 152,
       "examples": [
         {
           "reaction": "34DHOXPEGOX",
@@ -13858,13 +14221,18 @@
       "single": {
         "metacarto": {
           "considered": 437,
-          "agree": 416,
-          "rate": 0.9519450800915332
+          "agree": 421,
+          "rate": 0.9633867276887872
         },
         "fpp_top": {
           "considered": 437,
           "agree": 262,
           "rate": 0.5995423340961098
+        },
+        "fpp_top_no_carrier": {
+          "considered": 437,
+          "agree": 385,
+          "rate": 0.8810068649885584
         }
       },
       "sets": {
@@ -13889,16 +14257,16 @@
       },
       "common": {
         "both": 259,
-        "metacarto_only": 157,
+        "metacarto_only": 162,
         "fpp_only": 3,
-        "neither": 18,
+        "neither": 13,
         "reactions": 437,
-        "same_pair": 246,
-        "different_pair": 191,
-        "mcnemar_p": 9.343828054096186e-43
+        "same_pair": 241,
+        "different_pair": 196,
+        "mcnemar_p": 3.2022971308791976e-44
       },
-      "fpp_top_wrong_metacarto_right": 157,
-      "of_which_fpp_top_has_carrier": 147,
+      "fpp_top_wrong_metacarto_right": 162,
+      "of_which_fpp_top_has_carrier": 152,
       "examples": [
         {
           "reaction": "ACS",
@@ -14056,13 +14424,18 @@
       "single": {
         "metacarto": {
           "considered": 673,
-          "agree": 640,
-          "rate": 0.950965824665676
+          "agree": 646,
+          "rate": 0.9598811292719168
         },
         "fpp_top": {
           "considered": 673,
           "agree": 406,
           "rate": 0.6032689450222882
+        },
+        "fpp_top_no_carrier": {
+          "considered": 673,
+          "agree": 607,
+          "rate": 0.9019316493313522
         }
       },
       "sets": {
@@ -14087,16 +14460,16 @@
       },
       "common": {
         "both": 403,
-        "metacarto_only": 237,
+        "metacarto_only": 243,
         "fpp_only": 3,
-        "neither": 30,
+        "neither": 24,
         "reactions": 673,
-        "same_pair": 397,
-        "different_pair": 276,
-        "mcnemar_p": 2.6082630986389487e-66
+        "same_pair": 391,
+        "different_pair": 282,
+        "mcnemar_p": 4.388753505936642e-68
       },
-      "fpp_top_wrong_metacarto_right": 237,
-      "of_which_fpp_top_has_carrier": 224,
+      "fpp_top_wrong_metacarto_right": 243,
+      "of_which_fpp_top_has_carrier": 228,
       "examples": [
         {
           "reaction": "ABTA",
@@ -14254,13 +14627,18 @@
       "single": {
         "metacarto": {
           "considered": 502,
-          "agree": 477,
-          "rate": 0.950199203187251
+          "agree": 483,
+          "rate": 0.9621513944223108
         },
         "fpp_top": {
           "considered": 502,
           "agree": 299,
           "rate": 0.5956175298804781
+        },
+        "fpp_top_no_carrier": {
+          "considered": 502,
+          "agree": 448,
+          "rate": 0.8924302788844621
         }
       },
       "sets": {
@@ -14284,17 +14662,17 @@
         }
       },
       "common": {
-        "both": 295,
-        "metacarto_only": 182,
-        "fpp_only": 4,
-        "neither": 21,
+        "both": 296,
+        "metacarto_only": 187,
+        "fpp_only": 3,
+        "neither": 16,
         "reactions": 502,
-        "same_pair": 291,
-        "different_pair": 211,
-        "mcnemar_p": 1.0063214843865956e-48
+        "same_pair": 287,
+        "different_pair": 215,
+        "mcnemar_p": 1.4571387219099377e-51
       },
-      "fpp_top_wrong_metacarto_right": 182,
-      "of_which_fpp_top_has_carrier": 171,
+      "fpp_top_wrong_metacarto_right": 187,
+      "of_which_fpp_top_has_carrier": 175,
       "examples": [
         {
           "reaction": "ALCD19",
@@ -14452,13 +14830,18 @@
       "single": {
         "metacarto": {
           "considered": 486,
-          "agree": 458,
-          "rate": 0.9423868312757202
+          "agree": 464,
+          "rate": 0.9547325102880658
         },
         "fpp_top": {
           "considered": 486,
           "agree": 287,
           "rate": 0.5905349794238683
+        },
+        "fpp_top_no_carrier": {
+          "considered": 486,
+          "agree": 428,
+          "rate": 0.8806584362139918
         }
       },
       "sets": {
@@ -14483,16 +14866,16 @@
       },
       "common": {
         "both": 280,
-        "metacarto_only": 178,
+        "metacarto_only": 184,
         "fpp_only": 7,
-        "neither": 21,
+        "neither": 15,
         "reactions": 486,
-        "same_pair": 276,
-        "different_pair": 210,
-        "mcnemar_p": 5.566550507329689e-44
+        "same_pair": 271,
+        "different_pair": 215,
+        "mcnemar_p": 1.0900767750724512e-45
       },
-      "fpp_top_wrong_metacarto_right": 178,
-      "of_which_fpp_top_has_carrier": 176,
+      "fpp_top_wrong_metacarto_right": 184,
+      "of_which_fpp_top_has_carrier": 182,
       "examples": [
         {
           "reaction": "DHFR",
@@ -14650,13 +15033,18 @@
       "single": {
         "metacarto": {
           "considered": 684,
-          "agree": 652,
-          "rate": 0.9532163742690059
+          "agree": 657,
+          "rate": 0.9605263157894737
         },
         "fpp_top": {
           "considered": 680,
           "agree": 415,
           "rate": 0.6102941176470589
+        },
+        "fpp_top_no_carrier": {
+          "considered": 680,
+          "agree": 614,
+          "rate": 0.9029411764705882
         }
       },
       "sets": {
@@ -14681,16 +15069,16 @@
       },
       "common": {
         "both": 412,
-        "metacarto_only": 237,
+        "metacarto_only": 242,
         "fpp_only": 3,
-        "neither": 28,
+        "neither": 23,
         "reactions": 680,
-        "same_pair": 406,
-        "different_pair": 274,
-        "mcnemar_p": 2.6082630986389487e-66
+        "same_pair": 402,
+        "different_pair": 278,
+        "mcnemar_p": 8.670904689717221e-68
       },
-      "fpp_top_wrong_metacarto_right": 237,
-      "of_which_fpp_top_has_carrier": 223,
+      "fpp_top_wrong_metacarto_right": 242,
+      "of_which_fpp_top_has_carrier": 228,
       "examples": [
         {
           "reaction": "3KGK",
@@ -14848,13 +15236,18 @@
       "single": {
         "metacarto": {
           "considered": 337,
-          "agree": 317,
-          "rate": 0.9406528189910979
+          "agree": 321,
+          "rate": 0.9525222551928784
         },
         "fpp_top": {
           "considered": 337,
           "agree": 195,
           "rate": 0.5786350148367952
+        },
+        "fpp_top_no_carrier": {
+          "considered": 337,
+          "agree": 295,
+          "rate": 0.8753709198813057
         }
       },
       "sets": {
@@ -14879,16 +15272,16 @@
       },
       "common": {
         "both": 193,
-        "metacarto_only": 124,
+        "metacarto_only": 128,
         "fpp_only": 2,
-        "neither": 18,
+        "neither": 14,
         "reactions": 337,
-        "same_pair": 184,
-        "different_pair": 153,
-        "mcnemar_p": 1.881261159055989e-34
+        "same_pair": 180,
+        "different_pair": 157,
+        "mcnemar_p": 1.251313736450325e-35
       },
-      "fpp_top_wrong_metacarto_right": 124,
-      "of_which_fpp_top_has_carrier": 116,
+      "fpp_top_wrong_metacarto_right": 128,
+      "of_which_fpp_top_has_carrier": 120,
       "examples": [
         {
           "reaction": "ACGK",
@@ -15023,10 +15416,10 @@
           "fpp_top_has_carrier": true
         },
         {
-          "reaction": "CYTK2",
+          "reaction": "CYTK1",
           "metacarto": [
-            "dcmp",
-            "dcdp"
+            "cmp",
+            "cdp"
           ],
           "fpp_top": [
             "atp",
@@ -15046,13 +15439,18 @@
       "single": {
         "metacarto": {
           "considered": 661,
-          "agree": 628,
-          "rate": 0.9500756429652042
+          "agree": 632,
+          "rate": 0.9561270801815431
         },
         "fpp_top": {
           "considered": 661,
           "agree": 408,
           "rate": 0.6172465960665658
+        },
+        "fpp_top_no_carrier": {
+          "considered": 661,
+          "agree": 592,
+          "rate": 0.8956127080181543
         }
       },
       "sets": {
@@ -15077,16 +15475,16 @@
       },
       "common": {
         "both": 404,
-        "metacarto_only": 224,
+        "metacarto_only": 228,
         "fpp_only": 4,
-        "neither": 29,
+        "neither": 25,
         "reactions": 661,
-        "same_pair": 397,
-        "different_pair": 264,
-        "mcnemar_p": 5.1759008177128566e-61
+        "same_pair": 393,
+        "different_pair": 268,
+        "mcnemar_p": 3.4684989272507713e-62
       },
-      "fpp_top_wrong_metacarto_right": 224,
-      "of_which_fpp_top_has_carrier": 211,
+      "fpp_top_wrong_metacarto_right": 228,
+      "of_which_fpp_top_has_carrier": 215,
       "examples": [
         {
           "reaction": "CYTDK2",
@@ -15244,10 +15642,15 @@
       "single": {
         "metacarto": {
           "considered": 626,
-          "agree": 572,
-          "rate": 0.9137380191693291
+          "agree": 586,
+          "rate": 0.9361022364217252
         },
         "fpp_top": {
+          "considered": 0,
+          "agree": 0,
+          "rate": null
+        },
+        "fpp_top_no_carrier": {
           "considered": 0,
           "agree": 0,
           "rate": null
@@ -15297,13 +15700,18 @@
       "single": {
         "metacarto": {
           "considered": 561,
-          "agree": 535,
-          "rate": 0.9536541889483066
+          "agree": 541,
+          "rate": 0.964349376114082
         },
         "fpp_top": {
           "considered": 558,
           "agree": 311,
           "rate": 0.557347670250896
+        },
+        "fpp_top_no_carrier": {
+          "considered": 558,
+          "agree": 486,
+          "rate": 0.8709677419354839
         }
       },
       "sets": {
@@ -15328,16 +15736,16 @@
       },
       "common": {
         "both": 309,
-        "metacarto_only": 223,
+        "metacarto_only": 229,
         "fpp_only": 2,
-        "neither": 24,
+        "neither": 18,
         "reactions": 558,
-        "same_pair": 294,
-        "different_pair": 264,
-        "mcnemar_p": 9.431027558737838e-64
+        "same_pair": 287,
+        "different_pair": 271,
+        "mcnemar_p": 1.5530562065620442e-65
       },
-      "fpp_top_wrong_metacarto_right": 223,
-      "of_which_fpp_top_has_carrier": 211,
+      "fpp_top_wrong_metacarto_right": 229,
+      "of_which_fpp_top_has_carrier": 216,
       "examples": [
         {
           "reaction": "2HBO",
@@ -15495,13 +15903,18 @@
       "single": {
         "metacarto": {
           "considered": 531,
-          "agree": 502,
-          "rate": 0.9453860640301318
+          "agree": 508,
+          "rate": 0.9566854990583804
         },
         "fpp_top": {
           "considered": 531,
           "agree": 298,
           "rate": 0.5612052730696798
+        },
+        "fpp_top_no_carrier": {
+          "considered": 531,
+          "agree": 464,
+          "rate": 0.8738229755178908
         }
       },
       "sets": {
@@ -15525,17 +15938,17 @@
         }
       },
       "common": {
-        "both": 296,
-        "metacarto_only": 206,
-        "fpp_only": 2,
-        "neither": 27,
+        "both": 295,
+        "metacarto_only": 213,
+        "fpp_only": 3,
+        "neither": 20,
         "reactions": 531,
-        "same_pair": 280,
-        "different_pair": 251,
-        "mcnemar_p": 1.0567943991786534e-58
+        "same_pair": 273,
+        "different_pair": 258,
+        "mcnemar_p": 3.1901252425248145e-59
       },
-      "fpp_top_wrong_metacarto_right": 206,
-      "of_which_fpp_top_has_carrier": 199,
+      "fpp_top_wrong_metacarto_right": 213,
+      "of_which_fpp_top_has_carrier": 205,
       "examples": [
         {
           "reaction": "ACGKm",
@@ -15693,13 +16106,18 @@
       "single": {
         "metacarto": {
           "considered": 292,
-          "agree": 263,
-          "rate": 0.9006849315068494
+          "agree": 274,
+          "rate": 0.9383561643835616
         },
         "fpp_top": {
           "considered": 292,
           "agree": 171,
           "rate": 0.5856164383561644
+        },
+        "fpp_top_no_carrier": {
+          "considered": 292,
+          "agree": 246,
+          "rate": 0.8424657534246576
         }
       },
       "sets": {
@@ -15723,17 +16141,17 @@
         }
       },
       "common": {
-        "both": 167,
-        "metacarto_only": 96,
-        "fpp_only": 4,
-        "neither": 25,
+        "both": 169,
+        "metacarto_only": 105,
+        "fpp_only": 2,
+        "neither": 16,
         "reactions": 292,
-        "same_pair": 165,
-        "different_pair": 127,
-        "mcnemar_p": 6.449688895763542e-24
+        "same_pair": 161,
+        "different_pair": 131,
+        "mcnemar_p": 7.123167455112855e-29
       },
-      "fpp_top_wrong_metacarto_right": 96,
-      "of_which_fpp_top_has_carrier": 91,
+      "fpp_top_wrong_metacarto_right": 105,
+      "of_which_fpp_top_has_carrier": 100,
       "examples": [
         {
           "reaction": "ACGK",
@@ -15820,6 +16238,18 @@
           "fpp_top_has_carrier": true
         },
         {
+          "reaction": "CYTDK1",
+          "metacarto": [
+            "cytd",
+            "cmp"
+          ],
+          "fpp_top": [
+            "atp",
+            "adp"
+          ],
+          "fpp_top_has_carrier": true
+        },
+        {
           "reaction": "CYTDK2",
           "metacarto": [
             "cytd",
@@ -15866,18 +16296,6 @@
             "amp"
           ],
           "fpp_top_has_carrier": true
-        },
-        {
-          "reaction": "AGPR",
-          "metacarto": [
-            "acg5sa",
-            "acg5p"
-          ],
-          "fpp_top": [
-            "nadp",
-            "nadph"
-          ],
-          "fpp_top_has_carrier": true
         }
       ]
     },
@@ -15891,13 +16309,18 @@
       "single": {
         "metacarto": {
           "considered": 425,
-          "agree": 394,
-          "rate": 0.9270588235294117
+          "agree": 403,
+          "rate": 0.9482352941176471
         },
         "fpp_top": {
           "considered": 425,
           "agree": 249,
           "rate": 0.5858823529411765
+        },
+        "fpp_top_no_carrier": {
+          "considered": 425,
+          "agree": 363,
+          "rate": 0.8541176470588235
         }
       },
       "sets": {
@@ -15921,17 +16344,17 @@
         }
       },
       "common": {
-        "both": 244,
-        "metacarto_only": 150,
-        "fpp_only": 5,
-        "neither": 26,
+        "both": 245,
+        "metacarto_only": 158,
+        "fpp_only": 4,
+        "neither": 18,
         "reactions": 425,
-        "same_pair": 244,
-        "different_pair": 181,
-        "mcnemar_p": 3.162895777005133e-38
+        "same_pair": 238,
+        "different_pair": 187,
+        "mcnemar_p": 9.700859470737601e-42
       },
-      "fpp_top_wrong_metacarto_right": 150,
-      "of_which_fpp_top_has_carrier": 140,
+      "fpp_top_wrong_metacarto_right": 158,
+      "of_which_fpp_top_has_carrier": 147,
       "examples": [
         {
           "reaction": "TDPDRR",
@@ -16089,13 +16512,18 @@
       "single": {
         "metacarto": {
           "considered": 685,
-          "agree": 653,
-          "rate": 0.9532846715328467
+          "agree": 658,
+          "rate": 0.9605839416058394
         },
         "fpp_top": {
           "considered": 681,
           "agree": 416,
           "rate": 0.6108663729809104
+        },
+        "fpp_top_no_carrier": {
+          "considered": 681,
+          "agree": 615,
+          "rate": 0.9030837004405287
         }
       },
       "sets": {
@@ -16120,16 +16548,16 @@
       },
       "common": {
         "both": 413,
-        "metacarto_only": 237,
+        "metacarto_only": 242,
         "fpp_only": 3,
-        "neither": 28,
+        "neither": 23,
         "reactions": 681,
-        "same_pair": 407,
-        "different_pair": 274,
-        "mcnemar_p": 2.6082630986389487e-66
+        "same_pair": 403,
+        "different_pair": 278,
+        "mcnemar_p": 8.670904689717221e-68
       },
-      "fpp_top_wrong_metacarto_right": 237,
-      "of_which_fpp_top_has_carrier": 223,
+      "fpp_top_wrong_metacarto_right": 242,
+      "of_which_fpp_top_has_carrier": 228,
       "examples": [
         {
           "reaction": "3KGK",
@@ -16287,13 +16715,18 @@
       "single": {
         "metacarto": {
           "considered": 515,
-          "agree": 487,
-          "rate": 0.945631067961165
+          "agree": 494,
+          "rate": 0.9592233009708738
         },
         "fpp_top": {
           "considered": 515,
           "agree": 302,
           "rate": 0.5864077669902913
+        },
+        "fpp_top_no_carrier": {
+          "considered": 515,
+          "agree": 459,
+          "rate": 0.8912621359223301
         }
       },
       "sets": {
@@ -16317,17 +16750,17 @@
         }
       },
       "common": {
-        "both": 295,
-        "metacarto_only": 192,
-        "fpp_only": 7,
-        "neither": 21,
+        "both": 296,
+        "metacarto_only": 198,
+        "fpp_only": 6,
+        "neither": 15,
         "reactions": 515,
-        "same_pair": 290,
-        "different_pair": 225,
-        "mcnemar_p": 5.691403439998451e-48
+        "same_pair": 286,
+        "different_pair": 229,
+        "mcnemar_p": 7.45349469977426e-51
       },
-      "fpp_top_wrong_metacarto_right": 192,
-      "of_which_fpp_top_has_carrier": 182,
+      "fpp_top_wrong_metacarto_right": 198,
+      "of_which_fpp_top_has_carrier": 187,
       "examples": [
         {
           "reaction": "GAPD",
@@ -16485,13 +16918,18 @@
       "single": {
         "metacarto": {
           "considered": 787,
-          "agree": 722,
-          "rate": 0.9174078780177891
+          "agree": 727,
+          "rate": 0.9237611181702668
         },
         "fpp_top": {
           "considered": 572,
           "agree": 323,
           "rate": 0.5646853146853147
+        },
+        "fpp_top_no_carrier": {
+          "considered": 572,
+          "agree": 483,
+          "rate": 0.8444055944055944
         }
       },
       "sets": {
@@ -16515,17 +16953,17 @@
         }
       },
       "common": {
-        "both": 313,
-        "metacarto_only": 221,
-        "fpp_only": 10,
-        "neither": 28,
+        "both": 316,
+        "metacarto_only": 223,
+        "fpp_only": 7,
+        "neither": 26,
         "reactions": 572,
-        "same_pair": 297,
-        "different_pair": 275,
-        "mcnemar_p": 5.9372922720622655e-53
+        "same_pair": 298,
+        "different_pair": 274,
+        "mcnemar_p": 7.370316126797468e-57
       },
-      "fpp_top_wrong_metacarto_right": 221,
-      "of_which_fpp_top_has_carrier": 210,
+      "fpp_top_wrong_metacarto_right": 223,
+      "of_which_fpp_top_has_carrier": 212,
       "examples": [
         {
           "reaction": "ORNTArm",
@@ -16683,13 +17121,18 @@
       "single": {
         "metacarto": {
           "considered": 368,
-          "agree": 340,
-          "rate": 0.9239130434782609
+          "agree": 350,
+          "rate": 0.9510869565217391
         },
         "fpp_top": {
           "considered": 368,
           "agree": 205,
           "rate": 0.5570652173913043
+        },
+        "fpp_top_no_carrier": {
+          "considered": 368,
+          "agree": 317,
+          "rate": 0.8614130434782609
         }
       },
       "sets": {
@@ -16713,17 +17156,17 @@
         }
       },
       "common": {
-        "both": 200,
-        "metacarto_only": 140,
-        "fpp_only": 5,
-        "neither": 23,
+        "both": 202,
+        "metacarto_only": 148,
+        "fpp_only": 3,
+        "neither": 15,
         "reactions": 368,
-        "same_pair": 199,
-        "different_pair": 169,
-        "mcnemar_p": 2.315446615810949e-35
+        "same_pair": 195,
+        "different_pair": 173,
+        "mcnemar_p": 4.021390280980787e-40
       },
-      "fpp_top_wrong_metacarto_right": 140,
-      "of_which_fpp_top_has_carrier": 132,
+      "fpp_top_wrong_metacarto_right": 148,
+      "of_which_fpp_top_has_carrier": 139,
       "examples": [
         {
           "reaction": "ABTA",
@@ -16822,6 +17265,18 @@
           "fpp_top_has_carrier": true
         },
         {
+          "reaction": "CTPS1",
+          "metacarto": [
+            "utp",
+            "ctp"
+          ],
+          "fpp_top": [
+            "atp",
+            "adp"
+          ],
+          "fpp_top_has_carrier": true
+        },
+        {
           "reaction": "AGPR",
           "metacarto": [
             "acg5sa",
@@ -16856,18 +17311,6 @@
             "amp"
           ],
           "fpp_top_has_carrier": true
-        },
-        {
-          "reaction": "ALAD_L",
-          "metacarto": [
-            "ala__L",
-            "pyr"
-          ],
-          "fpp_top": [
-            "nad",
-            "nadh"
-          ],
-          "fpp_top_has_carrier": true
         }
       ]
     },
@@ -16881,13 +17324,18 @@
       "single": {
         "metacarto": {
           "considered": 643,
-          "agree": 617,
-          "rate": 0.9595645412130638
+          "agree": 619,
+          "rate": 0.9626749611197511
         },
         "fpp_top": {
           "considered": 641,
           "agree": 393,
           "rate": 0.6131045241809673
+        },
+        "fpp_top_no_carrier": {
+          "considered": 641,
+          "agree": 576,
+          "rate": 0.8985959438377535
         }
       },
       "sets": {
@@ -16912,16 +17360,16 @@
       },
       "common": {
         "both": 390,
-        "metacarto_only": 226,
+        "metacarto_only": 228,
         "fpp_only": 3,
-        "neither": 22,
+        "neither": 20,
         "reactions": 641,
-        "same_pair": 379,
-        "different_pair": 262,
-        "mcnemar_p": 4.6404255373559403e-63
+        "same_pair": 378,
+        "different_pair": 263,
+        "mcnemar_p": 1.1907664505551829e-63
       },
-      "fpp_top_wrong_metacarto_right": 226,
-      "of_which_fpp_top_has_carrier": 212,
+      "fpp_top_wrong_metacarto_right": 228,
+      "of_which_fpp_top_has_carrier": 213,
       "examples": [
         {
           "reaction": "ACGK",
@@ -17079,13 +17527,18 @@
       "single": {
         "metacarto": {
           "considered": 624,
-          "agree": 592,
-          "rate": 0.9487179487179487
+          "agree": 598,
+          "rate": 0.9583333333333334
         },
         "fpp_top": {
           "considered": 623,
           "agree": 383,
           "rate": 0.6147672552166934
+        },
+        "fpp_top_no_carrier": {
+          "considered": 623,
+          "agree": 559,
+          "rate": 0.8972712680577849
         }
       },
       "sets": {
@@ -17110,16 +17563,16 @@
       },
       "common": {
         "both": 380,
-        "metacarto_only": 212,
+        "metacarto_only": 218,
         "fpp_only": 3,
-        "neither": 28,
+        "neither": 22,
         "reactions": 623,
-        "same_pair": 373,
-        "different_pair": 250,
-        "mcnemar_p": 6.292051853599914e-59
+        "same_pair": 368,
+        "different_pair": 255,
+        "mcnemar_p": 1.0677540410372932e-60
       },
-      "fpp_top_wrong_metacarto_right": 212,
-      "of_which_fpp_top_has_carrier": 198,
+      "fpp_top_wrong_metacarto_right": 218,
+      "of_which_fpp_top_has_carrier": 203,
       "examples": [
         {
           "reaction": "ABTA",
@@ -17277,13 +17730,18 @@
       "single": {
         "metacarto": {
           "considered": 654,
-          "agree": 621,
-          "rate": 0.9495412844036697
+          "agree": 628,
+          "rate": 0.9602446483180428
         },
         "fpp_top": {
           "considered": 652,
           "agree": 400,
           "rate": 0.6134969325153374
+        },
+        "fpp_top_no_carrier": {
+          "considered": 652,
+          "agree": 587,
+          "rate": 0.9003067484662577
         }
       },
       "sets": {
@@ -17308,16 +17766,16 @@
       },
       "common": {
         "both": 396,
-        "metacarto_only": 224,
+        "metacarto_only": 231,
         "fpp_only": 4,
-        "neither": 28,
+        "neither": 21,
         "reactions": 652,
-        "same_pair": 389,
-        "different_pair": 263,
-        "mcnemar_p": 5.1759008177128566e-61
+        "same_pair": 383,
+        "different_pair": 269,
+        "mcnemar_p": 4.5647499802206254e-63
       },
-      "fpp_top_wrong_metacarto_right": 224,
-      "of_which_fpp_top_has_carrier": 211,
+      "fpp_top_wrong_metacarto_right": 231,
+      "of_which_fpp_top_has_carrier": 216,
       "examples": [
         {
           "reaction": "3KGK",
@@ -17475,13 +17933,18 @@
       "single": {
         "metacarto": {
           "considered": 654,
-          "agree": 622,
-          "rate": 0.9510703363914373
+          "agree": 627,
+          "rate": 0.9587155963302753
         },
         "fpp_top": {
           "considered": 652,
           "agree": 405,
           "rate": 0.6211656441717791
+        },
+        "fpp_top_no_carrier": {
+          "considered": 652,
+          "agree": 587,
+          "rate": 0.9003067484662577
         }
       },
       "sets": {
@@ -17506,16 +17969,16 @@
       },
       "common": {
         "both": 400,
-        "metacarto_only": 221,
+        "metacarto_only": 226,
         "fpp_only": 5,
-        "neither": 26,
+        "neither": 21,
         "reactions": 652,
-        "same_pair": 393,
-        "different_pair": 259,
-        "mcnemar_p": 8.914834720086691e-59
+        "same_pair": 389,
+        "different_pair": 263,
+        "mcnemar_p": 3.10945464432775e-60
       },
-      "fpp_top_wrong_metacarto_right": 221,
-      "of_which_fpp_top_has_carrier": 207,
+      "fpp_top_wrong_metacarto_right": 226,
+      "of_which_fpp_top_has_carrier": 212,
       "examples": [
         {
           "reaction": "3OAR60",
@@ -17673,13 +18136,18 @@
       "single": {
         "metacarto": {
           "considered": 646,
-          "agree": 610,
-          "rate": 0.9442724458204335
+          "agree": 616,
+          "rate": 0.9535603715170279
         },
         "fpp_top": {
           "considered": 644,
           "agree": 399,
           "rate": 0.6195652173913043
+        },
+        "fpp_top_no_carrier": {
+          "considered": 644,
+          "agree": 579,
+          "rate": 0.8990683229813664
         }
       },
       "sets": {
@@ -17704,16 +18172,16 @@
       },
       "common": {
         "both": 391,
-        "metacarto_only": 218,
+        "metacarto_only": 224,
         "fpp_only": 8,
-        "neither": 27,
+        "neither": 21,
         "reactions": 644,
-        "same_pair": 385,
-        "different_pair": 259,
-        "mcnemar_p": 2.865948009724387e-54
+        "same_pair": 380,
+        "different_pair": 264,
+        "mcnemar_p": 5.5349398351542775e-56
       },
-      "fpp_top_wrong_metacarto_right": 218,
-      "of_which_fpp_top_has_carrier": 205,
+      "fpp_top_wrong_metacarto_right": 224,
+      "of_which_fpp_top_has_carrier": 210,
       "examples": [
         {
           "reaction": "ABTA",
@@ -17871,13 +18339,18 @@
       "single": {
         "metacarto": {
           "considered": 662,
-          "agree": 629,
-          "rate": 0.9501510574018127
+          "agree": 636,
+          "rate": 0.9607250755287009
         },
         "fpp_top": {
           "considered": 660,
           "agree": 403,
           "rate": 0.6106060606060606
+        },
+        "fpp_top_no_carrier": {
+          "considered": 660,
+          "agree": 594,
+          "rate": 0.9
         }
       },
       "sets": {
@@ -17902,16 +18375,16 @@
       },
       "common": {
         "both": 400,
-        "metacarto_only": 228,
+        "metacarto_only": 235,
         "fpp_only": 3,
-        "neither": 29,
+        "neither": 22,
         "reactions": 660,
-        "same_pair": 392,
-        "different_pair": 268,
-        "mcnemar_p": 1.1907664505551829e-63
+        "same_pair": 386,
+        "different_pair": 274,
+        "mcnemar_p": 1.0174408616545886e-65
       },
-      "fpp_top_wrong_metacarto_right": 228,
-      "of_which_fpp_top_has_carrier": 215,
+      "fpp_top_wrong_metacarto_right": 235,
+      "of_which_fpp_top_has_carrier": 220,
       "examples": [
         {
           "reaction": "3HCINNMH",
@@ -18069,13 +18542,18 @@
       "single": {
         "metacarto": {
           "considered": 650,
-          "agree": 615,
-          "rate": 0.9461538461538461
+          "agree": 621,
+          "rate": 0.9553846153846154
         },
         "fpp_top": {
           "considered": 648,
           "agree": 401,
           "rate": 0.6188271604938271
+        },
+        "fpp_top_no_carrier": {
+          "considered": 648,
+          "agree": 583,
+          "rate": 0.8996913580246914
         }
       },
       "sets": {
@@ -18100,16 +18578,16 @@
       },
       "common": {
         "both": 395,
-        "metacarto_only": 219,
+        "metacarto_only": 225,
         "fpp_only": 6,
-        "neither": 28,
+        "neither": 22,
         "reactions": 648,
-        "same_pair": 389,
-        "different_pair": 259,
-        "mcnemar_p": 6.423964063587081e-57
+        "same_pair": 384,
+        "different_pair": 264,
+        "mcnemar_p": 1.1766416259178166e-58
       },
-      "fpp_top_wrong_metacarto_right": 219,
-      "of_which_fpp_top_has_carrier": 206,
+      "fpp_top_wrong_metacarto_right": 225,
+      "of_which_fpp_top_has_carrier": 211,
       "examples": [
         {
           "reaction": "3OAR100",
@@ -18267,13 +18745,18 @@
       "single": {
         "metacarto": {
           "considered": 643,
-          "agree": 610,
-          "rate": 0.9486780715396579
+          "agree": 617,
+          "rate": 0.9595645412130638
         },
         "fpp_top": {
           "considered": 640,
           "agree": 390,
           "rate": 0.609375
+        },
+        "fpp_top_no_carrier": {
+          "considered": 640,
+          "agree": 577,
+          "rate": 0.9015625
         }
       },
       "sets": {
@@ -18298,16 +18781,16 @@
       },
       "common": {
         "both": 385,
-        "metacarto_only": 223,
+        "metacarto_only": 230,
         "fpp_only": 5,
-        "neither": 27,
+        "neither": 20,
         "reactions": 640,
-        "same_pair": 379,
-        "different_pair": 261,
-        "mcnemar_p": 2.3295266446696447e-59
+        "same_pair": 373,
+        "different_pair": 267,
+        "mcnemar_p": 2.118361467572442e-61
       },
-      "fpp_top_wrong_metacarto_right": 223,
-      "of_which_fpp_top_has_carrier": 211,
+      "fpp_top_wrong_metacarto_right": 230,
+      "of_which_fpp_top_has_carrier": 216,
       "examples": [
         {
           "reaction": "3OAR100",
@@ -18465,10 +18948,15 @@
       "single": {
         "metacarto": {
           "considered": 389,
-          "agree": 346,
-          "rate": 0.8894601542416453
+          "agree": 352,
+          "rate": 0.9048843187660668
         },
         "fpp_top": {
+          "considered": 0,
+          "agree": 0,
+          "rate": null
+        },
+        "fpp_top_no_carrier": {
           "considered": 0,
           "agree": 0,
           "rate": null
@@ -18518,13 +19006,18 @@
       "single": {
         "metacarto": {
           "considered": 685,
-          "agree": 651,
-          "rate": 0.9503649635036496
+          "agree": 656,
+          "rate": 0.9576642335766423
         },
         "fpp_top": {
           "considered": 680,
           "agree": 417,
           "rate": 0.6132352941176471
+        },
+        "fpp_top_no_carrier": {
+          "considered": 680,
+          "agree": 614,
+          "rate": 0.9029411764705882
         }
       },
       "sets": {
@@ -18549,16 +19042,16 @@
       },
       "common": {
         "both": 414,
-        "metacarto_only": 233,
+        "metacarto_only": 238,
         "fpp_only": 3,
-        "neither": 30,
+        "neither": 25,
         "reactions": 680,
-        "same_pair": 411,
-        "different_pair": 269,
-        "mcnemar_p": 3.968030136710999e-65
+        "same_pair": 406,
+        "different_pair": 274,
+        "mcnemar_p": 1.320500255234396e-66
       },
-      "fpp_top_wrong_metacarto_right": 233,
-      "of_which_fpp_top_has_carrier": 220,
+      "fpp_top_wrong_metacarto_right": 238,
+      "of_which_fpp_top_has_carrier": 225,
       "examples": [
         {
           "reaction": "3KGK",
@@ -18716,13 +19209,18 @@
       "single": {
         "metacarto": {
           "considered": 701,
-          "agree": 668,
-          "rate": 0.9529243937232525
+          "agree": 673,
+          "rate": 0.9600570613409415
         },
         "fpp_top": {
           "considered": 695,
           "agree": 421,
           "rate": 0.6057553956834533
+        },
+        "fpp_top_no_carrier": {
+          "considered": 695,
+          "agree": 628,
+          "rate": 0.9035971223021583
         }
       },
       "sets": {
@@ -18747,16 +19245,16 @@
       },
       "common": {
         "both": 417,
-        "metacarto_only": 246,
+        "metacarto_only": 251,
         "fpp_only": 4,
-        "neither": 28,
+        "neither": 23,
         "reactions": 695,
-        "same_pair": 411,
-        "different_pair": 284,
-        "mcnemar_p": 1.7851264507056314e-67
+        "same_pair": 407,
+        "different_pair": 288,
+        "mcnemar_p": 6.039282377631001e-69
       },
-      "fpp_top_wrong_metacarto_right": 246,
-      "of_which_fpp_top_has_carrier": 231,
+      "fpp_top_wrong_metacarto_right": 251,
+      "of_which_fpp_top_has_carrier": 236,
       "examples": [
         {
           "reaction": "3HCINNMH",
@@ -18914,13 +19412,18 @@
       "single": {
         "metacarto": {
           "considered": 684,
-          "agree": 651,
-          "rate": 0.9517543859649122
+          "agree": 657,
+          "rate": 0.9605263157894737
         },
         "fpp_top": {
           "considered": 679,
           "agree": 417,
           "rate": 0.614138438880707
+        },
+        "fpp_top_no_carrier": {
+          "considered": 679,
+          "agree": 613,
+          "rate": 0.9027982326951399
         }
       },
       "sets": {
@@ -18945,16 +19448,16 @@
       },
       "common": {
         "both": 414,
-        "metacarto_only": 233,
+        "metacarto_only": 239,
         "fpp_only": 3,
-        "neither": 29,
+        "neither": 23,
         "reactions": 679,
-        "same_pair": 409,
-        "different_pair": 270,
-        "mcnemar_p": 3.968030136710999e-65
+        "same_pair": 404,
+        "different_pair": 275,
+        "mcnemar_p": 6.685026811577213e-67
       },
-      "fpp_top_wrong_metacarto_right": 233,
-      "of_which_fpp_top_has_carrier": 220,
+      "fpp_top_wrong_metacarto_right": 239,
+      "of_which_fpp_top_has_carrier": 225,
       "examples": [
         {
           "reaction": "3KGK",
@@ -19112,13 +19615,18 @@
       "single": {
         "metacarto": {
           "considered": 700,
-          "agree": 669,
-          "rate": 0.9557142857142857
+          "agree": 674,
+          "rate": 0.9628571428571429
         },
         "fpp_top": {
           "considered": 696,
           "agree": 424,
           "rate": 0.6091954022988506
+        },
+        "fpp_top_no_carrier": {
+          "considered": 696,
+          "agree": 631,
+          "rate": 0.9066091954022989
         }
       },
       "sets": {
@@ -19143,16 +19651,16 @@
       },
       "common": {
         "both": 420,
-        "metacarto_only": 246,
+        "metacarto_only": 251,
         "fpp_only": 4,
-        "neither": 26,
+        "neither": 21,
         "reactions": 696,
-        "same_pair": 410,
-        "different_pair": 286,
-        "mcnemar_p": 1.7851264507056314e-67
+        "same_pair": 406,
+        "different_pair": 290,
+        "mcnemar_p": 6.039282377631001e-69
       },
-      "fpp_top_wrong_metacarto_right": 246,
-      "of_which_fpp_top_has_carrier": 231,
+      "fpp_top_wrong_metacarto_right": 251,
+      "of_which_fpp_top_has_carrier": 236,
       "examples": [
         {
           "reaction": "3HCINNMH",
@@ -19310,13 +19818,18 @@
       "single": {
         "metacarto": {
           "considered": 697,
-          "agree": 661,
-          "rate": 0.9483500717360115
+          "agree": 667,
+          "rate": 0.9569583931133429
         },
         "fpp_top": {
           "considered": 695,
           "agree": 420,
           "rate": 0.60431654676259
+        },
+        "fpp_top_no_carrier": {
+          "considered": 695,
+          "agree": 627,
+          "rate": 0.902158273381295
         }
       },
       "sets": {
@@ -19341,16 +19854,16 @@
       },
       "common": {
         "both": 415,
-        "metacarto_only": 245,
+        "metacarto_only": 251,
         "fpp_only": 5,
-        "neither": 30,
+        "neither": 24,
         "reactions": 695,
-        "same_pair": 412,
-        "different_pair": 283,
-        "mcnemar_p": 8.819690233198441e-66
+        "same_pair": 407,
+        "different_pair": 288,
+        "mcnemar_p": 1.5522887914356285e-67
       },
-      "fpp_top_wrong_metacarto_right": 245,
-      "of_which_fpp_top_has_carrier": 231,
+      "fpp_top_wrong_metacarto_right": 251,
+      "of_which_fpp_top_has_carrier": 236,
       "examples": [
         {
           "reaction": "3HCINNMH",
@@ -19508,10 +20021,15 @@
       "single": {
         "metacarto": {
           "considered": 628,
-          "agree": 570,
-          "rate": 0.9076433121019108
+          "agree": 584,
+          "rate": 0.9299363057324841
         },
         "fpp_top": {
+          "considered": 0,
+          "agree": 0,
+          "rate": null
+        },
+        "fpp_top_no_carrier": {
           "considered": 0,
           "agree": 0,
           "rate": null
@@ -19561,13 +20079,18 @@
       "single": {
         "metacarto": {
           "considered": 453,
-          "agree": 430,
-          "rate": 0.9492273730684326
+          "agree": 439,
+          "rate": 0.9690949227373068
         },
         "fpp_top": {
           "considered": 449,
           "agree": 269,
           "rate": 0.5991091314031181
+        },
+        "fpp_top_no_carrier": {
+          "considered": 449,
+          "agree": 398,
+          "rate": 0.8864142538975501
         }
       },
       "sets": {
@@ -19591,17 +20114,17 @@
         }
       },
       "common": {
-        "both": 265,
-        "metacarto_only": 161,
-        "fpp_only": 4,
-        "neither": 19,
+        "both": 267,
+        "metacarto_only": 168,
+        "fpp_only": 2,
+        "neither": 12,
         "reactions": 449,
-        "same_pair": 258,
-        "different_pair": 191,
-        "mcnemar_p": 1.3052325011306811e-42
+        "same_pair": 253,
+        "different_pair": 196,
+        "mcnemar_p": 1.9425653912950078e-47
       },
-      "fpp_top_wrong_metacarto_right": 161,
-      "of_which_fpp_top_has_carrier": 154,
+      "fpp_top_wrong_metacarto_right": 168,
+      "of_which_fpp_top_has_carrier": 160,
       "examples": [
         {
           "reaction": "FDH",
@@ -19759,13 +20282,18 @@
       "single": {
         "metacarto": {
           "considered": 649,
-          "agree": 616,
-          "rate": 0.9491525423728814
+          "agree": 621,
+          "rate": 0.9568567026194145
         },
         "fpp_top": {
           "considered": 645,
           "agree": 399,
           "rate": 0.6186046511627907
+        },
+        "fpp_top_no_carrier": {
+          "considered": 645,
+          "agree": 582,
+          "rate": 0.9023255813953488
         }
       },
       "sets": {
@@ -19790,16 +20318,16 @@
       },
       "common": {
         "both": 395,
-        "metacarto_only": 218,
+        "metacarto_only": 223,
         "fpp_only": 4,
-        "neither": 28,
+        "neither": 23,
         "reactions": 645,
-        "same_pair": 389,
-        "different_pair": 256,
-        "mcnemar_p": 2.976731674984496e-59
+        "same_pair": 385,
+        "different_pair": 260,
+        "mcnemar_p": 1.0171005283705217e-60
       },
-      "fpp_top_wrong_metacarto_right": 218,
-      "of_which_fpp_top_has_carrier": 207,
+      "fpp_top_wrong_metacarto_right": 223,
+      "of_which_fpp_top_has_carrier": 212,
       "examples": [
         {
           "reaction": "ABTA",
@@ -19957,13 +20485,18 @@
       "single": {
         "metacarto": {
           "considered": 367,
-          "agree": 348,
-          "rate": 0.9482288828337875
+          "agree": 354,
+          "rate": 0.9645776566757494
         },
         "fpp_top": {
           "considered": 367,
           "agree": 212,
           "rate": 0.5776566757493188
+        },
+        "fpp_top_no_carrier": {
+          "considered": 367,
+          "agree": 323,
+          "rate": 0.8801089918256131
         }
       },
       "sets": {
@@ -19987,17 +20520,17 @@
         }
       },
       "common": {
-        "both": 209,
-        "metacarto_only": 139,
-        "fpp_only": 3,
-        "neither": 16,
+        "both": 210,
+        "metacarto_only": 144,
+        "fpp_only": 2,
+        "neither": 11,
         "reactions": 367,
-        "same_pair": 201,
-        "different_pair": 166,
-        "mcnemar_p": 1.712351746995257e-37
+        "same_pair": 197,
+        "different_pair": 170,
+        "mcnemar_p": 2.40619761906143e-40
       },
-      "fpp_top_wrong_metacarto_right": 139,
-      "of_which_fpp_top_has_carrier": 132,
+      "fpp_top_wrong_metacarto_right": 144,
+      "of_which_fpp_top_has_carrier": 137,
       "examples": [
         {
           "reaction": "ACALD",
@@ -20155,13 +20688,18 @@
       "single": {
         "metacarto": {
           "considered": 681,
-          "agree": 651,
-          "rate": 0.9559471365638766
+          "agree": 656,
+          "rate": 0.9632892804698973
         },
         "fpp_top": {
           "considered": 678,
           "agree": 415,
           "rate": 0.612094395280236
+        },
+        "fpp_top_no_carrier": {
+          "considered": 678,
+          "agree": 613,
+          "rate": 0.9041297935103245
         }
       },
       "sets": {
@@ -20186,16 +20724,16 @@
       },
       "common": {
         "both": 412,
-        "metacarto_only": 237,
+        "metacarto_only": 242,
         "fpp_only": 3,
-        "neither": 26,
+        "neither": 21,
         "reactions": 678,
-        "same_pair": 402,
-        "different_pair": 276,
-        "mcnemar_p": 2.6082630986389487e-66
+        "same_pair": 398,
+        "different_pair": 280,
+        "mcnemar_p": 8.670904689717221e-68
       },
-      "fpp_top_wrong_metacarto_right": 237,
-      "of_which_fpp_top_has_carrier": 222,
+      "fpp_top_wrong_metacarto_right": 242,
+      "of_which_fpp_top_has_carrier": 227,
       "examples": [
         {
           "reaction": "3OAR80",
@@ -20353,13 +20891,18 @@
       "single": {
         "metacarto": {
           "considered": 678,
-          "agree": 646,
-          "rate": 0.9528023598820059
+          "agree": 651,
+          "rate": 0.9601769911504425
         },
         "fpp_top": {
           "considered": 675,
           "agree": 414,
           "rate": 0.6133333333333333
+        },
+        "fpp_top_no_carrier": {
+          "considered": 675,
+          "agree": 609,
+          "rate": 0.9022222222222223
         }
       },
       "sets": {
@@ -20384,16 +20927,16 @@
       },
       "common": {
         "both": 411,
-        "metacarto_only": 233,
+        "metacarto_only": 238,
         "fpp_only": 3,
-        "neither": 28,
+        "neither": 23,
         "reactions": 675,
-        "same_pair": 405,
-        "different_pair": 270,
-        "mcnemar_p": 3.968030136710999e-65
+        "same_pair": 401,
+        "different_pair": 274,
+        "mcnemar_p": 1.320500255234396e-66
       },
-      "fpp_top_wrong_metacarto_right": 233,
-      "of_which_fpp_top_has_carrier": 219,
+      "fpp_top_wrong_metacarto_right": 238,
+      "of_which_fpp_top_has_carrier": 224,
       "examples": [
         {
           "reaction": "ABTA",

@@ -1,0 +1,3160 @@
+{
+ "commit": "252e965",
+ "max_cluster": 40,
+ "figure_mm": 180.0,
+ "pooled": {
+  "maps": 262,
+  "labels": 31336,
+  "labels_shrunk": 1573,
+  "labels_shrunk_share": 0.050197855501659436,
+  "labels_by_size": {
+   "18": 29763,
+   "15": 346,
+   "12.5": 258,
+   "10.5": 196,
+   "9": 773
+  },
+  "maps_with_a_shrunk_label": 178,
+  "label_pt_median": 4.117195607156068,
+  "maps_at_4pt": 0.5534351145038168,
+  "maps_at_5pt": 0.3244274809160305,
+  "smallest_label_pt_median": 2.8783671439956406,
+  "maps_smallest_label_at_4pt": 0.27099236641221375,
+  "maps_smallest_label_at_5pt": 0.1984732824427481,
+  "models": 4
+ },
+ "per_model": {
+  "RECON1": {
+   "maps": 105,
+   "labels": 12628,
+   "labels_shrunk": 811,
+   "labels_shrunk_share": 0.06422236300285081,
+   "labels_by_size": {
+    "18": 11817,
+    "15": 154,
+    "12.5": 112,
+    "10.5": 86,
+    "9": 459
+   },
+   "maps_with_a_shrunk_label": 74,
+   "label_pt_median": 4.122597496219205,
+   "maps_at_4pt": 0.580952380952381,
+   "maps_at_5pt": 0.3523809523809524,
+   "smallest_label_pt_median": 2.893819360061278,
+   "maps_smallest_label_at_4pt": 0.2571428571428571,
+   "maps_smallest_label_at_5pt": 0.2,
+   "per_map": {
+    "Amino acid metabolism: Alanine and Aspartate; Glutamate": {
+     "reactions": 39,
+     "labels": 150,
+     "shrunk": 6,
+     "by_size": {
+      "18": 144,
+      "12.5": 2,
+      "15": 2,
+      "10.5": 1,
+      "9": 1
+     },
+     "label_pt": 4.008998875140608,
+     "smallest_label_pt": 2.004499437570304
+    },
+    "Amino acid metabolism: Arginine and Proline": {
+     "reactions": 38,
+     "labels": 145,
+     "shrunk": 10,
+     "by_size": {
+      "18": 135,
+      "10.5": 3,
+      "12.5": 3,
+      "15": 2,
+      "9": 2
+     },
+     "label_pt": 3.5053398992488285,
+     "smallest_label_pt": 1.7526699496244142
+    },
+    "Amino acid metabolism: Cysteine; Glutathione": {
+     "reactions": 38,
+     "labels": 144,
+     "shrunk": 1,
+     "by_size": {
+      "18": 143,
+      "12.5": 1
+     },
+     "label_pt": 3.2030028796404695,
+     "smallest_label_pt": 2.2243075553058818
+    },
+    "Amino acid metabolism: Glycine, Serine, and Threonine": {
+     "reactions": 38,
+     "labels": 144,
+     "shrunk": 2,
+     "by_size": {
+      "18": 142,
+      "15": 1,
+      "12.5": 1
+     },
+     "label_pt": 4.057300066407362,
+     "smallest_label_pt": 2.817569490560668
+    },
+    "Amino acid metabolism: Lysine": {
+     "reactions": 30,
+     "labels": 118,
+     "shrunk": 3,
+     "by_size": {
+      "18": 115,
+      "9": 1,
+      "10.5": 1,
+      "12.5": 1
+     },
+     "label_pt": 3.9016378359036112,
+     "smallest_label_pt": 1.9508189179518058
+    },
+    "Amino acid metabolism: Phenylalanine": {
+     "reactions": 15,
+     "labels": 56,
+     "shrunk": 4,
+     "by_size": {
+      "9": 3,
+      "18": 52,
+      "15": 1
+     },
+     "label_pt": 7.401228692567276,
+     "smallest_label_pt": 3.700614346283638
+    },
+    "Amino acid metabolism: Selenoamino acid": {
+     "reactions": 27,
+     "labels": 100,
+     "shrunk": 2,
+     "by_size": {
+      "18": 98,
+      "15": 1,
+      "10.5": 1
+     },
+     "label_pt": 3.4145085476482744,
+     "smallest_label_pt": 1.9917966527948268
+    },
+    "Amino acid metabolism: Tryptophan (Oxygen oxidoreductase L-tryptophan; +1)": {
+     "reactions": 38,
+     "labels": 139,
+     "shrunk": 4,
+     "by_size": {
+      "18": 135,
+      "15": 2,
+      "9": 1,
+      "12.5": 1
+     },
+     "label_pt": 3.569142905970601,
+     "smallest_label_pt": 1.7845714529853005
+    },
+    "Amino acid metabolism: Tyrosine (L-Tyrosine)": {
+     "reactions": 39,
+     "labels": 151,
+     "shrunk": 7,
+     "by_size": {
+      "18": 144,
+      "9": 3,
+      "10.5": 1,
+      "12.5": 2,
+      "15": 1
+     },
+     "label_pt": 4.131026231553549,
+     "smallest_label_pt": 2.0655131157767745
+    },
+    "Amino acid metabolism: Tyrosine (Tyramine O-sulfate); Tryptophan (Acetoacetyl-CoA); Other amino acid": {
+     "reactions": 36,
+     "labels": 132,
+     "shrunk": 11,
+     "by_size": {
+      "18": 121,
+      "9": 8,
+      "12.5": 1,
+      "15": 1,
+      "10.5": 1
+     },
+     "label_pt": 2.8062992125984256,
+     "smallest_label_pt": 1.4031496062992128
+    },
+    "Amino acid metabolism: Urea cycle/amino group; Taurine and hypotaurine": {
+     "reactions": 40,
+     "labels": 137,
+     "shrunk": 2,
+     "by_size": {
+      "18": 135,
+      "15": 1,
+      "12.5": 1
+     },
+     "label_pt": 3.6113233835046765,
+     "smallest_label_pt": 2.5078634607671364
+    },
+    "Amino acid metabolism: Valine, Leucine, and Isoleucine": {
+     "reactions": 40,
+     "labels": 143,
+     "shrunk": 1,
+     "by_size": {
+      "18": 142,
+      "15": 1
+     },
+     "label_pt": 4.1067793355098905,
+     "smallest_label_pt": 3.422316112924909
+    },
+    "Amino acid metabolism: beta-Alanine; Histidine": {
+     "reactions": 31,
+     "labels": 112,
+     "shrunk": 7,
+     "by_size": {
+      "18": 105,
+      "12.5": 4,
+      "15": 1,
+      "10.5": 1,
+      "9": 1
+     },
+     "label_pt": 4.099901530771606,
+     "smallest_label_pt": 2.049950765385803
+    },
+    "Carbohydrate metabolism: Aminosugar; Inositol Phosphate (Tetrakisphosphate)": {
+     "reactions": 34,
+     "labels": 111,
+     "shrunk": 4,
+     "by_size": {
+      "18": 107,
+      "15": 4
+     },
+     "label_pt": 3.8922902109090582,
+     "smallest_label_pt": 3.2435751757575484
+    },
+    "Carbohydrate metabolism: Fructose and Mannose; Pentose and Glucuronate Interconversions": {
+     "reactions": 36,
+     "labels": 120,
+     "shrunk": 1,
+     "by_size": {
+      "18": 119,
+      "9": 1
+     },
+     "label_pt": 4.057300066407362,
+     "smallest_label_pt": 2.028650033203681
+    },
+    "Carbohydrate metabolism: Galactose; Nucleotide Sugar": {
+     "reactions": 36,
+     "labels": 117,
+     "shrunk": 1,
+     "by_size": {
+      "12.5": 1,
+      "18": 116
+     },
+     "label_pt": 4.122597496219205,
+     "smallest_label_pt": 2.8629149279300035
+    },
+    "Carbohydrate metabolism: Glycolysis/Gluconeogenesis": {
+     "reactions": 39,
+     "labels": 128,
+     "shrunk": 5,
+     "by_size": {
+      "18": 123,
+      "9": 3,
+      "15": 2
+     },
+     "label_pt": 4.057300066407362,
+     "smallest_label_pt": 2.028650033203681
+    },
+    "Carbohydrate metabolism: Glyoxylate and Dicarboxylate; Butanoate": {
+     "reactions": 33,
+     "labels": 108,
+     "shrunk": 8,
+     "by_size": {
+      "18": 100,
+      "10.5": 3,
+      "9": 1,
+      "15": 2,
+      "12.5": 2
+     },
+     "label_pt": 3.9157663431605934,
+     "smallest_label_pt": 1.9578831715802967
+    },
+    "Carbohydrate metabolism: Inositol Phosphate (Phosphatidylinositol phosphate Bisphosphate; +1); +1 more": {
+     "reactions": 38,
+     "labels": 115,
+     "shrunk": 18,
+     "by_size": {
+      "18": 97,
+      "9": 10,
+      "15": 5,
+      "12.5": 3
+     },
+     "label_pt": 4.44244236755679,
+     "smallest_label_pt": 2.221221183778395
+    },
+    "Carbohydrate metabolism: Inositol Phosphate (Phosphatidylinositol)": {
+     "reactions": 37,
+     "labels": 107,
+     "shrunk": 6,
+     "by_size": {
+      "18": 101,
+      "12.5": 2,
+      "10.5": 1,
+      "15": 2,
+      "9": 1
+     },
+     "label_pt": 4.750281055966238,
+     "smallest_label_pt": 2.375140527983119
+    },
+    "Carbohydrate metabolism: Pentose Phosphate Pathway; C5-Branched dibasic acid": {
+     "reactions": 31,
+     "labels": 105,
+     "shrunk": 3,
+     "by_size": {
+      "18": 102,
+      "15": 1,
+      "9": 1,
+      "12.5": 1
+     },
+     "label_pt": 5.11754222560488,
+     "smallest_label_pt": 2.55877111280244
+    },
+    "Carbohydrate metabolism: Propanoate; Ascorbate and Aldarate": {
+     "reactions": 39,
+     "labels": 131,
+     "shrunk": 3,
+     "by_size": {
+      "18": 128,
+      "12.5": 1,
+      "15": 2
+     },
+     "label_pt": 3.3854718326459032,
+     "smallest_label_pt": 2.3510221060040997
+    },
+    "Carbohydrate metabolism: Pyruvate": {
+     "reactions": 37,
+     "labels": 129,
+     "shrunk": 24,
+     "by_size": {
+      "18": 105,
+      "12.5": 4,
+      "9": 5,
+      "15": 15
+     },
+     "label_pt": 5.061705577870989,
+     "smallest_label_pt": 2.5308527889354946
+    },
+    "Carbohydrate metabolism: Starch and Sucrose; Citric Acid Cycle": {
+     "reactions": 40,
+     "labels": 137,
+     "shrunk": 2,
+     "by_size": {
+      "18": 135,
+      "15": 1,
+      "9": 1
+     },
+     "label_pt": 2.4066325914403115,
+     "smallest_label_pt": 1.2033162957201557
+    },
+    "Cofactor and vitamin metabolism: Folate (Gamma-glutamyl hydrolase Fthf glu; +4)": {
+     "reactions": 40,
+     "labels": 150,
+     "shrunk": 0,
+     "by_size": {
+      "18": 150
+     },
+     "label_pt": 3.946358267716536,
+     "smallest_label_pt": 3.9463582677165356
+    },
+    "Cofactor and vitamin metabolism: Folate (Glutamyl fthf transport; Glutamyl-thf transport; +1)": {
+     "reactions": 34,
+     "labels": 119,
+     "shrunk": 2,
+     "by_size": {
+      "18": 117,
+      "15": 1,
+      "12.5": 1
+     },
+     "label_pt": 5.001325329383333,
+     "smallest_label_pt": 3.4731425898495365
+    },
+    "Cofactor and vitamin metabolism: Heme Biosynthesis; CoA Catabolism; Thiamine": {
+     "reactions": 32,
+     "labels": 104,
+     "shrunk": 0,
+     "by_size": {
+      "18": 104
+     },
+     "label_pt": 5.303242606485214,
+     "smallest_label_pt": 5.303242606485214
+    },
+    "Cofactor and vitamin metabolism: NAD; Biotin": {
+     "reactions": 40,
+     "labels": 136,
+     "shrunk": 5,
+     "by_size": {
+      "18": 131,
+      "15": 3,
+      "12.5": 2
+     },
+     "label_pt": 4.111793718092931,
+     "smallest_label_pt": 2.8554123042312023
+    },
+    "Cofactor and vitamin metabolism: Ubiquinone Biosynthesis; Vitamin B6; Other cofactor and vitamin": {
+     "reactions": 40,
+     "labels": 151,
+     "shrunk": 2,
+     "by_size": {
+      "18": 149,
+      "15": 1,
+      "12.5": 1
+     },
+     "label_pt": 3.4523273879535408,
+     "smallest_label_pt": 2.3974495749677365
+    },
+    "Cofactor and vitamin metabolism: Vitamin A": {
+     "reactions": 40,
+     "labels": 119,
+     "shrunk": 5,
+     "by_size": {
+      "18": 114,
+      "15": 5
+     },
+     "label_pt": 4.767478076767811,
+     "smallest_label_pt": 3.9728983973065093
+    },
+    "Cofactor and vitamin metabolism: Vitamin D; Heme Degradation": {
+     "reactions": 39,
+     "labels": 113,
+     "shrunk": 6,
+     "by_size": {
+      "18": 107,
+      "15": 4,
+      "10.5": 1,
+      "9": 1
+     },
+     "label_pt": 3.085406237171959,
+     "smallest_label_pt": 1.5427031185859794
+    },
+    "Energy metabolism": {
+     "reactions": 5,
+     "labels": 20,
+     "shrunk": 0,
+     "by_size": {
+      "18": 20
+     },
+     "label_pt": 18.05055461933417,
+     "smallest_label_pt": 18.05055461933417
+    },
+    "Glycan metabolism: Blood Group Biosynthesis (Fucosyltransferase)": {
+     "reactions": 40,
+     "labels": 162,
+     "shrunk": 3,
+     "by_size": {
+      "18": 159,
+      "10.5": 1,
+      "12.5": 1,
+      "9": 1
+     },
+     "label_pt": 2.880650367477229,
+     "smallest_label_pt": 1.4403251837386144
+    },
+    "Glycan metabolism: Chondroitin / heparan sulfate biosynthesis (Chondroitin sulfotransferase)": {
+     "reactions": 40,
+     "labels": 154,
+     "shrunk": 2,
+     "by_size": {
+      "18": 152,
+      "15": 2
+     },
+     "label_pt": 3.985276988305457,
+     "smallest_label_pt": 3.321064156921214
+    },
+    "Glycan metabolism: Chondroitin sulfate degradation (Sulfatase Beta-n-acetylhexosaminidase)": {
+     "reactions": 40,
+     "labels": 128,
+     "shrunk": 0,
+     "by_size": {
+      "18": 128
+     },
+     "label_pt": 4.422993174094097,
+     "smallest_label_pt": 4.422993174094097
+    },
+    "Glycan metabolism: Glycosylphosphatidylinositol (GPI)-anchor biosynthesis": {
+     "reactions": 39,
+     "labels": 144,
+     "shrunk": 25,
+     "by_size": {
+      "18": 119,
+      "15": 1,
+      "9": 23,
+      "12.5": 1
+     },
+     "label_pt": 3.7085928717687953,
+     "smallest_label_pt": 1.8542964358843976
+    },
+    "Glycan metabolism: Heparan sulfate degradation; Hyaluronan": {
+     "reactions": 37,
+     "labels": 120,
+     "shrunk": 0,
+     "by_size": {
+      "18": 120
+     },
+     "label_pt": 3.5881143612992688,
+     "smallest_label_pt": 3.5881143612992688
+    },
+    "Glycan metabolism: Keratan sulfate biosynthesis (Beta-n-acetylglucosaminylglycopeptide beta gal; +1)": {
+     "reactions": 37,
+     "labels": 143,
+     "shrunk": 0,
+     "by_size": {
+      "18": 143
+     },
+     "label_pt": 3.985276988305457,
+     "smallest_label_pt": 3.985276988305457
+    },
+    "Glycan metabolism: Keratan sulfate biosynthesis (N-acetyllactosaminide beta n-acetylglucosaminy); +2 more": {
+     "reactions": 38,
+     "labels": 142,
+     "shrunk": 0,
+     "by_size": {
+      "18": 142
+     },
+     "label_pt": 2.252547862955258,
+     "smallest_label_pt": 2.252547862955258
+    },
+    "Glycan metabolism: Keratan sulfate degradation (Beta-n-acetylhexosaminidase)": {
+     "reactions": 40,
+     "labels": 121,
+     "shrunk": 0,
+     "by_size": {
+      "18": 121
+     },
+     "label_pt": 4.949849417940917,
+     "smallest_label_pt": 4.949849417940917
+    },
+    "Glycan metabolism: Keratan sulfate degradation (Galactose Sulfatase; Globoside)": {
+     "reactions": 39,
+     "labels": 117,
+     "shrunk": 1,
+     "by_size": {
+      "18": 116,
+      "15": 1
+     },
+     "label_pt": 3.985276988305457,
+     "smallest_label_pt": 3.321064156921214
+    },
+    "Glycan metabolism: N-Glycan Biosynthesis (Liver Uterus; +1)": {
+     "reactions": 36,
+     "labels": 124,
+     "shrunk": 2,
+     "by_size": {
+      "18": 122,
+      "15": 1,
+      "10.5": 1
+     },
+     "label_pt": 3.507874015748032,
+     "smallest_label_pt": 2.046259842519685
+    },
+    "Glycan metabolism: N-Glycan Biosynthesis (Mannosyl-oligosaccharide alpha-mannosidase)": {
+     "reactions": 37,
+     "labels": 92,
+     "shrunk": 2,
+     "by_size": {
+      "18": 90,
+      "15": 1,
+      "10.5": 1
+     },
+     "label_pt": 4.5204627149577945,
+     "smallest_label_pt": 2.6369365837253804
+    },
+    "Glycan metabolism: N-Glycan Biosynthesis (Uterus Liver)": {
+     "reactions": 37,
+     "labels": 135,
+     "shrunk": 1,
+     "by_size": {
+      "18": 134,
+      "15": 1
+     },
+     "label_pt": 2.8782556026650514,
+     "smallest_label_pt": 2.39854633555421
+    },
+    "Glycan metabolism: N-Glycan Degradation": {
+     "reactions": 29,
+     "labels": 83,
+     "shrunk": 0,
+     "by_size": {
+      "18": 83
+     },
+     "label_pt": 4.002444424573586,
+     "smallest_label_pt": 4.002444424573586
+    },
+    "Glycan metabolism: O-Glycan Biosynthesis; Blood Group Biosynthesis (Blood group transport); +1 more": {
+     "reactions": 38,
+     "labels": 130,
+     "shrunk": 7,
+     "by_size": {
+      "18": 123,
+      "15": 3,
+      "10.5": 3,
+      "12.5": 1
+     },
+     "label_pt": 3.3759990527499855,
+     "smallest_label_pt": 1.9693327807708247
+    },
+    "Lipid metabolism: Bile Acid Biosynthesis (Bile acid transport); Other lipid": {
+     "reactions": 40,
+     "labels": 152,
+     "shrunk": 15,
+     "by_size": {
+      "18": 137,
+      "9": 8,
+      "10.5": 6,
+      "12.5": 1
+     },
+     "label_pt": 3.9941908445842764,
+     "smallest_label_pt": 1.9970954222921382
+    },
+    "Lipid metabolism: Bile Acid Biosynthesis (Cholesterol; Lipid flip-flop transport)": {
+     "reactions": 33,
+     "labels": 116,
+     "shrunk": 2,
+     "by_size": {
+      "18": 114,
+      "15": 1,
+      "12.5": 1
+     },
+     "label_pt": 4.317383403997578,
+     "smallest_label_pt": 2.9981829194427627
+    },
+    "Lipid metabolism: Carnitine shuttle (Carnitine o-aceyltransferase Acetyltransferase; +1); +1 more": {
+     "reactions": 38,
+     "labels": 128,
+     "shrunk": 2,
+     "by_size": {
+      "18": 126,
+      "12.5": 1,
+      "15": 1
+     },
+     "label_pt": 3.762635815774425,
+     "smallest_label_pt": 2.6129415387322394
+    },
+    "Lipid metabolism: Carnitine shuttle (Stearoylcarnitine)": {
+     "reactions": 40,
+     "labels": 131,
+     "shrunk": 1,
+     "by_size": {
+      "18": 130,
+      "10.5": 1
+     },
+     "label_pt": 5.599760098015095,
+     "smallest_label_pt": 3.2665267238421385
+    },
+    "Lipid metabolism: Cholesterol (Acetyl-coa c-acetyltransferase; +2)": {
+     "reactions": 36,
+     "labels": 140,
+     "shrunk": 2,
+     "by_size": {
+      "18": 138,
+      "15": 2
+     },
+     "label_pt": 3.700614346283638,
+     "smallest_label_pt": 3.0838452885696985
+    },
+    "Lipid metabolism: Eicosanoid": {
+     "reactions": 39,
+     "labels": 128,
+     "shrunk": 5,
+     "by_size": {
+      "18": 123,
+      "15": 2,
+      "10.5": 2,
+      "9": 1
+     },
+     "label_pt": 3.507874015748032,
+     "smallest_label_pt": 1.753937007874016
+    },
+    "Lipid metabolism: Fatty Acid (Fatty-acyl-acp hydrolase; Acetyl)": {
+     "reactions": 33,
+     "labels": 121,
+     "shrunk": 4,
+     "by_size": {
+      "18": 117,
+      "15": 3,
+      "12.5": 1
+     },
+     "label_pt": 5.923374429138101,
+     "smallest_label_pt": 4.113454464679237
+    },
+    "Lipid metabolism: Fatty acid activation": {
+     "reactions": 40,
+     "labels": 265,
+     "shrunk": 2,
+     "by_size": {
+      "18": 263,
+      "15": 1,
+      "12.5": 1
+     },
+     "label_pt": 4.354377751413653,
+     "smallest_label_pt": 3.023873438481703
+    },
+    "Lipid metabolism: Fatty acid elongation": {
+     "reactions": 39,
+     "labels": 193,
+     "shrunk": 11,
+     "by_size": {
+      "18": 182,
+      "12.5": 9,
+      "15": 2
+     },
+     "label_pt": 4.709872804360994,
+     "smallest_label_pt": 3.270745003028468
+    },
+    "Lipid metabolism: Fatty acid oxidation": {
+     "reactions": 39,
+     "labels": 245,
+     "shrunk": 19,
+     "by_size": {
+      "18": 226,
+      "15": 4,
+      "9": 12,
+      "10.5": 2,
+      "12.5": 1
+     },
+     "label_pt": 3.057942388302484,
+     "smallest_label_pt": 1.528971194151242
+    },
+    "Lipid metabolism: Fatty acid oxidation, peroxisome": {
+     "reactions": 40,
+     "labels": 211,
+     "shrunk": 5,
+     "by_size": {
+      "18": 206,
+      "9": 3,
+      "10.5": 2
+     },
+     "label_pt": 3.9095129681329333,
+     "smallest_label_pt": 1.9547564840664664
+    },
+    "Lipid metabolism: Glycerophospholipid (Phosphate Alkyl)": {
+     "reactions": 40,
+     "labels": 139,
+     "shrunk": 2,
+     "by_size": {
+      "18": 137,
+      "12.5": 1,
+      "15": 1
+     },
+     "label_pt": 3.7219575417013875,
+     "smallest_label_pt": 2.58469273729263
+    },
+    "Lipid metabolism: Glycerophospholipid (Phosphatidylethanolamine Scramblase; Choline); +1 more": {
+     "reactions": 39,
+     "labels": 134,
+     "shrunk": 1,
+     "by_size": {
+      "18": 133,
+      "10.5": 1
+     },
+     "label_pt": 3.9941369104938667,
+     "smallest_label_pt": 2.329913197788089
+    },
+    "Lipid metabolism: R Group Synthesis (Carnitine Group artificial flux)": {
+     "reactions": 40,
+     "labels": 161,
+     "shrunk": 62,
+     "by_size": {
+      "18": 99,
+      "10.5": 11,
+      "9": 28,
+      "15": 12,
+      "12.5": 11
+     },
+     "label_pt": 5.694450513970201,
+     "smallest_label_pt": 2.8472252569851006
+    },
+    "Lipid metabolism: R Group Synthesis (Group artificial flux)": {
+     "reactions": 38,
+     "labels": 121,
+     "shrunk": 34,
+     "by_size": {
+      "18": 87,
+      "15": 5,
+      "9": 19,
+      "12.5": 6,
+      "10.5": 4
+     },
+     "label_pt": 6.316147024291548,
+     "smallest_label_pt": 3.158073512145774
+    },
+    "Lipid metabolism: Sphingolipid (Alpha sialyltransferase)": {
+     "reactions": 40,
+     "labels": 142,
+     "shrunk": 11,
+     "by_size": {
+      "18": 131,
+      "15": 5,
+      "10.5": 1,
+      "12.5": 5
+     },
+     "label_pt": 3.7279251532672815,
+     "smallest_label_pt": 2.174623006072581
+    },
+    "Lipid metabolism: Sphingolipid (Digalactosylceramidesulfate; +1); R Group Synthesis (Rtotal3crn c); +1 more": {
+     "reactions": 37,
+     "labels": 106,
+     "shrunk": 0,
+     "by_size": {
+      "18": 106
+     },
+     "label_pt": 4.40203798054655,
+     "smallest_label_pt": 4.40203798054655
+    },
+    "Lipid metabolism: Sphingolipid (Gal-Gal-Gal-Gal-Gal-Glc-Cer; D-Galactose)": {
+     "reactions": 38,
+     "labels": 114,
+     "shrunk": 15,
+     "by_size": {
+      "18": 99,
+      "10.5": 6,
+      "9": 2,
+      "12.5": 3,
+      "15": 4
+     },
+     "label_pt": 4.250033022933921,
+     "smallest_label_pt": 2.1250165114669604
+    },
+    "Lipid metabolism: Sphingolipid (Sphingosylphosphorylcholine; +2)": {
+     "reactions": 37,
+     "labels": 110,
+     "shrunk": 2,
+     "by_size": {
+      "18": 108,
+      "12.5": 1,
+      "15": 1
+     },
+     "label_pt": 3.1628917244072436,
+     "smallest_label_pt": 2.196452586393919
+    },
+    "Lipid metabolism: Steroid (Cholesterol ester; Corticosterone)": {
+     "reactions": 36,
+     "labels": 112,
+     "shrunk": 2,
+     "by_size": {
+      "18": 110,
+      "9": 2
+     },
+     "label_pt": 3.401574803149607,
+     "smallest_label_pt": 1.7007874015748035
+    },
+    "Lipid metabolism: Steroid (UDP-D-glucuronate)": {
+     "reactions": 40,
+     "labels": 166,
+     "shrunk": 8,
+     "by_size": {
+      "18": 158,
+      "12.5": 4,
+      "15": 3,
+      "10.5": 1
+     },
+     "label_pt": 3.3850831687320593,
+     "smallest_label_pt": 1.9746318484270344
+    },
+    "Lipid metabolism: Triacylglycerol Synthesis": {
+     "reactions": 30,
+     "labels": 98,
+     "shrunk": 1,
+     "by_size": {
+      "18": 97,
+      "15": 1
+     },
+     "label_pt": 3.1805663681797203,
+     "smallest_label_pt": 2.6504719734831004
+    },
+    "Nucleotide metabolism: Nucleotides (Antiport Dtdp)": {
+     "reactions": 39,
+     "labels": 127,
+     "shrunk": 81,
+     "by_size": {
+      "18": 46,
+      "9": 79,
+      "12.5": 1,
+      "10.5": 1
+     },
+     "label_pt": 13.29472790828855,
+     "smallest_label_pt": 6.647363954144275
+    },
+    "Nucleotide metabolism: Nucleotides (Cytidylate kinase cmp)": {
+     "reactions": 40,
+     "labels": 164,
+     "shrunk": 6,
+     "by_size": {
+      "18": 158,
+      "12.5": 1,
+      "15": 5
+     },
+     "label_pt": 5.7077272120645945,
+     "smallest_label_pt": 3.963699452822635
+    },
+    "Nucleotide metabolism: Nucleotides (Cytidylate kinase dcmp; +1); IMP Biosynthesis; +1 more": {
+     "reactions": 36,
+     "labels": 149,
+     "shrunk": 8,
+     "by_size": {
+      "18": 141,
+      "9": 7,
+      "10.5": 1
+     },
+     "label_pt": 3.700614346283638,
+     "smallest_label_pt": 1.850307173141819
+    },
+    "Nucleotide metabolism: Nucleotides (Transport dudp antiport; Cytidylate kinase dcmp)": {
+     "reactions": 39,
+     "labels": 127,
+     "shrunk": 38,
+     "by_size": {
+      "18": 89,
+      "9": 23,
+      "15": 6,
+      "10.5": 6,
+      "12.5": 3
+     },
+     "label_pt": 5.9079983423124744,
+     "smallest_label_pt": 2.9539991711562372
+    },
+    "Nucleotide metabolism: Nucleotides (Ump kinase; Deoxyadenosine)": {
+     "reactions": 38,
+     "labels": 146,
+     "shrunk": 0,
+     "by_size": {
+      "18": 146
+     },
+     "label_pt": 3.0961722889996333,
+     "smallest_label_pt": 3.0961722889996333
+    },
+    "Nucleotide metabolism: Nucleotides (Uracil; Nucleotidase Thymidine; +1)": {
+     "reactions": 38,
+     "labels": 116,
+     "shrunk": 3,
+     "by_size": {
+      "18": 113,
+      "15": 1,
+      "10.5": 1,
+      "12.5": 1
+     },
+     "label_pt": 3.762635815774425,
+     "smallest_label_pt": 2.194870892535081
+    },
+    "Nucleotide metabolism: Purine Catabolism": {
+     "reactions": 27,
+     "labels": 81,
+     "shrunk": 4,
+     "by_size": {
+      "18": 77,
+      "12.5": 1,
+      "15": 3
+     },
+     "label_pt": 5.344624872558832,
+     "smallest_label_pt": 3.7115450503880774
+    },
+    "Nucleotide metabolism: Pyrimidine Catabolism": {
+     "reactions": 29,
+     "labels": 88,
+     "shrunk": 1,
+     "by_size": {
+      "18": 87,
+      "12.5": 1
+     },
+     "label_pt": 4.9538890765086965,
+     "smallest_label_pt": 3.4402007475754837
+    },
+    "Secondary metabolite biosynthesis": {
+     "reactions": 7,
+     "labels": 26,
+     "shrunk": 0,
+     "by_size": {
+      "18": 26
+     },
+     "label_pt": 12.952150211992734,
+     "smallest_label_pt": 12.952150211992734
+    },
+    "Terpenoid and polyketide metabolism": {
+     "reactions": 14,
+     "labels": 47,
+     "shrunk": 2,
+     "by_size": {
+      "18": 45,
+      "15": 2
+     },
+     "label_pt": 6.26522614905695,
+     "smallest_label_pt": 5.221021790880791
+    },
+    "Transport and exchange: Biomass and exchange (cofactors and vitamins / drugs and xenobiotics)": {
+     "reactions": 22,
+     "labels": 91,
+     "shrunk": 0,
+     "by_size": {
+      "18": 91
+     },
+     "label_pt": 6.414398200224973,
+     "smallest_label_pt": 6.414398200224973
+    },
+    "Transport and exchange: Biomass and exchange (nucleotides and nucleosides)": {
+     "reactions": 40,
+     "labels": 147,
+     "shrunk": 0,
+     "by_size": {
+      "18": 147
+     },
+     "label_pt": 2.749681152803757,
+     "smallest_label_pt": 2.749681152803757
+    },
+    "Transport and exchange: Extracellular exchange (Thiosulfate)": {
+     "reactions": 40,
+     "labels": 80,
+     "shrunk": 0,
+     "by_size": {
+      "18": 80
+     },
+     "label_pt": 8.784936665525507,
+     "smallest_label_pt": 8.784936665525507
+    },
+    "Transport and exchange: Extracellular exchange (amino acids and peptides)": {
+     "reactions": 40,
+     "labels": 80,
+     "shrunk": 0,
+     "by_size": {
+      "18": 80
+     },
+     "label_pt": 8.280882922421583,
+     "smallest_label_pt": 8.280882922421583
+    },
+    "Transport and exchange: Extracellular exchange (cofactors and vitamins)": {
+     "reactions": 40,
+     "labels": 80,
+     "shrunk": 0,
+     "by_size": {
+      "18": 80
+     },
+     "label_pt": 7.900431800863604,
+     "smallest_label_pt": 7.900431800863604
+    },
+    "Transport and exchange: Extracellular exchange (drugs and xenobiotics)": {
+     "reactions": 40,
+     "labels": 80,
+     "shrunk": 0,
+     "by_size": {
+      "18": 80
+     },
+     "label_pt": 7.771290127195641,
+     "smallest_label_pt": 7.771290127195641
+    },
+    "Transport and exchange: Extracellular exchange (glycans and cell-wall precursors)": {
+     "reactions": 40,
+     "labels": 80,
+     "shrunk": 0,
+     "by_size": {
+      "18": 80
+     },
+     "label_pt": 5.377339808571834,
+     "smallest_label_pt": 5.377339808571834
+    },
+    "Transport and exchange: Extracellular exchange (lipids, Chsterol c)": {
+     "reactions": 40,
+     "labels": 87,
+     "shrunk": 0,
+     "by_size": {
+      "18": 87
+     },
+     "label_pt": 6.585294829725432,
+     "smallest_label_pt": 6.585294829725432
+    },
+    "Transport and exchange: Extracellular exchange (lipids, Hexadecanoate)": {
+     "reactions": 40,
+     "labels": 80,
+     "shrunk": 0,
+     "by_size": {
+      "18": 80
+     },
+     "label_pt": 7.539311317428607,
+     "smallest_label_pt": 7.539311317428607
+    },
+    "Transport and exchange: Extracellular exchange (lipids, Phosphatidylcholine)": {
+     "reactions": 40,
+     "labels": 80,
+     "shrunk": 0,
+     "by_size": {
+      "18": 80
+     },
+     "label_pt": 7.900431800863604,
+     "smallest_label_pt": 7.900431800863604
+    },
+    "Transport and exchange: Extracellular exchange (nucleotides and nucleosides)": {
+     "reactions": 40,
+     "labels": 80,
+     "shrunk": 0,
+     "by_size": {
+      "18": 80
+     },
+     "label_pt": 7.900431800863604,
+     "smallest_label_pt": 7.900431800863604
+    },
+    "Transport and exchange: Extracellular exchange (sugars and organic acids)": {
+     "reactions": 40,
+     "labels": 80,
+     "shrunk": 0,
+     "by_size": {
+      "18": 80
+     },
+     "label_pt": 8.489644676768346,
+     "smallest_label_pt": 8.489644676768346
+    },
+    "Transport and exchange: Intracellular demand": {
+     "reactions": 26,
+     "labels": 52,
+     "shrunk": 0,
+     "by_size": {
+      "18": 52
+     },
+     "label_pt": 10.322020092316048,
+     "smallest_label_pt": 10.322020092316048
+    },
+    "Transport and exchange: Transport, Endoplasmic Reticular; Transport, Lysosomal": {
+     "reactions": 38,
+     "labels": 108,
+     "shrunk": 0,
+     "by_size": {
+      "18": 108
+     },
+     "label_pt": 5.7077272120645945,
+     "smallest_label_pt": 5.7077272120645945
+    },
+    "Transport and exchange: Transport, Extracellular (Cholate transport Transporter; +2); +2 more": {
+     "reactions": 32,
+     "labels": 92,
+     "shrunk": 9,
+     "by_size": {
+      "18": 83,
+      "9": 7,
+      "10.5": 1,
+      "12.5": 1
+     },
+     "label_pt": 4.183303174059765,
+     "smallest_label_pt": 2.0916515870298826
+    },
+    "Transport and exchange: Transport, Extracellular (amino acids and peptides, Glycine)": {
+     "reactions": 39,
+     "labels": 159,
+     "shrunk": 99,
+     "by_size": {
+      "18": 60,
+      "9": 78,
+      "12.5": 7,
+      "15": 2,
+      "10.5": 12
+     },
+     "label_pt": 6.377474791076712,
+     "smallest_label_pt": 3.188737395538356
+    },
+    "Transport and exchange: Transport, Extracellular (amino acids and peptides, L-Serine)": {
+     "reactions": 38,
+     "labels": 154,
+     "shrunk": 53,
+     "by_size": {
+      "18": 101,
+      "9": 44,
+      "15": 4,
+      "12.5": 5
+     },
+     "label_pt": 7.8237032988927515,
+     "smallest_label_pt": 3.9118516494463753
+    },
+    "Transport and exchange: Transport, Extracellular (inorganic ions)": {
+     "reactions": 40,
+     "labels": 143,
+     "shrunk": 60,
+     "by_size": {
+      "18": 83,
+      "9": 52,
+      "15": 3,
+      "10.5": 3,
+      "12.5": 2
+     },
+     "label_pt": 7.560863750066513,
+     "smallest_label_pt": 3.7804318750332566
+    },
+    "Transport and exchange: Transport, Extracellular (lipids, Arachidonic acid 1)": {
+     "reactions": 40,
+     "labels": 131,
+     "shrunk": 13,
+     "by_size": {
+      "18": 118,
+      "9": 7,
+      "12.5": 2,
+      "10.5": 2,
+      "15": 2
+     },
+     "label_pt": 5.787638720122556,
+     "smallest_label_pt": 2.893819360061278
+    },
+    "Transport and exchange: Transport, Extracellular (lipids, Arachidonic acid 2)": {
+     "reactions": 40,
+     "labels": 132,
+     "shrunk": 0,
+     "by_size": {
+      "18": 132
+     },
+     "label_pt": 4.963092010715314,
+     "smallest_label_pt": 4.963092010715314
+    },
+    "Transport and exchange: Transport, Golgi Apparatus": {
+     "reactions": 40,
+     "labels": 102,
+     "shrunk": 0,
+     "by_size": {
+      "18": 102
+     },
+     "label_pt": 3.532404603270746,
+     "smallest_label_pt": 3.532404603270746
+    },
+    "Transport and exchange: Transport, Mitochondrial (Methanol; sugars and organic acids)": {
+     "reactions": 36,
+     "labels": 118,
+     "shrunk": 12,
+     "by_size": {
+      "18": 106,
+      "10.5": 1,
+      "9": 9,
+      "12.5": 2
+     },
+     "label_pt": 3.4601907742709095,
+     "smallest_label_pt": 1.7300953871354547
+    },
+    "Transport and exchange: Transport, Mitochondrial (nucleotides and nucleosides / inorganic ions; +1)": {
+     "reactions": 37,
+     "labels": 118,
+     "shrunk": 17,
+     "by_size": {
+      "18": 101,
+      "9": 10,
+      "15": 5,
+      "12.5": 1,
+      "10.5": 1
+     },
+     "label_pt": 5.399260869654165,
+     "smallest_label_pt": 2.6996304348270823
+    },
+    "Transport and exchange: Transport, Nuclear": {
+     "reactions": 27,
+     "labels": 82,
+     "shrunk": 0,
+     "by_size": {
+      "18": 82
+     },
+     "label_pt": 6.162639216613826,
+     "smallest_label_pt": 6.162639216613826
+    },
+    "Transport and exchange: Transport, Peroxisomal": {
+     "reactions": 19,
+     "labels": 55,
+     "shrunk": 0,
+     "by_size": {
+      "18": 55
+     },
+     "label_pt": 8.213558671019781,
+     "smallest_label_pt": 8.213558671019781
+    },
+    "Unassigned clusters": {
+     "reactions": 2,
+     "labels": 8,
+     "shrunk": 0,
+     "by_size": {
+      "18": 8
+     },
+     "label_pt": 18.708661417322837,
+     "smallest_label_pt": 18.708661417322837
+    },
+    "Xenobiotic degradation": {
+     "reactions": 40,
+     "labels": 139,
+     "shrunk": 1,
+     "by_size": {
+      "18": 138,
+      "15": 1
+     },
+     "label_pt": 2.819549498023089,
+     "smallest_label_pt": 2.3496245816859074
+    }
+   }
+  },
+  "iJO1366": {
+   "maps": 72,
+   "labels": 8481,
+   "labels_shrunk": 426,
+   "labels_shrunk_share": 0.050229925716307036,
+   "labels_by_size": {
+    "18": 8055,
+    "15": 97,
+    "12.5": 81,
+    "10.5": 59,
+    "9": 189
+   },
+   "maps_with_a_shrunk_label": 54,
+   "label_pt_median": 4.101304235351212,
+   "maps_at_4pt": 0.5555555555555556,
+   "maps_at_5pt": 0.2777777777777778,
+   "smallest_label_pt_median": 2.79256147733084,
+   "maps_smallest_label_at_4pt": 0.2361111111111111,
+   "maps_smallest_label_at_5pt": 0.1527777777777778,
+   "per_map": {
+    "Amino acid metabolism: Arginine and Proline": {
+     "reactions": 40,
+     "labels": 153,
+     "shrunk": 2,
+     "by_size": {
+      "18": 151,
+      "10.5": 1,
+      "15": 1
+     },
+     "label_pt": 3.661259048353085,
+     "smallest_label_pt": 2.1357344448726328
+    },
+    "Amino acid metabolism: Cysteine": {
+     "reactions": 21,
+     "labels": 82,
+     "shrunk": 1,
+     "by_size": {
+      "18": 81,
+      "12.5": 1
+     },
+     "label_pt": 5.282653659985258,
+     "smallest_label_pt": 3.6685094861008736
+    },
+    "Amino acid metabolism: Glycine and Serine": {
+     "reactions": 34,
+     "labels": 116,
+     "shrunk": 0,
+     "by_size": {
+      "18": 116
+     },
+     "label_pt": 3.8646469769906613,
+     "smallest_label_pt": 3.8646469769906613
+    },
+    "Amino acid metabolism: Methionine": {
+     "reactions": 23,
+     "labels": 74,
+     "shrunk": 2,
+     "by_size": {
+      "18": 72,
+      "15": 2
+     },
+     "label_pt": 5.222029003001333,
+     "smallest_label_pt": 4.351690835834444
+    },
+    "Amino acid metabolism: Threonine and Lysine; Histidine": {
+     "reactions": 40,
+     "labels": 131,
+     "shrunk": 1,
+     "by_size": {
+      "18": 130,
+      "10.5": 1
+     },
+     "label_pt": 3.627657562758672,
+     "smallest_label_pt": 2.1161335782758917
+    },
+    "Amino acid metabolism: Tyrosine, Tryptophan, and Phenylalanine": {
+     "reactions": 33,
+     "labels": 99,
+     "shrunk": 2,
+     "by_size": {
+      "18": 97,
+      "15": 1,
+      "12.5": 1
+     },
+     "label_pt": 3.700614346283638,
+     "smallest_label_pt": 2.5698710738080823
+    },
+    "Amino acid metabolism: Valine, Leucine, and Isoleucine; Alanine and Aspartate": {
+     "reactions": 39,
+     "labels": 127,
+     "shrunk": 4,
+     "by_size": {
+      "18": 123,
+      "15": 4
+     },
+     "label_pt": 3.700614346283638,
+     "smallest_label_pt": 3.0838452885696985
+    },
+    "Amino acid metabolism: tRNA Charging; Glutamate": {
+     "reactions": 40,
+     "labels": 210,
+     "shrunk": 6,
+     "by_size": {
+      "18": 204,
+      "15": 3,
+      "9": 2,
+      "12.5": 1
+     },
+     "label_pt": 2.075031889812712,
+     "smallest_label_pt": 1.037515944906356
+    },
+    "Carbohydrate metabolism: Alternate Carbon (D-Glucosamine 6-phosphate; Ribose)": {
+     "reactions": 40,
+     "labels": 118,
+     "shrunk": 1,
+     "by_size": {
+      "18": 117,
+      "10.5": 1
+     },
+     "label_pt": 3.507874015748032,
+     "smallest_label_pt": 2.046259842519685
+    },
+    "Carbohydrate metabolism: Alternate Carbon (D-Mannose 6-phosphate; D-Fructuronate)": {
+     "reactions": 38,
+     "labels": 101,
+     "shrunk": 1,
+     "by_size": {
+      "18": 100,
+      "15": 1
+     },
+     "label_pt": 4.40203798054655,
+     "smallest_label_pt": 3.6683649837887913
+    },
+    "Carbohydrate metabolism: Alternate Carbon (Glycerol)": {
+     "reactions": 37,
+     "labels": 110,
+     "shrunk": 2,
+     "by_size": {
+      "18": 108,
+      "12.5": 1,
+      "10.5": 1
+     },
+     "label_pt": 3.507874015748032,
+     "smallest_label_pt": 2.046259842519685
+    },
+    "Carbohydrate metabolism: Alternate Carbon (L-Arabinose; 5-Dehydro-D-gluconate)": {
+     "reactions": 40,
+     "labels": 114,
+     "shrunk": 10,
+     "by_size": {
+      "18": 104,
+      "15": 3,
+      "10.5": 4,
+      "9": 3
+     },
+     "label_pt": 4.40203798054655,
+     "smallest_label_pt": 2.201018990273275
+    },
+    "Carbohydrate metabolism: Alternate Carbon (Maltodextrin)": {
+     "reactions": 39,
+     "labels": 122,
+     "shrunk": 7,
+     "by_size": {
+      "18": 115,
+      "15": 5,
+      "12.5": 2
+     },
+     "label_pt": 4.057300066407362,
+     "smallest_label_pt": 2.817569490560668
+    },
+    "Carbohydrate metabolism: Alternate Carbon (Phenylpropanoate; +1); Glyoxylate": {
+     "reactions": 37,
+     "labels": 113,
+     "shrunk": 1,
+     "by_size": {
+      "18": 112,
+      "12.5": 1
+     },
+     "label_pt": 4.1058078958122355,
+     "smallest_label_pt": 2.8512554832029413
+    },
+    "Carbohydrate metabolism: Alternate Carbon (Propionate; Glycolate oxidase; +1)": {
+     "reactions": 40,
+     "labels": 135,
+     "shrunk": 4,
+     "by_size": {
+      "18": 131,
+      "12.5": 2,
+      "10.5": 1,
+      "15": 1
+     },
+     "label_pt": 3.313781620833207,
+     "smallest_label_pt": 1.9330392788193709
+    },
+    "Carbohydrate metabolism: Alternate Carbon (Taurine C2H7NO3S)": {
+     "reactions": 40,
+     "labels": 132,
+     "shrunk": 0,
+     "by_size": {
+      "18": 132
+     },
+     "label_pt": 4.301418056901129,
+     "smallest_label_pt": 4.301418056901129
+    },
+    "Carbohydrate metabolism: Citric Acid Cycle; Pentose Phosphate Pathway": {
+     "reactions": 30,
+     "labels": 102,
+     "shrunk": 6,
+     "by_size": {
+      "18": 96,
+      "15": 5,
+      "10.5": 1
+     },
+     "label_pt": 2.6461639428606607,
+     "smallest_label_pt": 1.5435956333353853
+    },
+    "Carbohydrate metabolism: Glycolysis/Gluconeogenesis; Anaplerotic Reactions": {
+     "reactions": 39,
+     "labels": 125,
+     "shrunk": 3,
+     "by_size": {
+      "18": 122,
+      "15": 2,
+      "9": 1
+     },
+     "label_pt": 3.0581705059201836,
+     "smallest_label_pt": 1.5290852529600918
+    },
+    "Carbohydrate metabolism: Methylglyoxal": {
+     "reactions": 14,
+     "labels": 43,
+     "shrunk": 0,
+     "by_size": {
+      "18": 43
+     },
+     "label_pt": 10.188443078528929,
+     "smallest_label_pt": 10.188443078528929
+    },
+    "Carbohydrate metabolism: Pyruvate; Alternate Carbon (D-galactose)": {
+     "reactions": 40,
+     "labels": 122,
+     "shrunk": 1,
+     "by_size": {
+      "18": 121,
+      "15": 1
+     },
+     "label_pt": 4.81079865016873,
+     "smallest_label_pt": 4.008998875140608
+    },
+    "Cofactor and vitamin metabolism: Cofactor and Prosthetic Group Biosynthesis (Acp methyl ester)": {
+     "reactions": 40,
+     "labels": 189,
+     "shrunk": 3,
+     "by_size": {
+      "18": 186,
+      "15": 1,
+      "12.5": 2
+     },
+     "label_pt": 3.099605754942164,
+     "smallest_label_pt": 2.1525039964876136
+    },
+    "Cofactor and vitamin metabolism: Cofactor and Prosthetic Group Biosynthesis (Lipoate; Guanine dinucleotide synthase)": {
+     "reactions": 33,
+     "labels": 132,
+     "shrunk": 0,
+     "by_size": {
+      "18": 132
+     },
+     "label_pt": 3.3187438924159394,
+     "smallest_label_pt": 3.3187438924159394
+    },
+    "Cofactor and vitamin metabolism: Cofactor and Prosthetic Group Biosynthesis (NMN C11H14N2O8P; Hydroxylase Octaprenyl)": {
+     "reactions": 40,
+     "labels": 149,
+     "shrunk": 4,
+     "by_size": {
+      "18": 145,
+      "10.5": 2,
+      "9": 1,
+      "12.5": 1
+     },
+     "label_pt": 3.5014910892831925,
+     "smallest_label_pt": 1.7507455446415963
+    },
+    "Cofactor and vitamin metabolism: Cofactor and Prosthetic Group Biosynthesis (Pantothenate; Thiamin; +1)": {
+     "reactions": 36,
+     "labels": 133,
+     "shrunk": 0,
+     "by_size": {
+      "18": 133
+     },
+     "label_pt": 3.762635815774425,
+     "smallest_label_pt": 3.7626358157744253
+    },
+    "Cofactor and vitamin metabolism: Cofactor and Prosthetic Group Biosynthesis (Protoheme C34H30FeN4O4)": {
+     "reactions": 40,
+     "labels": 142,
+     "shrunk": 1,
+     "by_size": {
+      "18": 141,
+      "12.5": 1
+     },
+     "label_pt": 4.789490827099695,
+     "smallest_label_pt": 3.3260352965970106
+    },
+    "Cofactor and vitamin metabolism: Cofactor and Prosthetic Group Biosynthesis (Pyridoxal 5'-phosphate; Suf)": {
+     "reactions": 40,
+     "labels": 152,
+     "shrunk": 26,
+     "by_size": {
+      "18": 126,
+      "9": 9,
+      "10.5": 4,
+      "12.5": 8,
+      "15": 5
+     },
+     "label_pt": 4.801363326579427,
+     "smallest_label_pt": 2.4006816632897134
+    },
+    "Cofactor and vitamin metabolism: Folate; Cofactor and Prosthetic Group Biosynthesis (Riboflavin C17H20N4O6)": {
+     "reactions": 21,
+     "labels": 77,
+     "shrunk": 1,
+     "by_size": {
+      "18": 76,
+      "9": 1
+     },
+     "label_pt": 5.260273690220907,
+     "smallest_label_pt": 2.6301368451104534
+    },
+    "Energy metabolism: Nitrogen; Oxidative Phosphorylation (Dimethyl sulfoxide reductase)": {
+     "reactions": 28,
+     "labels": 94,
+     "shrunk": 1,
+     "by_size": {
+      "18": 93,
+      "10.5": 1
+     },
+     "label_pt": 4.370499680310355,
+     "smallest_label_pt": 2.549458146847707
+    },
+    "Energy metabolism: Oxidative Phosphorylation (Protons; Crotonobetaine)": {
+     "reactions": 36,
+     "labels": 130,
+     "shrunk": 10,
+     "by_size": {
+      "18": 120,
+      "15": 2,
+      "12.5": 2,
+      "9": 5,
+      "10.5": 1
+     },
+     "label_pt": 4.042297463540571,
+     "smallest_label_pt": 2.0211487317702854
+    },
+    "Glycan metabolism: Cell Envelope Biosynthesis (Acyl-carrier-protein reductase); Other glycan": {
+     "reactions": 40,
+     "labels": 152,
+     "shrunk": 2,
+     "by_size": {
+      "18": 150,
+      "12.5": 2
+     },
+     "label_pt": 4.308354723475061,
+     "smallest_label_pt": 2.9919130024132365
+    },
+    "Glycan metabolism: Cell Envelope Biosynthesis (Acyl-carrier-protein reductase; +1)": {
+     "reactions": 40,
+     "labels": 149,
+     "shrunk": 3,
+     "by_size": {
+      "18": 146,
+      "15": 2,
+      "10.5": 1
+     },
+     "label_pt": 3.2380375529981835,
+     "smallest_label_pt": 1.8888552392489406
+    },
+    "Glycan metabolism: Cell Envelope Biosynthesis (UDP-N-acetyl-D-glucosamine; +1)": {
+     "reactions": 40,
+     "labels": 161,
+     "shrunk": 1,
+     "by_size": {
+      "18": 160,
+      "10.5": 1
+     },
+     "label_pt": 3.5273149320774677,
+     "smallest_label_pt": 2.057600377045189
+    },
+    "Glycan metabolism: Lipopolysaccharide Biosynthesis / Recycling (Antigen)": {
+     "reactions": 32,
+     "labels": 127,
+     "shrunk": 1,
+     "by_size": {
+      "18": 126,
+      "12.5": 1
+     },
+     "label_pt": 4.584895584326289,
+     "smallest_label_pt": 3.183955266893256
+    },
+    "Glycan metabolism: Lipopolysaccharide Biosynthesis / Recycling (Transport abc system Lps core)": {
+     "reactions": 39,
+     "labels": 156,
+     "shrunk": 5,
+     "by_size": {
+      "18": 151,
+      "15": 3,
+      "12.5": 1,
+      "9": 1
+     },
+     "label_pt": 3.2380375529981835,
+     "smallest_label_pt": 1.6190187764990918
+    },
+    "Glycan metabolism: Murein Biosynthesis; +1 more": {
+     "reactions": 33,
+     "labels": 110,
+     "shrunk": 2,
+     "by_size": {
+      "18": 108,
+      "9": 1,
+      "15": 1
+     },
+     "label_pt": 2.9539991711562372,
+     "smallest_label_pt": 1.4769995855781186
+    },
+    "Glycan metabolism: Murein Recycling": {
+     "reactions": 40,
+     "labels": 115,
+     "shrunk": 0,
+     "by_size": {
+      "18": 115
+     },
+     "label_pt": 3.532404603270746,
+     "smallest_label_pt": 3.532404603270746
+    },
+    "Lipid metabolism: Glycerophospholipid (CDP-1,2-didodecanoylglycerol); +1 more": {
+     "reactions": 40,
+     "labels": 138,
+     "shrunk": 14,
+     "by_size": {
+      "18": 124,
+      "15": 5,
+      "12.5": 2,
+      "10.5": 2,
+      "9": 5
+     },
+     "label_pt": 3.254366664774833,
+     "smallest_label_pt": 1.6271833323874165
+    },
+    "Lipid metabolism: Glycerophospholipid (Cardiolipin, Ethanolamine)": {
+     "reactions": 29,
+     "labels": 90,
+     "shrunk": 2,
+     "by_size": {
+      "18": 88,
+      "15": 1,
+      "12.5": 1
+     },
+     "label_pt": 4.377169025779046,
+     "smallest_label_pt": 3.03970071234656
+    },
+    "Lipid metabolism: Glycerophospholipid (Cardiolipin, Tetradecenoate)": {
+     "reactions": 37,
+     "labels": 112,
+     "shrunk": 1,
+     "by_size": {
+      "18": 111,
+      "15": 1
+     },
+     "label_pt": 4.873511222054607,
+     "smallest_label_pt": 4.061259351712173
+    },
+    "Lipid metabolism: Glycerophospholipid (Cardiolipin; Myo-inositol)": {
+     "reactions": 39,
+     "labels": 119,
+     "shrunk": 1,
+     "by_size": {
+      "18": 118,
+      "15": 1
+     },
+     "label_pt": 3.7457804464423177,
+     "smallest_label_pt": 3.121483705368598
+    },
+    "Lipid metabolism: Glycerophospholipid (Choline C5H14NO)": {
+     "reactions": 37,
+     "labels": 137,
+     "shrunk": 3,
+     "by_size": {
+      "18": 134,
+      "12.5": 2,
+      "15": 1
+     },
+     "label_pt": 3.157394550249027,
+     "smallest_label_pt": 2.192635104339602
+    },
+    "Lipid metabolism: Glycerophospholipid (Cis-hexadec-9-enoyl); Other lipid": {
+     "reactions": 40,
+     "labels": 149,
+     "shrunk": 12,
+     "by_size": {
+      "18": 137,
+      "15": 5,
+      "12.5": 2,
+      "9": 5
+     },
+     "label_pt": 2.7998873166041585,
+     "smallest_label_pt": 1.3999436583020792
+    },
+    "Lipid metabolism: Glycerophospholipid (Cis-octadec-11-enoyl)": {
+     "reactions": 28,
+     "labels": 99,
+     "shrunk": 16,
+     "by_size": {
+      "18": 83,
+      "12.5": 5,
+      "15": 3,
+      "10.5": 5,
+      "9": 3
+     },
+     "label_pt": 4.0233809738517445,
+     "smallest_label_pt": 2.0116904869258723
+    },
+    "Lipid metabolism: Glycerophospholipid (Octadecanoyl-phosphate)": {
+     "reactions": 27,
+     "labels": 97,
+     "shrunk": 17,
+     "by_size": {
+      "18": 80,
+      "15": 6,
+      "12.5": 4,
+      "9": 5,
+      "10.5": 2
+     },
+     "label_pt": 4.484613626231149,
+     "smallest_label_pt": 2.2423068131155746
+    },
+    "Lipid metabolism: Glycerophospholipid (Palmitoyl-ACP)": {
+     "reactions": 32,
+     "labels": 116,
+     "shrunk": 7,
+     "by_size": {
+      "18": 109,
+      "15": 4,
+      "12.5": 2,
+      "9": 1
+     },
+     "label_pt": 3.843862722466826,
+     "smallest_label_pt": 1.921931361233413
+    },
+    "Lipid metabolism: Glycerophospholipid (Tetradecanoyl-phosphate, Cis-tetradec-7-enoyl)": {
+     "reactions": 28,
+     "labels": 99,
+     "shrunk": 13,
+     "by_size": {
+      "18": 86,
+      "15": 4,
+      "12.5": 2,
+      "10.5": 5,
+      "9": 2
+     },
+     "label_pt": 4.096800574890189,
+     "smallest_label_pt": 2.0484002874450944
+    },
+    "Lipid metabolism: Glycerophospholipid (Tetradecanoyl-phosphate, Myristoyl-ACP)": {
+     "reactions": 28,
+     "labels": 99,
+     "shrunk": 4,
+     "by_size": {
+      "18": 95,
+      "15": 1,
+      "9": 2,
+      "10.5": 1
+     },
+     "label_pt": 6.140541988302444,
+     "smallest_label_pt": 3.070270994151222
+    },
+    "Lipid metabolism: Membrane Lipid (Hydroxyacyl-coa)": {
+     "reactions": 38,
+     "labels": 128,
+     "shrunk": 0,
+     "by_size": {
+      "18": 128
+     },
+     "label_pt": 2.252547862955258,
+     "smallest_label_pt": 2.252547862955258
+    },
+    "Nucleotide metabolism: Nucleotide Salvage Pathway (Adenosine transport Amp; Cytidine transport Cmp; +2)": {
+     "reactions": 27,
+     "labels": 59,
+     "shrunk": 3,
+     "by_size": {
+      "18": 56,
+      "12.5": 3
+     },
+     "label_pt": 5.9079983423124744,
+     "smallest_label_pt": 4.102776626605885
+    },
+    "Nucleotide metabolism: Nucleotide Salvage Pathway (DTMP C10H13N2O8P; Dimp)": {
+     "reactions": 37,
+     "labels": 102,
+     "shrunk": 3,
+     "by_size": {
+      "18": 99,
+      "15": 1,
+      "12.5": 1,
+      "9": 1
+     },
+     "label_pt": 4.81079865016873,
+     "smallest_label_pt": 2.405399325084365
+    },
+    "Nucleotide metabolism: Nucleotide Salvage Pathway (Nucleoside triphosphate pyrophosphorylase)": {
+     "reactions": 38,
+     "labels": 113,
+     "shrunk": 1,
+     "by_size": {
+      "18": 112,
+      "12.5": 1
+     },
+     "label_pt": 3.4539067231980622,
+     "smallest_label_pt": 2.39854633555421
+    },
+    "Nucleotide metabolism: Nucleotide Salvage Pathway (Purine-nucleoside phosphorylase)": {
+     "reactions": 39,
+     "labels": 135,
+     "shrunk": 2,
+     "by_size": {
+      "18": 133,
+      "9": 1,
+      "15": 1
+     },
+     "label_pt": 3.507874015748032,
+     "smallest_label_pt": 1.753937007874016
+    },
+    "Nucleotide metabolism: Purine and Pyrimidine Biosynthesis": {
+     "reactions": 25,
+     "labels": 108,
+     "shrunk": 3,
+     "by_size": {
+      "18": 105,
+      "15": 2,
+      "12.5": 1
+     },
+     "label_pt": 3.985276988305457,
+     "smallest_label_pt": 2.7675534641010113
+    },
+    "Transport and exchange: Biomass and exchange (cofactors and vitamins / nucleotides and nucleosides)": {
+     "reactions": 40,
+     "labels": 326,
+     "shrunk": 134,
+     "by_size": {
+      "18": 192,
+      "9": 107,
+      "12.5": 13,
+      "10.5": 10,
+      "15": 4
+     },
+     "label_pt": 2.5016849654935798,
+     "smallest_label_pt": 1.2508424827467899
+    },
+    "Transport and exchange: Biomass and exchange (nucleotides and nucleosides)": {
+     "reactions": 38,
+     "labels": 133,
+     "shrunk": 0,
+     "by_size": {
+      "18": 133
+     },
+     "label_pt": 3.4896985027130683,
+     "smallest_label_pt": 3.4896985027130683
+    },
+    "Transport and exchange: Extracellular exchange (Zinc)": {
+     "reactions": 40,
+     "labels": 80,
+     "shrunk": 0,
+     "by_size": {
+      "18": 80
+     },
+     "label_pt": 8.36660634811953,
+     "smallest_label_pt": 8.36660634811953
+    },
+    "Transport and exchange: Extracellular exchange (amino acids and peptides)": {
+     "reactions": 40,
+     "labels": 80,
+     "shrunk": 0,
+     "by_size": {
+      "18": 80
+     },
+     "label_pt": 7.900431800863604,
+     "smallest_label_pt": 7.900431800863604
+    },
+    "Transport and exchange: Extracellular exchange (glycans and cell-wall precursors)": {
+     "reactions": 40,
+     "labels": 80,
+     "shrunk": 0,
+     "by_size": {
+      "18": 80
+     },
+     "label_pt": 7.900431800863604,
+     "smallest_label_pt": 7.900431800863604
+    },
+    "Transport and exchange: Extracellular exchange (inorganic ions)": {
+     "reactions": 40,
+     "labels": 80,
+     "shrunk": 0,
+     "by_size": {
+      "18": 80
+     },
+     "label_pt": 7.900431800863604,
+     "smallest_label_pt": 7.900431800863604
+    },
+    "Transport and exchange: Extracellular exchange (lipids / nucleotides and nucleosides)": {
+     "reactions": 40,
+     "labels": 80,
+     "shrunk": 0,
+     "by_size": {
+      "18": 80
+     },
+     "label_pt": 8.861997513468712,
+     "smallest_label_pt": 8.861997513468712
+    },
+    "Transport and exchange: Extracellular exchange (nucleotides and nucleosides)": {
+     "reactions": 40,
+     "labels": 80,
+     "shrunk": 0,
+     "by_size": {
+      "18": 80
+     },
+     "label_pt": 8.861997513468712,
+     "smallest_label_pt": 8.861997513468712
+    },
+    "Transport and exchange: Extracellular exchange (sugars and organic acids, Alpha-D-Ribose 5-phosphate)": {
+     "reactions": 40,
+     "labels": 80,
+     "shrunk": 0,
+     "by_size": {
+      "18": 80
+     },
+     "label_pt": 8.418897637795277,
+     "smallest_label_pt": 8.418897637795277
+    },
+    "Transport and exchange: Extracellular exchange (sugars and organic acids, D-Glucose)": {
+     "reactions": 40,
+     "labels": 80,
+     "shrunk": 0,
+     "by_size": {
+      "18": 80
+     },
+     "label_pt": 7.900431800863604,
+     "smallest_label_pt": 7.900431800863604
+    },
+    "Transport and exchange: Inorganic Ion Transport and Metabolism (Iii)": {
+     "reactions": 40,
+     "labels": 150,
+     "shrunk": 21,
+     "by_size": {
+      "18": 129,
+      "15": 6,
+      "12.5": 4,
+      "9": 6,
+      "10.5": 5
+     },
+     "label_pt": 4.184257538218358,
+     "smallest_label_pt": 2.092128769109179
+    },
+    "Transport and exchange: Inorganic Ion Transport and Metabolism (inorganic ions)": {
+     "reactions": 40,
+     "labels": 110,
+     "shrunk": 15,
+     "by_size": {
+      "18": 95,
+      "9": 6,
+      "15": 5,
+      "10.5": 2,
+      "12.5": 2
+     },
+     "label_pt": 6.69583644431022,
+     "smallest_label_pt": 3.34791822215511
+    },
+    "Transport and exchange: Inorganic Ion Transport and Metabolism (inorganic ions); +2 more": {
+     "reactions": 38,
+     "labels": 117,
+     "shrunk": 2,
+     "by_size": {
+      "18": 115,
+      "10.5": 2
+     },
+     "label_pt": 3.6953906996399106,
+     "smallest_label_pt": 2.1556445747899478
+    },
+    "Transport and exchange: Transport, Inner Membrane (Transport symport Succinate; +1)": {
+     "reactions": 39,
+     "labels": 100,
+     "shrunk": 17,
+     "by_size": {
+      "18": 83,
+      "9": 12,
+      "10.5": 2,
+      "15": 1,
+      "12.5": 2
+     },
+     "label_pt": 6.856858523449118,
+     "smallest_label_pt": 3.428429261724559
+    },
+    "Transport and exchange: Transport, Inner Membrane (Transport symport)": {
+     "reactions": 40,
+     "labels": 111,
+     "shrunk": 10,
+     "by_size": {
+      "18": 101,
+      "12.5": 5,
+      "10.5": 2,
+      "9": 3
+     },
+     "label_pt": 5.643895800997918,
+     "smallest_label_pt": 2.821947900498959
+    },
+    "Transport and exchange: Transport, Inner Membrane (amino acids and peptides; +2)": {
+     "reactions": 38,
+     "labels": 117,
+     "shrunk": 10,
+     "by_size": {
+      "18": 107,
+      "9": 6,
+      "12.5": 2,
+      "15": 1,
+      "10.5": 1
+     },
+     "label_pt": 4.517360613601296,
+     "smallest_label_pt": 2.258680306800648
+    },
+    "Transport and exchange: Transport, Outer Membrane Porin (Transport symport)": {
+     "reactions": 40,
+     "labels": 115,
+     "shrunk": 0,
+     "by_size": {
+      "18": 115
+     },
+     "label_pt": 5.492547725810185,
+     "smallest_label_pt": 5.492547725810185
+    },
+    "Transport and exchange: Transport, Outer Membrane Porin (inorganic ions)": {
+     "reactions": 40,
+     "labels": 115,
+     "shrunk": 1,
+     "by_size": {
+      "18": 114,
+      "15": 1
+     },
+     "label_pt": 5.168596510914254,
+     "smallest_label_pt": 4.307163759095212
+    },
+    "Transport and exchange: Transport, Outer Membrane; Intracellular demand": {
+     "reactions": 19,
+     "labels": 50,
+     "shrunk": 0,
+     "by_size": {
+      "18": 50
+     },
+     "label_pt": 9.673719045710595,
+     "smallest_label_pt": 9.673719045710595
+    }
+   }
+  },
+  "iMM904": {
+   "maps": 49,
+   "labels": 5659,
+   "labels_shrunk": 208,
+   "labels_shrunk_share": 0.0367556105318961,
+   "labels_by_size": {
+    "18": 5451,
+    "15": 72,
+    "12.5": 42,
+    "10.5": 32,
+    "9": 62
+   },
+   "maps_with_a_shrunk_label": 29,
+   "label_pt_median": 4.317383403997578,
+   "maps_at_4pt": 0.5510204081632653,
+   "maps_at_5pt": 0.30612244897959184,
+   "smallest_label_pt_median": 2.839490617892517,
+   "maps_smallest_label_at_4pt": 0.3469387755102041,
+   "maps_smallest_label_at_5pt": 0.24489795918367346,
+   "per_map": {
+    "Amino acid metabolism: Alanine and Aspartate; Other Amino Acid": {
+     "reactions": 39,
+     "labels": 137,
+     "shrunk": 3,
+     "by_size": {
+      "18": 134,
+      "15": 2,
+      "12.5": 1
+     },
+     "label_pt": 3.6493570420832744,
+     "smallest_label_pt": 2.5342757236689404
+    },
+    "Amino acid metabolism: Arginine and Proline": {
+     "reactions": 40,
+     "labels": 146,
+     "shrunk": 0,
+     "by_size": {
+      "18": 146
+     },
+     "label_pt": 2.3830763524402876,
+     "smallest_label_pt": 2.3830763524402876
+    },
+    "Amino acid metabolism: Glutamate": {
+     "reactions": 22,
+     "labels": 83,
+     "shrunk": 4,
+     "by_size": {
+      "18": 79,
+      "10.5": 2,
+      "12.5": 1,
+      "15": 1
+     },
+     "label_pt": 5.559447569837322,
+     "smallest_label_pt": 3.2430110824051046
+    },
+    "Amino acid metabolism: Glycine and Serine": {
+     "reactions": 23,
+     "labels": 88,
+     "shrunk": 3,
+     "by_size": {
+      "18": 85,
+      "10.5": 2,
+      "12.5": 1
+     },
+     "label_pt": 4.632846029485951,
+     "smallest_label_pt": 2.7024935172001383
+    },
+    "Amino acid metabolism: Methionine": {
+     "reactions": 25,
+     "labels": 88,
+     "shrunk": 0,
+     "by_size": {
+      "18": 88
+     },
+     "label_pt": 4.689917626939108,
+     "smallest_label_pt": 4.689917626939108
+    },
+    "Amino acid metabolism: Threonine and Lysine; Cysteine": {
+     "reactions": 38,
+     "labels": 134,
+     "shrunk": 2,
+     "by_size": {
+      "18": 132,
+      "12.5": 2
+     },
+     "label_pt": 4.088866489765224,
+     "smallest_label_pt": 2.839490617892517
+    },
+    "Amino acid metabolism: Tyrosine Tryptophan and Phenylalanine (Kynurenine Indole; +1); Histidine": {
+     "reactions": 38,
+     "labels": 122,
+     "shrunk": 0,
+     "by_size": {
+      "18": 122
+     },
+     "label_pt": 3.716652574262123,
+     "smallest_label_pt": 3.7166525742621226
+    },
+    "Amino acid metabolism: Tyrosine Tryptophan and Phenylalanine (L-Phenylalanine; Indole acetaldehyde; +1)": {
+     "reactions": 40,
+     "labels": 122,
+     "shrunk": 0,
+     "by_size": {
+      "18": 122
+     },
+     "label_pt": 3.2380375529981835,
+     "smallest_label_pt": 3.2380375529981835
+    },
+    "Amino acid metabolism: Valine Leucine and Isoleucine": {
+     "reactions": 30,
+     "labels": 88,
+     "shrunk": 0,
+     "by_size": {
+      "18": 88
+     },
+     "label_pt": 4.709872804360994,
+     "smallest_label_pt": 4.709872804360994
+    },
+    "Amino acid metabolism: tRNA charging": {
+     "reactions": 40,
+     "labels": 252,
+     "shrunk": 1,
+     "by_size": {
+      "18": 251,
+      "15": 1
+     },
+     "label_pt": 4.893895534125644,
+     "smallest_label_pt": 4.078246278438036
+    },
+    "Carbohydrate metabolism: Alternate Carbon": {
+     "reactions": 37,
+     "labels": 110,
+     "shrunk": 1,
+     "by_size": {
+      "18": 109,
+      "15": 1
+     },
+     "label_pt": 3.2142455705644797,
+     "smallest_label_pt": 2.6785379754704
+    },
+    "Carbohydrate metabolism: Anaplerotic reactions": {
+     "reactions": 15,
+     "labels": 63,
+     "shrunk": 0,
+     "by_size": {
+      "18": 63
+     },
+     "label_pt": 9.411238994695465,
+     "smallest_label_pt": 9.411238994695465
+    },
+    "Carbohydrate metabolism: Citric Acid Cycle; Pentose Phosphate Pathway": {
+     "reactions": 38,
+     "labels": 148,
+     "shrunk": 3,
+     "by_size": {
+      "18": 145,
+      "15": 1,
+      "9": 1,
+      "12.5": 1
+     },
+     "label_pt": 2.0985482150619204,
+     "smallest_label_pt": 1.0492741075309602
+    },
+    "Carbohydrate metabolism: GlycolysisGluconeogenesis; Galactose": {
+     "reactions": 39,
+     "labels": 126,
+     "shrunk": 1,
+     "by_size": {
+      "18": 125,
+      "12.5": 1
+     },
+     "label_pt": 3.4198522646570675,
+     "smallest_label_pt": 2.3748974060118524
+    },
+    "Carbohydrate metabolism: Pyruvate; Fructose and Mannose": {
+     "reactions": 38,
+     "labels": 122,
+     "shrunk": 4,
+     "by_size": {
+      "18": 118,
+      "9": 1,
+      "15": 3
+     },
+     "label_pt": 3.793781505358103,
+     "smallest_label_pt": 1.8968907526790515
+    },
+    "Cofactor and vitamin metabolism: Folate": {
+     "reactions": 34,
+     "labels": 120,
+     "shrunk": 9,
+     "by_size": {
+      "18": 111,
+      "12.5": 1,
+      "15": 3,
+      "9": 2,
+      "10.5": 3
+     },
+     "label_pt": 3.8950979075228225,
+     "smallest_label_pt": 1.9475489537614112
+    },
+    "Cofactor and vitamin metabolism: NAD Biosynthesis; Pyridoxine": {
+     "reactions": 38,
+     "labels": 130,
+     "shrunk": 0,
+     "by_size": {
+      "18": 130
+     },
+     "label_pt": 3.8861115334785796,
+     "smallest_label_pt": 3.8861115334785796
+    },
+    "Cofactor and vitamin metabolism: Pantothenate and CoA Biosynthesis": {
+     "reactions": 29,
+     "labels": 104,
+     "shrunk": 0,
+     "by_size": {
+      "18": 104
+     },
+     "label_pt": 5.180860084797094,
+     "smallest_label_pt": 5.180860084797094
+    },
+    "Cofactor and vitamin metabolism: Riboflavin": {
+     "reactions": 13,
+     "labels": 50,
+     "shrunk": 0,
+     "by_size": {
+      "18": 50
+     },
+     "label_pt": 6.040464672857597,
+     "smallest_label_pt": 6.040464672857597
+    },
+    "Cofactor and vitamin metabolism: Thiamine; Porphyrin and Chlorophyll": {
+     "reactions": 35,
+     "labels": 128,
+     "shrunk": 5,
+     "by_size": {
+      "18": 123,
+      "9": 3,
+      "10.5": 1,
+      "15": 1
+     },
+     "label_pt": 4.317383403997578,
+     "smallest_label_pt": 2.158691701998789
+    },
+    "Energy metabolism": {
+     "reactions": 20,
+     "labels": 71,
+     "shrunk": 6,
+     "by_size": {
+      "18": 65,
+      "9": 4,
+      "10.5": 1,
+      "15": 1
+     },
+     "label_pt": 5.169918993303483,
+     "smallest_label_pt": 2.5849594966517415
+    },
+    "Glycan metabolism": {
+     "reactions": 7,
+     "labels": 29,
+     "shrunk": 0,
+     "by_size": {
+      "18": 29
+     },
+     "label_pt": 12.952150211992734,
+     "smallest_label_pt": 12.952150211992734
+    },
+    "Lipid metabolism: Fatty Acid Biosynthesis (Fatty acyl acp); Fatty Acid Degradation (Acyl)": {
+     "reactions": 37,
+     "labels": 168,
+     "shrunk": 13,
+     "by_size": {
+      "18": 155,
+      "15": 4,
+      "9": 5,
+      "12.5": 3,
+      "10.5": 1
+     },
+     "label_pt": 3.089503720291845,
+     "smallest_label_pt": 1.5447518601459225
+    },
+    "Lipid metabolism: Fatty Acid Biosynthesis (Tetradecanoate)": {
+     "reactions": 38,
+     "labels": 213,
+     "shrunk": 13,
+     "by_size": {
+      "18": 200,
+      "10.5": 3,
+      "12.5": 5,
+      "9": 2,
+      "15": 3
+     },
+     "label_pt": 4.5507554798893395,
+     "smallest_label_pt": 2.2753777399446697
+    },
+    "Lipid metabolism: Fatty Acid Degradation (Fatty acid ligase Hydroxyacyl dehydrogenase; +1)": {
+     "reactions": 34,
+     "labels": 129,
+     "shrunk": 8,
+     "by_size": {
+      "18": 121,
+      "15": 4,
+      "12.5": 1,
+      "10.5": 3
+     },
+     "label_pt": 4.637963886625244,
+     "smallest_label_pt": 2.705478933864726
+    },
+    "Lipid metabolism: Glycerolipid": {
+     "reactions": 21,
+     "labels": 94,
+     "shrunk": 17,
+     "by_size": {
+      "18": 77,
+      "12.5": 2,
+      "15": 8,
+      "9": 5,
+      "10.5": 2
+     },
+     "label_pt": 5.481403947191799,
+     "smallest_label_pt": 2.7407019735958995
+    },
+    "Lipid metabolism: Phospholipid": {
+     "reactions": 21,
+     "labels": 83,
+     "shrunk": 1,
+     "by_size": {
+      "18": 82,
+      "15": 1
+     },
+     "label_pt": 3.8136915970243708,
+     "smallest_label_pt": 3.178076330853642
+    },
+    "Lipid metabolism: Phospholipid Biosynthesis (amino acids and peptides; lipids)": {
+     "reactions": 40,
+     "labels": 118,
+     "shrunk": 1,
+     "by_size": {
+      "18": 117,
+      "10.5": 1
+     },
+     "label_pt": 2.8594516212492134,
+     "smallest_label_pt": 1.668013445728708
+    },
+    "Lipid metabolism: Phospholipid Biosynthesis (lipids)": {
+     "reactions": 36,
+     "labels": 174,
+     "shrunk": 27,
+     "by_size": {
+      "18": 147,
+      "12.5": 7,
+      "9": 14,
+      "15": 3,
+      "10.5": 3
+     },
+     "label_pt": 3.777935000511415,
+     "smallest_label_pt": 1.8889675002557074
+    },
+    "Lipid metabolism: Sphingolipid (Synthase ceramide yeast Mannose inositol)": {
+     "reactions": 39,
+     "labels": 136,
+     "shrunk": 11,
+     "by_size": {
+      "18": 125,
+      "15": 5,
+      "9": 3,
+      "12.5": 3
+     },
+     "label_pt": 3.012687753943137,
+     "smallest_label_pt": 1.5063438769715685
+    },
+    "Lipid metabolism: Sphingolipid (Synthase ceramide yeast; +1); Sterol (Hydrolase yeast specific)": {
+     "reactions": 34,
+     "labels": 142,
+     "shrunk": 14,
+     "by_size": {
+      "18": 128,
+      "15": 7,
+      "12.5": 3,
+      "9": 2,
+      "10.5": 2
+     },
+     "label_pt": 3.4246363272387566,
+     "smallest_label_pt": 1.7123181636193783
+    },
+    "Lipid metabolism: Sterol (Reticular transport; R  Mevalonate C6H11O4)": {
+     "reactions": 34,
+     "labels": 115,
+     "shrunk": 4,
+     "by_size": {
+      "18": 111,
+      "15": 2,
+      "12.5": 1,
+      "9": 1
+     },
+     "label_pt": 3.5688707604068184,
+     "smallest_label_pt": 1.7844353802034094
+    },
+    "Lipid metabolism: Sterol (Yeast specific); Phospholipid Biosynthesis (lipids); Other lipid": {
+     "reactions": 40,
+     "labels": 221,
+     "shrunk": 21,
+     "by_size": {
+      "18": 200,
+      "15": 5,
+      "10.5": 3,
+      "9": 8,
+      "12.5": 5
+     },
+     "label_pt": 3.641080768546296,
+     "smallest_label_pt": 1.8205403842731482
+    },
+    "Nucleotide metabolism: Nucleotide Salvage Pathway (lipids / nucleotides and nucleosides)": {
+     "reactions": 35,
+     "labels": 107,
+     "shrunk": 2,
+     "by_size": {
+      "18": 105,
+      "15": 2
+     },
+     "label_pt": 3.127763828283075,
+     "smallest_label_pt": 2.6064698569025624
+    },
+    "Nucleotide metabolism: Nucleotide Salvage Pathway (nucleotides and nucleosides, Adenine)": {
+     "reactions": 33,
+     "labels": 100,
+     "shrunk": 0,
+     "by_size": {
+      "18": 100
+     },
+     "label_pt": 4.822563910381499,
+     "smallest_label_pt": 4.822563910381499
+    },
+    "Nucleotide metabolism: Nucleotide Salvage Pathway (nucleotides and nucleosides, DUMP C9H11N2O8P)": {
+     "reactions": 10,
+     "labels": 32,
+     "shrunk": 0,
+     "by_size": {
+      "18": 32
+     },
+     "label_pt": 10.361720169594188,
+     "smallest_label_pt": 10.361720169594188
+    },
+    "Nucleotide metabolism: Nucleotide Salvage Pathway (nucleotides and nucleosides, GDP C10H12N5O11P2)": {
+     "reactions": 31,
+     "labels": 115,
+     "shrunk": 0,
+     "by_size": {
+      "18": 115
+     },
+     "label_pt": 4.2643041488120925,
+     "smallest_label_pt": 4.2643041488120925
+    },
+    "Nucleotide metabolism: Purine and Pyrimidine Biosynthesis": {
+     "reactions": 38,
+     "labels": 161,
+     "shrunk": 3,
+     "by_size": {
+      "18": 158,
+      "15": 2,
+      "9": 1
+     },
+     "label_pt": 3.238045926085096,
+     "smallest_label_pt": 1.619022963042548
+    },
+    "Other metabolism": {
+     "reactions": 7,
+     "labels": 28,
+     "shrunk": 0,
+     "by_size": {
+      "18": 28
+     },
+     "label_pt": 11.415454424129189,
+     "smallest_label_pt": 11.415454424129189
+    },
+    "Transport and exchange: Biomass and exchange (nucleotides and nucleosides)": {
+     "reactions": 38,
+     "labels": 141,
+     "shrunk": 4,
+     "by_size": {
+      "18": 137,
+      "12.5": 2,
+      "10.5": 1,
+      "15": 1
+     },
+     "label_pt": 3.118110236220473,
+     "smallest_label_pt": 1.8188976377952761
+    },
+    "Transport and exchange: Complex Alcohol": {
+     "reactions": 40,
+     "labels": 128,
+     "shrunk": 7,
+     "by_size": {
+      "18": 121,
+      "12.5": 1,
+      "15": 6
+     },
+     "label_pt": 4.622463788285299,
+     "smallest_label_pt": 3.2100442974203465
+    },
+    "Transport and exchange: Extracellular exchange (amino acids and peptides)": {
+     "reactions": 40,
+     "labels": 80,
+     "shrunk": 0,
+     "by_size": {
+      "18": 80
+     },
+     "label_pt": 8.709204452891665,
+     "smallest_label_pt": 8.709204452891665
+    },
+    "Transport and exchange: Extracellular exchange (cofactors and vitamins / inorganic ions)": {
+     "reactions": 40,
+     "labels": 80,
+     "shrunk": 0,
+     "by_size": {
+      "18": 80
+     },
+     "label_pt": 7.946032635274171,
+     "smallest_label_pt": 7.946032635274171
+    },
+    "Transport and exchange: Extracellular exchange (lipids)": {
+     "reactions": 40,
+     "labels": 80,
+     "shrunk": 0,
+     "by_size": {
+      "18": 80
+     },
+     "label_pt": 7.900431800863604,
+     "smallest_label_pt": 7.900431800863604
+    },
+    "Transport and exchange: Extracellular exchange (sugars and organic acids)": {
+     "reactions": 40,
+     "labels": 80,
+     "shrunk": 0,
+     "by_size": {
+      "18": 80
+     },
+     "label_pt": 8.489644676768346,
+     "smallest_label_pt": 8.489644676768346
+    },
+    "Transport and exchange: Other transport and exchange; Arabinose; +1 more": {
+     "reactions": 21,
+     "labels": 109,
+     "shrunk": 19,
+     "by_size": {
+      "18": 90,
+      "9": 10,
+      "15": 4,
+      "10.5": 4,
+      "12.5": 1
+     },
+     "label_pt": 4.592125984251969,
+     "smallest_label_pt": 2.2960629921259845
+    },
+    "Transport and exchange: Quinone Biosynthesis; Transport Mitochondrial (lipids; +1)": {
+     "reactions": 40,
+     "labels": 129,
+     "shrunk": 1,
+     "by_size": {
+      "18": 128,
+      "15": 1
+     },
+     "label_pt": 3.641750345034046,
+     "smallest_label_pt": 3.034791954195038
+    },
+    "Transport and exchange: Transport Extracellular; +1 more": {
+     "reactions": 35,
+     "labels": 99,
+     "shrunk": 0,
+     "by_size": {
+      "18": 99
+     },
+     "label_pt": 5.9319967753041825,
+     "smallest_label_pt": 5.9319967753041825
+    },
+    "Transport and exchange: Transport Mitochondrial (Alcohol transport); +1 more": {
+     "reactions": 37,
+     "labels": 136,
+     "shrunk": 0,
+     "by_size": {
+      "18": 136
+     },
+     "label_pt": 5.568892574566821,
+     "smallest_label_pt": 5.568892574566821
+    }
+   }
+  },
+  "iYO844": {
+   "maps": 36,
+   "labels": 4568,
+   "labels_shrunk": 128,
+   "labels_shrunk_share": 0.028021015761821366,
+   "labels_by_size": {
+    "18": 4440,
+    "15": 23,
+    "12.5": 23,
+    "10.5": 19,
+    "9": 63
+   },
+   "maps_with_a_shrunk_label": 21,
+   "label_pt_median": 3.822384833189722,
+   "maps_at_4pt": 0.4722222222222222,
+   "maps_at_5pt": 0.3611111111111111,
+   "smallest_label_pt_median": 3.280643310274475,
+   "maps_smallest_label_at_4pt": 0.2777777777777778,
+   "maps_smallest_label_at_5pt": 0.2222222222222222,
+   "per_map": {
+    "Amino acid metabolism: Amino acids and related molecules (amino acids and peptides, L-Glutamate 1)": {
+     "reactions": 40,
+     "labels": 145,
+     "shrunk": 1,
+     "by_size": {
+      "18": 144,
+      "15": 1
+     },
+     "label_pt": 3.0338369865928927,
+     "smallest_label_pt": 2.5281974888274106
+    },
+    "Amino acid metabolism: Amino acids and related molecules (amino acids and peptides, L-Glutamate 2)": {
+     "reactions": 39,
+     "labels": 188,
+     "shrunk": 6,
+     "by_size": {
+      "18": 182,
+      "10.5": 3,
+      "12.5": 1,
+      "9": 1,
+      "15": 1
+     },
+     "label_pt": 3.2961426314369766,
+     "smallest_label_pt": 1.6480713157184883
+    },
+    "Amino acid metabolism: Amino acids and related molecules (amino acids and peptides, L-Glutamate 3)": {
+     "reactions": 38,
+     "labels": 174,
+     "shrunk": 9,
+     "by_size": {
+      "18": 165,
+      "9": 4,
+      "12.5": 2,
+      "15": 3
+     },
+     "label_pt": 3.271987801244627,
+     "smallest_label_pt": 1.6359939006223134
+    },
+    "Amino acid metabolism: Amino acids and related molecules (amino acids and peptides, L-Glutamate 5; +1)": {
+     "reactions": 34,
+     "labels": 122,
+     "shrunk": 1,
+     "by_size": {
+      "18": 121,
+      "9": 1
+     },
+     "label_pt": 3.56355455568054,
+     "smallest_label_pt": 1.7817772778402703
+    },
+    "Amino acid metabolism: Amino acids and related molecules (amino acids and peptides, L-Glutamate 6; +2)": {
+     "reactions": 36,
+     "labels": 134,
+     "shrunk": 2,
+     "by_size": {
+      "18": 132,
+      "10.5": 2
+     },
+     "label_pt": 2.760294307473861,
+     "smallest_label_pt": 1.6101716793597523
+    },
+    "Amino acid metabolism: Amino acids and related molecules (amino acids and peptides; lipids)": {
+     "reactions": 38,
+     "labels": 153,
+     "shrunk": 4,
+     "by_size": {
+      "18": 149,
+      "12.5": 3,
+      "9": 1
+     },
+     "label_pt": 3.507874015748032,
+     "smallest_label_pt": 1.753937007874016
+    },
+    "Amino acid metabolism: Other function": {
+     "reactions": 14,
+     "labels": 61,
+     "shrunk": 0,
+     "by_size": {
+      "18": 61
+     },
+     "label_pt": 9.354330708661418,
+     "smallest_label_pt": 9.354330708661418
+    },
+    "Carbohydrate metabolism: Carbohydrates and related molecules (Aldehyde dehydrogenase)": {
+     "reactions": 35,
+     "labels": 142,
+     "shrunk": 2,
+     "by_size": {
+      "18": 140,
+      "15": 1,
+      "10.5": 1
+     },
+     "label_pt": 2.980140756741691,
+     "smallest_label_pt": 1.7384154414326531
+    },
+    "Carbohydrate metabolism: Carbohydrates and related molecules (D-Galactose; Maltodextrin glucosidase Maltose)": {
+     "reactions": 39,
+     "labels": 120,
+     "shrunk": 0,
+     "by_size": {
+      "18": 120
+     },
+     "label_pt": 3.507874015748032,
+     "smallest_label_pt": 3.507874015748032
+    },
+    "Carbohydrate metabolism: Carbohydrates and related molecules (D-Ribulose 5-phosphate)": {
+     "reactions": 40,
+     "labels": 134,
+     "shrunk": 1,
+     "by_size": {
+      "18": 133,
+      "12.5": 1
+     },
+     "label_pt": 3.0198921747311163,
+     "smallest_label_pt": 2.0971473435632753
+    },
+    "Carbohydrate metabolism: Carbohydrates and related molecules (Glucose phosphate Glycogen; L-arabinose; +2)": {
+     "reactions": 29,
+     "labels": 82,
+     "shrunk": 1,
+     "by_size": {
+      "18": 81,
+      "10.5": 1
+     },
+     "label_pt": 3.826771653543307,
+     "smallest_label_pt": 2.232283464566929
+    },
+    "Carbohydrate metabolism: Carbohydrates and related molecules (Glyoxylate)": {
+     "reactions": 40,
+     "labels": 145,
+     "shrunk": 3,
+     "by_size": {
+      "18": 142,
+      "12.5": 2,
+      "9": 1
+     },
+     "label_pt": 3.0977895362540853,
+     "smallest_label_pt": 1.5488947681270426
+    },
+    "Carbohydrate metabolism: Carbohydrates and related molecules (Succinate; Dehydro)": {
+     "reactions": 40,
+     "labels": 139,
+     "shrunk": 2,
+     "by_size": {
+      "18": 137,
+      "15": 2
+     },
+     "label_pt": 4.6386009811303515,
+     "smallest_label_pt": 3.865500817608626
+    },
+    "Cofactor and vitamin metabolism: Coenzymes and prosthetic groups (Isochorismate; Folate)": {
+     "reactions": 37,
+     "labels": 162,
+     "shrunk": 0,
+     "by_size": {
+      "18": 162
+     },
+     "label_pt": 3.7653254791627435,
+     "smallest_label_pt": 3.7653254791627435
+    },
+    "Cofactor and vitamin metabolism: Coenzymes and prosthetic groups (Nicotinate-nucleotide; Riboflavin synthase)": {
+     "reactions": 13,
+     "labels": 49,
+     "shrunk": 0,
+     "by_size": {
+      "18": 49
+     },
+     "label_pt": 7.352070637163449,
+     "smallest_label_pt": 7.3520706371634486
+    },
+    "Cofactor and vitamin metabolism: Coenzymes and prosthetic groups (Pantetheine 4'-phosphate; +1)": {
+     "reactions": 36,
+     "labels": 133,
+     "shrunk": 0,
+     "by_size": {
+      "18": 133
+     },
+     "label_pt": 3.0800845016324185,
+     "smallest_label_pt": 3.0800845016324185
+    },
+    "Glycan metabolism": {
+     "reactions": 39,
+     "labels": 180,
+     "shrunk": 10,
+     "by_size": {
+      "18": 170,
+      "15": 2,
+      "9": 6,
+      "10.5": 1,
+      "12.5": 1
+     },
+     "label_pt": 2.6105108954403957,
+     "smallest_label_pt": 1.3052554477201979
+    },
+    "Lipid metabolism: Lipids (Fatty acid ligase B-ketoacyl synthetase)": {
+     "reactions": 40,
+     "labels": 210,
+     "shrunk": 5,
+     "by_size": {
+      "18": 205,
+      "9": 1,
+      "15": 4
+     },
+     "label_pt": 3.2071991001124864,
+     "smallest_label_pt": 1.6035995500562432
+    },
+    "Lipid metabolism: Lipids (Fatty acid; +1)": {
+     "reactions": 18,
+     "labels": 106,
+     "shrunk": 5,
+     "by_size": {
+      "18": 101,
+      "9": 1,
+      "12.5": 2,
+      "15": 2
+     },
+     "label_pt": 4.697996499797946,
+     "smallest_label_pt": 2.348998249898973
+    },
+    "Lipid metabolism: Lipids (Hydroxyacyl-coa; +1)": {
+     "reactions": 34,
+     "labels": 126,
+     "shrunk": 0,
+     "by_size": {
+      "18": 126
+     },
+     "label_pt": 3.2380375529981835,
+     "smallest_label_pt": 3.2380375529981835
+    },
+    "Nucleotide metabolism: Nucleotides and nucleic acids (Cytidine)": {
+     "reactions": 39,
+     "labels": 144,
+     "shrunk": 0,
+     "by_size": {
+      "18": 144
+     },
+     "label_pt": 3.6729513360773627,
+     "smallest_label_pt": 3.6729513360773627
+    },
+    "Nucleotide metabolism: Nucleotides and nucleic acids (DADP C10H12N5O9P2; +1)": {
+     "reactions": 30,
+     "labels": 132,
+     "shrunk": 0,
+     "by_size": {
+      "18": 132
+     },
+     "label_pt": 4.709872804360994,
+     "smallest_label_pt": 4.709872804360994
+    },
+    "Nucleotide metabolism: Nucleotides and nucleic acids (DUMP C9H11N2O8P)": {
+     "reactions": 40,
+     "labels": 140,
+     "shrunk": 5,
+     "by_size": {
+      "18": 135,
+      "15": 2,
+      "9": 2,
+      "10.5": 1
+     },
+     "label_pt": 4.650877515265449,
+     "smallest_label_pt": 2.3254387576327247
+    },
+    "Transport and exchange: Biomass and exchange": {
+     "reactions": 35,
+     "labels": 137,
+     "shrunk": 3,
+     "by_size": {
+      "18": 134,
+      "12.5": 1,
+      "15": 1,
+      "10.5": 1
+     },
+     "label_pt": 6.374686817543249,
+     "smallest_label_pt": 3.7185673102335617
+    },
+    "Transport and exchange: Extracellular exchange (Trimetaphosphate P3O9)": {
+     "reactions": 40,
+     "labels": 80,
+     "shrunk": 0,
+     "by_size": {
+      "18": 80
+     },
+     "label_pt": 7.442119458824553,
+     "smallest_label_pt": 7.442119458824553
+    },
+    "Transport and exchange: Extracellular exchange (Xanthosine)": {
+     "reactions": 40,
+     "labels": 80,
+     "shrunk": 0,
+     "by_size": {
+      "18": 80
+     },
+     "label_pt": 8.823298834370597,
+     "smallest_label_pt": 8.823298834370597
+    },
+    "Transport and exchange: Extracellular exchange (Zinc); Other transport and exchange": {
+     "reactions": 29,
+     "labels": 119,
+     "shrunk": 33,
+     "by_size": {
+      "18": 86,
+      "9": 23,
+      "12.5": 4,
+      "10.5": 4,
+      "15": 2
+     },
+     "label_pt": 3.817998012836137,
+     "smallest_label_pt": 1.9089990064180684
+    },
+    "Transport and exchange: Extracellular exchange (amino acids and peptides)": {
+     "reactions": 40,
+     "labels": 80,
+     "shrunk": 0,
+     "by_size": {
+      "18": 80
+     },
+     "label_pt": 7.900431800863604,
+     "smallest_label_pt": 7.900431800863604
+    },
+    "Transport and exchange: Extracellular exchange (sugars and organic acids, D-Glucose)": {
+     "reactions": 40,
+     "labels": 80,
+     "shrunk": 0,
+     "by_size": {
+      "18": 80
+     },
+     "label_pt": 8.561590818096892,
+     "smallest_label_pt": 8.561590818096892
+    },
+    "Transport and exchange: Extracellular exchange (sugars and organic acids, L-Malate)": {
+     "reactions": 40,
+     "labels": 80,
+     "shrunk": 0,
+     "by_size": {
+      "18": 80
+     },
+     "label_pt": 7.900431800863604,
+     "smallest_label_pt": 7.900431800863604
+    },
+    "Transport and exchange: Membrane bioenergetics": {
+     "reactions": 18,
+     "labels": 65,
+     "shrunk": 8,
+     "by_size": {
+      "18": 57,
+      "9": 5,
+      "15": 1,
+      "10.5": 1,
+      "12.5": 1
+     },
+     "label_pt": 8.39533347369296,
+     "smallest_label_pt": 4.19766673684648
+    },
+    "Transport and exchange: Phosphate and sulfur": {
+     "reactions": 29,
+     "labels": 142,
+     "shrunk": 0,
+     "by_size": {
+      "18": 142
+     },
+     "label_pt": 3.323249067550767,
+     "smallest_label_pt": 3.323249067550767
+    },
+    "Transport and exchange: Transport (Transport abc system)": {
+     "reactions": 40,
+     "labels": 165,
+     "shrunk": 2,
+     "by_size": {
+      "18": 163,
+      "15": 1,
+      "12.5": 1
+     },
+     "label_pt": 5.261811023622048,
+     "smallest_label_pt": 3.6540354330708666
+    },
+    "Transport and exchange: Transport (Transport abc system; Citrate transport complex)": {
+     "reactions": 31,
+     "labels": 139,
+     "shrunk": 23,
+     "by_size": {
+      "18": 116,
+      "9": 17,
+      "10.5": 3,
+      "12.5": 3
+     },
+     "label_pt": 7.158978207412962,
+     "smallest_label_pt": 3.579489103706481
+    },
+    "Transport and exchange: Transport (nucleotides and nucleosides)": {
+     "reactions": 40,
+     "labels": 136,
+     "shrunk": 0,
+     "by_size": {
+      "18": 136
+     },
+     "label_pt": 5.261811023622048,
+     "smallest_label_pt": 5.261811023622048
+    },
+    "Transport and exchange: Transport (sugars and organic acids)": {
+     "reactions": 40,
+     "labels": 144,
+     "shrunk": 2,
+     "by_size": {
+      "18": 142,
+      "10.5": 1,
+      "12.5": 1
+     },
+     "label_pt": 5.261811023622048,
+     "smallest_label_pt": 3.0693897637795278
+    }
+   }
+  }
+ }
+}

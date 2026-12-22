@@ -62,17 +62,21 @@ def census_map(model, reactions, signs):
     cgraph = build_compound_graph(model, reactions)
     D = cgraph.D
     row = {"reactions": len(reactions), "connections": D.number_of_edges(),
-           "by_flux": 0, "by_irreversibility": 0, "carried_along": 0}
+           "by_flux": 0, "by_flux_reversible": 0, "by_irreversibility": 0, "carried_along": 0}
     for u, v, data in D.edges(data=True):
         decided = {signs.get(r, 0) for r in data["rxns"]} - {0}
         if len(decided) == 1:
             row["by_flux"] += 1
+            # Only for these does the flux decide anything its bounds did not.
+            row["by_flux_reversible"] += any(cgraph.reactions[r].reversible
+                                             for r in data["rxns"])
         elif any(cgraph.reactions[r].reversible for r in data["rxns"]):
             row["carried_along"] += 1
         else:
             row["by_irreversibility"] += 1
     if not D.number_of_nodes():
         return dict(row, cycles=0, capped=False, rings=0, ring_sizes=[], canonical=[],
+                    canonical_drawn_round=[],
                     cycles_not_drawn_round=0, dead_ends=0)
     direction.orient_compound_graph(cgraph, model=model, use_fba=True, verbose=False)
     D = cgraph.D
@@ -84,12 +88,15 @@ def census_map(model, reactions, signs):
             capped = True
             break
     rings = motifs.find_rings(D, preferred=cgraph.canonical_rings)
-    canonical = [name for name, _ in motifs.canonical_cycles(cgraph)]
+    found = motifs.canonical_cycles(cgraph)
+    canonical = [name for name, _ in found]
+    round_ones = [name for name, cycle in found
+                  if any(set(ring) == set(cycle) for ring in rings)]
     row.update({
         "cycles": cycles, "capped": capped, "rings": len(rings),
         "ring_sizes": sorted(len(r) for r in rings),
         "cycles_not_drawn_round": max(cycles - len(rings), 0),
-        "canonical": canonical,
+        "canonical": canonical, "canonical_drawn_round": round_ones,
         "canonical_drawn": sum(1 for ring in rings
                                if any(set(ring) == set(c) for c in cgraph.canonical_rings)),
         "dead_ends": sum(1 for n in D if D.degree(n) >= 2
@@ -109,7 +116,7 @@ def main(argv=None):
     args = parser.parse_args(argv)
 
     import layout_v2
-    paths = correctness_all.model_paths(args.model_dir, None if args.all else args.models)
+    paths = correctness_all.released_paths(args.model_dir, None if args.all else args.models)
     rows = {}
     for model_id, path in sorted(paths.items()):
         try:
@@ -123,14 +130,18 @@ def main(argv=None):
             print("%-16s FAILED %r" % (model_id, exc), flush=True)
             continue
         total = {key: sum(m[key] for m in maps.values())
-                 for key in ("connections", "by_flux", "by_irreversibility", "carried_along",
+                 for key in ("connections", "by_flux", "by_flux_reversible", "by_irreversibility",
+                             "carried_along",
                              "cycles", "rings", "cycles_not_drawn_round", "dead_ends")}
         names = sorted({n for m in maps.values() for n in m["canonical"]})
+        drawn_round = sorted({n for m in maps.values() for n in m["canonical_drawn_round"]})
         rows[model_id] = {"pfba": state, "reactions": len(model.reactions),
                           "reactions_with_flux": carrying, "maps": len(maps),
                           "maps_with_a_cycle": sum(1 for m in maps.values() if m["cycles"]),
                           "maps_capped": sum(1 for m in maps.values() if m["capped"]),
-                          "canonical": names, **total, "per_map": maps}
+                          "canonical": names, "canonical_drawn_round": drawn_round,
+                          "fluxes_near_zero": direction._flux_near_zero.get(id(model), 0),
+                          **total, "per_map": maps}
         print("%-16s pFBA %-12s %5d/%5d flux | connections %5d: flux %4.1f%% irreversible %4.1f%% "
               "carried %4.1f%% | cycles %6d rings %3d capped %d | %s"
               % (model_id, state, carrying, len(model.reactions), total["connections"],
@@ -148,14 +159,17 @@ def main(argv=None):
         states = {}
         for row in rows.values():
             states[row["pfba"]] = states.get(row["pfba"], 0) + 1
-        canonical = {}
+        canonical, canonical_round = {}, {}
         for row in rows.values():
             for name in row["canonical"]:
                 canonical[name] = canonical.get(name, 0) + 1
+            for name in row["canonical_drawn_round"]:
+                canonical_round[name] = canonical_round.get(name, 0) + 1
         summary = {
             "models": len(rows), "pfba": states, "maps": add("maps"),
             "connections": add("connections"),
             "by_flux": add("by_flux") / connections,
+            "by_flux_reversible": add("by_flux_reversible") / connections,
             "by_irreversibility": add("by_irreversibility") / connections,
             "carried_along": add("carried_along") / connections,
             "maps_with_a_cycle": add("maps_with_a_cycle"),
@@ -164,15 +178,23 @@ def main(argv=None):
             "cycles_not_drawn_round": add("cycles_not_drawn_round"),
             "dead_ends": add("dead_ends"),
             "models_with_canonical_cycle": canonical,
+            "models_with_canonical_cycle_drawn_round": canonical_round,
+            "fluxes_near_zero": add("fluxes_near_zero"),
+            "reactions_with_flux": add("reactions_with_flux"),
         }
         print("\n%d models; pFBA: %s" % (len(rows), states))
-        print("connections %d: by flux %.1f%%, by irreversibility %.1f%%, carried along %.1f%%"
+        print("connections %d: by flux %.1f%% (%.1f%% reversible reactions), by irreversibility "
+              "%.1f%%, carried along %.1f%%"
               % (summary["connections"], 100 * summary["by_flux"],
+                 100 * summary["by_flux_reversible"],
                  100 * summary["by_irreversibility"], 100 * summary["carried_along"]))
         print("maps %d, with a directed cycle %d, enumeration capped on %d"
               % (summary["maps"], summary["maps_with_a_cycle"], summary["maps_capped"]))
-        print("cycles %d, drawn as rings %d; models with each canonical cycle: %s"
-              % (summary["cycles"], summary["rings"], canonical))
+        print("cycles %d, drawn as rings %d; models with each canonical cycle: %s; drawn round: %s"
+              % (summary["cycles"], summary["rings"], canonical, canonical_round))
+        print("fluxes between %g and %g: %d of %d that carry flux"
+              % (direction.FLUX_TOLERANCE, direction.NEAR_ZERO, summary["fluxes_near_zero"],
+                 summary["reactions_with_flux"]))
 
     try:
         sha = subprocess.check_output(["git", "rev-parse", "--short", "HEAD"],

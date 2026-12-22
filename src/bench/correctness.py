@@ -235,7 +235,11 @@ def evaluate_detail(model, drawn, variant="full"):
         return any(frozenset((x, y)) in target
                    for x in compound_of.get(a, ()) for y in compound_of.get(b, ()))
 
-    out = {"considered": 0, "agree": 0, "reachable": 0, "agree_reachable": 0}
+    out = {"considered": 0, "agree": 0, "reachable": 0, "agree_reachable": 0,
+           # why a scored reaction cannot match: a participant without a KEGG
+           # compound id (the right pair may simply be invisible), or every
+           # participant annotated and still no pair KEGG drew
+           "cannot_match_missing_id": 0, "cannot_match_all_annotated": 0}
     for rxn in model.reactions:
         target = set()
         for rid in _annotation(rxn, "kegg.reaction"):
@@ -254,6 +258,11 @@ def evaluate_detail(model, drawn, variant="full"):
         if ok or any(hit(s, p, target) for s in subs for p in prods):
             out["reachable"] += 1
             out["agree_reachable"] += ok
+        elif all(compound_of.get(m) for m in subs + prods
+                 if strip_compartment(m) not in ("h", "h2o")):
+            out["cannot_match_all_annotated"] += 1
+        else:
+            out["cannot_match_missing_id"] += 1
     out["rate"] = out["agree"] / out["considered"] if out["considered"] else None
     out["rate_reachable"] = out["agree_reachable"] / out["reachable"] if out["reachable"] else None
     return out

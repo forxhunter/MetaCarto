@@ -1511,3 +1511,57 @@ def test_pfba_is_retried_a_hair_below_the_optimum():
     signs = direction.flux_directions(model)
     assert len(signs) > 400, direction._flux_status.get(id(model))
     assert direction._flux_status[id(model)].startswith("solved")
+
+
+def test_fast_crossing_counts_agree_with_the_slow_ones(core_model, core_clusters):
+    """The benchmarks count crossings with numpy (`bench.crossings`), because the
+    pairwise loop took over an hour a model on fCoSE's drawings. The two must
+    give the same numbers, on a drawing with curves, lanes and a ring."""
+    from src.bench import crossings
+    for escher_map in _core_maps(core_model, core_clusters):
+        body = escher_map[1]
+        assert crossings.meetings(body) == crossings.slow_meetings(body)
+
+
+def test_a_placeholder_formula_does_not_leave_a_reaction_off_the_map():
+    """iSB619 pools six fatty acids into SA_FREE_FA, whose formula is "X", and
+    iCHOv1 writes peptide-bound lysine as "HX". A formula was there, so the
+    fallback for missing formulae did not fire, every pair scored zero, and the
+    reaction was left off its map -- the only reactions with participants in
+    108 models that were not drawn."""
+    import cobra
+    from src.layout.engine import layout_reactions
+    model = cobra.Model("placeholder")
+    lysine = cobra.Metabolite("lys__L_n", formula="C6H15N2O2", name="L-Lysine", compartment="n")
+    bound = cobra.Metabolite("peplys_n", formula="HX", name="Peptidyl-L-lysine", compartment="n")
+    pool = cobra.Metabolite("pool_n", formula="X", name="Protein pool", compartment="n")
+    made = cobra.Reaction("peplys_synthesis")
+    made.add_metabolites({lysine: -1, bound: 1})
+    pooled = cobra.Reaction("pooling")
+    pooled.add_metabolites({lysine: -2, bound: -1, pool: 1})
+    model.add_reactions([made, pooled])
+    result = layout_reactions(model, list(model.reactions), "placeholder", use_fba=False)
+    assert result is not None
+    drawn = {r["bigg_id"] for r in result.escher_map[1]["reactions"].values()}
+    assert drawn == {"peplys_synthesis", "pooling"}
+
+
+def test_map_files_anchor_labels_where_escher_draws_them(core_model, core_clusters, tmp_path):
+    """Escher sets label_y as the text's baseline; the placer works with its
+    centre line. A file must carry the baseline, so that in the viewer each
+    label sits where it was placed, and must read back to the same map."""
+    from src.layout import metrics, render
+    escher_map = _core_maps(core_model, core_clusters)[0]
+    path = tmp_path / "map.json"
+    render.save(escher_map, str(path))
+    raw = json.loads(path.read_text(encoding="utf-8"))
+    assert raw[0]["label_anchor"] == "baseline"
+    node = next(n for n in escher_map[1]["nodes"].values()
+                if n["node_type"] == "metabolite" and "label_y" in n)
+    key = next(k for k, n in escher_map[1]["nodes"].items() if n is node)
+    size = node.get("font_size_base", render.ESCHER_DEFAULT_FONT_BASE) * render.METABOLITE_FONT_FACTOR
+    assert raw[1]["nodes"][key]["label_y"] == pytest.approx(node["label_y"] + render.BASELINE_DROP * size)
+    back = render.load(str(path))
+    assert back[1]["nodes"][key]["label_y"] == pytest.approx(node["label_y"])
+    assert metrics.score(back)["label_overlaps"] == metrics.score(escher_map)["label_overlaps"]
+    assert render.from_viewer(escher_map) is escher_map       # an unmarked map is left alone

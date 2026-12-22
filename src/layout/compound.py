@@ -196,6 +196,7 @@ def _candidate_pairs(rxn, formulas, cofactor_score, degrees):
              & {identity.species(p) for p in prods})
 
     candidates = []
+    unscored = []
     for s in subs:
         for p in prods:
             if s == p:
@@ -271,7 +272,22 @@ def _candidate_pairs(rxn, formulas, cofactor_score, degrees):
                 value *= 1.02
             if value > 0.0:
                 candidates.append((tier, -value, s, p))
+            else:
+                unscored.append((tier, s, p))
 
+    if not candidates:
+        # Formulae are present and no pair shares an atom. That is what a
+        # placeholder formula does: iSB619 pools six fatty acids into
+        # SA_FREE_FA, formula "X", and iCHOv1 writes peptide-bound lysine as
+        # "HX". The missing-formula branch above does not fire, because a
+        # formula *is* there, so every pair scored zero and the reaction was
+        # left off its map without a word -- 17 reactions in the corpus, the
+        # only ones with participants that were not drawn. The names decide,
+        # as they do where there is no formula at all. Only when nothing
+        # scored: a zero pair must not enter a tier a scored pair is in.
+        candidates = [
+            (tier, -(0.05 + 0.9 * _name_similarity(names.get(s, s), names.get(p, p))), s, p)
+            for tier, s, p in unscored]
     if not candidates:
         return []
 

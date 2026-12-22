@@ -56,6 +56,26 @@ def model_paths(model_dir, only=None):
     return dict(sorted(found.items()))
 
 
+def released_paths(model_dir, only=None):
+    """Model id -> the file the released collection is drawn from: BiGG's JSON.
+
+    `model_paths` prefers the SBML export, which carries no subsystems. For
+    anything that depends on how a model is cut into maps that is a different
+    decomposition from the published one: a census run on it counted 2,802
+    maps where the collection's files give another number, and e_coli_core
+    came out as four maps instead of three. SBML is used only where a model
+    has no JSON.
+    """
+    found = {}
+    for ext in (".xml", ".json"):
+        for path in glob.glob(os.path.join(model_dir, "*" + ext)):
+            found[os.path.basename(path)[:-len(ext)]] = path
+    if only:
+        wanted = [m.strip() for m in only.split(",") if m.strip()]
+        found = {k: v for k, v in found.items() if k in wanted}
+    return dict(sorted(found.items()))
+
+
 def score_model(path, drawn):
     import cobra
     model = (cobra.io.load_json_model(path) if path.endswith(".json")

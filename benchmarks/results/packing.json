@@ -1,0 +1,228 @@
+{
+ "commit": "252e965",
+ "max_cluster": 120,
+ "per_model": {
+  "e_coli_core": {
+   "reactions": 95,
+   "pathways": 3,
+   "regions": 3,
+   "arms": {
+    "polyomino": {
+     "blank_share": 0.2748940677966102,
+     "largest_blank_rect_share": 0.11069915254237288,
+     "region_cohesion": 0.0,
+     "link_ratio": 1.0629968519482478,
+     "pathway_overlaps": 0,
+     "width": 4320.0,
+     "height": 7440.0,
+     "seconds": 0.4063644999405369
+    },
+    "flow-aware": {
+     "blank_share": 0.4102263856362217,
+     "largest_blank_rect_share": 0.16237314597970337,
+     "region_cohesion": 0.0,
+     "link_ratio": 0.814163283328438,
+     "pathway_overlaps": 0,
+     "width": 5600.0,
+     "height": 7680.0,
+     "seconds": 0.7651915999595076
+    },
+    "metacarto": {
+     "blank_share": 0.36275746111811685,
+     "largest_blank_rect_share": 0.08743169398907104,
+     "region_cohesion": 0.0,
+     "link_ratio": 0.9223154709373289,
+     "pathway_overlaps": 0,
+     "width": 5200.0,
+     "height": 7680.0,
+     "seconds": 41.59333559998777
+    }
+   }
+  },
+  "iAF692": {
+   "reactions": 690,
+   "pathways": 11,
+   "regions": 8,
+   "arms": {
+    "polyomino": {
+     "blank_share": 0.35803612783696154,
+     "largest_blank_rect_share": 0.10653080129689671,
+     "region_cohesion": 0.005719733079122974,
+     "link_ratio": 0.9506639228244577,
+     "pathway_overlaps": 0,
+     "width": 18800.0,
+     "height": 15680.0,
+     "seconds": 7.950504000065848
+    },
+    "flow-aware": {
+     "blank_share": 0.32303719008264464,
+     "largest_blank_rect_share": 0.03997933884297521,
+     "region_cohesion": 0.2485414235705951,
+     "link_ratio": 0.9620539900708511,
+     "pathway_overlaps": 0,
+     "width": 19680.0,
+     "height": 14880.0,
+     "seconds": 41.4100661999546
+    },
+    "metacarto": {
+     "blank_share": 0.30200729927007297,
+     "largest_blank_rect_share": 0.05930656934306569,
+     "region_cohesion": 0.2640218878248974,
+     "link_ratio": 0.8908887833087091,
+     "pathway_overlaps": 0,
+     "width": 16800.0,
+     "height": 16880.0,
+     "seconds": 339.97544469998684
+    }
+   }
+  },
+  "iYO844": {
+   "reactions": 1250,
+   "pathways": 15,
+   "regions": 8,
+   "arms": {
+    "polyomino": {
+     "blank_share": 0.4183602150537634,
+     "largest_blank_rect_share": 0.07040322580645161,
+     "region_cohesion": 0.0492676431424767,
+     "link_ratio": 0.9892131112712285,
+     "pathway_overlaps": 0,
+     "width": 24480.0,
+     "height": 22720.0,
+     "seconds": 29.850465899915434
+    },
+    "flow-aware": {
+     "blank_share": 0.33149726110772976,
+     "largest_blank_rect_share": 0.049452221545952524,
+     "region_cohesion": 0.3484201537147737,
+     "link_ratio": 1.0438739373419448,
+     "pathway_overlaps": 0,
+     "width": 25920.0,
+     "height": 18960.0,
+     "seconds": 74.34313339996152
+    },
+    "metacarto": {
+     "blank_share": 0.28804013594432754,
+     "largest_blank_rect_share": 0.019032205858553163,
+     "region_cohesion": 0.375,
+     "link_ratio": 1.0280730962888291,
+     "pathway_overlaps": 0,
+     "width": 20480.0,
+     "height": 22640.0,
+     "seconds": 592.361428800039
+    }
+   }
+  },
+  "iMM904": {
+   "reactions": 1577,
+   "pathways": 19,
+   "regions": 9,
+   "arms": {
+    "polyomino": {
+     "blank_share": 0.32011355097269767,
+     "largest_blank_rect_share": 0.08349336227769892,
+     "region_cohesion": 0.09455200360198109,
+     "link_ratio": 1.0259362074925567,
+     "pathway_overlaps": 0,
+     "width": 24800.0,
+     "height": 21600.0,
+     "seconds": 32.84520080010407
+    },
+    "flow-aware": {
+     "blank_share": 0.3116138763197587,
+     "largest_blank_rect_share": 0.041245029480323596,
+     "region_cohesion": 0.4192546583850932,
+     "link_ratio": 0.962988666482754,
+     "pathway_overlaps": 0,
+     "width": 26960.0,
+     "height": 20160.0,
+     "seconds": 74.5877794000553
+    },
+    "metacarto": {
+     "blank_share": 0.3241266835016835,
+     "largest_blank_rect_share": 0.04650673400673401,
+     "region_cohesion": 0.3164120256283884,
+     "link_ratio": 0.9769709710193609,
+     "pathway_overlaps": 0,
+     "width": 24160.0,
+     "height": 23440.0,
+     "seconds": 196.49898250005208
+    }
+   }
+  },
+  "iJO1366": {
+   "reactions": 2583,
+   "pathways": 27,
+   "regions": 8,
+   "arms": {
+    "polyomino": {
+     "blank_share": 0.3539940001016932,
+     "largest_blank_rect_share": 0.037033270622531825,
+     "region_cohesion": 0.12076095947063689,
+     "link_ratio": 0.9955094566893395,
+     "pathway_overlaps": 0,
+     "width": 33760.0,
+     "height": 25920.0,
+     "seconds": 22.54825659992639
+    },
+    "flow-aware": {
+     "blank_share": 0.32534965034965035,
+     "largest_blank_rect_share": 0.041363636363636366,
+     "region_cohesion": 0.5805946791862285,
+     "link_ratio": 0.982750597219007,
+     "pathway_overlaps": 0,
+     "width": 34720.0,
+     "height": 24400.0,
+     "seconds": 50.634487799950875
+    },
+    "metacarto": {
+     "blank_share": 0.34907254085336276,
+     "largest_blank_rect_share": 0.06021375884389583,
+     "region_cohesion": 0.43039443155452434,
+     "link_ratio": 0.8767385537869111,
+     "pathway_overlaps": 0,
+     "width": 33200.0,
+     "height": 26640.0,
+     "seconds": 355.2730969999684
+    }
+   }
+  },
+  "RECON1": {
+   "reactions": 3741,
+   "pathways": 38,
+   "regions": 12,
+   "arms": {
+    "polyomino": {
+     "blank_share": 0.3216375,
+     "largest_blank_rect_share": 0.044,
+     "region_cohesion": 0.13340505648197956,
+     "link_ratio": 1.174580752129652,
+     "pathway_overlaps": 0,
+     "width": 38880.0,
+     "height": 30400.0,
+     "seconds": 64.90822510002181
+    },
+    "flow-aware": {
+     "blank_share": 0.3075540020620112,
+     "largest_blank_rect_share": 0.042095204566600444,
+     "region_cohesion": 0.6085634659234862,
+     "link_ratio": 0.8917721804512287,
+     "pathway_overlaps": 0,
+     "width": 39120.0,
+     "height": 30080.0,
+     "seconds": 98.87092290003784
+    },
+    "metacarto": {
+     "blank_share": 0.2836797089670653,
+     "largest_blank_rect_share": 0.027516544757924068,
+     "region_cohesion": 0.46017500560915414,
+     "link_ratio": 0.8187282237398079,
+     "pathway_overlaps": 0,
+     "width": 38720.0,
+     "height": 29520.0,
+     "seconds": 262.65884699998423
+    }
+   }
+  }
+ }
+}

@@ -84,8 +84,15 @@ def curated_pairs(escher_map):
     return out
 
 
-def _lines_meeting(body, steps=10, cell=400.0):
-    """{'cross' | 'cross_unrelated' | 'junction': count} between two reactions.
+def _lines_meeting(body, steps=10):
+    """{'cross' | 'cross_unrelated' | 'junction': count} between two reactions."""
+    from src.bench import crossings
+    found = crossings.meetings(body, steps)
+    return {key: found[key] for key in ("cross", "cross_unrelated", "junction")}
+
+
+def _lines_meeting_slow(body, steps=10, cell=400.0):
+    """The same by a pairwise loop over grid buckets, as first written.
 
     Two pieces cross when each has its ends strictly on opposite sides of the
     other. Where one only reaches the other's line it is a junction: orthogonal
@@ -189,7 +196,8 @@ def _texts(escher_map):
     MetaCarto's placer and `metrics` take (label_x, label_y) as the left end of
     the text's centre line. Escher's own renderer sets it as the baseline. A
     hand-drawn map was arranged by eye under the second reading, so both are
-    reported for both maps.
+    reported for both maps. A MetaCarto map is passed here as `render.save`
+    writes it (`render.to_viewer`), so its baseline reading is what Escher shows.
     """
     def collisions(item):
         values = metrics.score(item)
@@ -201,7 +209,7 @@ def _texts(escher_map):
                             if n["node_type"] == "metabolite"]
                            + [(r, render.REACTION_FONT_FACTOR) for r in body["reactions"].values()]):
         size = holder.get("font_size_base", render.ESCHER_DEFAULT_FONT_BASE) * factor
-        holder["label_y"] = holder["label_y"] - size * render.LINE_HEIGHT_RATIO / 2.0
+        holder["label_y"] = holder["label_y"] - size * render.BASELINE_DROP
     return collisions(escher_map), collisions(lifted)
 
 
@@ -244,7 +252,7 @@ def ring(escher_map):
             "roundness": 1.0 - statistics.pstdev(radii) / mean if mean else None}
 
 
-def measure(escher_map, pairs):
+def measure(escher_map, pairs, ours=False):
     body = escher_map[1]
     drawn = max(len(body["reactions"]), 1)
     overlaps = metrics.reaction_overlaps(escher_map)
@@ -252,6 +260,8 @@ def measure(escher_map, pairs):
     meeting = _lines_meeting(body)
     flow, straight = endtoend._readability(body, pairs)
     centre, baseline = _texts(escher_map)
+    if ours:                     # as the file is written, and so as Escher draws it
+        _, baseline = _texts(render.to_viewer(escher_map))
     primaries = [n["bigg_id"] for n in body["nodes"].values()
                  if n["node_type"] == "metabolite" and n.get("node_is_primary")]
     return {
@@ -324,7 +334,7 @@ def main(argv=None):
                    "reactions_asked": len(wanted),
                    "metacarto_layout": "one drawing" if single else "canvas of %d tiles" % len(parts),
                    "metacarto_seconds": seconds,
-                   "hand": measure(hand, pairs), "metacarto": measure(auto, pairs)}
+                   "hand": measure(hand, pairs), "metacarto": measure(auto, pairs, ours=True)}
             rows[name] = row
             h, m = row["hand"], row["metacarto"]
             print("%-46s %3d rxn %5.1fs | crossings %.2f/%.2f  on-metabolite %.2f/%.2f  "
