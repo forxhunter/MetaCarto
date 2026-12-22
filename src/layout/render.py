@@ -669,6 +669,7 @@ def _build_escher_map(cgraph, pos, map_name, author="AutoLayout", description=""
     # metabolites from 41 to 37 per thousand reactions, through unrelated
     # cofactors from 61 to 49.
     _nudge_overlaps(builder)
+    _part_corners(builder)
     _slide_markers(builder)
     _prune_bends(builder)
     apply_display_labels(builder)
@@ -685,6 +686,8 @@ def _build_escher_map(cgraph, pos, map_name, author="AutoLayout", description=""
 NUDGE = 30.0               # spacing between edges pulled off a shared line
 NUDGE_PASSES = 8
 NODE_CLEARANCE = 14.0      # gap kept between an edge and an unrelated node
+CORNER_GAP = 12.0          # unrelated routes may not turn on one spot
+CORNER_SHIFTS = (14.0, -14.0, 20.0, -20.0, 28.0, -28.0)
 
 
 def _runs(builder):
@@ -887,13 +890,10 @@ def _nudge_overlaps(builder):
                             along = node["x"] if orient == "h" else node["y"]
                             across = node["y"] if orient == "h" else node["x"]
                             need = radius(node) + NODE_CLEARANCE
-                            # Past the ends too: a node on a run's corner sits
-                            # on the bend marker there, which is as much an
-                            # overlap as one halfway along.
-                            # Past the ends too, for a node a corner may not
-                            # touch: a metabolite or midmarker on a run's bend
-                            # is as much an overlap as one halfway along. Two
-                            # bends touching is not; they are dots on lines.
+                            # Past the ends too: a metabolite or midmarker on
+                            # a run's corner is as much an overlap as one
+                            # halfway along. Two bends touching is not; the
+                            # few on one spot are left to _part_corners.
                             margin = need if mid or node["node_type"] == "metabolite" else 0.0
                             if not lo - margin < along < hi + margin:
                                 continue
@@ -916,6 +916,109 @@ def _nudge_overlaps(builder):
                     if point and move:
                         point["x"] += move[0]
                         point["y"] += move[1]
+
+
+def _part_corners(builder):
+    """Move apart two unrelated routes that turn on one spot.
+
+    There the lines read as one line that branches. Nudging leaves the case
+    alone: most of them it resolves on the way, and moving a run for each one
+    met pushed other lines together. The few still there when it has settled
+    are taken one at a time, and a run moves only where that adds no contact
+    and no crossing.
+    """
+    nodes = builder.nodes
+    bends, owners, touches = {}, {}, {}
+    for rid, reaction in builder.reactions.items():
+        for segment in reaction["segments"].values():
+            for end in (segment["from_node_id"], segment["to_node_id"]):
+                owners.setdefault(end, set()).add(rid)
+                if nodes[end]["node_type"] == "metabolite":
+                    touches.setdefault(rid, set()).add(end)
+    for node_id, node in nodes.items():
+        if node["node_type"] == "multimarker" and len(owners.get(node_id, ())) == 1:
+            key = (int(node["x"] // CORNER_GAP), int(node["y"] // CORNER_GAP))
+            bends.setdefault(key, []).append(node_id)
+
+    def gap(a, b):
+        return math.hypot(nodes[a]["x"] - nodes[b]["x"], nodes[a]["y"] - nodes[b]["y"])
+
+    def owner(node_id):
+        return next(iter(owners[node_id]))
+
+    pairs = []
+    for (cx, cy), here in bends.items():
+        near = [b for dx in (-1, 0, 1) for dy in (-1, 0, 1)
+                for b in bends.get((cx + dx, cy + dy), ())]
+        for a in here:
+            for b in near:
+                r1, r2 = owner(a), owner(b)
+                if r1 < r2 and gap(a, b) < CORNER_GAP and not (
+                        touches.get(r1, set()) & touches.get(r2, set())):
+                    pairs.append((r1, r2, a, b))
+    if not pairs:
+        return
+
+    def ends(segment):
+        a, b = nodes[segment["from_node_id"]], nodes[segment["to_node_id"]]
+        return (a["x"], a["y"], b["x"], b["y"])
+
+    def trouble(rid):
+        """Contacts and crossings of one reaction's straight lines."""
+        mine = builder.reactions[rid]["segments"].values()
+        own = {end for q in mine for end in (q["from_node_id"], q["to_node_id"])}
+        lines = [ends(q) for q in mine if not (q.get("b1") or q.get("b2"))]
+        count = 0
+        for node_id, node in nodes.items():
+            if node_id in own:
+                continue
+            reach = _node_reach(node) + (6.0 if node["node_type"] == "multimarker" else 11.0)
+            count += any(_point_to_polyline(node["x"], node["y"],
+                                            [(x1, y1), (x2, y2)])[0] < reach
+                         for x1, y1, x2, y2 in lines
+                         if min(x1, x2) - reach < node["x"] < max(x1, x2) + reach
+                         and min(y1, y2) - reach < node["y"] < max(y1, y2) + reach)
+        for other, reaction in builder.reactions.items():
+            if other == rid:
+                continue
+            for segment in reaction["segments"].values():
+                x3, y3, x4, y4 = ends(segment)
+                for x1, y1, x2, y2 in lines:
+                    if (max(x1, x2) + 6.0 < min(x3, x4) or max(x3, x4) + 6.0 < min(x1, x2)
+                            or max(y1, y2) + 6.0 < min(y3, y4)
+                            or max(y3, y4) + 6.0 < min(y1, y2)):
+                        continue
+                    count += 1          # boxes meet: a crossing or a shared stretch
+        return count
+
+    for r1, r2, a, b in sorted(pairs):
+        if gap(a, b) >= CORNER_GAP:
+            continue                    # parted with an earlier pair
+        best = None
+        for rid, bend in ((r1, a), (r2, b)):
+            before = trouble(rid)
+            for run in _runs(builder):
+                if run[0] != rid or bend not in run[5] or not _movable(builder, run[5]):
+                    continue
+                axis = "y" if run[1] == "h" else "x"
+                for shift in CORNER_SHIFTS:
+                    for node_id in run[5]:
+                        nodes[node_id][axis] += shift
+                    after = trouble(rid) if gap(a, b) >= CORNER_GAP else before
+                    for node_id in run[5]:
+                        nodes[node_id][axis] -= shift
+                    if after < before and (best is None or after - before < best[0]):
+                        best = (after - before, run[5], axis, shift)
+        if best is None:
+            continue
+        _, chain, axis, shift = best
+        for reaction in builder.reactions.values():
+            for segment in reaction["segments"].values():
+                for end, control in (("from_node_id", "b1"), ("to_node_id", "b2")):
+                    if segment.get(control) and segment[end] in chain:
+                        segment[control][axis] += shift
+        for node_id in chain:
+            nodes[node_id][axis] += shift
 
 
 SLIDE_STEP = 12.0
@@ -1097,9 +1200,11 @@ def _draw_reaction(builder, cgraph, rec, pos, metabolite_nodes, occupied, route=
     # NADP, succinyl-CoA synthetase's ATP and ADP, fumarate reductase's
     # quinones -- in every model with two enzymes for one step.
     ring_centre = arc_centre if len(path) == 2 else None
-    if lane and ring_centre is not None:
+    if ring_centre is not None:
         chord = _signed_sagitta(path[0], path[1], ring_centre)
-        outward = siblings.index(rec.rid) * LANE_GAP
+        # Not read off `lane`, which is zero for the middle one of three and
+        # left malate dehydrogenase's NADP form on top of its NAD form.
+        outward = siblings.index(rec.rid) * LANE_GAP if rec.rid in siblings else 0.0
         if outward:
             arc_centre = _bow_centre(path[0], path[1], chord + math.copysign(outward, chord))
     elif lane:

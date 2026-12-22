@@ -455,6 +455,12 @@ def reaction_overlaps(escher_map, collinear_tolerance=4.0, min_shared=12.0):
     Crossings are not counted here: two edges crossing at a point are legible
     and `crossings_per_edge` already measures them.
 
+    `node_on_node` splits by what the reader sees. `compound_on_node` is a
+    metabolite's disc on any other node, `arrow_on_arrow` the midpoints of two
+    reactions on one spot. The rest, by far the most, are bends: two routes
+    turning at one corner on the way to a metabolite they share, which
+    `edge_on_edge` counts where they go on to run together.
+
     Each count also comes as `*_unrelated`: only the cases where the two
     reactions share no metabolite. Reactions converging on a compound they
     share may run together for a stretch and part where the sharing ends --
@@ -489,7 +495,7 @@ def reaction_overlaps(escher_map, collinear_tolerance=4.0, min_shared=12.0):
     for node_id, node in nodes.items():
         grid.setdefault((int(node["x"] // cell), int(node["y"] // cell)), []).append(node_id)
 
-    node_on_node = node_on_node_unrelated = 0
+    node_on_node = node_on_node_unrelated = compound_on_node = arrow_on_arrow = 0
     for node_id, node in nodes.items():
         cx, cy = int(node["x"] // cell), int(node["y"] // cell)
         r = _node_radius(node)
@@ -501,6 +507,9 @@ def reaction_overlaps(escher_map, collinear_tolerance=4.0, min_shared=12.0):
                     o = nodes[other]
                     if math.hypot(o["x"] - node["x"], o["y"] - node["y"]) < r + _node_radius(o):
                         node_on_node += 1
+                        kinds = {node["node_type"], o["node_type"]}
+                        compound_on_node += "metabolite" in kinds
+                        arrow_on_arrow += kinds == {"midmarker"}
                         node_on_node_unrelated += unrelated(owners.get(node_id, ()),
                                                             owners.get(other, ()))
 
@@ -548,7 +557,8 @@ def reaction_overlaps(escher_map, collinear_tolerance=4.0, min_shared=12.0):
                     edge_on_edge += 1
                     edge_on_edge_unrelated += unrelated((key,), (other_key,))
 
-    return {"node_on_node": node_on_node, "edge_on_node": edge_on_node,
+    return {"node_on_node": node_on_node, "compound_on_node": compound_on_node,
+            "arrow_on_arrow": arrow_on_arrow, "edge_on_node": edge_on_node,
             "edge_on_edge": edge_on_edge,
             "node_on_node_unrelated": node_on_node_unrelated,
             "edge_on_node_unrelated": edge_on_node_unrelated,

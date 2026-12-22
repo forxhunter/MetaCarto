@@ -28,7 +28,7 @@ VARIANTS = {
     "no cofactor couples": [(compound, "USE_COUPLES", False)],
 }
 COUNTS = ("passing_crossings", "backbone_passing")
-RATES = ("self_crossings_per_reaction", "node_overlaps_per_reaction",
+RATES = ("self_crossings_per_reaction", "compound_overlaps_per_reaction",
          "lines_on_metabolites_per_reaction", "text_collisions_per_reaction")
 
 

@@ -167,6 +167,12 @@ output shape *is* the target aesthetic: layered flow + long straight vertical ch
   the same in every process.
 - *Slabs.* A drawing is wrapped only when it is a strip (`WRAP_ASPECT`); a wide shallow one is cut
   into slabs stacked on one another (`_stack_slabs`), offered as one more candidate.
+- *One carrier per cycle arc.* Where no reaction draws an arc of a canonical cycle of its own
+  accord, one gives up its pair to close the ring, with its isoenzymes (`motifs._arc_carriers`).
+  Every methyltransferase turns SAM into SAH; the others keep their own substrate and pathway.
+- *Corners.* When nudging has settled, `render._part_corners` parts unrelated routes that turn on
+  one spot, moving a run only where that adds no contact and no crossing. Doing it inside the
+  nudging loop raised crossings by 6% over nine models.
 
 Layer pitch and in-layer pitch are set from node label widths so labels never collide by
 construction, rather than being repaired afterwards.

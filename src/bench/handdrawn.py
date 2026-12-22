@@ -64,6 +64,7 @@ _SUFFIX = re.compile(r"_[a-z]$")
 
 LOWER_IS_BETTER = ("crossings_per_reaction", "crossings_unrelated_per_reaction",
                    "lines_on_metabolites_per_reaction",
+                   "compound_overlaps_per_reaction", "arrow_overlaps_per_reaction",
                    "node_overlaps_per_reaction", "node_overlaps_unrelated_per_reaction",
                    "text_collisions_per_reaction",
                    "text_collisions_baseline_per_reaction", "primary_nodes_per_metabolite")
@@ -273,6 +274,8 @@ def measure(escher_map, pairs, ours=False):
         "lines_on_metabolites_per_reaction": (ink["line_on_node"] + ink["own_line_on_stub"]
                                               + ink["stub_through_end"]) / drawn,
         "node_overlaps_per_reaction": overlaps["node_on_node"] / drawn,
+        "compound_overlaps_per_reaction": overlaps["compound_on_node"] / drawn,
+        "arrow_overlaps_per_reaction": overlaps["arrow_on_arrow"] / drawn,
         "node_overlaps_unrelated_per_reaction": overlaps["node_on_node_unrelated"] / drawn,
         "text_collisions_per_reaction": centre / drawn,
         "text_collisions_baseline_per_reaction": baseline / drawn,

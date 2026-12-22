@@ -122,8 +122,9 @@ def fcose():
 def fcose_ink():
     """What touches what, pooled per reaction: everything that favours either side."""
     s = load("endtoend_summary")
-    keys = (("node_overlaps_per_reaction", "Node/node"),
-            ("node_overlaps_unrelated_per_reaction", "~~unrelated"),
+    keys = (("compound_overlaps_per_reaction", "Compound on node"),
+            ("arrow_overlaps_per_reaction", "Arrow on arrow"),
+            ("node_overlaps_per_reaction", "All nodes and bends"),
             ("self_crossings_per_reaction", "Own lines cross"),
             ("lines_together_per_reaction", "Lines together"),
             ("lines_on_metabolites_per_reaction", "Line on metabolite"))
@@ -140,13 +141,13 @@ def fcose_ink():
                         cell[key] = cell.get(key, 0) + row[key] * row["reactions"]
     body = [[label] + ["%.3f" % (totals[arm].get(k, 0) / totals[arm]["n"]) for k, _ in keys]
             for arm, label in ARMS]
-    return tabular("lrrrrr", ["Layout"] + [label for _, label in keys], body)
+    return tabular("l" + "r" * len(keys), ["Layout"] + [label for _, label in keys], body)
 
 
 def components():
     d = load("components")["summary"]
     keys = (("passing_crossings", "Crossings"), ("self_crossings_per_reaction", "Own lines"),
-            ("node_overlaps_per_reaction", "Node/node"),
+            ("compound_overlaps_per_reaction", "Compound on node"),
             ("lines_on_metabolites_per_reaction", "Line on metab."))
     body = []
     for variant, cell in d.items():

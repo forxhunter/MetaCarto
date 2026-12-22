@@ -1683,3 +1683,78 @@ def test_a_strip_is_cut_into_slabs_that_keep_their_chains():
     assert upright >= 55
     xs, ys = zip(*pos.values())
     assert (max(xs) - min(xs)) < 6.0 * (max(ys) - min(ys))
+
+
+def test_one_methyltransferase_closes_the_methionine_cycle():
+    """Every methyltransferase turns SAM into SAH; only one may give up its
+    own substrate to close the ring."""
+    import layout_v2
+    from src.layout.compound import build_compound_graph
+    from src.layout.direction import orient_compound_graph
+
+    model = layout_v2.load_model(os.path.join("data", "bigg", "models", "iMM904.json"))
+    wanted = ["NNMT", "DIPS", "UPP3MT", "SAM24MT", "METAT", "AHCi", "METS", "HCYSMT"]
+    cgraph = build_compound_graph(model, [model.reactions.get_by_id(r) for r in wanted
+                                          if r in model.reactions])
+    orient_compound_graph(cgraph, model=model, use_fba=False)
+    assert cgraph.canonical_rings
+    on_arc = [r for r in ("NNMT", "DIPS", "UPP3MT", "SAM24MT")
+              if {cgraph.reactions[r].main_sub, cgraph.reactions[r].main_prod}
+              == {"amet_c", "ahcys_c"}]
+    assert len(on_arc) <= 1
+    pairs = [(cgraph.reactions[r].main_sub, cgraph.reactions[r].main_prod) for r in ("NNMT",)
+             if r not in on_arc]
+    assert pairs in ([], [("ncam_c", "1mncam_c")])
+
+
+def test_three_reactions_on_one_ring_step_have_a_line_each():
+    """The middle of three lanes has offset zero, which put it on the first."""
+    import layout_v2
+    from src.layout import engine
+
+    model = layout_v2.load_model(os.path.join("data", "bigg", "models", "iJO1366.json"))
+    wanted = ["CS", "ACONTa", "ACONTb", "ICDHyr", "AKGDH", "SUCOAS", "SUCDi", "FRD2", "FRD3",
+              "FUM", "MDH", "MDH2", "MDH3"]
+    body = engine.layout_reactions(model, [model.reactions.get_by_id(r) for r in wanted],
+                                   "TCA").escher_map[1]
+    mids = {}
+    for reaction in body["reactions"].values():
+        for segment in reaction["segments"].values():
+            node = body["nodes"][str(segment["from_node_id"])]
+            if node["node_type"] == "midmarker":
+                mids[reaction["bigg_id"]] = (node["x"], node["y"])
+    for step in (("SUCDi", "FRD2", "FRD3"), ("MDH", "MDH2", "MDH3")):
+        for i, a in enumerate(step):
+            for b in step[i + 1:]:
+                assert math.dist(mids[a], mids[b]) > 22.0, (a, b)
+
+
+def test_unrelated_routes_do_not_turn_on_one_spot():
+    """Two routes of reactions with nothing in common, bending at one point,
+    read as one line that branches; one of them steps aside."""
+    from types import SimpleNamespace
+    from src.layout import render
+
+    def node(kind, x, y):
+        return {"node_type": kind, "x": float(x), "y": float(y), "node_is_primary": True}
+
+    nodes = {"a": node("metabolite", 0, 0), "p": node("multimarker", 0, 300),
+             "q": node("multimarker", 300, 300), "b": node("metabolite", 300, 600),
+             "c": node("metabolite", 600, 0), "r": node("multimarker", 600, 300),
+             "s": node("multimarker", 300, 300), "d": node("metabolite", 300, -300)}
+
+    def chain(*ids):
+        return {"segments": {str(i): {"from_node_id": u, "to_node_id": v, "b1": None, "b2": None}
+                             for i, (u, v) in enumerate(zip(ids, ids[1:]))}}
+
+    builder = SimpleNamespace(nodes=nodes, reactions={"R1": chain("a", "p", "q", "b"),
+                                                      "R2": chain("c", "r", "s", "d")})
+    fixed = {k: (nodes[k]["x"], nodes[k]["y"]) for k in "abcd"}
+    render._part_corners(builder)
+    assert math.dist((nodes["q"]["x"], nodes["q"]["y"]),
+                     (nodes["s"]["x"], nodes["s"]["y"])) >= render.CORNER_GAP
+    assert fixed == {k: (nodes[k]["x"], nodes[k]["y"]) for k in "abcd"}
+    for reaction in builder.reactions.values():         # still orthogonal
+        for q in reaction["segments"].values():
+            u, v = nodes[q["from_node_id"]], nodes[q["to_node_id"]]
+            assert u["x"] == v["x"] or u["y"] == v["y"]

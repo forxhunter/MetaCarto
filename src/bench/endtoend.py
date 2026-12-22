@@ -88,6 +88,7 @@ REPORTED = ("flow_agreement", "straight_continuation",
             "node_overlaps_per_reaction", "axis_aligned", "longest_run_ratio")
 # Kept in the result file beside those, not in the printed table.
 ALSO = ("backbone_crossings_per_reaction", "passing_crossings_per_reaction",
+        "compound_overlaps_per_reaction", "arrow_overlaps_per_reaction",
         "lines_together_per_reaction", "node_overlaps_unrelated_per_reaction",
         "backbone_crossings", "passing_crossings",
         # `crossings` is any contact between two reactions' ink away from a
@@ -549,6 +550,8 @@ def measure(escher_map, pairs, labels=True):
         "lines_on_metabolites_per_reaction": (ink["line_on_node"] + ink["own_line_on_stub"]
                                               + ink["stub_through_end"]) / reactions,
         "node_overlaps_per_reaction": overlaps["node_on_node"] / reactions,
+        "compound_overlaps_per_reaction": overlaps["compound_on_node"] / reactions,
+        "arrow_overlaps_per_reaction": overlaps["arrow_on_arrow"] / reactions,
         "axis_aligned": values["axis_aligned"],
         "longest_run_ratio": values["longest_run_ratio"],
     }

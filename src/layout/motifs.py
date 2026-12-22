@@ -288,12 +288,33 @@ def canonical_cycles(cgraph):
             if used.isdisjoint(cycle):
                 for x, y in zip(cycle, cycle[1:] + cycle[:1]):
                     if not (D.has_edge(x, y) or D.has_edge(y, x)):
-                        for rid in sorted(links.get(frozenset((x, y)), ())):
-                            if _can_run(cgraph, rid, x, y):
-                                _repair(cgraph, rid, x, y)
+                        for rid in _arc_carriers(cgraph, links.get(frozenset((x, y)), ()), x, y):
+                            _repair(cgraph, rid, x, y)
                 found.append((name, cycle))
                 used.update(cycle)
     return found
+
+
+def _arc_carriers(cgraph, rids, x, y):
+    """Which reactions give up their own pair to close the arc x -> y.
+
+    One, with its isoenzymes. Every methyltransferase turns
+    S-adenosylmethionine into S-adenosylhomocysteine, and when all of them
+    closed the methionine cycle a map drew fourteen reactions along one arc and
+    none along its own substrate: nicotinamide N-methyltransferase makes
+    methylnicotinamide. The one to give up its pair is the one whose pair the
+    rest of the map uses least.
+    """
+    D, pairs = cgraph.D, {}
+    for rid in rids:
+        if _can_run(cgraph, rid, x, y):
+            rec = cgraph.reactions[rid]
+            pairs.setdefault((rec.main_sub, rec.main_prod), []).append(rid)
+    if not pairs:
+        return []
+    least = min(pairs, key=lambda pair: (sum(D.degree(m) for m in pair if m in D),
+                                         min(pairs[pair])))
+    return sorted(pairs[least])
 
 
 def _repair(cgraph, rid, x, y):
