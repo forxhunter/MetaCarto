@@ -210,6 +210,7 @@ def layout_reactions(model, reactions, map_name, author="AutoLayout",
 
 
 STARTS = 6                 # orders crossing reduction is started from
+LAYERINGS = (True, False)  # by network simplex, and by longest path
 CANDIDATE_LIMIT = 250      # reactions past which one placement is computed
 INK_PER_CROSSING = 4000.0  # length of line that counts as much as a crossing
 
@@ -260,7 +261,7 @@ def _best_placement(cgraph, layered, finished, ring_records, size):
         return (placed, layering) + tuple(finished(placed, layering))
 
     best, seen = None, set()
-    for simplex in (True, False):
+    for simplex in LAYERINGS:
         for start in range(STARTS):
             placed, layering = layered(start, simplex)
             shape = tuple(tuple(layer) for layer in layering.layers)
