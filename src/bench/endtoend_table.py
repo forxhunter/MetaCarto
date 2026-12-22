@@ -191,7 +191,12 @@ def show(out):
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--results", default=os.path.join("benchmarks", "results"))
+    parser.add_argument("--arms", default=None,
+                        help="summarise these arms only, for runs that did not draw all of them")
     args = parser.parse_args(argv)
+    global ARMS
+    if args.arms:
+        ARMS = [(arm, label) for arm, label in ARMS if arm in args.arms.split(",")]
     runs = load(args.results)
     out = summarise(runs)
     show(out)

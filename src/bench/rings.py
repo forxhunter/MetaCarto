@@ -74,7 +74,11 @@ def measure(model, reactions, name, variant):
     # Rings are found on the compound graph, independently of whether the
     # layout then placed them on a circle -- so the same cycles are measured
     # in both variants.
-    rings = find_rings(result.cgraph.D)
+    # With the canonical cycles first, as the engine takes them: without that, the
+    # cycle measured in E. coli core was the glyoxylate shunt, which is not the
+    # one drawn as a ring.
+    rings = find_rings(result.cgraph.D,
+                       preferred=getattr(result.cgraph, "canonical_rings", ()))
     out = []
     for ring in rings:
         points = [result.pos[m] for m in ring if m in result.pos]

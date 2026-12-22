@@ -27,7 +27,7 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.dirname(
     os.path.abspath(__file__)))))
 
 from scripts.iterate import label_pt                   # noqa: E402
-from src.layout import metrics                         # noqa: E402
+from src.layout import metrics, render                         # noqa: E402
 
 SKIP_DIRS = {"models", "test_model"}
 
@@ -81,6 +81,10 @@ def main(argv=None):
             try:
                 with open(path, encoding="utf-8") as handle:
                     doc = json.load(handle)
+                if isinstance(doc, list) and len(doc) >= 2:
+                    # A file anchors its labels on Escher's baseline; the metrics
+                    # read the centre line, as `render.load` returns it.
+                    doc = render.from_viewer(doc)
                 values = metrics.score(doc)
             except Exception:                           # noqa: BLE001
                 failed += 1

@@ -31,7 +31,7 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
-from src.layout import metrics
+from src.layout import metrics, render
 from src.layout.render import (CHAR_WIDTH_RATIO, ESCHER_DEFAULT_FONT_BASE,
                                LINE_HEIGHT_RATIO, METABOLITE_FONT_FACTOR,
                                TEXT_LABEL_FONT_FACTOR)
@@ -107,8 +107,8 @@ def canvas_overflow(body):
 
 
 def evaluate(path, width_mm, min_pt):
-    body = json.load(open(path))[1]
-    escher = json.load(open(path))
+    escher = render.load(path)      # labels on the centre line, as the metrics read them
+    body = escher[1]
     values = metrics.score(escher)
     values["label_pt"] = label_pt(body, width_mm)
     values["title_collisions"] = text_label_collisions(body)
