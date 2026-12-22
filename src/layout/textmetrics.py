@@ -1,7 +1,8 @@
 """How wide a label will be set, for callers that know their renderer's font.
 
-`render.label_box` reserves a label's box as ``len(text) * 0.58 em`` unless a
-`LabelOptions.text_width` is supplied. That flat ratio is a fair average for
+`render.label_box` sizes a label by `arial_bold`, the widths of the bold
+sans-serif Escher's embedded stylesheet sets, unless a `LabelOptions.text_width`
+is supplied. It used to reserve ``len(text) * 0.58 em``, a fair average for
 Helvetica/Arial and wrong for any particular string: measured against Arial
 over one set of maps it ran from -12% to +22% of the real width. Short
 upper-case names (`HMP-PP`, `DAPA`) came out wider than the space kept for
@@ -9,11 +10,8 @@ them, which is strike-through; long lower-case ones (`glycine cleavage`)
 reserved a fifth more than they need, which inflates the layout and pushes
 other labels further out.
 
-The default stays the flat ratio, because the right table depends on the font
-the viewer uses -- Escher's embedded stylesheet sets labels in bold italic
-sans-serif, MetaCarto's SVG writer in Helvetica -- and changing what every
-existing map reserves is a decision for whoever regenerates the collection.
-A caller that knows its font passes one of these:
+MetaCarto's SVG writer sets Helvetica regular, which is narrower than the bold
+kept for it. A caller that draws in another font passes its own table:
 
     from src.layout import render, textmetrics
     opts = render.LabelOptions(text_width=textmetrics.arial)

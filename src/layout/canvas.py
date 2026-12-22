@@ -54,7 +54,7 @@ import numpy as np
 
 from .compose import _offset_tile
 from .metrics import _bezier_points, _label_boxes, blank_space
-from .render import CHAR_WIDTH_RATIO, LINE_HEIGHT_RATIO
+from .render import LINE_HEIGHT_RATIO, text_em
 from . import taxonomy
 
 CELL = 80.0              # map units per grid cell
@@ -140,7 +140,7 @@ def _correlate(grid, kernel):
 
 def _text_box(text, font):
     size = font * TEXT_SCALE
-    return len(str(text)) * size * CHAR_WIDTH_RATIO, size * LINE_HEIGHT_RATIO
+    return text_em(text) * size, size * LINE_HEIGHT_RATIO
 
 
 def rasterise(body, cell=CELL, fill=True):

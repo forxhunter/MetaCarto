@@ -32,9 +32,9 @@ import sys
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 from src.layout import metrics, render
-from src.layout.render import (CHAR_WIDTH_RATIO, ESCHER_DEFAULT_FONT_BASE,
+from src.layout.render import (ESCHER_DEFAULT_FONT_BASE,
                                LINE_HEIGHT_RATIO, METABOLITE_FONT_FACTOR,
-                               TEXT_LABEL_FONT_FACTOR)
+                               TEXT_LABEL_FONT_FACTOR, text_em)
 
 MM_PER_PT = 25.4 / 72.0
 PAGE_HEIGHT_MM = 240.0
@@ -73,7 +73,7 @@ def text_label_collisions(body):
     boxes = []
     for label in body.get("text_labels", {}).values():
         size = label.get("font_size_base", ESCHER_DEFAULT_FONT_BASE) * TEXT_LABEL_FONT_FACTOR
-        width = max(len(label.get("text", "")), 1) * size * CHAR_WIDTH_RATIO
+        width = text_em(label.get("text", "")) * size
         height = size * LINE_HEIGHT_RATIO
         boxes.append((label["x"], label["y"] - height / 2.0,
                       label["x"] + width, label["y"] + height / 2.0))
@@ -96,7 +96,7 @@ def canvas_overflow(body):
         ys.append(node["y"])
         if node["node_type"] == "metabolite":
             size = node.get("font_size_base", ESCHER_DEFAULT_FONT_BASE) * METABOLITE_FONT_FACTOR
-            xs.append(node["label_x"] + len(node["bigg_id"]) * size * CHAR_WIDTH_RATIO)
+            xs.append(node["label_x"] + text_em(node["bigg_id"]) * size)
             ys.append(node["label_y"])
     if not xs:
         return 0.0

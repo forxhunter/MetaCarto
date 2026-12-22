@@ -15,7 +15,7 @@ from contextlib import contextmanager
 from dataclasses import dataclass
 from typing import Callable, Mapping, Optional
 
-from . import compound, heads, identity
+from . import compound, heads, identity, textmetrics
 from .compound import strip_compartment
 
 # NEVER_PRIMARY and SUPPRESSED are read as compound.X at call time, not
@@ -671,6 +671,7 @@ def _build_escher_map(cgraph, pos, map_name, author="AutoLayout", description=""
     _nudge_overlaps(builder)
     _part_corners(builder)
     _slide_markers(builder)
+    _lead_out(builder)
     _prune_bends(builder)
     apply_display_labels(builder)
     _place_labels(builder)
@@ -1019,6 +1020,113 @@ def _part_corners(builder):
                         segment[control][axis] += shift
         for node_id in chain:
             nodes[node_id][axis] += shift
+
+
+LEAD_OUT = (92.0, 118.0, 70.0, 52.0, 40.0)     # how far from a metabolite a route may turn
+
+
+def _lead_out(builder):
+    """Give every route a visible line where it reaches its metabolite.
+
+    A run nudged aside leaves its metabolite through a step at the metabolite
+    itself. The turn is then under the disc, and an arrowhead there has no line
+    behind it: it points at the compound from nowhere. The turn is moved along
+    the route until it is clear of the head, so the route comes in at a slant;
+    where there is no length for that the turn is dropped. Neither is done if
+    the new lines would meet something the old ones did not.
+    """
+    nodes = builder.nodes
+    at = {}
+    for rid, reaction in builder.reactions.items():
+        for sid, segment in reaction["segments"].items():
+            for end in (segment["from_node_id"], segment["to_node_id"]):
+                at.setdefault(end, []).append((rid, sid))
+
+    def point(node_id):
+        return nodes[node_id]["x"], nodes[node_id]["y"]
+
+    def meets(lines, metabolite, skip, own):
+        """What these lines run into: other nodes, and other lines."""
+        left = min(min(p[0], q[0]) for p, q in lines) - 40.0
+        right = max(max(p[0], q[0]) for p, q in lines) + 40.0
+        top = min(min(p[1], q[1]) for p, q in lines) - 40.0
+        bottom = max(max(p[1], q[1]) for p, q in lines) + 40.0
+        count = 0
+        for node_id, node in nodes.items():
+            if node_id in own or not (left < node["x"] < right and top < node["y"] < bottom):
+                continue
+            reach = _node_reach(node) + 5.0
+            count += any(_point_to_polyline(node["x"], node["y"], [p, q])[0] < reach
+                         for p, q in lines)
+        for rid, reaction in builder.reactions.items():
+            for sid, segment in reaction["segments"].items():
+                ends = (segment["from_node_id"], segment["to_node_id"])
+                if (rid, sid) in skip or metabolite in ends:
+                    continue
+                a, b = point(ends[0]), point(ends[1])
+                if (max(a[0], b[0]) < left or min(a[0], b[0]) > right
+                        or max(a[1], b[1]) < top or min(a[1], b[1]) > bottom):
+                    continue
+                if own & set(ends):
+                    continue
+                path = [a] + _segment_points(nodes[ends[0]], nodes[ends[1]], segment) + [b]
+                count += sum(1 for p, q in lines for c, d in zip(path, path[1:])
+                             if _cross(p, q, c, d))
+        return count
+
+    for m in sorted(k for k, node in nodes.items() if node["node_type"] == "metabolite"):
+        reach = _node_reach(nodes[m]) + 4.0
+        for rid, sid in list(at.get(m, ())):
+            segments = builder.reactions[rid]["segments"]
+            while True:
+                segment = segments.get(sid)
+                if segment is None or segment.get("b1") or segment.get("b2"):
+                    break
+                ends = (segment["from_node_id"], segment["to_node_id"])
+                turn = ends[1] if ends[0] == m else ends[0]
+                if (nodes[turn]["node_type"] != "multimarker" or len(at[turn]) != 2
+                        or math.hypot(point(turn)[0] - point(m)[0],
+                                      point(turn)[1] - point(m)[1]) >= reach):
+                    break
+                other = next(o for o in at[turn] if o != (rid, sid))
+                after = builder.reactions[other[0]]["segments"].get(other[1])
+                if other[0] != rid or after is None or after.get("b1") or after.get("b2"):
+                    break
+                far = (after["to_node_id"] if after["from_node_id"] == turn
+                       else after["from_node_id"])
+                if far == m:
+                    break
+                (mx, my), (tx, ty), (fx, fy) = point(m), point(turn), point(far)
+                length = math.hypot(fx - tx, fy - ty)
+                own, skip = {m, turn, far}, {(rid, sid), other}
+                allowed = meets([((mx, my), (tx, ty)), ((tx, ty), (fx, fy))], m, skip, own)
+                straight = abs((tx - mx) * (fy - ty) - (ty - my) * (fx - tx)) < 1.0 * max(length, 1.0)
+                moved = False
+                for lead in () if straight else LEAD_OUT:
+                    if length < lead + 8.0:
+                        continue
+                    x, y = tx + (fx - tx) * lead / length, ty + (fy - ty) * lead / length
+                    if meets([((mx, my), (x, y)), ((x, y), (fx, fy))], m, skip, own) <= allowed:
+                        nodes[turn]["x"], nodes[turn]["y"] = x, y
+                        moved = True
+                        break
+                # The marker beside a midmarker stays: its cofactors join there.
+                if (moved or nodes[far]["node_type"] == "midmarker"
+                        or meets([((mx, my), (fx, fy))], m, skip, own) > allowed):
+                    break
+                # Drop the turn: the segment at the metabolite takes over the next one.
+                key = "to_node_id" if segment["to_node_id"] == turn else "from_node_id"
+                segment[key] = far
+                del segments[other[1]]
+                at[far] = [(rid, sid) if o == other else o for o in at[far]]
+                del at[turn], nodes[turn]
+
+
+def _cross(p, q, a, b):
+    """Do two straight strokes pass through each other?"""
+    def side(o, u, v):
+        return (u[0] - o[0]) * (v[1] - o[1]) - (u[1] - o[1]) * (v[0] - o[0])
+    return (side(p, q, a) * side(p, q, b) < 0.0) and (side(a, b, p) * side(a, b, q) < 0.0)
 
 
 SLIDE_STEP = 12.0
@@ -1891,6 +1999,19 @@ REACTION_FONT_FACTOR = 1.5
 CHAR_WIDTH_RATIO = 0.58
 LINE_HEIGHT_RATIO = 1.25
 
+
+def text_em(text):
+    """Width of a line in em, as Escher sets it: bold sans-serif.
+
+    A flat 0.58 em for every character was up to a fifth out either way, and
+    labels placed clear of a line by that estimate were drawn on it. Arial's
+    bold widths are also those of Helvetica and Liberation Sans, which are what
+    a browser uses for `sans-serif` on the common systems.
+    """
+    return max(textmetrics.width_em(text, "arial_bold"), CHAR_WIDTH_RATIO)
+
+
+
 # Shrinking beats exile. A label two node-widths from its node annotates
 # nothing, so when the full size does not fit, step down the ladder rather than
 # widen the search. 9 is the floor: below that the text stops being legible at
@@ -1931,8 +2052,8 @@ class LabelOptions:
     metabolite_factor  Replaces METABOLITE_FONT_FACTOR (1.1, against a
                     reaction's 1.5) for a renderer with a different ratio.
     text_width      callable(line, kind) -> width in em, kind 'reaction' or
-                    'metabolite'. Default: ``len(line) * CHAR_WIDTH_RATIO``.
-                    See `textmetrics` for real font tables.
+                    'metabolite'. Default: `text_em`, the bold sans-serif
+                    Escher sets. See `textmetrics` for other tables.
     pad_em          Side bearing added to every label box, in em.
     texts           {model id: text} -- the text the caller will DRAW, for
                     nodes and reactions alike. Without it a node is placed by
@@ -2055,10 +2176,7 @@ def label_box(text, font_base, factor):
         return (0.0, 0.0)
     lines = text.split("\n")
     if _OPTS.text_width is None:
-        # In exactly the order it was always computed: with no options set
-        # the emitted maps must be byte-identical to what they were, and
-        # (n * 0.58 + 0) * size is not bitwise n * size * 0.58.
-        width = max(max(len(l) for l in lines), 1) * size * CHAR_WIDTH_RATIO
+        width = max(text_em(line) for line in lines) * size
     else:
         kind = "reaction" if factor == REACTION_FONT_FACTOR else "metabolite"
         width = max(max(_OPTS.text_width(l, kind) for l in lines),
@@ -2628,20 +2746,20 @@ def _canvas(builder, padding=None):
         if "label_x" in node:
             size = node.get("font_size_base", ESCHER_DEFAULT_FONT_BASE) * METABOLITE_FONT_FACTOR
             xs.extend((node["label_x"],
-                       node["label_x"] + len(node.get("label_text", node["bigg_id"]))
-                       * size * CHAR_WIDTH_RATIO))
+                       node["label_x"]
+                       + text_em(node.get("label_text", node["bigg_id"])) * size))
             ys.extend((node["label_y"] - size * LINE_HEIGHT_RATIO / 2.0,
                        node["label_y"] + size * LINE_HEIGHT_RATIO / 2.0))
     for reaction in builder.reactions.values():
         size = reaction.get("font_size_base", ESCHER_DEFAULT_FONT_BASE) * REACTION_FONT_FACTOR
         xs.extend((reaction["label_x"],
-                   reaction["label_x"] + len(reaction["bigg_id"]) * size * CHAR_WIDTH_RATIO))
+                   reaction["label_x"] + text_em(reaction["bigg_id"]) * size))
         ys.extend((reaction["label_y"] - size * LINE_HEIGHT_RATIO / 2.0,
                    reaction["label_y"] + size * LINE_HEIGHT_RATIO / 2.0))
     for label in builder.text_labels.values():
         size = label.get("font_size_base", ESCHER_DEFAULT_FONT_BASE) * TEXT_LABEL_FONT_FACTOR
         xs.extend((label["x"],
-                   label["x"] + len(str(label.get("text", ""))) * size * CHAR_WIDTH_RATIO))
+                   label["x"] + text_em(label.get("text", "")) * size))
         ys.extend((label["y"] - size * LINE_HEIGHT_RATIO / 2.0,
                    label["y"] + size * LINE_HEIGHT_RATIO / 2.0))
 
@@ -2697,7 +2815,7 @@ def _title(builder, canvas, text):
     # blank. The title shrinks instead, down to a size that still reads as one.
     xs = [n["x"] for n in builder.nodes.values()]
     room = max(max(xs) - min(xs) if xs else 0.0, TITLE_MIN_WIDTH)
-    per_point = len(text) * TEXT_LABEL_FONT_FACTOR * CHAR_WIDTH_RATIO
+    per_point = text_em(text) * TEXT_LABEL_FONT_FACTOR
     font = max(TITLE_MIN_FONT_BASE, min(TITLE_FONT_BASE, room / max(per_point, 1e-9)))
     height = font * TEXT_LABEL_FONT_FACTOR * LINE_HEIGHT_RATIO
     # The gap is measured from the title's lower edge, not its size: offset by
@@ -2796,6 +2914,37 @@ def from_viewer(escher_map):
         return escher_map
     out = _shift_labels(escher_map, -1.0)
     del out[0][LABEL_ANCHOR_KEY]
+    return out
+
+
+# Escher as it is distributed reads neither `label_text` nor `font_size_base`:
+# it writes the BiGG id, a compound's at 20 px, a reaction's at 30, free text at
+# 50 (its embedded stylesheet). The viewer in this project's fork reads both.
+STOCK_COMPOUND_PX, STOCK_REACTION_PX, STOCK_TEXT_PX = 20.0, 30.0, 50.0
+
+
+def stock_label_options(reactions):
+    """Labels placed for Escher as it is distributed: full ids, fixed sizes."""
+    ids = {m.id for r in reactions for m in r.metabolites} | {r.id for r in reactions}
+    return LabelOptions(font_base=STOCK_REACTION_PX / REACTION_FONT_FACTOR,
+                        metabolite_factor=STOCK_COMPOUND_PX * REACTION_FONT_FACTOR
+                        / STOCK_REACTION_PX,
+                        texts={i: i for i in ids}, scale_with_font=False)
+
+
+def as_stock(escher_map):
+    """The map with the text and sizes Escher as distributed draws it with."""
+    import copy
+    out = copy.deepcopy(escher_map)
+    for node in out[1]["nodes"].values():
+        if node["node_type"] == "metabolite":
+            node["label_text"] = node["bigg_id"]
+            node["font_size_base"] = STOCK_COMPOUND_PX / METABOLITE_FONT_FACTOR
+    for reaction in out[1]["reactions"].values():
+        reaction["label_text"] = reaction["bigg_id"]
+        reaction["font_size_base"] = STOCK_REACTION_PX / REACTION_FONT_FACTOR
+    for label in out[1].get("text_labels", {}).values():
+        label["font_size_base"] = STOCK_TEXT_PX / TEXT_LABEL_FONT_FACTOR
     return out
 
 

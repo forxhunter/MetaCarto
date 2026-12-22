@@ -51,9 +51,9 @@ CURATED_REFERENCE = {
     "aspect_ratio": (0.703, 2.039),
 }
 
-from .render import (CHAR_WIDTH_RATIO, ESCHER_DEFAULT_FONT_BASE,
+from .render import (ESCHER_DEFAULT_FONT_BASE,
                      LABEL_OVERLAP_TOLERANCE, LINE_HEIGHT_RATIO,
-                     METABOLITE_FONT_FACTOR, REACTION_FONT_FACTOR)
+                     METABOLITE_FONT_FACTOR, REACTION_FONT_FACTOR, text_em)
 
 
 CONNECTOR_PREFIX = "link_"
@@ -187,7 +187,7 @@ def _label_boxes(body):
 
     def box(holder, text, factor, anchor=()):
         size = holder.get("font_size_base", ESCHER_DEFAULT_FONT_BASE) * factor
-        width = max(len(str(text)), 1) * size * CHAR_WIDTH_RATIO
+        width = text_em(text) * size
         height = size * LINE_HEIGHT_RATIO
         left, centre_y = holder["label_x"], holder["label_y"]
         boxes.append((left, centre_y - height / 2.0,
@@ -216,7 +216,7 @@ def _label_boxes(body):
     # this metric by construction.
     for label in body.get("text_labels", {}).values():
         size = label.get("font_size_base", ESCHER_DEFAULT_FONT_BASE) * 3.0
-        width = max(len(str(label.get("text", ""))), 1) * size * CHAR_WIDTH_RATIO
+        width = text_em(label.get("text", "")) * size
         height = size * LINE_HEIGHT_RATIO
         boxes.append((label["x"], label["y"] - height / 2.0,
                       label["x"] + width, label["y"] + height / 2.0, ()))

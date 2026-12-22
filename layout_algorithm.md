@@ -289,6 +289,28 @@ these targets should be re-derived from it and this note removed once they are.
 
 Implemented in `src/layout/metrics.py` and reported per map by `layout_v2.py`.
 
+## Labels are measured in the font that is drawn
+
+A label's box is the sum of the widths of its characters in bold Arial, which is what Escher's
+stylesheet sets (`render.text_em`). It was 0.58 em a character, up to a fifth out either way, and
+the zero counts of the three label metrics were zero only under that estimate: with the real
+widths 204 maps of the nine benchmark models had 466 collisions. Placement and metrics share
+`text_em`, so they cannot disagree again.
+
+Two viewers are served. This project's fork reads `label_text` and `font_size_base` (short names,
+labels that may shrink). Escher as distributed reads neither and writes the full id at 20 px
+(compound), 30 px (reaction) and 50 px (free text); `layout_v2.py --stock-labels` places labels
+for that, and `python -m src.bench.stock_viewer` counts collisions as either viewer draws them.
+
+## A route reaches its metabolite with a line behind the head
+
+Nudging a run aside puts the step at the metabolite itself, so the last turn can lie under the
+disc: the arrowhead then has no visible line behind it. `render._lead_out`, after the last nudge
+and slide, moves such a turn 40-118 units along the route, or drops it where the route is too
+short, and leaves it alone if either would meet a node or a line the old route did not. On the
+nine benchmark models such heads went from 1.7% of all to 0.09%; crossings, contacts and lines drawn together all
+fell slightly, and the share of axis-aligned ink fell by one point, the price of the slant.
+
 ## Implementation order
 
 Each step is independently shippable and visibly improves output:

@@ -21,8 +21,8 @@ import math
 
 import networkx as nx
 
-from .render import (CHAR_WIDTH_RATIO, ESCHER_DEFAULT_FONT_BASE, LINE_HEIGHT_RATIO,
-                     METABOLITE_FONT_FACTOR, REACTION_FONT_FACTOR)
+from .render import (ESCHER_DEFAULT_FONT_BASE, LINE_HEIGHT_RATIO,
+                     METABOLITE_FONT_FACTOR, REACTION_FONT_FACTOR, text_em)
 from . import taxonomy
 from .sugiyama import layered_layout
 
@@ -90,7 +90,7 @@ def _bbox(escher_map):
 
     def add_label(holder, text, factor):
         size = holder.get("font_size_base", ESCHER_DEFAULT_FONT_BASE) * factor
-        width = max(len(str(text)), 1) * size * CHAR_WIDTH_RATIO
+        width = text_em(text) * size
         height = size * LINE_HEIGHT_RATIO
         xs.extend((holder["label_x"], holder["label_x"] + width))
         ys.extend((holder["label_y"] - height / 2.0, holder["label_y"] + height / 2.0))

@@ -145,8 +145,8 @@ def render(escher_map, path, show_labels=True, max_pixels=None, dpi=DEFAULT_DPI)
         # Render each label at the size the layout reserved for it, so a
         # preview that looks crowded really is crowded.
         from .raster import GLYPH_WIDTH
-        from .render import (CHAR_WIDTH_RATIO, ESCHER_DEFAULT_FONT_BASE,
-                             METABOLITE_FONT_FACTOR, REACTION_FONT_FACTOR)
+        from .render import (ESCHER_DEFAULT_FONT_BASE,
+                             METABOLITE_FONT_FACTOR, REACTION_FONT_FACTOR, text_em)
 
         def draw_label(holder, factor, text, lx, ly, colour):
             """Glyphs when they would be the right size, a bar when they would
@@ -154,10 +154,10 @@ def render(escher_map, path, show_labels=True, max_pixels=None, dpi=DEFAULT_DPI)
             unreadable *and* unfaithful at the same time."""
             base = holder.get("font_size_base", ESCHER_DEFAULT_FONT_BASE)
             size_px = base * factor * scale
-            per_char = size_px * CHAR_WIDTH_RATIO
+            per_char = size_px * text_em(text) / max(len(str(text)), 1)
             steps = per_char / GLYPH_WIDTH
             if steps >= 0.75:
-                canvas.text(lx, ly, text, colour, max(1, int(round(steps))))
+                canvas.text(lx, ly, text, colour, max(1, int(steps)))
             else:
                 canvas.bar(lx, ly, max(1.0, per_char * len(str(text))),
                            max(1.0, size_px), colour)

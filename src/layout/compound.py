@@ -95,7 +95,8 @@ def _carrier_weight(met_id):
 # of a reaction, one charged and one spent. What is left when they are set
 # aside is what the reaction is about. Each couple is textbook biochemistry --
 # phosphoryl, electron, amino, methyl, sulfuryl and acyl transfer -- and is
-# written down as such, not fitted to a reference.
+# written down as such. The rule was prompted by disagreements with KEGG, so
+# agreement with KEGG afterwards is not independent evidence for it.
 _COUPLES = tuple(frozenset(c) for c in (
     ("atp", "adp"), ("atp", "amp"), ("nad", "nadh"), ("nadp", "nadph"),
     ("fad", "fadh2"), ("fmn", "fmnh2"), ("q8", "q8h2"), ("q6", "q6h2"),

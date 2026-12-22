@@ -1059,8 +1059,7 @@ def test_caller_text_is_what_the_box_is_reserved_for(core_model, core_clusters):
     # checked at the size the node actually carries.
     for node in longs:
         base = node.get("font_size_base", render.ESCHER_DEFAULT_FONT_BASE)
-        expect = (len(long_name) * base * render.METABOLITE_FONT_FACTOR
-                  * render.CHAR_WIDTH_RATIO)
+        expect = render.text_em(long_name) * base * render.METABOLITE_FONT_FACTOR
         assert abs(node["label_w"] - expect) < 0.05, (
             "the reserved box must be the caller's text, not the short form")
     assert hidden and all(n.get("label_hidden") and n["label_w"] == 0
@@ -1080,8 +1079,10 @@ def test_default_options_change_nothing(core_model, core_clusters):
 
 
 def test_recovery_never_moves_a_label_further_away(core_model, core_clusters):
-    """Same layout with and without the recovery pass: every label ends at
-    most as far from what it names as it started."""
+    """Same layout with and without the recovery pass: every label's box ends
+    at most as far from what it names as it started. (Its left edge may not:
+    a label moved from the right of a node to the left of it is anchored a
+    label's width further away and is nearer all the same.)"""
     import math
     from src.layout import render
     from src.layout.engine import layout_reactions
@@ -1091,8 +1092,11 @@ def test_recovery_never_moves_a_label_further_away(core_model, core_clusters):
         out = {}
         for key, n in emap[1]["nodes"].items():
             if n.get("node_type") == "metabolite" and "label_x" in n:
-                out[key] = math.hypot(n["label_x"] - n["x"],
-                                      n["label_y"] - n["y"])
+                w, h = render.label_box(n["label_text"], n["font_size_base"],
+                                        render.METABOLITE_FONT_FACTOR)
+                out[key] = math.hypot(
+                    max(n["label_x"] - n["x"], n["x"] - n["label_x"] - w, 0.0),
+                    max(abs(n["label_y"] - n["y"]) - h / 2.0, 0.0))
         return out
 
     big = render.LabelOptions(font_base=40.0)
@@ -1101,7 +1105,7 @@ def test_recovery_never_moves_a_label_further_away(core_model, core_clusters):
     after = dists(layout_reactions(
         core_model, rxns, name,
         label_options=render.LabelOptions(font_base=40.0, recover=True)).escher_map)
-    worse = [k for k in before if after[k] > before[k] + 40.0 * 1.1 * 3]
+    worse = [k for k in before if after[k] > before[k] + 0.1]
     assert not worse, worse
 
 
@@ -1758,3 +1762,112 @@ def test_unrelated_routes_do_not_turn_on_one_spot():
         for q in reaction["segments"].values():
             u, v = nodes[q["from_node_id"]], nodes[q["to_node_id"]]
             assert u["x"] == v["x"] or u["y"] == v["y"]
+
+
+def _shaft_free_heads(escher_map):
+    """Arrowheads on a primary metabolite whose line turns under the disc, so
+    that nothing is seen behind the head."""
+    nodes = escher_map[1]["nodes"]
+    out = []
+    for reaction in escher_map[1]["reactions"].values():
+        makes = {m["bigg_id"] for m in reaction["metabolites"]
+                 if m["coefficient"] > 0 or reaction["reversibility"]}
+        at = {}
+        for segment in reaction["segments"].values():
+            for end in (segment["from_node_id"], segment["to_node_id"]):
+                at.setdefault(end, []).append(segment)
+        for segment in reaction["segments"].values():
+            for m, t in ((segment["from_node_id"], segment["to_node_id"]),
+                         (segment["to_node_id"], segment["from_node_id"])):
+                node, turn = nodes[m], nodes[t]
+                if (node["node_type"] != "metabolite" or not node["node_is_primary"]
+                        or node["bigg_id"] not in makes or segment.get("b1")):
+                    continue
+                dx, dy = node["x"] - turn["x"], node["y"] - turn["y"]
+                length = math.hypot(dx, dy)
+                if not 1.0 <= length < 34.0:
+                    continue
+                for after in at[t]:
+                    if after is segment:
+                        continue
+                    far = nodes[after["to_node_id"] if after["from_node_id"] == t
+                                else after["from_node_id"]]
+                    ex, ey = turn["x"] - far["x"], turn["y"] - far["y"]
+                    if dx * ex + dy * ey > 0.9 * length * math.hypot(ex, ey):
+                        break
+                else:
+                    out.append((reaction["bigg_id"], node["bigg_id"]))
+    return out
+
+
+def test_an_arrowhead_has_a_line_behind_it(core_model, core_clusters, monkeypatch):
+    """Nudging a run aside left the step under the metabolite's disc: 5,197
+    heads in the collection pointed at a compound from nowhere. What is left is
+    where every way out would run into something else."""
+    from src.layout import render
+    from src.layout.engine import layout_reactions
+    from layout_v2 import merge_by_function
+    name, reactions = max(merge_by_function(core_clusters, max_size=120).items(),
+                          key=lambda kv: (len(kv[1]), kv[0]))
+
+    def heads():
+        return len(_shaft_free_heads(layout_reactions(core_model, reactions, name).escher_map))
+
+    assert heads() <= 1
+    monkeypatch.setattr(render, "_lead_out", lambda builder: None)
+    assert heads() >= 3
+
+
+def test_a_turn_under_a_disc_moves_out_along_its_route():
+    from types import SimpleNamespace
+    from src.layout import render
+
+    def node(kind, x, y):
+        return {"node_type": kind, "x": float(x), "y": float(y), "node_is_primary": True}
+
+    def build(length, blocker=None):
+        nodes = {"m": node("metabolite", 0, 0), "t": node("multimarker", 20, 0),
+                 "u": node("multimarker", 20, length), "v": node("multimarker", 300, length)}
+        if blocker:
+            nodes["x"] = node("metabolite", *blocker)
+        ids = "mtuv"
+        segments = {str(i): {"from_node_id": a, "to_node_id": b, "b1": None, "b2": None}
+                    for i, (a, b) in enumerate(zip(ids, ids[1:]))}
+        builder = SimpleNamespace(nodes=nodes, reactions={"R": {"segments": segments}})
+        render._lead_out(builder)
+        return builder
+
+    long = build(300)
+    assert (long.nodes["t"]["x"], long.nodes["t"]["y"]) == (20.0, render.LEAD_OUT[0])
+    short = build(30)                       # no room for a turn: the step is dropped
+    assert "t" not in short.nodes
+    ends = [(s["from_node_id"], s["to_node_id"]) for s in short.reactions["R"]["segments"].values()]
+    assert ends == [("m", "u"), ("u", "v")]
+
+
+def test_labels_are_measured_in_the_font_escher_sets():
+    """At 0.58 em a character, capitals came out wider than their box and were
+    drawn across the line the box had been kept off."""
+    from src.layout import render, textmetrics
+    for text in ("ACONTa", "GAPD", "glyoxylate", "D-Fructose 6-phosphate"):
+        width, _h = render.label_box(text, 20.0, render.REACTION_FONT_FACTOR)
+        assert width == pytest.approx(
+            20.0 * render.REACTION_FONT_FACTOR * textmetrics.arial_bold(text))
+    assert render.text_em("MMMM") > 4 * render.CHAR_WIDTH_RATIO > render.text_em("illi")
+
+
+def test_stock_labels_are_clean_in_escher_as_distributed(core_model, core_clusters, tmp_path):
+    """Escher as distributed writes full ids at 20 and 30 px whatever the map
+    says; `--stock-labels` places the labels for that."""
+    import layout_v2
+    from src.layout import metrics, render
+    from src.layout.engine import LAYER_GAP
+    name, reactions = _largest_cluster(core_model, core_clusters)
+    made = layout_v2.emit(core_model, reactions, name, str(tmp_path), False, True,
+                          False, LAYER_GAP, stock_labels=True)
+    path = next(p for p in tmp_path.iterdir() if p.suffix == ".json")
+    written = render.from_viewer(render.as_stock(json.loads(path.read_text(encoding="utf-8"))))
+    values = metrics.score(written)
+    assert (values["label_overlaps"], values["label_on_node"], values["label_on_edge"]) == (0, 0, 0)
+    assert all(n["label_text"] == n["bigg_id"] for n in made[1]["nodes"].values()
+               if n["node_type"] == "metabolite")
