@@ -188,7 +188,7 @@ def sensitivity():
                          "%.2f" % r["crossings_per_reaction_median"],
                          "%.2f" % r["flow_agreement_median"], "%.0f" % r["text_collisions"]])
     return tabular("lrrrrrrrrr", ["Model", "Min", "Max", "Maps", "Median map", "Label (pt)",
-                                  r"$\geq$5\,pt (\%)", "Line contacts", "Flow", "Text coll."], body)
+                                  r"$\geq$4\,pt (\%)", "Line contacts", "Flow", "Text coll."], body)
 
 
 def constants():

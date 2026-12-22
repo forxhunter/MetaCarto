@@ -1,0 +1,279 @@
+{
+ "commit": "2ff366d",
+ "against": {
+  "before_escher_comparison": {
+   "whole_on_an_escher_map": {
+    "reactions": 28250,
+    "agree_before": 26821,
+    "agree_now": 27717,
+    "rate_before": 0.9494159292035398,
+    "rate_now": 0.9811327433628318,
+    "gained": 907,
+    "lost": 11,
+    "models_better": 107,
+    "models_worse": 0
+   },
+   "whole_on_no_escher_map": {
+    "reactions": 33556,
+    "agree_before": 31682,
+    "agree_now": 32340,
+    "rate_before": 0.9441530575753964,
+    "rate_now": 0.9637620693765645,
+    "gained": 663,
+    "lost": 5,
+    "models_better": 107,
+    "models_worse": 0
+   },
+   "whole_all": {
+    "reactions": 61806,
+    "agree_before": 58503,
+    "agree_now": 60057,
+    "rate_before": 0.9465585865449956,
+    "rate_now": 0.9717017765265509,
+    "gained": 1570,
+    "lost": 16,
+    "models_better": 107,
+    "models_worse": 0
+   },
+   "drawn_on_an_escher_map": {
+    "reactions": 28250,
+    "agree_before": 26877,
+    "agree_now": 27349,
+    "rate_before": 0.9513982300884956,
+    "rate_now": 0.9681061946902655,
+    "gained": 527,
+    "lost": 55,
+    "models_better": 107,
+    "models_worse": 0
+   },
+   "drawn_on_no_escher_map": {
+    "reactions": 33556,
+    "agree_before": 31753,
+    "agree_now": 32342,
+    "rate_before": 0.946268923590416,
+    "rate_now": 0.9638216712361426,
+    "gained": 610,
+    "lost": 21,
+    "models_better": 103,
+    "models_worse": 0
+   },
+   "drawn_all": {
+    "reactions": 61806,
+    "agree_before": 58630,
+    "agree_now": 59691,
+    "rate_before": 0.94861340322946,
+    "rate_now": 0.9657800213571498,
+    "gained": 1137,
+    "lost": 76,
+    "models_better": 107,
+    "models_worse": 0
+   },
+   "escher_rule_on_an_escher_map": {
+    "reactions": 0,
+    "agree_before": 0,
+    "agree_now": 0,
+    "rate_before": null,
+    "rate_now": null,
+    "gained": 0,
+    "lost": 0,
+    "models_better": 0,
+    "models_worse": 0
+   },
+   "escher_rule_on_no_escher_map": {
+    "reactions": 0,
+    "agree_before": 0,
+    "agree_now": 0,
+    "rate_before": null,
+    "rate_now": null,
+    "gained": 0,
+    "lost": 0,
+    "models_better": 0,
+    "models_worse": 0
+   },
+   "escher_rule_all": {
+    "reactions": 0,
+    "agree_before": 0,
+    "agree_now": 0,
+    "rate_before": null,
+    "rate_now": null,
+    "gained": 0,
+    "lost": 0,
+    "models_better": 0,
+    "models_worse": 0
+   },
+   "no_tiebreak_on_an_escher_map": {
+    "reactions": 0,
+    "agree_before": 0,
+    "agree_now": 0,
+    "rate_before": null,
+    "rate_now": null,
+    "gained": 0,
+    "lost": 0,
+    "models_better": 0,
+    "models_worse": 0
+   },
+   "no_tiebreak_on_no_escher_map": {
+    "reactions": 0,
+    "agree_before": 0,
+    "agree_now": 0,
+    "rate_before": null,
+    "rate_now": null,
+    "gained": 0,
+    "lost": 0,
+    "models_better": 0,
+    "models_worse": 0
+   },
+   "no_tiebreak_all": {
+    "reactions": 0,
+    "agree_before": 0,
+    "agree_now": 0,
+    "rate_before": null,
+    "rate_now": null,
+    "gained": 0,
+    "lost": 0,
+    "models_better": 0,
+    "models_worse": 0
+   },
+   "escher_reaction_ids": 1299,
+   "other_commit": "f3bc9c6",
+   "note": "before any change made in response to the Escher maps"
+  },
+  "before_cofactor_couples": {
+   "whole_on_an_escher_map": {
+    "reactions": 28250,
+    "agree_before": 27289,
+    "agree_now": 27717,
+    "rate_before": 0.9659823008849557,
+    "rate_now": 0.9811327433628318,
+    "gained": 438,
+    "lost": 10,
+    "models_better": 107,
+    "models_worse": 0
+   },
+   "whole_on_no_escher_map": {
+    "reactions": 33559,
+    "agree_before": 31848,
+    "agree_now": 32343,
+    "rate_before": 0.9490151673172621,
+    "rate_now": 0.9637653088590244,
+    "gained": 498,
+    "lost": 3,
+    "models_better": 103,
+    "models_worse": 0
+   },
+   "whole_all": {
+    "reactions": 61809,
+    "agree_before": 59137,
+    "agree_now": 60060,
+    "rate_before": 0.956770049669142,
+    "rate_now": 0.9717031500266952,
+    "gained": 936,
+    "lost": 13,
+    "models_better": 107,
+    "models_worse": 0
+   },
+   "drawn_on_an_escher_map": {
+    "reactions": 28250,
+    "agree_before": 26939,
+    "agree_now": 27349,
+    "rate_before": 0.9535929203539824,
+    "rate_now": 0.9681061946902655,
+    "gained": 425,
+    "lost": 15,
+    "models_better": 107,
+    "models_worse": 0
+   },
+   "drawn_on_no_escher_map": {
+    "reactions": 33559,
+    "agree_before": 31868,
+    "agree_now": 32345,
+    "rate_before": 0.9496111326320809,
+    "rate_now": 0.9638249053905062,
+    "gained": 489,
+    "lost": 12,
+    "models_better": 100,
+    "models_worse": 0
+   },
+   "drawn_all": {
+    "reactions": 61809,
+    "agree_before": 58807,
+    "agree_now": 59694,
+    "rate_before": 0.9514310213722921,
+    "rate_now": 0.9657816822792797,
+    "gained": 914,
+    "lost": 27,
+    "models_better": 107,
+    "models_worse": 0
+   },
+   "escher_rule_on_an_escher_map": {
+    "reactions": 28250,
+    "agree_before": 23958,
+    "agree_now": 23958,
+    "rate_before": 0.848070796460177,
+    "rate_now": 0.848070796460177,
+    "gained": 0,
+    "lost": 0,
+    "models_better": 0,
+    "models_worse": 0
+   },
+   "escher_rule_on_no_escher_map": {
+    "reactions": 33563,
+    "agree_before": 27383,
+    "agree_now": 27383,
+    "rate_before": 0.8158686648988469,
+    "rate_now": 0.8158686648988469,
+    "gained": 0,
+    "lost": 0,
+    "models_better": 0,
+    "models_worse": 0
+   },
+   "escher_rule_all": {
+    "reactions": 61813,
+    "agree_before": 51341,
+    "agree_now": 51341,
+    "rate_before": 0.8305857991037484,
+    "rate_now": 0.8305857991037484,
+    "gained": 0,
+    "lost": 0,
+    "models_better": 0,
+    "models_worse": 0
+   },
+   "no_tiebreak_on_an_escher_map": {
+    "reactions": 28250,
+    "agree_before": 27350,
+    "agree_now": 27595,
+    "rate_before": 0.968141592920354,
+    "rate_now": 0.9768141592920354,
+    "gained": 332,
+    "lost": 87,
+    "models_better": 105,
+    "models_worse": 0
+   },
+   "no_tiebreak_on_no_escher_map": {
+    "reactions": 33559,
+    "agree_before": 31772,
+    "agree_now": 32258,
+    "rate_before": 0.9467504991209511,
+    "rate_now": 0.961232456271045,
+    "gained": 487,
+    "lost": 1,
+    "models_better": 101,
+    "models_worse": 0
+   },
+   "no_tiebreak_all": {
+    "reactions": 61809,
+    "agree_before": 59122,
+    "agree_now": 59853,
+    "rate_before": 0.9565273665647398,
+    "rate_now": 0.9683541231859438,
+    "gained": 819,
+    "lost": 88,
+    "models_better": 107,
+    "models_worse": 0
+   },
+   "escher_reaction_ids": 1299,
+   "other_commit": "252e965",
+   "note": "before the cofactor-couple rule, which was written from disagreements with KEGG"
+  }
+ }
+}

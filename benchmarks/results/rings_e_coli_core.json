@@ -1,18 +1,18 @@
 {
-  "commit": "e2d32c5",
+  "commit": "f1e50cd",
   "model": "e_coli_core",
   "clusters_with_cycles": 1,
   "cycles": 1,
   "median_cv": {
-    "full": 2.3805556638611926e-16,
-    "no_rings": 0.6735043347550116
+    "full": 1.4097681649815016e-16,
+    "no_rings": 0.4960274740142211
   },
   "per_cluster": [
     {
-      "cluster": "Citrate cycle (TCA cycle)",
+      "cluster": "Carbohydrate metabolism",
       "rings": 1,
-      "full_cv": 2.3805556638611926e-16,
-      "ablated_cv": 0.6735043347550116
+      "full_cv": 1.4097681649815016e-16,
+      "ablated_cv": 0.4960274740142211
     }
   ]
 }
