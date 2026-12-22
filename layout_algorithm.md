@@ -87,6 +87,17 @@ tie (acetyl-CoA → citrate vs. oxaloacetate → citrate score within 2%), so ne
 re-scored by what they do to the backbone: close a cycle, join two components, or continue an
 existing chain. That is the criterion a curator applies, and it picks oxaloacetate → citrate.
 
+**[revised] Cofactor couples.** Tiers judge compounds one at a time, and a cofactor is a role two
+compounds play together: glutamine is backbone in glutamine synthesis and an amino donor in CTP
+synthase. `compound.cofactor_couples` recognises the couples a reaction turns over (ATP/ADP/AMP,
+NAD(P)(H), quinones, glutamine/glutamate, glutamate/2-oxoglutarate, CoA/acyl-CoA, SAM/SAH, folates,
+sulfate donor and acceptor, ...) and sets both halves aside, so what is left is drawn: CTP synthase
+is UTP -> CTP, homoserine succinyltransferase starts from homoserine. A couple is not set aside when
+nothing else would remain on a side. The rules were written after reading disagreements with KEGG;
+the hand-drawn Escher maps were not used.
+
+Protons and water are drawn where they cross a membrane, and nowhere else (`compound.drawn_sides`).
+
 Replace `is_currency`'s hardcoded prefix list with a **learned/computed** cofactor set:
 `degree(m) > percentile_90(degree)` **or** `m` in the curated list **or** `m` was never selected
 as a main-pair member. The prefix list stays as a prior, not as the rule — it currently misses
@@ -137,6 +148,25 @@ output shape *is* the target aesthetic: layered flow + long straight vertical ch
 4. **X-coordinate assignment.** Brandes–Köpf (four-pass alignment + median balancing). This is the
    step that produces the straight vertical glycolysis spine — it explicitly aligns chains of
    degree-1-in/degree-1-out nodes. Do not substitute a simple barycenter; it will not straighten.
+
+**[revised] What the layered pass now does beyond the textbook** (`sugiyama.py`, `engine.py`):
+
+- *Layers* minimise the weighted sum of edge lengths by network simplex (Gansner et al. 1993), up to
+  `SIMPLEX_LIMIT`; longest path is kept as a second candidate and beyond the limit.
+- *Spines.* The canonical paths of `motifs.CANONICAL_PATHS` weigh `SPINE_WEIGHT` more and
+  `keep_spines` puts consecutive members on consecutive layers, so glycolysis is one straight line.
+- *Ring feeds.* What feeds a canonical ring is joined to it by layout-only ("ghost") edges, so
+  acetyl-CoA lands beside the TCA cycle although citrate synthase is drawn oxaloacetate -> citrate.
+- *Reserved boxes.* An edge that will draw more than a line -- parallel reactions in lanes, or a
+  reaction with more than `FAN_LIMIT` cofactors on a side -- gets a box (`render.edge_box`) that
+  layering and x-assignment treat as a node. Large fans are drawn in it as a *ladder*: rungs to
+  racks beside the reaction, which cannot cross one another or anything outside the box.
+- *Candidates.* Both layerings x `STARTS` initial orders are laid out, drawn in outline and scored
+  by drawn crossings, ink and collisions (`engine._drawn_cost`); the best is kept, then every
+  rotation of each ring is tried the same way. All starts are seeded from a CRC, so the result is
+  the same in every process.
+- *Slabs.* A drawing is wrapped only when it is a strip (`WRAP_ASPECT`); a wide shallow one is cut
+  into slabs stacked on one another (`_stack_slabs`), offered as one more candidate.
 
 Layer pitch and in-layer pitch are set from node label widths so labels never collide by
 construction, rather than being repaired afterwards.
