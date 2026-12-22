@@ -671,7 +671,14 @@ def _build_escher_map(cgraph, pos, map_name, author="AutoLayout", description=""
     _nudge_overlaps(builder)
     _part_corners(builder)
     _slide_markers(builder)
+    _uncross_runs(builder)
     _lead_out(builder)
+    _prune_bends(builder)
+    # Freed by the cofactors that moved, a run may find a better track, and the
+    # cofactors after it.
+    _reseat_fans(builder)
+    _uncross_runs(builder)
+    _reseat_fans(builder)
     _prune_bends(builder)
     apply_display_labels(builder)
     _place_labels(builder)
@@ -1244,6 +1251,458 @@ def _slide_markers(builder):
                 reaction["label_x"] += ux * t
                 reaction["label_y"] += uy * t
                 break
+
+
+class _Drawn:
+    """The strokes and nodes of a drawing by grid cell, kept up as it changes."""
+
+    CELL = 100.0
+
+    def __init__(self, builder, steps):
+        self.nodes, self.reactions, self.steps = builder.nodes, builder.reactions, steps
+        self.lines, self.dots = {}, {}
+        for rid in self.reactions:
+            self.ink(rid, True)
+        for node_id in self.nodes:
+            self.dot(node_id, True)
+
+    def cells(self, p, q, pad=0.0):
+        """Every cell the box around two points touches."""
+        cell = self.CELL
+        for cx in range(int((min(p[0], q[0]) - pad) // cell),
+                        int((max(p[0], q[0]) + pad) // cell) + 1):
+            for cy in range(int((min(p[1], q[1]) - pad) // cell),
+                            int((max(p[1], q[1]) + pad) // cell) + 1):
+                yield cx, cy
+
+    def ink(self, rid, add):
+        """Put down, or lift, (reaction, segment, stroke) for all of a reaction."""
+        for sid, segment in self.reactions[rid]["segments"].items():
+            points = _segment_points(self.nodes[segment["from_node_id"]],
+                                     self.nodes[segment["to_node_id"]], segment, self.steps)
+            for piece in zip(points, points[1:]):
+                for key in self.cells(*piece):
+                    if add:
+                        self.lines.setdefault(key, []).append((rid, sid, piece))
+                    else:
+                        self.lines[key].remove((rid, sid, piece))
+
+    def dot(self, node_id, add):
+        node = self.nodes[node_id]
+        key = (int(node["x"] // self.CELL), int(node["y"] // self.CELL))
+        if add:
+            self.dots.setdefault(key, []).append(node_id)
+        else:
+            self.dots[key].remove(node_id)
+
+
+TRACK_STEP = 15.0          # how finely tracks for a run are tried
+TRACK_REACH = 9            # ... and how many of them on either side
+TRACK_AIR = 12.0           # least distance between two lines running together
+
+
+def _uncross_runs(builder):
+    """Give every straight run between two bends the track it crosses least on.
+
+    A route's crossing run is put halfway between two layers and pulled aside
+    where it covers something, so which of two routes runs above the other is
+    an accident, and the wrong order draws two crossings where none is needed.
+    Each run is tried on the tracks beside its own and takes the nearest of
+    those with strictly fewer crossings, if it touches no node and runs along
+    no line there that it did not before. What hangs off the run goes with it.
+    """
+    nodes, reactions = builder.nodes, builder.reactions
+    drawn = _Drawn(builder, steps=6)
+    lines, dots, cells, ink, dot = drawn.lines, drawn.dots, drawn.cells, drawn.ink, drawn.dot
+
+    def judge(rid, strokes, spots, own, moving):
+        """(nodes hit, nodes nearly hit, lines run along, lines crossed)."""
+        met, over, along, struck = set(), set(), set(), set()
+        for index, (p, q) in enumerate(strokes):
+            flat = abs(p[1] - q[1]) < 1.0
+            for key in cells(p, q, pad=TRACK_AIR):
+                for other, sid, (a, b) in lines.get(key, ()):
+                    if other == rid:
+                        continue
+                    if _cross(p, q, a, b):
+                        met.add((other, sid, a, index))
+                    elif index == 0:             # the run itself, beside another line
+                        if flat:
+                            near = abs(a[1] - b[1]) < 1.0 and abs(a[1] - p[1]) < TRACK_AIR
+                            shared = min(max(p[0], q[0]), max(a[0], b[0])) - max(min(p[0], q[0]), min(a[0], b[0]))
+                        else:
+                            near = abs(a[0] - b[0]) < 1.0 and abs(a[0] - p[0]) < TRACK_AIR
+                            shared = min(max(p[1], q[1]), max(a[1], b[1])) - max(min(p[1], q[1]), min(a[1], b[1]))
+                        if near and shared > TRACK_AIR:
+                            along.add((other, sid))
+            for key in cells(p, q, pad=PRIMARY_RADIUS + NODE_CLEARANCE):
+                for other in dots.get(key, ()):
+                    if other not in own and other not in struck:
+                        node = nodes[other]
+                        gap = _point_to_polyline(node["x"], node["y"], (p, q))[0] - _node_reach(node)
+                        if gap < 8.0:
+                            over.add(other)
+                        if gap < 2.0 and node["node_type"] != "multimarker":
+                            struck.add(other)
+        for (x, y), reach, mine in spots:
+            for key in cells((x, y), (x, y), pad=reach + PRIMARY_RADIUS + SLIDE_GAP):
+                for other in dots.get(key, ()):
+                    if other not in own and math.hypot(nodes[other]["x"] - x, nodes[other]["y"] - y) \
+                            < reach + _node_reach(nodes[other]) + SLIDE_GAP:
+                        over.add((mine, other))
+                for other, sid, piece in lines.get(key, ()):
+                    if other != rid and _point_to_polyline(x, y, piece)[0] < reach + 4.0:
+                        over.add((mine, other, sid))
+            for other in own - moving:           # the reaction's own ends and bends
+                if math.hypot(nodes[other]["x"] - x, nodes[other]["y"] - y) \
+                        < reach + _node_reach(nodes[other]) + SLIDE_GAP:
+                    over.add((mine, other))
+        # Bends are counted with the lines: one of them may be traded for
+        # another, but not for a compound or an arrow.
+        bends = sum(1 for o in over if isinstance(o, str) and nodes[o]["node_type"] == "multimarker"
+                    or isinstance(o, tuple) and len(o) == 2
+                    and nodes[o[1]]["node_type"] == "multimarker")
+        return len(struck), len(over) - bends, len(along) + bends, len(met)
+
+    def shift(rid, orient, chain):
+        segments = reactions[rid]["segments"]
+        if any(nodes[n]["node_type"] == "metabolite" for n in chain):
+            return False
+        inside, legs, hanging = [], [], []
+        for sid, segment in segments.items():
+            a, b = segment["from_node_id"], segment["to_node_id"]
+            ends = (a in chain) + (b in chain)
+            if not ends:
+                continue
+            if segment.get("b1") or segment.get("b2"):
+                stub = b if a in chain else a
+                if ends == 2 or nodes[stub]["node_type"] != "metabolite" or nodes[stub].get("_anchored"):
+                    return False
+                hanging.append((sid, stub))
+            elif ends == 2:
+                inside.append(sid)
+            else:
+                legs.append((a, b) if a in chain else (b, a))
+        if len(legs) != 2 or not inside:
+            return False
+        axis = 1 if orient == "h" else 0
+        for near, far in legs:                       # both legs square to the run
+            if abs((nodes[near]["x"], nodes[near]["y"])[1 - axis]
+                   - (nodes[far]["x"], nodes[far]["y"])[1 - axis]) > 1.0:
+                return False
+        moving = list(chain) + [n for _s, n in hanging]
+        own = {n for s in segments.values() for n in (s["from_node_id"], s["to_node_id"])}
+
+        def at(n, d):
+            return (nodes[n]["x"], nodes[n]["y"] + d) if axis else (nodes[n]["x"] + d, nodes[n]["y"])
+
+        level = at(legs[0][0], 0.0)[axis]
+        rooms = [at(far, 0.0)[axis] - level for _near, far in legs]
+
+        def look(d):
+            strokes = [(at(legs[0][0], d), at(legs[1][0], d))]
+            strokes += [(at(near, d), at(far, 0.0)) for near, far in legs]
+            spots = [(at(n, d), _node_reach(nodes[n]), n) for n in moving
+                     if nodes[n]["node_type"] != "multimarker"]
+            for sid, _stub in hanging:
+                segment = segments[sid]
+                points = _segment_points(nodes[segment["from_node_id"]],
+                                         nodes[segment["to_node_id"]], segment, steps=6)
+                moved = [(x, y + d) if axis else (x + d, y) for x, y in points]
+                strokes += list(zip(moved, moved[1:]))
+            return judge(rid, strokes, spots, own, set(moving))
+
+        now = look(0.0)
+        if not now[-1]:
+            return False
+        best = None
+        for k in sorted(range(-TRACK_REACH, TRACK_REACH + 1), key=abs):
+            d = k * TRACK_STEP
+            # A leg keeps its direction, and room for an arrowhead at a metabolite.
+            if not k or any(room * (room - d) <= 0.0
+                            or abs(room - d) < (RESEAT_HEAD if nodes[far]["node_type"] == "metabolite"
+                                                else TRACK_AIR)
+                            and abs(room - d) < abs(room)
+                            for room, (_near, far) in zip(rooms, legs)):
+                continue
+            found = look(d)
+            if (all(a <= b for a, b in zip(found[:-1], now))
+                    and found[-1] < (best[0] if best else now[-1])):
+                best = (found[-1], d)
+        if best is None:
+            return False
+        d = best[1]
+        ink(rid, False)
+        for n in moving:
+            dot(n, False)
+            nodes[n]["x"], nodes[n]["y"] = at(n, d)
+            dot(n, True)
+        for sid, _stub in hanging:
+            for control in ("b1", "b2"):
+                segments[sid][control]["y" if axis else "x"] += d
+        ink(rid, True)
+        if any(nodes[n]["node_type"] == "midmarker" for n in chain):
+            x, y = reactions[rid]["_anchor"]
+            reactions[rid]["_anchor"] = (x, y + d) if axis else (x + d, y)
+            reactions[rid]["label_y" if axis else "label_x"] += d
+        return True
+
+    for _ in range(3):
+        changed = 0
+        for rid, orient, _coord, _lo, _hi, chain in sorted(
+                _runs(builder), key=lambda r: r[:4]):
+            changed += shift(rid, orient, chain)
+        if not changed:
+            break
+
+
+RESEAT_STEP = 30.0         # how finely places along a route are tried
+RESEAT_ROOM = 36.0         # least length of line left beyond the markers at a bend
+RESEAT_HEAD = 74.0         # ... and at a metabolite, where the arrowhead goes
+RESEAT_PASSES = 2
+RESEAT_AIR = 10.0          # clearance a moved cofactor keeps from other ink
+
+
+def _reseat_fans(builder):
+    """Let every reaction choose, on the finished drawing, where along its route
+    its arrow stands and which way its cofactors go.
+
+    That choice is first made while the drawing is being made, before most of
+    the lines it has to avoid exist, and half of all crossings on the finished
+    maps were a cofactor's curve over another reaction's line. Here everything
+    else is final. The arrow (midmarker, the two markers beside it and the
+    cofactors hanging off them) is tried at places along every straight leg of
+    its own route, with the arrangements `_fan_layout` allows, and moves only
+    where that leaves strictly fewer things drawn across one another. The route
+    itself, and so everything any other reaction was placed against, stays.
+    """
+    nodes, reactions = builder.nodes, builder.reactions
+    owners = {}
+    for rid, reaction in reactions.items():
+        for segment in reaction["segments"].values():
+            for end in (segment["from_node_id"], segment["to_node_id"]):
+                owners.setdefault(end, set()).add(rid)
+
+    drawn = _Drawn(builder, steps=8)
+    lines, dots, cells, ink, dot = drawn.lines, drawn.dots, drawn.cells, drawn.ink, drawn.dot
+
+    def cost(rid, spots, curves, own_nodes, route, corners):
+        """What the arrow and its cofactors run into, standing here.
+
+        `spots` is [(x, y, reach, kind)], `curves` [[points]], both as they
+        would be drawn; `route` the reaction's own line.
+        Returned as (things on a compound or a marker, all of it)."""
+        total = hard = 0.0
+        fixed = [(*xy, _node_reach(nodes[n])) for xy, n in zip(route, corners)
+                 if n is not None]
+        for i, (x, y, reach, kind) in enumerate(spots):
+            if kind == "stub":
+                for ox, oy, other in fixed + [spot[:3] for spot in spots[:i]]:
+                    hard += math.hypot(ox - x, oy - y) < reach + other + SLIDE_GAP
+            near = set()
+            for key in cells((x, y), (x, y), pad=reach + PRIMARY_RADIUS + RESEAT_AIR):
+                for other in dots.get(key, ()):
+                    if other in own_nodes or other in near:
+                        continue
+                    near.add(other)
+                    node = nodes[other]
+                    gap = math.hypot(node["x"] - x, node["y"] - y) - reach - _node_reach(node)
+                    if gap < (RESEAT_AIR if kind == "stub" else SLIDE_GAP):
+                        if node["node_type"] == "multimarker":
+                            total += 1.0
+                        else:
+                            hard += 1.0
+            hit = set()
+            for key in cells((x, y), (x, y), pad=reach + RESEAT_AIR):
+                for other, sid, (p, q) in lines.get(key, ()):
+                    if other == rid or (other, sid) in hit:
+                        continue
+                    if _point_to_polyline(x, y, (p, q))[0] < reach + 4.0:
+                        hit.add((other, sid))
+                        if kind == "stub":
+                            hard += 1.0
+                        else:
+                            total += 1.0
+            if kind == "stub" and _point_to_polyline(x, y, route)[0] < reach + 4.0:
+                hard += 1.0
+        for points in curves:
+            met, over = set(), set()
+            for p, q in zip(points, points[1:]):
+                for key in cells(p, q):
+                    for other, sid, (a, b) in lines.get(key, ()):
+                        if other != rid and (other, sid, a) not in met and _cross(p, q, a, b):
+                            met.add((other, sid, a))
+                for key in cells(p, q, pad=PRIMARY_RADIUS):
+                    for other in dots.get(key, ()):
+                        if other in own_nodes or other in over:
+                            continue
+                        node = nodes[other]
+                        if _point_to_polyline(node["x"], node["y"], (p, q))[0] < _node_reach(node) + 2.0:
+                            over.add(other)
+            total += len(met)
+            bends = sum(nodes[o]["node_type"] == "multimarker" for o in over)
+            hard += len(over) - bends
+            total += bends
+            # Its own line, other than the marker it leaves from.
+            total += sum(1.0 for p, q in list(zip(points, points[1:]))
+                         for a, b in zip(route, route[1:]) if _cross(p, q, a, b))
+        return hard, total + 2.0 * hard
+
+    def anatomy(rid):
+        """(route node ids, their segment ids, index of the midmarker, cofactors),
+        or None where the reaction is not one plain orthogonal route."""
+        segments = reactions[rid]["segments"]
+        straight, curved = {}, []
+        for sid, segment in segments.items():
+            if segment.get("b1") or segment.get("b2"):
+                curved.append(sid)
+            else:
+                straight.setdefault(segment["from_node_id"], []).append((sid, 1))
+                straight.setdefault(segment["to_node_id"], []).append((sid, -1))
+        mid = next((n for n in straight if nodes[n]["node_type"] == "midmarker"), None)
+        if mid is None or not curved or any(len(v) > 2 for v in straight.values()):
+            return None
+        first = mid
+        chain, used = [], []
+        seen = set()
+        while True:                                  # back to where the route starts
+            back = next(((sid, s) for sid, s in straight[first] if s < 0 and sid not in seen), None)
+            if back is None:
+                break
+            seen.add(back[0])
+            first = segments[back[0]]["from_node_id"]
+        chain.append(first)
+        while True:
+            onward = next((sid for sid, s in straight[chain[-1]] if s > 0 and sid not in used), None)
+            if onward is None:
+                break
+            used.append(onward)
+            chain.append(segments[onward]["to_node_id"])
+        if len(used) != len(segments) - len(curved) or len(set(chain)) != len(chain):
+            return None
+        k = chain.index(mid)
+        if k < 2 or k > len(chain) - 3:
+            return None
+        before, after = chain[k - 1], chain[k + 1]
+        if any(nodes[n]["node_type"] != "multimarker" for n in chain[1:k] + chain[k + 1:-1]):
+            return None
+        fans = {before: [], after: []}
+        for sid in curved:
+            segment = segments[sid]
+            anchor, stub = segment["to_node_id"], segment["from_node_id"]
+            if anchor not in fans:
+                anchor, stub = stub, anchor
+            if (anchor not in fans or nodes[stub]["node_type"] != "metabolite"
+                    or owners[stub] != {rid} or nodes[stub].get("_anchored")):
+                return None
+            fans[anchor].append((sid, stub))
+        if any(len(f) > FAN_LIMIT for f in fans.values()):
+            return None
+        return chain, used, k, fans[before], fans[after]
+
+    def reseat(rid):
+        found = anatomy(rid)
+        if found is None:
+            return False
+        chain, used, k, taking, giving = found
+        segments = reactions[rid]["segments"]
+        at = {n: (nodes[n]["x"], nodes[n]["y"]) for n in chain}
+        stubs = [n for _sid, n in taking + giving]
+        own = set(chain) | set(stubs)
+        body = (chain[k - 1], chain[k], chain[k + 1])
+        # A marker may be standing on a bend of the route. The bend stays when
+        # the marker leaves: None is one that has yet to be made.
+        corners, route = [], []
+        for i, n in enumerate(chain):
+            if k - 1 <= i <= k + 1:
+                (ax, ay), (bx, by), (cx, cy) = at[chain[i - 1]], at[n], at[chain[i + 1]]
+                if abs((bx - ax) * (cy - by) - (by - ay) * (cx - bx)) \
+                        <= 1.0 * max(math.dist((ax, ay), (cx, cy)), 1.0):
+                    continue
+                n = None
+            corners.append(n)
+            route.append(at[chain[i]])
+        now = cost(rid,
+                   [(*at[n], _node_reach(nodes[n]), "mark") for n in body]
+                   + [(nodes[n]["x"], nodes[n]["y"], _node_reach(nodes[n]), "stub") for n in stubs],
+                   [_segment_points(nodes[segments[sid]["from_node_id"]],
+                                    nodes[segments[sid]["to_node_id"]], segments[sid], steps=8)
+                    for sid, _n in taking + giving], own, route, corners)
+        if now[1] < 1.0:
+            return False
+        half = max(min(math.dist(at[body[0]], at[body[1]]), math.dist(at[body[1]], at[body[2]])), 30.0)
+        home = at[chain[k]]
+        best = None
+        for leg in range(len(corners) - 1):
+            p, q = route[leg], route[leg + 1]
+            ux, uy, length = _unit(q[0] - p[0], q[1] - p[1])
+            low = half + (RESEAT_HEAD if leg == 0 else RESEAT_ROOM)
+            high = length - half - (RESEAT_HEAD if leg == len(corners) - 2 else RESEAT_ROOM)
+            if high < low:
+                continue
+            count = int((high - low) // RESEAT_STEP)
+            places = [low + (high - low) * i / max(count, 1) for i in range(count + 1)]
+            t = (home[0] - p[0]) * ux + (home[1] - p[1]) * uy
+            if abs((home[0] - p[0]) * uy - (home[1] - p[1]) * ux) < 1.0:
+                if low - 1.0 <= t <= high + 1.0:     # where it stands already
+                    places.append(t)
+            for t in places:
+                spot = [(p[0] + ux * (t + d), p[1] + uy * (t + d)) for d in (-half, 0.0, half)]
+                away = math.dist(spot[1], home)
+                marks = [(*xy, _node_reach(nodes[n]), "mark") for xy, n in zip(spot, body)]
+                for rank, (sides, upright) in enumerate((
+                        ((1, 1), False), ((-1, -1), False), ((1, 1), True), ((-1, -1), True),
+                        ((1, -1), False), ((-1, 1), False), ((1, -1), True), ((-1, 1), True))):
+                    if sides[0] != sides[1] and not (taking and giving):
+                        continue
+                    places_of, curves = [], []
+                    for fan, side, anchor, forward in ((taking, sides[0], spot[0], False),
+                                                       (giving, sides[1], spot[2], True)):
+                        angle = _upright_angle(len(fan)) if upright else STUB_ANGLE
+                        for (sid, n), xy in zip(fan, _stub_positions(anchor, (ux, uy), side,
+                                                                     len(fan), forward, angle)):
+                            b1, b2 = _bezier_to_stub(anchor, xy, (ux, uy), forward)
+                            places_of.append((sid, n, xy, b1, b2, forward))
+                            curves.append(_segment_points(
+                                {"x": anchor[0], "y": anchor[1]}, {"x": xy[0], "y": xy[1]},
+                                {"b1": b1, "b2": b2}, steps=8))
+                    found = cost(rid, marks + [(*xy, _node_reach(nodes[n]), "stub")
+                                               for _s, n, xy, _1, _2, _f in places_of],
+                                 curves, own, route, corners)
+                    key = (found[1], rank > 1, rank > 3, away)
+                    if (found[0] <= now[0] and found[1] <= now[1] - 1.0
+                            and (best is None or key < best[0])):
+                        best = (key, leg, spot, places_of)
+        if best is None:
+            return False
+        _key, leg, spot, places_of = best
+        ink(rid, False)
+        for n in list(body) + stubs:
+            dot(n, False)
+        for i, n in enumerate(corners):
+            if n is None:
+                corners[i] = builder.add_marker("multimarker", *route[i])
+                dot(corners[i], True)
+                used.append(f"{rid}_r{corners[i]}")
+        order = corners[:leg + 1] + list(body) + corners[leg + 1:]
+        for sid, a, b in zip(used, order, order[1:]):
+            segments[sid] = {"from_node_id": a, "to_node_id": b, "b1": None, "b2": None}
+        for n, (x, y) in zip(body, spot):
+            nodes[n]["x"], nodes[n]["y"] = x, y
+        for sid, n, (x, y), b1, b2, forward in places_of:
+            nodes[n]["x"], nodes[n]["y"] = x, y
+            segments[sid]["b1"], segments[sid]["b2"] = (b1, b2) if forward else (b2, b1)
+        ink(rid, True)
+        for n in list(body) + stubs:
+            dot(n, True)
+        reaction = reactions[rid]
+        reaction["_anchor"] = spot[1]
+        reaction["label_x"], reaction["label_y"] = spot[1][0] + LABEL_DX, spot[1][1] + LABEL_DY
+        return True
+
+    for _ in range(RESEAT_PASSES):
+        if not sum(reseat(rid) for rid in sorted(reactions)):
+            break
 
 
 def _draw_reaction(builder, cgraph, rec, pos, metabolite_nodes, occupied, route=None):

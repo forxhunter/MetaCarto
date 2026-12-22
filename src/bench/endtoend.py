@@ -526,8 +526,14 @@ def measure(escher_map, pairs, labels=True):
     crossings, self_crossings = met["between"], met["within"]
     backbone, passing = spine["between"], met["cross"]
     flow, straight = _readability(body, pairs)
+    xs = [n["x"] for n in body["nodes"].values()]
+    ys = [n["y"] for n in body["nodes"].values()]
+    area = (max(xs) - min(xs)) * (max(ys) - min(ys))
     return {
         "reactions": len(body["reactions"]),
+        # Room taken: any drawing has fewer crossings if it is spread out, and
+        # smaller type once it is fitted to a page.
+        "area_per_reaction": area / reactions,
         "crossings": crossings,
         "backbone_crossings": backbone,
         "passing_crossings": passing,

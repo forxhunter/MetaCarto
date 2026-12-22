@@ -1871,3 +1871,94 @@ def test_stock_labels_are_clean_in_escher_as_distributed(core_model, core_cluste
     assert (values["label_overlaps"], values["label_on_node"], values["label_on_edge"]) == (0, 0, 0)
     assert all(n["label_text"] == n["bigg_id"] for n in made[1]["nodes"].values()
                if n["node_type"] == "metabolite")
+
+
+def test_the_finishing_passes_only_ever_help(core_model, core_clusters, monkeypatch):
+    """A run takes the track, and a reaction's cofactors the place, that crosses
+    least -- and not at the price of ink on a compound or on an arrow."""
+    from src.layout import metrics, render
+    from src.layout.crossings import meetings
+    from src.layout.engine import layout_reactions
+    from layout_v2 import merge_by_function
+    name, reactions = max(merge_by_function(core_clusters, max_size=120).items(),
+                          key=lambda kv: (len(kv[1]), kv[0]))
+
+    def drawn():
+        made = layout_reactions(core_model, reactions, name).escher_map
+        return (meetings(made[1])["cross"], metrics.ink_on_nodes(made)["line_on_node"],
+                sorted(r["bigg_id"] for r in made[1]["reactions"].values()),
+                sorted(n["bigg_id"] for n in made[1]["nodes"].values()
+                       if n["node_type"] == "metabolite"))
+
+    after = drawn()
+    for name_of in ("_uncross_runs", "_reseat_fans"):
+        monkeypatch.setattr(render, name_of, lambda builder: None)
+    before = drawn()
+    assert after[0] < before[0] and after[1] <= before[1]
+    assert after[2:] == before[2:]              # nothing gained or lost on the way
+
+
+def _hand_drawn(nodes, chains):
+    """A builder holding these nodes and {reaction: [(from, to[, b1, b2])]}."""
+    from types import SimpleNamespace
+    made = {k: {"node_type": kind, "x": float(x), "y": float(y), "bigg_id": k,
+                "node_is_primary": primary}
+            for k, (kind, x, y, primary) in nodes.items()}
+    reactions = {}
+    for rid, segments in chains.items():
+        reactions[rid] = {"_anchor": (0.0, 0.0), "label_x": 0.0, "label_y": 0.0, "segments": {
+            str(i): {"from_node_id": seg[0], "to_node_id": seg[1],
+                     "b1": seg[2] if len(seg) > 2 else None,
+                     "b2": seg[3] if len(seg) > 2 else None}
+            for i, seg in enumerate(segments)}}
+    return SimpleNamespace(nodes=made, reactions=reactions)
+
+
+def test_two_nested_routes_are_drawn_without_a_crossing():
+    """a->d and b->c, one turning inside the other: on the wrong tracks they
+    cross twice, on the right ones not at all."""
+    from src.layout import render
+    from src.layout.crossings import meetings
+    M, T = "metabolite", "multimarker"
+    builder = _hand_drawn(
+        {"a": (M, 0, 0, True), "a1": (T, 0, 180, True), "a2": (T, 600, 180, True),
+         "d": (M, 600, 0, True),
+         "b": (M, 200, 0, True), "b1": (T, 200, 210, True), "b2": (T, 400, 210, True),
+         "c": (M, 400, 0, True)},
+        {"R1": [("a", "a1"), ("a1", "a2"), ("a2", "d")],
+         "R2": [("b", "b1"), ("b1", "b2"), ("b2", "c")]})
+
+    def crossings():
+        body = {"nodes": builder.nodes, "reactions": builder.reactions}
+        return meetings(body)["cross"]
+
+    assert crossings() == 2
+    render._uncross_runs(builder)
+    assert crossings() == 0
+    assert (builder.nodes["a"]["y"], builder.nodes["d"]["x"]) == (0.0, 600.0)
+    assert builder.nodes["b1"]["y"] == builder.nodes["b2"]["y"]
+
+
+def test_cofactors_move_off_another_reactions_line():
+    from src.layout import render
+    from src.layout.crossings import meetings
+    M, T, C = "metabolite", "multimarker", "midmarker"
+    down = (0.0, 1.0)
+    atp = render._stub_positions((0.0, 270.0), down, 1, 1, False)[0]
+    adp = render._stub_positions((0.0, 330.0), down, 1, 1, True)[0]
+    b1, b2 = render._bezier_to_stub((0.0, 270.0), atp, down, False)
+    c1, c2 = render._bezier_to_stub((0.0, 330.0), adp, down, True)
+    wall = (atp[0] / 2.0)
+    builder = _hand_drawn(
+        {"s": (M, 0, 0, True), "i": (T, 0, 270, True), "m": (C, 0, 300, True),
+         "o": (T, 0, 330, True), "p": (M, 0, 600, True),
+         "atp": (M, *atp, False), "adp": (M, *adp, False),
+         "u": (M, wall, -200, True), "v": (M, wall, 800, True)},
+        {"R": [("s", "i"), ("i", "m"), ("m", "o"), ("o", "p"),
+               ("atp", "i", b2, b1), ("o", "adp", c1, c2)],
+         "X": [("u", "v")]})
+    body = {"nodes": builder.nodes, "reactions": builder.reactions}
+    assert meetings(body)["cross"] == 2
+    render._reseat_fans(builder)
+    assert meetings(body)["cross"] == 0
+    assert builder.nodes["atp"]["x"] * wall < 0 and builder.nodes["adp"]["x"] * wall < 0

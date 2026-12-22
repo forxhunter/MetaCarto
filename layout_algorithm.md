@@ -311,6 +311,25 @@ short, and leaves it alone if either would meet a node or a line the old route d
 nine benchmark models such heads went from 1.7% of all to 0.09%; crossings, contacts and lines drawn together all
 fell slightly, and the share of axis-aligned ink fell by one point, the price of the slant.
 
+## Two passes on the finished drawing
+
+Where a line runs and where a reaction's cofactors go are both decided before most of what they
+have to avoid is drawn. Half the crossings left on the finished maps were a cofactor's curve over
+another reaction's line, and many of the rest were two routes on the wrong tracks of one channel.
+Once every node is final, two local searches repair that:
+
+- `render._uncross_runs` tries every straight run between two bends on nine tracks to either side
+  and takes the nearest with strictly fewer crossings;
+- `render._reseat_fans` tries each reaction's arrow, with its cofactors, along every leg of its
+  own route and in the arrangements `_fan_layout` allows. The usual one (both fans on one bank)
+  wins ties.
+
+Neither may put ink on a compound or an arrow that was clear, or run a line along another, to save
+a crossing: those counts are compared separately, never traded. Neither adds a random step, moves a
+metabolite of the main skeleton, or touches ring arcs. On eight benchmark models (11,704 reactions)
+crossings per reaction fell from 0.306 to 0.182, lines across a metabolite from 0.0047 to 0.0019,
+and no other measure got worse.
+
 ## Implementation order
 
 Each step is independently shippable and visibly improves output:
