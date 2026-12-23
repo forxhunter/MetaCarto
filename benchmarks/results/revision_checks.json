@@ -1,0 +1,671 @@
+{
+ "commit": "cf99a32",
+ "best_seed": {
+  "nine, (v) at equal repulsion": {
+   "fewer": 162,
+   "same": 33,
+   "more": 9,
+   "pooled_fcose": 1.1040452986334186
+  },
+  "nine, (v) at its best repulsion": {
+   "fewer": 62,
+   "same": 37,
+   "more": 105,
+   "pooled_fcose": 0.4935482114662166
+  },
+  "nine, (iii) at equal repulsion": {
+   "fewer": 81,
+   "same": 37,
+   "more": 86,
+   "pooled_fcose": 0.4934393205204987
+  },
+  "nine, (iii) at its best repulsion": {
+   "fewer": 55,
+   "same": 34,
+   "more": 115,
+   "pooled_fcose": 0.34017531442260573
+  },
+  "five, (v) at equal repulsion": {
+   "fewer": 49,
+   "same": 12,
+   "more": 6,
+   "pooled_fcose": 0.4308510638297872
+  },
+  "five, (v) at its best repulsion": {
+   "fewer": 20,
+   "same": 14,
+   "more": 33,
+   "pooled_fcose": 0.2025531914893617
+  }
+ },
+ "kegg_flow": {
+  "maps": 110,
+  "median": 0.460921308600758
+ },
+ "escher_default": {
+  "all_models": 0.8305857991037484,
+  "without": 0.8490537266396706,
+  "scored": 59021,
+  "share_without_formula": {
+   "iCN718": 0.8108108108108109,
+   "iECIAI1_1343": 1.0,
+   "iMM1415": 1.0,
+   "iSynCJ816": 0.9870689655172413,
+   "iYL1228": 1.0
+  }
+ },
+ "unlisted_carriers": {
+  "models_read": 108,
+  "reactions_with_a_pair": 217935,
+  "reactions": 112,
+  "models": 23,
+  "per_model": {
+   "iAF692": [
+    [
+     "DHORD7",
+     "f420_2_c",
+     "f420_2h2_c"
+    ],
+    [
+     "G6PDH3",
+     "f420_2_c",
+     "f420_2h2_c"
+    ],
+    [
+     "GLUS_F420",
+     "f420_2_c",
+     "f420_2h2_c"
+    ],
+    [
+     "IPDDI3x",
+     "f420_2_c",
+     "f420_2h2_c"
+    ],
+    [
+     "IPDDI3y",
+     "f420_2_c",
+     "f420_2h2_c"
+    ],
+    [
+     "NIT_n1p4",
+     "fdred_c",
+     "fdox_c"
+    ]
+   ],
+   "iAF987": [
+    [
+     "ELCYTI",
+     "omclo_e",
+     "omclr_e"
+    ],
+    [
+     "ELCYTO",
+     "omchr_e",
+     "omcho_e"
+    ],
+    [
+     "FERCYT",
+     "omchr_e",
+     "omcho_e"
+    ],
+    [
+     "MNCYT",
+     "omchr_e",
+     "omcho_e"
+    ],
+    [
+     "NIT1b",
+     "fdxo_42_c",
+     "fdxr_42_c"
+    ],
+    [
+     "NORRDX",
+     "rdxr_c",
+     "rdxo_c"
+    ],
+    [
+     "PCMEH2pp",
+     "ppco_p",
+     "ppcr_p"
+    ],
+    [
+     "SULR3",
+     "fdxo_42_c",
+     "fdxr_42_c"
+    ],
+    [
+     "SULRpp",
+     "ppcr_p",
+     "ppco_p"
+    ],
+    [
+     "URCYT",
+     "omchr_e",
+     "omcho_e"
+    ],
+    [
+     "VANCYT",
+     "omchr_e",
+     "omcho_e"
+    ]
+   ],
+   "iAM_Pb448": [
+    [
+     "DHORD10m",
+     "mqn4_m",
+     "mql4_m"
+    ],
+    [
+     "MDH7m",
+     "mqn4_m",
+     "mql4_m"
+    ]
+   ],
+   "iAM_Pc455": [
+    [
+     "DHORD10m",
+     "mqn4_m",
+     "mql4_m"
+    ],
+    [
+     "MDH7m",
+     "mqn4_m",
+     "mql4_m"
+    ]
+   ],
+   "iAM_Pf480": [
+    [
+     "DHORD10m",
+     "mqn4_m",
+     "mql4_m"
+    ],
+    [
+     "MDH7m",
+     "mqn4_m",
+     "mql4_m"
+    ]
+   ],
+   "iAM_Pk459": [
+    [
+     "DHORD10m",
+     "mqn4_m",
+     "mql4_m"
+    ],
+    [
+     "MDH7m",
+     "mqn4_m",
+     "mql4_m"
+    ]
+   ],
+   "iAM_Pv461": [
+    [
+     "DHORD10m",
+     "mqn4_m",
+     "mql4_m"
+    ],
+    [
+     "MDH7m",
+     "mqn4_m",
+     "mql4_m"
+    ]
+   ],
+   "iCN718": [
+    [
+     "G3PD4",
+     "mqn7_c",
+     "mql7_c"
+    ],
+    [
+     "QSDH",
+     "pqqh2_c",
+     "pqq_c"
+    ],
+    [
+     "QUIDH",
+     "pqqh2_c",
+     "pqq_c"
+    ],
+    [
+     "TAM5",
+     "rdxr_c",
+     "rdxo_c"
+    ]
+   ],
+   "iCN900": [
+    [
+     "MTHFR5",
+     "fdxo_42_c",
+     "fdxr_42_c"
+    ],
+    [
+     "NAR_syn_2",
+     "fdxrd_c",
+     "fdxo_2_2_c"
+    ],
+    [
+     "SULR_syn_1",
+     "fdxrd_c",
+     "fdxo_2_2_c"
+    ]
+   ],
+   "iEK1008": [
+    [
+     "G6PDH3",
+     "f420_2_c",
+     "f420_2h2_c"
+    ],
+    [
+     "SIRA2",
+     "fdxrd_c",
+     "fdxox_c"
+    ]
+   ],
+   "iHN637": [
+    [
+     "MTHFR5",
+     "fdxo_42_c",
+     "fdxr_42_c"
+    ],
+    [
+     "NIT1b",
+     "fdxr_42_c",
+     "fdxo_42_c"
+    ],
+    [
+     "NTRARf",
+     "fdxr_42_c",
+     "fdxo_42_c"
+    ],
+    [
+     "NTRIR5",
+     "fdxr_42_c",
+     "fdxo_42_c"
+    ],
+    [
+     "SULR3",
+     "fdxr_42_c",
+     "fdxo_42_c"
+    ]
+   ],
+   "iIT341": [
+    [
+     "DHORD3",
+     "mqn6_c",
+     "mql6_c"
+    ],
+    [
+     "LDH_D1",
+     "mqn6_c",
+     "mql6_c"
+    ]
+   ],
+   "iJB785": [
+    [
+     "ARGOXRum",
+     "pq_um",
+     "pqh2_um"
+    ],
+    [
+     "DHORD3um",
+     "pq_um",
+     "pqh2_um"
+    ],
+    [
+     "MNHNAtpp",
+     "pqh2_cm",
+     "pq_cm"
+    ],
+    [
+     "NTRARf2",
+     "fdxrd_c",
+     "fdxox_c"
+    ],
+    [
+     "SUCDum",
+     "pq_um",
+     "pqh2_um"
+    ],
+    [
+     "SULR_2",
+     "fdxrd_c",
+     "fdxox_c"
+    ]
+   ],
+   "iJN1463": [
+    [
+     "ALCDpp",
+     "pqq_p",
+     "pqqh2_p"
+    ],
+    [
+     "GLYCOLDHpp",
+     "pqqh2_p",
+     "pqq_p"
+    ],
+    [
+     "PEAMNO2pp",
+     "pqqh2_p",
+     "pqq_p"
+    ],
+    [
+     "PEAOpp",
+     "pqqh2_p",
+     "pqq_p"
+    ],
+    [
+     "QUIDH",
+     "pqq_c",
+     "pqqh2_c"
+    ]
+   ],
+   "iJN678": [
+    [
+     "NAR_syn",
+     "fdxrd_c",
+     "fdxo_2_2_c"
+    ],
+    [
+     "SUCDpp_syn",
+     "pq_p",
+     "pqh2_p"
+    ],
+    [
+     "SUCDu_syn",
+     "pqh2_u",
+     "pq_u"
+    ],
+    [
+     "SULR_syn",
+     "fdxrd_c",
+     "fdxo_2_2_c"
+    ]
+   ],
+   "iJN746": [
+    [
+     "ALCDkt",
+     "pqq_c",
+     "pqqh2_c"
+    ],
+    [
+     "QUIDH",
+     "pqq_c",
+     "pqqh2_c"
+    ]
+   ],
+   "iLB1027_lipid": [
+    [
+     "G3PDH_m",
+     "q9_m",
+     "q9h2_m"
+    ],
+    [
+     "NOR",
+     "pq_h",
+     "pqh2_h"
+    ],
+    [
+     "PDS1",
+     "pq_h",
+     "pqh2_h"
+    ],
+    [
+     "PDS2",
+     "pq_h",
+     "pqh2_h"
+    ],
+    [
+     "PHYDS4S_h",
+     "pq_h",
+     "pqh2_h"
+    ],
+    [
+     "PHYPQOX_h",
+     "pq_h",
+     "pqh2_h"
+    ],
+    [
+     "SELTOR_c",
+     "fdxrd_c",
+     "fdxox_c"
+    ],
+    [
+     "SO3R_h",
+     "fdxrd_h",
+     "fdxox_h"
+    ],
+    [
+     "ZCARDS_h",
+     "pq_h",
+     "pqh2_h"
+    ],
+    [
+     "ZDS",
+     "pq_h",
+     "pqh2_h"
+    ]
+   ],
+   "iNF517": [
+    [
+     "G3PD4",
+     "mqn7_c",
+     "mql7_c"
+    ]
+   ],
+   "iNJ661": [
+    [
+     "DHORD3",
+     "mqn6_c",
+     "mql6_c"
+    ],
+    [
+     "FRD5",
+     "mql6_c",
+     "mqn6_c"
+    ]
+   ],
+   "iRC1080": [
+    [
+     "BCAROKT",
+     "fdxrd_u",
+     "fdxox_u"
+    ],
+    [
+     "FAH1829Z12Z",
+     "cytP450r_h",
+     "cytP450o_h"
+    ],
+    [
+     "NOR",
+     "pqh2_h",
+     "pq_h"
+    ],
+    [
+     "PDS1",
+     "pqh2_h",
+     "pq_h"
+    ],
+    [
+     "PDS2",
+     "pqh2_h",
+     "pq_h"
+    ],
+    [
+     "PSIIblue",
+     "pq_u",
+     "pqh2_u"
+    ],
+    [
+     "PSIIred",
+     "pq_u",
+     "pqh2_u"
+    ],
+    [
+     "SELTORc",
+     "fdxrd_c",
+     "fdxox_c"
+    ],
+    [
+     "SELTORm",
+     "fdxrd_m",
+     "fdxox_m"
+    ],
+    [
+     "SULR_ferr",
+     "fdxrd_h",
+     "fdxox_h"
+    ],
+    [
+     "ZDS",
+     "pqh2_h",
+     "pq_h"
+    ]
+   ],
+   "iSynCJ816": [
+    [
+     "ARGOXp",
+     "pqh2_y",
+     "pq_y"
+    ],
+    [
+     "ARGOXu",
+     "pqh2_u",
+     "pq_u"
+    ],
+    [
+     "ARSNR",
+     "glutrd_c",
+     "flutox_c"
+    ],
+    [
+     "G3PDap",
+     "pqh2_y",
+     "pq_y"
+    ],
+    [
+     "G3PDau",
+     "pqh2_u",
+     "pq_u"
+    ],
+    [
+     "GLMS_syn",
+     "fdxo_2_2_c",
+     "fdxrd_c"
+    ],
+    [
+     "MECDPDH3_syn",
+     "fdxo_2_2_c",
+     "fdxrd_c"
+    ],
+    [
+     "NAR_syn",
+     "fdxo_2_2_c",
+     "fdxrd_c"
+    ],
+    [
+     "NOR_syn_1",
+     "fdxo_2_2_c",
+     "fdxrd_c"
+    ],
+    [
+     "NORx",
+     "ficytc6_l",
+     "focytc6_l"
+    ],
+    [
+     "PHYCBNORr",
+     "fdxo_2_2_c",
+     "fdxrd_c"
+    ],
+    [
+     "POR_syn",
+     "fdxo_2_2_c",
+     "fdxrd_c"
+    ],
+    [
+     "PROD5p",
+     "pqh2_y",
+     "pq_y"
+    ],
+    [
+     "PROD5u",
+     "pqh2_u",
+     "pq_u"
+    ],
+    [
+     "PSI_2a",
+     "ficytc6_l",
+     "focytc6_l"
+    ],
+    [
+     "PSIa",
+     "fdxo_2_2_c",
+     "fdxrd_c"
+    ],
+    [
+     "PSIb",
+     "pcrd_l",
+     "pcox_l"
+    ],
+    [
+     "SUCDu_syn",
+     "pqh2_u",
+     "pq_u"
+    ],
+    [
+     "SUCDyy_syn",
+     "pqh2_y",
+     "pq_y"
+    ],
+    [
+     "SULR_syn",
+     "fdxo_2_2_c",
+     "fdxrd_c"
+    ],
+    [
+     "THZSN_1",
+     "fdxo_2_2_c",
+     "fdxrd_c"
+    ]
+   ],
+   "iYO844": [
+    [
+     "G3PD4",
+     "mqn7_c",
+     "mql7_c"
+    ],
+    [
+     "NTR3B",
+     "mql7_c",
+     "mqn7_c"
+    ]
+   ],
+   "iYS854": [
+    [
+     "G3PD4",
+     "mqn7_c",
+     "mql7_c"
+    ],
+    [
+     "GLUSfx",
+     "fdxrd_c",
+     "fdxox_c"
+    ],
+    [
+     "L_LACD3_1",
+     "mqn7_c",
+     "mql7_c"
+    ],
+    [
+     "NTR3B",
+     "mqn7_c",
+     "mql7_c"
+    ],
+    [
+     "POX3",
+     "mqn7_c",
+     "mql7_c"
+    ]
+   ]
+  }
+ }
+}
