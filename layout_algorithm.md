@@ -87,6 +87,17 @@ tie (acetyl-CoA → citrate vs. oxaloacetate → citrate score within 2%), so ne
 re-scored by what they do to the backbone: close a cycle, join two components, or continue an
 existing chain. That is the criterion a curator applies, and it picks oxaloacetate → citrate.
 
+**[revised] Cofactor couples.** Tiers judge compounds one at a time, and a cofactor is a role two
+compounds play together: glutamine is backbone in glutamine synthesis and an amino donor in CTP
+synthase. `compound.cofactor_couples` recognises the couples a reaction turns over (ATP/ADP/AMP,
+NAD(P)(H), quinones, glutamine/glutamate, glutamate/2-oxoglutarate, CoA/acyl-CoA, SAM/SAH, folates,
+sulfate donor and acceptor, ...) and sets both halves aside, so what is left is drawn: CTP synthase
+is UTP -> CTP, homoserine succinyltransferase starts from homoserine. A couple is not set aside when
+nothing else would remain on a side. The rules were written after reading disagreements with KEGG;
+the hand-drawn Escher maps were not used.
+
+Protons and water are drawn where they cross a membrane, and nowhere else (`compound.drawn_sides`).
+
 Replace `is_currency`'s hardcoded prefix list with a **learned/computed** cofactor set:
 `degree(m) > percentile_90(degree)` **or** `m` in the curated list **or** `m` was never selected
 as a main-pair member. The prefix list stays as a prior, not as the rule — it currently misses
@@ -137,6 +148,31 @@ output shape *is* the target aesthetic: layered flow + long straight vertical ch
 4. **X-coordinate assignment.** Brandes–Köpf (four-pass alignment + median balancing). This is the
    step that produces the straight vertical glycolysis spine — it explicitly aligns chains of
    degree-1-in/degree-1-out nodes. Do not substitute a simple barycenter; it will not straighten.
+
+**[revised] What the layered pass now does beyond the textbook** (`sugiyama.py`, `engine.py`):
+
+- *Layers* minimise the weighted sum of edge lengths by network simplex (Gansner et al. 1993), up to
+  `SIMPLEX_LIMIT`; longest path is kept as a second candidate and beyond the limit.
+- *Spines.* The canonical paths of `motifs.CANONICAL_PATHS` weigh `SPINE_WEIGHT` more and
+  `keep_spines` puts consecutive members on consecutive layers, so glycolysis is one straight line.
+- *Ring feeds.* What feeds a canonical ring is joined to it by layout-only ("ghost") edges, so
+  acetyl-CoA lands beside the TCA cycle although citrate synthase is drawn oxaloacetate -> citrate.
+- *Reserved boxes.* An edge that will draw more than a line -- parallel reactions in lanes, or a
+  reaction with more than `FAN_LIMIT` cofactors on a side -- gets a box (`render.edge_box`) that
+  layering and x-assignment treat as a node. Large fans are drawn in it as a *ladder*: rungs to
+  racks beside the reaction, which cannot cross one another or anything outside the box.
+- *Candidates.* Both layerings x `STARTS` initial orders are laid out, drawn in outline and scored
+  by drawn crossings, ink and collisions (`engine._drawn_cost`); the best is kept, then every
+  rotation of each ring is tried the same way. All starts are seeded from a CRC, so the result is
+  the same in every process.
+- *Slabs.* A drawing is wrapped only when it is a strip (`WRAP_ASPECT`); a wide shallow one is cut
+  into slabs stacked on one another (`_stack_slabs`), offered as one more candidate.
+- *One carrier per cycle arc.* Where no reaction draws an arc of a canonical cycle of its own
+  accord, one gives up its pair to close the ring, with its isoenzymes (`motifs._arc_carriers`).
+  Every methyltransferase turns SAM into SAH; the others keep their own substrate and pathway.
+- *Corners.* When nudging has settled, `render._part_corners` parts unrelated routes that turn on
+  one spot, moving a run only where that adds no contact and no crossing. Doing it inside the
+  nudging loop raised crossings by 6% over nine models.
 
 Layer pitch and in-layer pitch are set from node label widths so labels never collide by
 construction, rather than being repaired afterwards.
@@ -252,6 +288,47 @@ these targets should be re-derived from it and this note removed once they are.
   single left-to-right sweep per layer afterwards makes the guarantee unconditional.
 
 Implemented in `src/layout/metrics.py` and reported per map by `layout_v2.py`.
+
+## Labels are measured in the font that is drawn
+
+A label's box is the sum of the widths of its characters in bold Arial, which is what Escher's
+stylesheet sets (`render.text_em`). It was 0.58 em a character, up to a fifth out either way, and
+the zero counts of the three label metrics were zero only under that estimate: with the real
+widths 204 maps of the nine benchmark models had 466 collisions. Placement and metrics share
+`text_em`, so they cannot disagree again.
+
+Two viewers are served. This project's fork reads `label_text` and `font_size_base` (short names,
+labels that may shrink). Escher as distributed reads neither and writes the full id at 20 px
+(compound), 30 px (reaction) and 50 px (free text); `layout_v2.py --stock-labels` places labels
+for that, and `python -m src.bench.stock_viewer` counts collisions as either viewer draws them.
+
+## A route reaches its metabolite with a line behind the head
+
+Nudging a run aside puts the step at the metabolite itself, so the last turn can lie under the
+disc: the arrowhead then has no visible line behind it. `render._lead_out`, after the last nudge
+and slide, moves such a turn 40-118 units along the route, or drops it where the route is too
+short, and leaves it alone if either would meet a node or a line the old route did not. On the
+nine benchmark models such heads went from 1.7% of all to 0.09%; crossings, contacts and lines drawn together all
+fell slightly, and the share of axis-aligned ink fell by one point, the price of the slant.
+
+## Two passes on the finished drawing
+
+Where a line runs and where a reaction's cofactors go are both decided before most of what they
+have to avoid is drawn. Half the crossings left on the finished maps were a cofactor's curve over
+another reaction's line, and many of the rest were two routes on the wrong tracks of one channel.
+Once every node is final, two local searches repair that:
+
+- `render._uncross_runs` tries every straight run between two bends on nine tracks to either side
+  and takes the nearest with strictly fewer crossings;
+- `render._reseat_fans` tries each reaction's arrow, with its cofactors, along every leg of its
+  own route and in the arrangements `_fan_layout` allows. The usual one (both fans on one bank)
+  wins ties.
+
+Neither may put ink on a compound or an arrow that was clear, or run a line along another, to save
+a crossing: those counts are compared separately, never traded. Neither adds a random step, moves a
+metabolite of the main skeleton, or touches ring arcs. On eight benchmark models (11,704 reactions)
+crossings per reaction fell from 0.306 to 0.182, lines across a metabolite from 0.0047 to 0.0019,
+and no other measure got worse.
 
 ## Implementation order
 

@@ -1,30 +1,24 @@
 {
-  "commit": "e2d32c5",
+  "commit": "13c9a8f",
   "model": "iMM904",
-  "clusters_with_cycles": 3,
-  "cycles": 3,
+  "clusters_with_cycles": 2,
+  "cycles": 5,
   "median_cv": {
-    "full": 7.061430480347799e-17,
-    "no_rings": 0.5111736476126669
+    "full": 0.0,
+    "no_rings": 0.4430499414793233
   },
   "per_cluster": [
     {
-      "cluster": "Arginine biosynthesis",
-      "rings": 1,
+      "cluster": "Amino acid metabolism: Arginine and Proline; Threonine and Lysine; Glycine and Serine; Methionine",
+      "rings": 3,
       "full_cv": 0.0,
-      "ablated_cv": 0.42269013596235006
+      "ablated_cv": 0.4430499414793233
     },
     {
-      "cluster": "D-xylose transport",
-      "rings": 1,
-      "full_cv": 1.4881572258170164e-16,
-      "ablated_cv": 0.5240378927899403
-    },
-    {
-      "cluster": "Starch and sucrose metabolism",
-      "rings": 1,
-      "full_cv": 7.061430480347799e-17,
-      "ablated_cv": 0.5111736476126669
+      "cluster": "Carbohydrate metabolism: Alternate Carbon; Pyruvate; GlycolysisGluconeogenesis; Citric Acid Cycle; +1 more",
+      "rings": 2,
+      "full_cv": 2.3900640586952182e-15,
+      "ablated_cv": 0.5260055521500961
     }
   ]
 }

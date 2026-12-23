@@ -115,6 +115,28 @@ def draw(model, reactions, name, method, use_fba=True):
     return chart, time.perf_counter() - start, cgraph.D.number_of_edges()
 
 
+_MODEL = {}
+
+
+def _start(model_id, model_dir):
+    import layout_v2
+    from src.bench.correctness_all import released_paths
+    _MODEL["model"] = layout_v2.load_model(released_paths(model_dir, model_id)[model_id])
+
+
+def _draw_map(task):
+    """One map by every method: (chart, seconds, graph edges, what failed)."""
+    name, ids, methods, use_fba = task
+    model, out = _MODEL["model"], {}
+    reactions = [model.reactions.get_by_id(r) for r in ids]
+    for method in methods:
+        try:
+            out[method] = draw(model, reactions, name, method, use_fba=use_fba) + (None,)
+        except Exception as exc:                             # noqa: BLE001
+            out[method] = (None, 0.0, 0, str(exc) or type(exc).__name__)
+    return out
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--model", default="e_coli_core")
@@ -131,35 +153,29 @@ def main(argv=None):
     parser.add_argument("--no-fba", action="store_true")
     parser.add_argument("--methods", default=",".join(METHODS))
     parser.add_argument("--out", default=os.path.join("benchmarks", "results"))
+    parser.add_argument("--jobs", type=int, default=1, help="maps drawn at a time")
     parser.add_argument("--prefix", default="baselines",
                         help="result file is <prefix>_<model>.json")
     args = parser.parse_args(argv)
 
-    import cobra
     from src.layout.compound import compute_cofactor_scores
     from src.layout.decompose import clusters
+    from src.bench.correctness_all import released_groups, released_paths
     import layout_v2
 
-    path = None
-    for ext in (".xml", ".json"):
-        candidate = os.path.join(args.model_dir, args.model + ext)
-        if os.path.exists(candidate):
-            path = candidate
-            break
-    if path is None:
-        parser.error("no model file for %s in %s" % (args.model, args.model_dir))
-
-    print("loading %s ..." % path)
-    model = (cobra.io.read_sbml_model(path) if path.endswith(".xml")
-             else cobra.io.load_json_model(path))
-    size_limits = {}
-    if args.max_cluster:
-        size_limits["max_size"] = args.max_cluster
-    if args.min_cluster:
-        size_limits["min_size"] = args.min_cluster
-    groups = clusters(model, compute_cofactor_scores(model), **size_limits)
     if args.group_function:
-        groups = layout_v2.merge_by_function(groups, max_size=args.max_cluster)
+        model, groups = released_groups(args.model, args.model_dir, args.max_cluster or 120)
+    else:
+        path = released_paths(args.model_dir, args.model).get(args.model)
+        if path is None:
+            parser.error("no model file for %s in %s" % (args.model, args.model_dir))
+        model = layout_v2.load_model(path)
+        size_limits = {}
+        if args.max_cluster:
+            size_limits["max_size"] = args.max_cluster
+        if args.min_cluster:
+            size_limits["min_size"] = args.min_cluster
+        groups = clusters(model, compute_cofactor_scores(model), **size_limits)
     population = sorted(groups)
     names = population
     if args.limit and args.limit < len(population):
@@ -188,15 +204,22 @@ def main(argv=None):
 
     rows = {m: [] for m in methods}
     timings = {m: [] for m in methods}
-    for i, name in enumerate(names, 1):
-        reactions = groups[name]
+    ids = {name: [r.id for r in groups[name]] for name in names}
+    if args.jobs > 1:
+        import multiprocessing
+        pool = multiprocessing.Pool(min(args.jobs, len(names)), _start,
+                                    (args.model, args.model_dir))
+        drawings = pool.imap(_draw_map, [(name, ids[name], methods, not args.no_fba)
+                                         for name in names])
+    else:
+        pool, _MODEL["model"] = None, model
+        drawings = map(_draw_map, [(name, ids[name], methods, not args.no_fba)
+                                   for name in names])
+    for i, (name, drawn) in enumerate(zip(names, drawings), 1):
         for method in methods:
-            try:
-                chart, seconds, graph_edges = draw(model, reactions, name,
-                                                   method,
-                                                   use_fba=not args.no_fba)
-            except Exception as exc:
-                print("  %-14s %-34s FAILED %s" % (method, name[:34], exc))
+            chart, seconds, graph_edges, failure = drawn[method]
+            if failure:
+                print("  %-14s %-34s FAILED %s" % (method, name[:34], failure))
                 continue
             if chart is None:
                 continue

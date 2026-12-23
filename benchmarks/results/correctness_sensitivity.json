@@ -1,5 +1,5 @@
 {
-  "commit": "32dc475",
+  "commit": "2ff366d",
   "variants": [
     "union",
     "majority",
@@ -11,109 +11,109 @@
     "iJO1366": {
       "union": {
         "considered": 673,
-        "agree": 640,
-        "rate": 0.950965824665676
+        "agree": 656,
+        "rate": 0.974739970282318
       },
       "majority": {
         "considered": 673,
-        "agree": 626,
-        "rate": 0.9301634472511144
+        "agree": 644,
+        "rate": 0.9569093610698366
       },
       "intersection": {
         "considered": 643,
-        "agree": 594,
-        "rate": 0.9237947122861586
+        "agree": 613,
+        "rate": 0.9533437013996889
       },
       "single_r": {
         "considered": 644,
-        "agree": 614,
-        "rate": 0.953416149068323
+        "agree": 627,
+        "rate": 0.9736024844720497
       },
       "one_to_one": {
         "considered": 647,
-        "agree": 597,
-        "rate": 0.9227202472952086
+        "agree": 616,
+        "rate": 0.9520865533230294
       }
     },
     "iMM904": {
       "union": {
-        "considered": 559,
-        "agree": 537,
-        "rate": 0.960644007155635
+        "considered": 561,
+        "agree": 547,
+        "rate": 0.9750445632798574
       },
       "majority": {
-        "considered": 559,
-        "agree": 517,
-        "rate": 0.924865831842576
+        "considered": 561,
+        "agree": 531,
+        "rate": 0.946524064171123
       },
       "intersection": {
-        "considered": 519,
-        "agree": 485,
-        "rate": 0.9344894026974951
+        "considered": 521,
+        "agree": 497,
+        "rate": 0.9539347408829175
       },
       "single_r": {
-        "considered": 529,
-        "agree": 510,
-        "rate": 0.9640831758034026
+        "considered": 531,
+        "agree": 517,
+        "rate": 0.9736346516007532
       },
       "one_to_one": {
-        "considered": 537,
-        "agree": 502,
-        "rate": 0.9348230912476723
+        "considered": 539,
+        "agree": 514,
+        "rate": 0.9536178107606679
       }
     },
     "iYO844": {
       "union": {
-        "considered": 450,
-        "agree": 426,
-        "rate": 0.9466666666666667
+        "considered": 453,
+        "agree": 443,
+        "rate": 0.977924944812362
       },
       "majority": {
-        "considered": 450,
-        "agree": 414,
-        "rate": 0.92
+        "considered": 453,
+        "agree": 431,
+        "rate": 0.9514348785871964
       },
       "intersection": {
-        "considered": 425,
-        "agree": 391,
-        "rate": 0.92
+        "considered": 428,
+        "agree": 408,
+        "rate": 0.9532710280373832
       },
       "single_r": {
-        "considered": 421,
-        "agree": 402,
-        "rate": 0.9548693586698337
+        "considered": 424,
+        "agree": 416,
+        "rate": 0.9811320754716981
       },
       "one_to_one": {
-        "considered": 437,
-        "agree": 403,
-        "rate": 0.9221967963386728
+        "considered": 440,
+        "agree": 419,
+        "rate": 0.9522727272727273
       }
     },
     "iAF692": {
       "union": {
         "considered": 284,
-        "agree": 263,
-        "rate": 0.926056338028169
+        "agree": 277,
+        "rate": 0.9753521126760564
       },
       "majority": {
         "considered": 284,
-        "agree": 256,
-        "rate": 0.9014084507042254
+        "agree": 271,
+        "rate": 0.954225352112676
       },
       "intersection": {
         "considered": 266,
-        "agree": 239,
-        "rate": 0.8984962406015038
+        "agree": 254,
+        "rate": 0.9548872180451128
       },
       "single_r": {
         "considered": 261,
-        "agree": 244,
-        "rate": 0.9348659003831418
+        "agree": 254,
+        "rate": 0.9731800766283525
       },
       "one_to_one": {
         "considered": 276,
-        "agree": 249,
-        "rate": 0.9021739130434783
+        "agree": 264,
+        "rate": 0.9565217391304348
       }
     }
   }

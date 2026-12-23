@@ -20,36 +20,36 @@
           0.0,
           0.0
         ],
-        "rank_biserial": 0.9259329239489844,
-        "p_holm": 6.703519565883551e-21,
-        "pairs": 676,
-        "pairs_used": 145,
+        "rank_biserial": 0.9561018437225637,
+        "p_holm": 1.232427325011807e-10,
+        "pairs": 201,
+        "pairs_used": 67,
         "verdict": "WORSE"
       },
       "fdp": {
-        "median": 0.0,
-        "median_paired_diff": 0.0,
+        "median": 0.04285714285714286,
+        "median_paired_diff": -0.01834862385321101,
         "ci95": [
-          0.0,
+          -0.029411764705882353,
           0.0
         ],
-        "rank_biserial": -0.18300227938782157,
-        "p_holm": 0.019260091374263842,
-        "pairs": 676,
-        "pairs_used": 332,
+        "rank_biserial": -0.6358043999582942,
+        "p_holm": 1.0083999151353674e-09,
+        "pairs": 201,
+        "pairs_used": 138,
         "verdict": "better"
       },
       "kamada_kawai": {
-        "median": 0.19139194139194138,
-        "median_paired_diff": -0.14285714285714285,
+        "median": 0.6517857142857143,
+        "median_paired_diff": -0.6363636363636364,
         "ci95": [
-          -0.18181818181818182,
-          -0.1111111111111111
+          -0.7647058823529411,
+          -0.46808510638297873
         ],
-        "rank_biserial": -0.6937617814421366,
-        "p_holm": 5.91801489300457e-38,
-        "pairs": 676,
-        "pairs_used": 476,
+        "rank_biserial": -0.9901129943502824,
+        "p_holm": 1.0125052375770168e-28,
+        "pairs": 201,
+        "pairs_used": 176,
         "verdict": "better"
       },
       "neato": {
@@ -59,366 +59,366 @@
           0.0,
           0.0
         ],
-        "rank_biserial": 0.8334072431633407,
-        "p_holm": 3.362502782131671e-19,
-        "pairs": 676,
-        "pairs_used": 164,
+        "rank_biserial": 0.592156862745098,
+        "p_holm": 1.6996513607693374e-05,
+        "pairs": 201,
+        "pairs_used": 84,
         "verdict": "WORSE"
       },
       "spring": {
-        "median": 0.0,
+        "median": 0.008771929824561403,
         "median_paired_diff": 0.0,
         "ci95": [
           0.0,
           0.0
         ],
-        "rank_biserial": 0.6576711903035326,
-        "p_holm": 1.9823618641801982e-14,
-        "pairs": 676,
-        "pairs_used": 196,
-        "verdict": "WORSE"
+        "rank_biserial": -0.2866043613707165,
+        "p_holm": 0.05034274152946795,
+        "pairs": 201,
+        "pairs_used": 107,
+        "verdict": "n.s."
       }
     },
     "axis_aligned": {
       "dot": {
-        "median": 0.6666666666666666,
+        "median": 0.717391304347826,
         "median_paired_diff": 0.0,
         "ci95": [
           0.0,
-          0.0
+          0.010101010101010166
         ],
-        "rank_biserial": 0.668859357696567,
-        "p_holm": 1.8051904174830236e-22,
-        "pairs": 676,
-        "pairs_used": 300,
+        "rank_biserial": 0.5693879678865603,
+        "p_holm": 5.2070025827406056e-08,
+        "pairs": 201,
+        "pairs_used": 138,
         "verdict": "WORSE"
       },
       "fdp": {
-        "median": 0.0,
-        "median_paired_diff": -0.5555555555555556,
+        "median": 0.016203703703703703,
+        "median_paired_diff": -0.617666974453678,
         "ci95": [
-          -0.5813953488372093,
-          -0.5
+          -0.6590909090909091,
+          -0.5789473684210527
         ],
-        "rank_biserial": -0.9935592723004695,
-        "p_holm": 1.423941697522485e-103,
-        "pairs": 676,
-        "pairs_used": 639,
+        "rank_biserial": -0.9986014710452709,
+        "p_holm": 1.9406413218161226e-32,
+        "pairs": 201,
+        "pairs_used": 196,
         "verdict": "better"
       },
       "kamada_kawai": {
-        "median": 0.008333333333333333,
-        "median_paired_diff": -0.5254237288135594,
+        "median": 0.0234375,
+        "median_paired_diff": -0.62109375,
         "ci95": [
-          -0.5590277777777778,
-          -0.5
+          -0.6578947368421053,
+          -0.5569313039901275
         ],
-        "rank_biserial": -0.9895025641025641,
-        "p_holm": 2.477488936232616e-100,
-        "pairs": 676,
-        "pairs_used": 624,
+        "rank_biserial": -0.9961540515998077,
+        "p_holm": 8.074758261864799e-32,
+        "pairs": 201,
+        "pairs_used": 193,
         "verdict": "better"
       },
       "neato": {
-        "median": 0.0,
-        "median_paired_diff": -0.5345238095238095,
+        "median": 0.02403846153846154,
+        "median_paired_diff": -0.6157407407407407,
         "ci95": [
-          -0.5714285714285714,
-          -0.5
+          -0.6545454545454545,
+          -0.5725806451612904
         ],
-        "rank_biserial": -0.9985486211901307,
-        "p_holm": 4.132694705051656e-104,
-        "pairs": 676,
-        "pairs_used": 636,
+        "rank_biserial": -0.9986014710452709,
+        "p_holm": 1.9406413218161226e-32,
+        "pairs": 201,
+        "pairs_used": 196,
         "verdict": "better"
       },
       "spring": {
-        "median": 0.018518518518518517,
-        "median_paired_diff": -0.53125,
+        "median": 0.029661016949152543,
+        "median_paired_diff": -0.6208333333333333,
         "ci95": [
-          -0.5555555555555556,
-          -0.5
+          -0.6447368421052632,
+          -0.5590909090909091
         ],
-        "rank_biserial": -0.9913780800480307,
-        "p_holm": 8.750010136571409e-103,
-        "pairs": 676,
-        "pairs_used": 637,
+        "rank_biserial": -0.9940298507462687,
+        "p_holm": 9.109230084406196e-33,
+        "pairs": 201,
+        "pairs_used": 200,
         "verdict": "better"
       }
     },
     "hairball_index": {
       "dot": {
-        "median": 1.795073692711488,
-        "median_paired_diff": 0.0,
+        "median": 2.601769911504425,
+        "median_paired_diff": 0.23280423280423257,
         "ci95": [
-          0.0,
-          0.0
+          0.06886227544910195,
+          0.383419689119171
         ],
-        "rank_biserial": 0.2161618583339993,
-        "p_holm": 0.0018291148588562996,
-        "pairs": 676,
-        "pairs_used": 387,
+        "rank_biserial": 0.5482970068605427,
+        "p_holm": 1.5835427701049672e-09,
+        "pairs": 201,
+        "pairs_used": 181,
         "verdict": "WORSE"
       },
       "fdp": {
-        "median": 1.0,
+        "median": 2.8363636363636364,
         "median_paired_diff": 0.0,
         "ci95": [
           0.0,
-          0.0
+          0.06545454545454499
         ],
-        "rank_biserial": 0.3488368794326241,
-        "p_holm": 4.7966334105197695e-08,
-        "pairs": 676,
-        "pairs_used": 375,
-        "verdict": "WORSE"
+        "rank_biserial": 0.19859145571722808,
+        "p_holm": 0.08831981985231963,
+        "pairs": 201,
+        "pairs_used": 173,
+        "verdict": "n.s."
       },
       "kamada_kawai": {
-        "median": 1.8716540837336995,
-        "median_paired_diff": 0.0,
+        "median": 3.4747474747474745,
+        "median_paired_diff": -0.5555555555555556,
         "ci95": [
-          0.0,
-          0.0
+          -0.6775510204081634,
+          -0.3759999999999999
         ],
-        "rank_biserial": -0.3662502681225294,
-        "p_holm": 2.770158429442516e-10,
-        "pairs": 676,
-        "pairs_used": 442,
+        "rank_biserial": -0.6281303972366149,
+        "p_holm": 6.654221414113454e-13,
+        "pairs": 201,
+        "pairs_used": 192,
         "verdict": "better"
       },
       "neato": {
-        "median": 1.783152123408605,
+        "median": 3.043731778425656,
         "median_paired_diff": 0.0,
         "ci95": [
           0.0,
           0.0
         ],
-        "rank_biserial": 0.19458488741538887,
-        "p_holm": 0.0070848633587251445,
-        "pairs": 676,
-        "pairs_used": 380,
-        "verdict": "WORSE"
+        "rank_biserial": 0.0913656690746474,
+        "p_holm": 0.6030436379624906,
+        "pairs": 201,
+        "pairs_used": 170,
+        "verdict": "n.s."
       },
       "spring": {
-        "median": 1.9411764705882353,
-        "median_paired_diff": -0.27239003709591925,
+        "median": 3.2422907488986783,
+        "median_paired_diff": -0.4545454545454548,
         "ci95": [
-          -0.4761904761904763,
-          -0.0723311546840959
+          -0.6000000000000001,
+          -0.33333333333333326
         ],
-        "rank_biserial": -0.7388417413169889,
-        "p_holm": 1.783173485398067e-45,
-        "pairs": 676,
-        "pairs_used": 504,
+        "rank_biserial": -0.5651741293532339,
+        "p_holm": 5.443520097487101e-11,
+        "pairs": 201,
+        "pairs_used": 200,
         "verdict": "better"
       }
     },
     "aspect_ratio": {
       "dot": {
-        "median": 1.506730578541175,
-        "median_paired_diff": -0.34130560583748737,
+        "median": 2.150581926478549,
+        "median_paired_diff": -0.670919772559114,
         "ci95": [
-          -0.403776242478951,
-          -0.27325855596534715
+          -0.9194493309410987,
+          -0.5157678141388556
         ],
-        "rank_biserial": -0.6650186280955511,
-        "p_holm": 2.832660128527074e-49,
-        "pairs": 676,
-        "pairs_used": 675,
+        "rank_biserial": -0.8759667011477267,
+        "p_holm": 9.698580529184232e-26,
+        "pairs": 201,
+        "pairs_used": 201,
         "verdict": "better"
       },
       "fdp": {
-        "median": 1.0137589223076753,
-        "median_paired_diff": 0.17646974662631051,
+        "median": 1.001083451379875,
+        "median_paired_diff": 0.09867678721842929,
         "ci95": [
-          0.14222731791328105,
-          0.21981415915928573
+          0.07944638244410869,
+          0.11507079348689664
         ],
-        "rank_biserial": 0.7651315846975432,
-        "p_holm": 3.65313310957457e-65,
-        "pairs": 676,
-        "pairs_used": 676,
+        "rank_biserial": 0.7727205556376533,
+        "p_holm": 3.8053270069088775e-20,
+        "pairs": 201,
+        "pairs_used": 201,
         "verdict": "WORSE"
       },
       "kamada_kawai": {
-        "median": 1.0000000007113548,
-        "median_paired_diff": 0.08449589954628978,
+        "median": 0.9999999931091598,
+        "median_paired_diff": -0.007812648134216227,
         "ci95": [
-          0.050350968071025556,
-          0.11257363231502286
+          -0.0463233874208476,
+          0.05224437560069162
         ],
-        "rank_biserial": 0.3397865627157753,
-        "p_holm": 2.5388893228018765e-13,
-        "pairs": 676,
-        "pairs_used": 676,
-        "verdict": "WORSE"
+        "rank_biserial": 0.0012314664302251121,
+        "p_holm": 0.987921502598032,
+        "pairs": 201,
+        "pairs_used": 201,
+        "verdict": "n.s."
       },
       "neato": {
-        "median": 1.0174490640159908,
-        "median_paired_diff": 0.13473301704582782,
+        "median": 0.9980775044810196,
+        "median_paired_diff": 0.07903877906826254,
         "ci95": [
-          0.09397011481443428,
-          0.16577481913234798
+          0.0488836509558602,
+          0.09556672812259255
         ],
-        "rank_biserial": 0.5680560775436357,
-        "p_holm": 3.650591367920162e-36,
-        "pairs": 676,
-        "pairs_used": 676,
+        "rank_biserial": 0.5202206787842963,
+        "p_holm": 1.5835427701049672e-09,
+        "pairs": 201,
+        "pairs_used": 201,
         "verdict": "WORSE"
       },
       "spring": {
-        "median": 1.0152361089003348,
-        "median_paired_diff": 0.12711278211370958,
+        "median": 0.9977861558493067,
+        "median_paired_diff": 0.1139911210685291,
         "ci95": [
-          0.09951608791657515,
-          0.16666974634930531
+          0.09133602559137824,
+          0.13110590439635758
         ],
-        "rank_biserial": 0.5675841032050554,
-        "p_holm": 3.9864256903037665e-36,
-        "pairs": 676,
-        "pairs_used": 676,
+        "rank_biserial": 0.8337027732624008,
+        "p_holm": 2.2737891089680658e-23,
+        "pairs": 201,
+        "pairs_used": 201,
         "verdict": "WORSE"
       }
     },
     "occupancy": {
       "dot": {
-        "median": 0.32248259607177987,
+        "median": 0.4794944503681612,
         "median_paired_diff": 0.0,
         "ci95": [
           0.0,
           0.0
         ],
-        "rank_biserial": -0.8491704374057315,
-        "p_holm": 1.1781053977571109e-06,
-        "pairs": 676,
-        "pairs_used": 51,
+        "rank_biserial": -0.9766081871345029,
+        "p_holm": 0.0001373291015625,
+        "pairs": 201,
+        "pairs_used": 18,
         "verdict": "better"
       },
       "fdp": {
-        "median": 0.3922944933421233,
+        "median": 0.6106305420025239,
         "median_paired_diff": 0.0,
         "ci95": [
           0.0,
           0.0
         ],
-        "rank_biserial": 0.6524216524216524,
-        "p_holm": 0.0159643292427063,
-        "pairs": 676,
-        "pairs_used": 26,
-        "verdict": "WORSE"
+        "rank_biserial": 1.0,
+        "p_holm": null,
+        "pairs": 201,
+        "pairs_used": 1,
+        "verdict": "n.s."
       },
       "kamada_kawai": {
-        "median": 0.5059941787347928,
+        "median": 0.6443499605285715,
         "median_paired_diff": 0.0,
         "ci95": [
           0.0,
           0.0
         ],
-        "rank_biserial": 0.09523809523809523,
-        "p_holm": 0.7621403954648378,
-        "pairs": 676,
-        "pairs_used": 27,
+        "rank_biserial": 1.0,
+        "p_holm": null,
+        "pairs": 201,
+        "pairs_used": 1,
         "verdict": "n.s."
       },
       "neato": {
-        "median": 0.4098170448091535,
+        "median": 0.6109246116934555,
         "median_paired_diff": 0.0,
         "ci95": [
           0.0,
           0.0
         ],
-        "rank_biserial": 0.33004926108374383,
-        "p_holm": 0.5258752107620239,
-        "pairs": 676,
-        "pairs_used": 28,
+        "rank_biserial": 1.0,
+        "p_holm": null,
+        "pairs": 201,
+        "pairs_used": 1,
         "verdict": "n.s."
       },
       "spring": {
-        "median": 0.6242510474108537,
+        "median": 0.6692144327765353,
         "median_paired_diff": 0.0,
         "ci95": [
           0.0,
           0.0
         ],
-        "rank_biserial": 0.2512315270935961,
-        "p_holm": 0.7621403954648378,
-        "pairs": 676,
-        "pairs_used": 28,
+        "rank_biserial": 1.0,
+        "p_holm": null,
+        "pairs": 201,
+        "pairs_used": 1,
         "verdict": "n.s."
       }
     },
     "min_separation_ratio": {
       "dot": {
-        "median": 0.8802581513972378,
-        "median_paired_diff": 0.0,
+        "median": 0.4236797540566138,
+        "median_paired_diff": -5.551115123125783e-16,
         "ci95": [
-          -1.1102230246251565e-16,
-          0.0
+          -0.012658423820372855,
+          0.001247661122153576
         ],
-        "rank_biserial": -0.05240325783867279,
-        "p_holm": 0.7621403954648378,
-        "pairs": 676,
-        "pairs_used": 631,
+        "rank_biserial": -0.18807362969799518,
+        "p_holm": 0.08831981985231963,
+        "pairs": 201,
+        "pairs_used": 197,
         "verdict": "n.s."
       },
       "fdp": {
-        "median": 0.7318765781343683,
-        "median_paired_diff": -0.0391045318162494,
+        "median": 0.35811620925693527,
+        "median_paired_diff": -0.06187725414590417,
         "ci95": [
-          -0.056933971844149944,
-          -0.01573799219959593
+          -0.08393655246732856,
+          -0.04066412922221918
         ],
-        "rank_biserial": -0.4604998043818466,
-        "p_holm": 1.2208955614805151e-22,
-        "pairs": 676,
-        "pairs_used": 639,
+        "rank_biserial": -0.6572475143903715,
+        "p_holm": 2.960021801261348e-14,
+        "pairs": 201,
+        "pairs_used": 195,
         "verdict": "better"
       },
       "kamada_kawai": {
-        "median": 0.3583759048730645,
-        "median_paired_diff": -0.2500738074812383,
+        "median": 0.15054585336231827,
+        "median_paired_diff": -0.2622609193569798,
         "ci95": [
-          -0.28355493322379405,
-          -0.2125395801651211
+          -0.2973157042879616,
+          -0.22948310606170574
         ],
-        "rank_biserial": -0.8617154907623894,
-        "p_holm": 1.4351170743513498e-80,
-        "pairs": 676,
-        "pairs_used": 660,
+        "rank_biserial": -0.9044221105527638,
+        "p_holm": 3.9833123486718e-27,
+        "pairs": 201,
+        "pairs_used": 199,
         "verdict": "better"
       },
       "neato": {
-        "median": 0.7257596864088429,
-        "median_paired_diff": -0.008083831127079555,
+        "median": 0.36611722311361894,
+        "median_paired_diff": -0.05617042257262894,
         "ci95": [
-          -0.02491480353935771,
-          -0.00147493961212819
+          -0.07931994860337244,
+          -0.03237159283668456
         ],
-        "rank_biserial": -0.40801706834628526,
-        "p_holm": 5.344148500786526e-18,
-        "pairs": 676,
-        "pairs_used": 641,
+        "rank_biserial": -0.6252978348699886,
+        "p_holm": 5.079941876040427e-13,
+        "pairs": 201,
+        "pairs_used": 196,
         "verdict": "better"
       },
       "spring": {
-        "median": 0.7560228643891012,
-        "median_paired_diff": -0.02311009262041852,
+        "median": 0.36666666666666664,
+        "median_paired_diff": -0.060165702883589134,
         "ci95": [
-          -0.04419249294010025,
-          -0.004995279292503874
+          -0.08775490757108084,
+          -0.03540216479917213
         ],
-        "rank_biserial": -0.3111538839793754,
-        "p_holm": 6.762356297659472e-11,
-        "pairs": 676,
-        "pairs_used": 653,
+        "rank_biserial": -0.5773607211467415,
+        "p_holm": 1.776613127438644e-11,
+        "pairs": 201,
+        "pairs_used": 201,
         "verdict": "better"
       }
     }
   },
-  "commit": "7b5c325",
+  "commit": "13c9a8f",
   "counts": {
     "better": 14,
-    "worse": 12,
-    "not_significant": 4
+    "worse": 7,
+    "not_significant": 9
   }
 }

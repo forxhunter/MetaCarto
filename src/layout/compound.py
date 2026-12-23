@@ -46,10 +46,11 @@ REDOX_CARRIERS = {
     "thbpt", "thbpt4acam", "dhbpt",
 }
 
-# Never drawn as nodes. Curated maps omit protons and water entirely -- t1
-# draws zero of each -- because they participate in most reactions and carry no
-# information when they do. They accounted for roughly 30% of every disc in the
-# emitted figures.
+# Not drawn where they only balance a reaction. Curated maps omit those
+# protons and that water -- t1 draws zero of each -- because they participate
+# in most reactions and carry no information when they do. They accounted for
+# roughly 30% of every disc in the emitted figures. A proton that *crosses a
+# membrane* is a different matter, and is drawn: see `drawn_sides`.
 SUPPRESSED = {"h", "h2o"}
 
 # Never drawn as a primary (large, coloured) node, whatever the main-pair
@@ -78,6 +79,152 @@ def _carrier_weight(met_id):
     if base not in NEVER_PRIMARY:
         return 0
     return 1 if base in _BUILDING_BLOCKS else 2
+
+
+# --- cofactor couples -------------------------------------------------------
+#
+# Whether a compound is a cofactor depends on the reaction, not only on the
+# compound. Glutamine is a pathway metabolite; in CTP synthase it is spent to
+# glutamate to pay for an amino group, exactly as ATP is spent to ADP. A list
+# of carriers cannot say so, and read one compound at a time CTP synthase was
+# drawn glutamine -> glutamate, GMP synthase XMP -> glutamate, homoserine
+# succinyltransferase succinyl-CoA -> succinylhomoserine and glutathione
+# synthetase gamma-glutamylcysteine -> ADP.
+#
+# So couples are recognised first: two forms of one carrier on opposite sides
+# of a reaction, one charged and one spent. What is left when they are set
+# aside is what the reaction is about. Each couple is textbook biochemistry --
+# phosphoryl, electron, amino, methyl, sulfuryl and acyl transfer -- and is
+# written down as such. The rule was prompted by disagreements with KEGG, so
+# agreement with KEGG afterwards is not independent evidence for it.
+_COUPLES = tuple(frozenset(c) for c in (
+    ("atp", "adp"), ("atp", "amp"), ("nad", "nadh"), ("nadp", "nadph"),
+    ("fad", "fadh2"), ("fmn", "fmnh2"), ("q8", "q8h2"), ("q6", "q6h2"),
+    ("q10", "q10h2"), ("mqn8", "mql8"), ("2dmmq8", "2dmmql8"),
+    ("trdox", "trdrd"), ("grxox", "grxrd"), ("flxr", "flxso"),
+    ("fldox", "fldrd"), ("ficytC", "focytC"), ("ficytb5", "focytb5"),
+    ("gthox", "gthrd"), ("thbpt", "dhbpt"), ("thbpt", "thbpt4acam"),
+    ("gln__L", "glu__L"),       # amide nitrogen
+    ("glu__L", "akg"),          # transamination
+    ("amet", "ahcys"),          # methyl
+    ("paps", "pap"),            # sulfuryl
+))
+# Nucleotides that a pathway may also be about: a couple only when spent, and
+# only when no adenylate couple is what drives the reaction.
+_PAYING = ({"nad", "nadh"}, {"nadp", "nadph"}, {"atp", "adp"}, {"atp", "amp"})
+_SPENT_COUPLES = (("gtp", "gdp"), ("utp", "udp"), ("ctp", "cdp"), ("itp", "idp"))
+# A 2-oxoglutarate-dependent dioxygenase burns 2-oxoglutarate to succinate to
+# oxidise something else. Without O2 the same two compounds are the TCA cycle.
+_DIOXYGENASE = ("akg", "succ")
+# What carries an acyl group, and what an acyl group is loaded onto to be
+# carried further. Loading carnitine is about the acyl group, not carnitine.
+_ACYL_CARRIERS = ("coa", "ACP")
+_ACYL_VEHICLES = {"coa", "ACP", "crn"}
+USE_COUPLES = True             # benchmarks switch this off
+_COUPLE_TIER = 6               # past any two carriers, and past `moved`
+
+
+def _key(met_id):
+    """`canonical`, with the couples' few non-currency members recognised by
+    KEGG id or name as well, so that they are found however a model spells
+    them."""
+    base = identity.canonical(met_id)
+    if base in _COUPLE_KEYS:
+        return base
+    for kegg_id in sorted(identity.kegg(met_id)):
+        if kegg_id in _COUPLE_KEGG:
+            return _COUPLE_KEGG[kegg_id]
+    return _COUPLE_NAMES.get(identity.name(met_id), base)
+
+
+_COUPLE_KEGG = {"C00064": "gln__L", "C00025": "glu__L", "C00026": "akg",
+                "C00042": "succ", "C00019": "amet", "C00021": "ahcys",
+                "C00053": "paps", "C00054": "pap", "C00229": "ACP",
+                "C00318": "crn", "C00487": "crn"}
+_COUPLE_NAMES = {name: key for key, names in {
+    "gln__L": ("l-glutamine", "glutamine"),
+    "glu__L": ("l-glutamate", "glutamate", "l-glutamic acid"),
+    "akg": ("2-oxoglutarate", "alpha-ketoglutarate", "oxoglutarate", "akg"),
+    "succ": ("succinate", "succinic acid"),
+    "amet": ("s-adenosyl-l-methionine", "s-adenosylmethionine"),
+    "ahcys": ("s-adenosyl-l-homocysteine", "s-adenosylhomocysteine"),
+    "paps": ("3'-phosphoadenylyl sulfate", "3'-phospho-5'-adenylyl sulfate", "paps"),
+    "pap": ("adenosine 3',5'-bisphosphate", "pap"),
+    "ACP": ("acyl-carrier protein", "acyl carrier protein", "acp"),
+    "crn": ("l-carnitine", "carnitine"),
+}.items() for name in names}
+_COUPLE_KEYS = (frozenset().union(*_COUPLES) | set(_DIOXYGENASE) | _ACYL_VEHICLES
+                | {x for couple in _SPENT_COUPLES for x in couple})
+
+
+def _loaded(donor, carrier, formulas):
+    """True if `donor` is `carrier` with a carbon group on it, by formula."""
+    d, c = formulas.get(donor) or {}, formulas.get(carrier) or {}
+    if not d or not c or d.get("C", 0) <= c.get("C", 0):
+        return False
+    return all(d.get(e, 0) >= n for e, n in c.items() if e in ("N", "P", "S"))
+
+
+def cofactor_couples(subs, prods, formulas):
+    """[(substrate, product)] that are two forms of one carrier in a reaction.
+
+    Each compound is in one couple at most, the first that claims it: in
+    adenosine kinase ATP is spent to ADP, and the AMP beside it is the product.
+    """
+    keys = {m: _key(m) for m in list(subs) + list(prods)}
+    found, taken = [], set()
+
+    def claim(match):
+        for s in sorted(subs):
+            for p in sorted(prods):
+                if s not in taken and p not in taken and match(s, p):
+                    found.append((s, p))
+                    taken.update((s, p))
+
+    for couple in _COUPLES:
+        claim(lambda s, p: frozenset((keys[s], keys[p])) == couple)
+    if not any({keys[s], keys[p]} <= {"atp", "adp", "amp"} for s, p in found):
+        claim(lambda s, p: (keys[s], keys[p]) in _SPENT_COUPLES)
+    if "o2" in {identity.canonical(m) for m in subs}:
+        claim(lambda s, p: (keys[s], keys[p]) == _DIOXYGENASE)
+    # Every acyl form, not one: a condensation can load two.
+    for s in subs:
+        for p in prods:
+            if (keys[p] in _ACYL_CARRIERS and _loaded(s, p, formulas)
+                    or keys[s] in _ACYL_CARRIERS and _loaded(p, s, formulas)):
+                found.append((s, p))
+    return found
+
+
+def _outside_couples(s, p, members, cargo, formulas):
+    """Can s -> p be what the reaction is about once its couples are set aside?
+
+    Both must be organic. `cargo` is the number of carbons in the acyl group
+    being transferred, 0 in any other reaction. The acceptor of an acyl group
+    is the backbone (homoserine -> O-succinylhomoserine, glycerol 3-phosphate
+    -> lysophosphatidate) unless it is
+      - a vehicle or a nucleotide: phosphotransacetylase, carnitine
+        acyltransferase and pyruvate formate-lyase are about the acyl group;
+      - a small amine taking a larger group: conjugation of a bile acid with
+        glycine, or 8-amino-7-oxononanoate from pimeloyl-CoA and alanine,
+        follows the group, and the amino acid is what is added to it.
+    """
+    if s in members or p in members:
+        return False
+    fs, fp = formulas.get(s) or {}, formulas.get(p) or {}
+    least = 2 if cargo else 1
+    if fs.get("C", 0) < least or fp.get("C", 0) < least:
+        return False
+    if "co2" in (identity.canonical(s), identity.canonical(p)):
+        return False
+    weight = _carrier_weight(s) + _carrier_weight(p)
+    if cargo:
+        if weight or {_key(s), _key(p)} & _ACYL_VEHICLES:
+            return False
+        small = min((fs, fp), key=lambda f: f.get("C", 0))
+        if small.get("N", 0) and not small.get("P", 0) and small["C"] <= 6 and small["C"] < cargo:
+            return False
+    return weight <= 3
 
 
 # Multiplicative, not additive: a cofactor pair such as ATP -> ADP shares a
@@ -120,6 +267,24 @@ def strip_compartment(met_id):
     Human-GEM's `MAM01371c` is 'atp' here too; see `identity`.
     """
     return identity.canonical(met_id)
+
+
+def drawn_sides(stoichiometry, *sides):
+    """Each side's metabolites that are drawn, given the reaction's
+    stoichiometry.
+
+    Protons and water are left out where they only balance the equation. One
+    that the reaction moves between compartments is what the reaction does:
+    without it NADH dehydrogenase, the cytochrome oxidases, ATP synthase and
+    every proton symporter lost the proton gradient that couples them, and
+    ATP synthase read as ADP + Pi -> ATP with nothing driving it.
+    """
+    consumed = {identity.species(m) for m, c in stoichiometry.items() if c < 0}
+    produced = {identity.species(m) for m, c in stoichiometry.items() if c > 0}
+    crossing = consumed & produced
+    return [[m for m in side if strip_compartment(m) not in SUPPRESSED
+             or identity.species(m) in crossing]
+            for side in sides]
 
 
 def compute_cofactor_scores(model):
@@ -195,6 +360,45 @@ def _candidate_pairs(rxn, formulas, cofactor_score, degrees):
     moved = ({identity.species(s) for s in subs}
              & {identity.species(p) for p in prods})
 
+    # Set the couples aside, if a transformation of something else is left.
+    couples = cofactor_couples(subs, prods, formulas) if USE_COUPLES else []
+    aside, halves, pays, loaded = set(), {}, set(), set()
+    if couples:
+        members = {m for couple in couples for m in couple}
+        # Even where nothing else is left, half a couple is no partner for a
+        # compound outside it: carbamate kinase is CO2 -> carbamoyl phosphate,
+        # not ATP -> carbamoyl phosphate. An acyl form is, being half cargo.
+        # Nor is a compound made in excess of its couple: adenylate kinase
+        # turns ATP and AMP into two ADP, one of them out of the AMP.
+        amount = {m.id: abs(c) for m, c in rxn.metabolites.items()}
+        for s, p in couples:
+            if not {_key(s), _key(p)} & set(_ACYL_CARRIERS):
+                if amount[s] <= amount[p]:
+                    halves[s] = p
+                if amount[p] <= amount[s]:
+                    halves[p] = s
+        # Two carrier couples and nothing else: NADPH pays for the glutathione
+        # that glutathione reductase makes, and for the thioredoxin.
+        pays = {m for s, p in couples if {_key(s), _key(p)} in _PAYING for m in (s, p)}
+        if len({frozenset(c) for c in couples}) < 2 or all(m in pays for m in members):
+            pays = set()
+        cargo = max([abs((formulas.get(s) or {}).get("C", 0)
+                         - (formulas.get(p) or {}).get("C", 0))
+                     for s, p in couples if {_key(s), _key(p)} & set(_ACYL_CARRIERS)],
+                    default=0)
+        if any(_outside_couples(s, p, members, cargo, formulas)
+               and moiety_score(formulas.get(s, {}), formulas.get(p, {}))
+               and not (identity.species(s) != identity.species(p)
+                        and moved & {identity.species(s), identity.species(p)})
+               for s in subs for p in prods):
+            aside = members
+        elif cargo:
+            # The acyl group is then the point, and its loaded form is on the
+            # line: pyruvate formate-lyase makes acetyl-CoA, and formate leaves.
+            loaded = {m for couple in couples
+                      if {_key(x) for x in couple} & set(_ACYL_CARRIERS)
+                      for m in couple if _key(m) not in _ACYL_CARRIERS}
+
     candidates = []
     unscored = []
     for s in subs:
@@ -236,6 +440,14 @@ def _candidate_pairs(rxn, formulas, cofactor_score, degrees):
             if (identity.species(s) != identity.species(p)
                     and moved & {identity.species(s), identity.species(p)}):
                 tier += 5          # above any two carriers
+            if s in aside or p in aside:
+                tier += _COUPLE_TIER
+            elif (s in halves or p in halves) and p != halves.get(s) and s != halves.get(p):
+                tier += 1
+            elif s in pays and p in pays:
+                tier += 1
+            elif loaded and not loaded & {s, p}:
+                tier += 1
 
             value = moiety_score(formulas.get(s, {}), formulas.get(p, {}))
             if not value and identity.species(s) == identity.species(p):
@@ -462,6 +674,9 @@ def _add_edge(D, u, v, rid):
         D.add_edge(u, v, rxns=[rid])
 
 
+BIOMASS_INPUTS = 10         # precursors from which a reaction making only currency is growth
+
+
 def build_compound_graph(model, reactions):
     """Reduce `reactions` (a list of cobra Reactions) to a CompoundGraph."""
     cofactor_score = compute_cofactor_scores(model)
@@ -549,6 +764,21 @@ def build_compound_graph(model, reactions):
     for rid, (rec, _) in pending.items():
         subs = [m for m, c in rec.stoichiometry.items() if c < 0]
         prods = [m for m, c in rec.stoichiometry.items() if c > 0]
+        # A growth reaction written without a biomass metabolite: dozens of
+        # precursors, and only ADP, phosphate and the like come out. None of
+        # those is what it makes, and drawn as if one were, every such reaction
+        # of a model ran to the same ADP. It ends on a node named after itself,
+        # as the one-sided biomass reactions above do.
+        # (Nor is the 2-oxoglutarate left of the glutamate that paid for the
+        # amino groups, which is how e_coli_core writes growth.)
+        inputs = drawn_sides(rec.stoichiometry, subs)[0]
+        if (len(inputs) >= BIOMASS_INPUTS and rid not in PAIR_OVERRIDES
+                and {p for p in prods if not _carrier_weight(p)}
+                <= {p for _, p in cofactor_couples(subs, prods, formulas)}):
+            pool = f"{rid}__pool"
+            touch(pool, name=rec.name, virtual=True)
+            roles[pool] = "sink"
+            rec.main_prod = pool
         rec.consumed = [m for m in subs if m != rec.main_sub]
         rec.produced = [m for m in prods if m != rec.main_prod]
 

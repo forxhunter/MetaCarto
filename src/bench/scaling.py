@@ -84,7 +84,7 @@ def main(argv=None):
     parser.add_argument("--max-cluster", type=int, default=120)
     args = parser.parse_args(argv)
 
-    import cobra
+    import layout_v2
     from src.layout.decompose import clusters
 
     everything = {}
@@ -103,20 +103,19 @@ def main(argv=None):
             continue
 
         t0 = time.perf_counter()
-        model = (cobra.io.load_json_model(path) if path.endswith(".json")
-                 else cobra.io.read_sbml_model(path))
+        model = layout_v2.load_model(path)
         load_s = time.perf_counter() - t0
 
         t0 = time.perf_counter()
-        groups = clusters(model, compute_cofactor_scores(model))
+        limits = {"max_size": args.max_cluster} if args.group_function else {}
+        groups = clusters(model, compute_cofactor_scores(model), **limits)
         if args.group_function:
             # The released collection is drawn with --group-function
             # --max-cluster 120, which merges pathway clusters into function
             # maps. Timing the unmerged clusters reports a different number of
             # maps than the release contains -- 305 against 93 for Recon3D --
             # and the manuscript then quotes two populations as one.
-            from layout_v2 import merge_by_function
-            groups = merge_by_function(groups, max_size=args.max_cluster)
+            groups = layout_v2.merge_by_function(groups, max_size=args.max_cluster)
         decompose_s = time.perf_counter() - t0
 
         rows = time_model(model, groups)

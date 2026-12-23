@@ -1,0 +1,33 @@
+{
+ "root": "data/v2_maps_rev5",
+ "fork_viewer": {
+  "label_overlaps": 0,
+  "label_on_node": 0,
+  "label_on_edge": 0,
+  "maps": 2759,
+  "clean_maps": 2759,
+  "reactions": 251422,
+  "per_reaction": 0.0,
+  "shrunk": 25035
+ },
+ "stock_escher": {
+  "label_overlaps": 12549,
+  "label_on_node": 25409,
+  "label_on_edge": 33395,
+  "maps": 2759,
+  "clean_maps": 248,
+  "reactions": 251422,
+  "per_reaction": 0.28379775835050236,
+  "shrunk": 876327
+ },
+ "placed_for_stock_escher": {
+  "label_overlaps": 0,
+  "label_on_node": 0,
+  "label_on_edge": 0,
+  "maps": 2759,
+  "clean_maps": 2759,
+  "reactions": 251422,
+  "per_reaction": 0.0,
+  "shrunk": 876327
+ }
+}

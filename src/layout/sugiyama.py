@@ -17,6 +17,7 @@ as a spine instead of a staircase. A barycenter x-assignment does not do this.
 
 import math
 import sys
+import zlib
 from dataclasses import dataclass, field
 
 INF = float("inf")
@@ -31,6 +32,9 @@ class ProperLayering:
     dummies: dict = field(default_factory=dict)     # dummy id -> (u, v) original edge
     chains: dict = field(default_factory=dict)      # (u, v) -> [dummy ids, top to bottom]
     reversed_edges: set = field(default_factory=set)
+    box_of: dict = field(default_factory=dict)      # frozenset(u, v) -> dummy holding its box
+    wrapped: bool = False                           # was any component too wide for a page
+    sizes: tuple = ({}, {})                         # (width, height) of every node, dummies too
 
 
 # --------------------------------------------------------------------------
@@ -99,8 +103,9 @@ def greedy_feedback_arc_set(D, reversal_cost=None):
 # 2. layer assignment
 # --------------------------------------------------------------------------
 
-def assign_layers(acyclic_edges, nodes, sinks=(), span=None):
-    """Longest-path layering. Returns {node: layer}.
+def assign_layers(acyclic_edges, nodes, sinks=(), span=None, weight=None,
+                  simplex=True):
+    """Longest-path layering, then network simplex. Returns {node: layer}.
 
     `span(u, v)` is the least number of layers an edge must cross (default 1).
     """
@@ -128,6 +133,10 @@ def assign_layers(acyclic_edges, nodes, sinks=(), span=None):
     for n in nodes:
         depth(n)
 
+    if simplex:
+        return network_simplex(acyclic_edges, nodes, layer, length,
+                               weight or (lambda u, v: 1.0))
+
     # Secreted / demanded metabolites belong at the bottom edge of the drawing,
     # the way curated maps put extracellular products on the border. Only pull
     # down true dead ends, so nothing mid-pathway gets stretched.
@@ -144,6 +153,177 @@ def assign_layers(acyclic_edges, nodes, sinks=(), span=None):
             for n in layer:
                 layer[n] -= base
     return layer
+
+
+SIMPLEX_LIMIT = 6000        # edges past which longest-path layering is kept
+
+
+def network_simplex(edges, nodes, layer, length, weight):
+    """Layers minimising the summed weighted length of all edges.
+
+    Longest-path layering is feasible, not short: a source goes to the top
+    however far down it is used, and every step beside a longer parallel route
+    is stretched. Total edge length is what decides how many edges cross each
+    layer, hence most crossings, and it is a linear program whose dual is a
+    minimum-cost flow, solved here by network simplex on spanning trees
+    (Gansner, Koutsofios, North and Vo, 1993), starting from the longest-path
+    layers. Bland's rule on both choices, so it ends and always the same way.
+    """
+    layer = dict(layer)
+    if not edges or len(edges) > SIMPLEX_LIMIT:
+        return layer
+    E = [(u, v, length(u, v), weight(u, v)) for u, v in edges]
+    slack = lambda e: layer[E[e][1]] - layer[E[e][0]] - E[e][2]
+    incident = {n: [] for n in nodes}
+    for i, (u, v, _, _) in enumerate(E):
+        incident[u].append(i)
+        incident[v].append(i)
+
+    seen = set()
+    for root in nodes:                     # one spanning tree per component
+        if root in seen:
+            continue
+        members, stack = [root], [root]
+        seen.add(root)
+        while stack:
+            for i in incident[stack.pop()]:
+                for n in E[i][:2]:
+                    if n not in seen:
+                        seen.add(n)
+                        members.append(n)
+                        stack.append(n)
+        if len(members) < 3:
+            continue
+        own = sorted({i for n in members for i in incident[n]})
+
+        # A tight spanning tree, grown from the root and shifted onto the
+        # nearest edge that touches it whenever it cannot grow.
+        inside, tree = {root}, set()
+        while len(inside) < len(members):
+            grew, best = False, None
+            for i in own:
+                u, v = E[i][:2]
+                if (u in inside) == (v in inside):
+                    continue
+                gap = slack(i)
+                if gap == 0:
+                    tree.add(i)
+                    inside.update((u, v))
+                    grew = True
+                elif best is None or gap < best[0]:
+                    best = (gap, i)
+            if not grew:
+                gap, i = best
+                step = gap if E[i][1] not in inside else -gap
+                for n in inside:
+                    layer[n] += step
+
+        surplus = {n: 0.0 for n in members}
+        for i in own:
+            surplus[E[i][0]] += E[i][3]
+            surplus[E[i][1]] -= E[i][3]
+        for _ in range(20 * len(own)):
+            # Root the tree; the cut value of a tree edge is the surplus of the
+            # subtree on its tail's side.
+            parent, order, links = {root: None}, [root], {n: [] for n in members}
+            for i in sorted(tree):
+                links[E[i][0]].append(i)
+                links[E[i][1]].append(i)
+            for n in order:
+                for i in links[n]:
+                    other = E[i][1] if E[i][0] == n else E[i][0]
+                    if i != parent[n]:
+                        parent[other] = i
+                        order.append(other)
+            total = dict(surplus)
+            leaving = None
+            for n in reversed(order[1:]):
+                i = parent[n]
+                up = E[i][0] if E[i][1] == n else E[i][1]
+                total[up] += total[n]
+                cut = total[n] if E[i][0] == n else -total[n]
+                if cut < -1e-9 and (leaving is None or i < leaving[0]):
+                    leaving = (i, n)
+            if leaving is None:
+                break
+            i, child = leaving
+            below, stack = {child}, [child]
+            while stack:
+                n = stack.pop()
+                for j in links[n]:
+                    if j != i:
+                        for o in E[j][:2]:
+                            if o not in below:
+                                below.add(o)
+                                stack.append(o)
+            tail_side = E[i][0] == child         # `below` holds the tail
+            entering = None
+            for j in own:
+                u, v = E[j][:2]
+                if (u in below) != (v in below) and (v in below) == tail_side:
+                    gap = slack(j)
+                    if entering is None or gap < entering[0]:
+                        entering = (gap, j)
+            if entering is None:
+                break
+            gap, j = entering
+            # Shift so that the entering edge becomes tight.
+            for n in below:
+                layer[n] += -gap if tail_side else gap
+            tree.discard(i)
+            tree.add(j)
+        top = min(layer[n] for n in members)
+        for n in members:
+            layer[n] -= top
+    return layer
+
+
+def keep_spines(edges, spines, reverse):
+    """Turn the edges that would pull a spine apart.
+
+    `spines` are directed node lists that belong on consecutive layers. An
+    edge that leaves a spine and comes back further down than its length
+    allows would stretch it; that last edge is drawn upwards instead. Returns
+    the edges, still acyclic: a node reachable from the turned edge's target
+    would have to re-enter the spine by an edge that was itself turned.
+    """
+    edges = list(edges)
+    for spine in spines:
+        position = {n: i for i, n in enumerate(spine)}
+        steps = set(zip(spine, spine[1:]))
+        if not steps <= set(edges):
+            continue                        # the arrangement broke it already
+        for node in spine[1:]:
+            succ, indegree = {}, {}
+            for u, v in edges:
+                succ.setdefault(u, []).append(v)
+                indegree[v] = indegree.get(v, 0) + 1
+                indegree.setdefault(u, 0)
+            depth = {spine[0]: 0}
+            ready = [n for n in indegree if not indegree[n]]
+            while ready:
+                u = ready.pop()
+                for v in succ.get(u, ()):
+                    if u in depth:
+                        depth[v] = max(depth.get(v, 0), depth[u] + 1)
+                    indegree[v] -= 1
+                    if not indegree[v]:
+                        ready.append(v)
+            turned = []
+            for u, v in edges:
+                if v == node and (u, v) not in steps and depth.get(u, -1) + 1 > position[node]:
+                    turned.append((v, u))
+                    if (v, u) in reverse:
+                        reverse.discard((v, u))
+                    else:
+                        reverse.add((u, v))
+                else:
+                    turned.append((u, v))
+            edges = list(dict.fromkeys(turned))
+    return edges
+
+
+SPINE_WEIGHT = 8.0          # a stretched spine costs this many stretched edges
 
 
 def _tighten_leaves(layer, pred, succ, length=lambda u, v: 1, passes=4):
@@ -230,8 +410,12 @@ def total_crossings(pl):
     return sum(_crossings_between(pl, i, index) for i in range(len(pl.layers) - 1))
 
 
-def reduce_crossings(pl, groups=None, sweeps=8):
+def reduce_crossings(pl, groups=None, sweeps=8, start=0):
     """Median heuristic + adjacent transpose.
+
+    `start` numbers the order the sweeps begin from: 0 is the order the nodes
+    came in, others are shuffles by a checksum of the node, the same in every
+    process.
 
     `groups` maps a node to a cluster key (compartment, or subsystem in the
     meta-layout). Nodes are kept contiguous within their cluster during
@@ -241,6 +425,9 @@ def reduce_crossings(pl, groups=None, sweeps=8):
     if not pl.layers:
         return pl
     groups = groups or {}
+    if start:
+        for layer in pl.layers:
+            layer.sort(key=lambda v: (zlib.crc32(f"{start}:{v}".encode()), str(v)))
 
     def group_key(v):
         if v in pl.dummies:
@@ -522,25 +709,45 @@ def _balance(runs):
 
 def layered_layout(D, width, height, sinks=(), groups=None, x_gap=40.0, y_gap=120.0,
                    fold_after=26, max_width=None,
-                   reversal_cost=None, sweeps=8, min_span=None):
+                   reversal_cost=None, sweeps=8, min_span=None, boxes=None,
+                   spines=(), start=0, simplex=True, wrap="rows"):
     """Full Sugiyama pass. Returns (positions, ProperLayering).
 
     `width`/`height` are per-node drawn extents; layer pitch adapts to the
     tallest node in each layer so that a ring motif can occupy a whole band
     without colliding with its neighbours.
+
+    `boxes` maps an edge to the (width, height) that what is drawn on it needs.
+    The dummy at the middle of the edge takes that size, so the edge is given
+    room the way a node is. `ProperLayering.box_of` records which dummy.
     """
     reverse = greedy_feedback_arc_set(D, reversal_cost)
     acyclic = [(v, u) if (u, v) in reverse else (u, v) for u, v in D.edges]
-    acyclic = [(u, v) for u, v in acyclic if u != v]
+    # Once each: an opposed pair of edges becomes the same edge twice here, and
+    # laid in twice its dummies stood twice in every layer they cross.
+    acyclic = list(dict.fromkeys((u, v) for u, v in acyclic if u != v))
 
-    layer = assign_layers(acyclic, list(D.nodes), sinks=sinks, span=min_span)
+    acyclic = keep_spines(acyclic, spines, reverse)
+    on_spine = {step for spine in spines for step in zip(spine, spine[1:])}
+
+    layer = assign_layers(acyclic, list(D.nodes), sinks=sinks, span=min_span,
+                          weight=lambda u, v: SPINE_WEIGHT if (u, v) in on_spine else 1.0,
+                          simplex=simplex)
     pl = build_proper_layering(acyclic, layer, reverse)
-    reduce_crossings(pl, groups=groups, sweeps=sweeps)
+    reduce_crossings(pl, groups=groups, sweeps=sweeps, start=start)
 
     dummy_width = 1.0
     full_width = dict(width)
     for d in pl.dummies:
         full_width[d] = dummy_width
+    height = dict(height)
+    for (u, v), (box_width, box_height) in (boxes or {}).items():
+        chain = pl.chains.get((u, v)) or pl.chains.get((v, u))
+        if chain:
+            middle = chain[len(chain) // 2]
+            full_width[middle], height[middle] = box_width, box_height
+            pl.box_of[frozenset((u, v))] = middle
+    pl.sizes = (full_width, height)
 
     xs = brandes_koepf(pl, full_width, x_gap)
 
@@ -555,7 +762,7 @@ def layered_layout(D, width, height, sinks=(), groups=None, x_gap=40.0, y_gap=12
     # Wrapping runs before folding: it changes the layer stack's height, which
     # is the quantity folding then decides on.
     xs, ys = wrap_wide_layers(pl, xs, ys, full_width, height, x_gap, y_gap,
-                              max_width)
+                              max_width, wrap)
     xs, ys = _fold_columns(pl, xs, ys, full_width, height, x_gap, y_gap, fold_after)
 
     pos = {v: (xs.get(v, 0.0), ys.get(v, 0.0)) for v in xs}
@@ -563,9 +770,10 @@ def layered_layout(D, width, height, sinks=(), groups=None, x_gap=40.0, y_gap=12
 
 
 WRAP_TOLERANCE = 1.5
+WRAP_ASPECT = 2.5          # width over height past which a component is a strip
 
 
-def wrap_wide_layers(pl, xs, ys, width, height, x_gap, y_gap, max_width):
+def wrap_wide_layers(pl, xs, ys, width, height, x_gap, y_gap, max_width, wrap="rows"):
     """Re-flow layers that are far wider than they are tall into sub-rows.
 
     `_fold_columns` handles the opposite problem -- a pathway so long it becomes
@@ -640,9 +848,28 @@ def wrap_wide_layers(pl, xs, ys, width, height, x_gap, y_gap, max_width):
     # a staircase forty rows long that crossed acetyl-CoA synthetase's 26
     # times. Cutting a layer in two saves at most half the width, so below
     # WRAP_TOLERANCE the alignment is worth more.
-    wide = {root for root, used in span.items() if used > WRAP_TOLERANCE * max_width}
+    #
+    # And width alone is no reason: a component as tall as it is wide is a
+    # good page. iAF692's carbohydrate map, twelve layers of 1.1 : 1, was cut
+    # into rows for being wider than the budget, and its lines then ran back
+    # through every row: 26 crossings became 231. Only a strip is wrapped.
+    tall = {}
+    for layer in pl.layers:
+        per_component = {}
+        for v in layer:
+            root = find(v)
+            per_component[root] = max(per_component.get(root, 0.0), height.get(v, 0.0))
+        for root, h in per_component.items():
+            tall[root] = tall.get(root, 0.0) + h + y_gap
+    wide = {root for root, used in span.items()
+            if used > max(WRAP_TOLERANCE * max_width, WRAP_ASPECT * tall[root])}
+    pl.wrapped = bool(wide)
     if not wide:
         return xs, ys
+    if wrap == "slabs":
+        return _stack_slabs(pl, xs, ys, width, height, x_gap, y_gap,
+                            {v: find(v) for layer in pl.layers for v in layer
+                             if find(v) in wide})
 
     new_xs, new_ys = dict(xs), dict(ys)
     cursor = None
@@ -679,6 +906,59 @@ def wrap_wide_layers(pl, xs, ys, width, height, x_gap, y_gap, max_width):
         cursor = row_y
 
     return new_xs, new_ys
+
+
+SLAB_ASPECT = 1.3          # width over height a stack of slabs aims at
+
+
+def _stack_slabs(pl, xs, ys, width, height, x_gap, y_gap, component):
+    """Cut a component too wide for the page into upright slabs, and stack them.
+
+    Cutting every layer into rows keeps the order within a layer and nothing
+    else: each short chain running down the page is cut at every step. A wide
+    shallow component is mostly such chains -- a fatty acid to its CoA ester
+    to a pool, sixty times over -- side by side. A slab keeps the chains in it
+    whole and aligned, and only what runs from one slab to another is drawn
+    long. The cuts are made where the fewest lines cross them.
+    """
+    xs, ys = dict(xs), dict(ys)
+    members = {}
+    for v, root in component.items():
+        members.setdefault(root, []).append(v)
+    for nodes in members.values():
+        half = lambda v, size: size.get(v, 0.0) / 2.0
+        left = min(xs[v] - half(v, width) for v in nodes)
+        right = max(xs[v] + half(v, width) for v in nodes)
+        top = min(ys[v] - half(v, height) for v in nodes)
+        tall = max(ys[v] + half(v, height) for v in nodes) - top + y_gap
+        count = max(2, round(math.sqrt((right - left) / (SLAB_ASPECT * tall))))
+        spans = sorted((min(xs[v], xs[w]), max(xs[v], xs[w]))
+                       for v in nodes for w in pl.next.get(v, ()))
+        centres = sorted({xs[v] for v in nodes if v not in pl.dummies})
+        places = [(a + b) / 2.0 for a, b in zip(centres, centres[1:])]
+        cuts, pitch = [], (right - left) / count
+        for k in range(1, count):
+            ideal = left + k * pitch
+            near = [c for c in places if abs(c - ideal) < 0.35 * pitch
+                    and (not cuts or c > cuts[-1])]
+            if near:
+                cuts.append(min(near, key=lambda c: (
+                    sum(a < c < b for a, b in spans), abs(c - ideal))))
+        slabs = [[] for _ in range(len(cuts) + 1)]
+        for v in nodes:
+            slabs[sum(xs[v] > c for c in cuts)].append(v)
+        cursor = top
+        for slab in slabs:
+            if not slab:
+                continue
+            x0 = min(xs[v] - half(v, width) for v in slab)
+            y0 = min(ys[v] - half(v, height) for v in slab)
+            depth = max(ys[v] + half(v, height) for v in slab) - y0
+            for v in slab:
+                xs[v] += left - x0
+                ys[v] += cursor - y0
+            cursor += depth + y_gap
+    return xs, ys
 
 
 def _fold_columns(pl, xs, ys, width, height, x_gap, y_gap, fold_after):

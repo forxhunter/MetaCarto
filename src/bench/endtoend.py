@@ -87,7 +87,8 @@ REPORTED = ("flow_agreement", "straight_continuation",
             "text_collisions_per_reaction", "lines_on_metabolites_per_reaction",
             "node_overlaps_per_reaction", "axis_aligned", "longest_run_ratio")
 # Kept in the result file beside those, not in the printed table.
-ALSO = ("backbone_crossings_per_reaction", "passing_crossings_per_reaction",
+ALSO = ("area_per_reaction", "backbone_crossings_per_reaction", "passing_crossings_per_reaction",
+        "compound_overlaps_per_reaction", "arrow_overlaps_per_reaction",
         "lines_together_per_reaction", "node_overlaps_unrelated_per_reaction",
         "backbone_crossings", "passing_crossings",
         # `crossings` is any contact between two reactions' ink away from a
@@ -268,9 +269,11 @@ def _bipartite_map(reactions, name, cofactor_score, clone, seed, model=None, flo
         rnode = ("r", reaction.id)
         nodes.append(rnode)
         sizes[rnode] = MARKER_SIZE
+        drawn = set(compound.drawn_sides({m.id: c for m, c in reaction.metabolites.items()},
+                                         [m.id for m in reaction.metabolites])[0])
         for met in reaction.metabolites:
-            # Protons and water are never drawn by MetaCarto either.
-            if strip_compartment(met.id) in compound.SUPPRESSED:
+            # The same protons and water as MetaCarto: those that cross a membrane.
+            if met.id not in drawn:
                 continue
             if clone == "sides":
                 currency = reaction.id in pairs and met.id not in pairs[reaction.id]
@@ -523,8 +526,14 @@ def measure(escher_map, pairs, labels=True):
     crossings, self_crossings = met["between"], met["within"]
     backbone, passing = spine["between"], met["cross"]
     flow, straight = _readability(body, pairs)
+    xs = [n["x"] for n in body["nodes"].values()]
+    ys = [n["y"] for n in body["nodes"].values()]
+    area = (max(xs) - min(xs)) * (max(ys) - min(ys))
     return {
         "reactions": len(body["reactions"]),
+        # Room taken: any drawing has fewer crossings if it is spread out, and
+        # smaller type once it is fitted to a page.
+        "area_per_reaction": area / reactions,
         "crossings": crossings,
         "backbone_crossings": backbone,
         "passing_crossings": passing,
@@ -547,6 +556,8 @@ def measure(escher_map, pairs, labels=True):
         "lines_on_metabolites_per_reaction": (ink["line_on_node"] + ink["own_line_on_stub"]
                                               + ink["stub_through_end"]) / reactions,
         "node_overlaps_per_reaction": overlaps["node_on_node"] / reactions,
+        "compound_overlaps_per_reaction": overlaps["compound_on_node"] / reactions,
+        "arrow_overlaps_per_reaction": overlaps["arrow_on_arrow"] / reactions,
         "axis_aligned": values["axis_aligned"],
         "longest_run_ratio": values["longest_run_ratio"],
     }

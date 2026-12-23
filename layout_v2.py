@@ -203,7 +203,7 @@ def metabolite_groups(reactions):
 
 
 def emit(model, reactions, name, out_dir, want_preview, use_fba, verbose, pitch,
-         groups=None, write=True, parts=None):
+         groups=None, write=True, parts=None, stock_labels=False):
     """Lay out one cluster; `write=False` keeps it in memory as a tile only.
 
     A whole-model map still needs every cluster drawn, but it does not need
@@ -211,10 +211,14 @@ def emit(model, reactions, name, out_dir, want_preview, use_fba, verbose, pitch,
     opens, and they then go stale the moment cluster naming changes.
     """
     result = layout_reactions(model, reactions, name, author=AUTHOR,
-                              use_fba=use_fba, verbose=verbose, groups=groups)
+                              use_fba=use_fba, verbose=verbose, groups=groups,
+                              label_options=(render.stock_label_options(reactions)
+                                             if stock_labels else None))
     if result is None:
         print(f"  {name}: no drawable structure, skipped")
         return None
+    if stock_labels:
+        result.escher_map = render.as_stock(result.escher_map)
     region, pathways = parts or (None, [(name, reactions)])
     render.annotate_pathways(result.escher_map, pathways, region)
     if write:
@@ -271,6 +275,11 @@ def main(argv=None):
     parser.add_argument("--pairs", metavar="FILE",
                         help="lines of `reaction substrate product`: draw these reactions "
                              "along the pair given instead of the one chosen")
+    parser.add_argument("--stock-labels", action="store_true",
+                        help="place the labels for Escher as it is distributed, which "
+                             "writes full BiGG ids at fixed sizes, instead of for the "
+                             "short, resizable labels of this project's viewer "
+                             "(per-pathway maps only)")
     parser.add_argument("--canvas", action="store_true",
                         help="also draw the whole model on one densely packed "
                              "canvas (<model>_Canvas), planned on the pathways' "
@@ -374,7 +383,8 @@ def main(argv=None):
                 tile = emit(model, reactions, name, out_dir, args.preview,
                             not args.no_fba, not args.quiet, LAYER_GAP,
                             write=not (args.combined_only or args.canvas_only),
-                            parts=page_members.get(name))
+                            parts=page_members.get(name),
+                            stock_labels=args.stock_labels)
                 written.add(file_stem(name) + ".json")
                 if tile is not None:
                     tiles.append((name, tile))

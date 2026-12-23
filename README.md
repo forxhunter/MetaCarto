@@ -220,6 +220,9 @@ python layout_v2.py --model e_coli_core --preview
 python layout_v2.py --model Recon3D --group-function --max-cluster 120
 python layout_v2.py --model iML1515 --canvas-only --preview   # the whole model on one canvas
 
+# For Escher as it is distributed, which writes full BiGG ids at fixed sizes: labels placed for that.
+python layout_v2.py --model e_coli_core --stock-labels
+
 # The published v2 collection, in one command. `--max-cluster 120` is part of
 # it: without it the same models give roughly a third as many, larger maps.
 python layout_v2.py --all --group-function --max-cluster 120 --canvas --out data/v2_maps

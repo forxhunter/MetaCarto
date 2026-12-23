@@ -1,22 +1,22 @@
 {
-  "commit": "9e3067a",
+  "commit": "2ff366d",
   "model": "iYO844",
   "kegg_reactions_drawn": 2895,
   "variants": {
     "full": {
-      "considered": 450,
-      "agree": 426,
-      "rate": 0.9466666666666667
+      "considered": 453,
+      "agree": 443,
+      "rate": 0.977924944812362
     },
     "no_cofactor_tiering": {
-      "considered": 450,
-      "agree": 398,
-      "rate": 0.8844444444444445
+      "considered": 453,
+      "agree": 402,
+      "rate": 0.8874172185430463
     },
     "no_cofactor_handling": {
-      "considered": 450,
-      "agree": 265,
-      "rate": 0.5888888888888889
+      "considered": 453,
+      "agree": 269,
+      "rate": 0.5938189845474614
     }
   },
   "metdraw": {

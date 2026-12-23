@@ -1,12 +1,12 @@
 {
-  "commit": "9e3067a",
+  "commit": "2ff366d",
   "model": "iJO1366",
   "kegg_reactions_drawn": 2895,
   "variants": {
     "full": {
       "considered": 673,
-      "agree": 640,
-      "rate": 0.950965824665676
+      "agree": 656,
+      "rate": 0.974739970282318
     },
     "no_cofactor_tiering": {
       "considered": 673,
@@ -15,8 +15,8 @@
     },
     "no_cofactor_handling": {
       "considered": 673,
-      "agree": 398,
-      "rate": 0.5913818722139673
+      "agree": 399,
+      "rate": 0.5928677563150074
     }
   },
   "metdraw": {

@@ -1,12 +1,12 @@
 {
-  "commit": "9e3067a",
+  "commit": "2ff366d",
   "model": "iAF692",
   "kegg_reactions_drawn": 2895,
   "variants": {
     "full": {
       "considered": 284,
-      "agree": 263,
-      "rate": 0.926056338028169
+      "agree": 277,
+      "rate": 0.9753521126760564
     },
     "no_cofactor_tiering": {
       "considered": 284,

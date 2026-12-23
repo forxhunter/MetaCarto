@@ -6,6 +6,7 @@ would not have caught any of them.
 """
 
 import json
+import math
 import re
 import os
 
@@ -759,6 +760,7 @@ def _respelled(core_model, style):
     for n, rxn in enumerate(sorted(model.reactions, key=lambda r: r.id)):
         old = rxn.id
         rxn.id = f"MAR{n:05d}" if style == "human" else f"r_{n:04d}"
+        back[f"{rxn.id}__pool"] = f"{old}__pool"      # the node growth ends on
         if style == "yeast":
             rxn.annotation = {}
         reactions[rxn.id] = old
@@ -1057,8 +1059,7 @@ def test_caller_text_is_what_the_box_is_reserved_for(core_model, core_clusters):
     # checked at the size the node actually carries.
     for node in longs:
         base = node.get("font_size_base", render.ESCHER_DEFAULT_FONT_BASE)
-        expect = (len(long_name) * base * render.METABOLITE_FONT_FACTOR
-                  * render.CHAR_WIDTH_RATIO)
+        expect = render.text_em(long_name) * base * render.METABOLITE_FONT_FACTOR
         assert abs(node["label_w"] - expect) < 0.05, (
             "the reserved box must be the caller's text, not the short form")
     assert hidden and all(n.get("label_hidden") and n["label_w"] == 0
@@ -1078,8 +1079,10 @@ def test_default_options_change_nothing(core_model, core_clusters):
 
 
 def test_recovery_never_moves_a_label_further_away(core_model, core_clusters):
-    """Same layout with and without the recovery pass: every label ends at
-    most as far from what it names as it started."""
+    """Same layout with and without the recovery pass: every label's box ends
+    at most as far from what it names as it started. (Its left edge may not:
+    a label moved from the right of a node to the left of it is anchored a
+    label's width further away and is nearer all the same.)"""
     import math
     from src.layout import render
     from src.layout.engine import layout_reactions
@@ -1089,8 +1092,11 @@ def test_recovery_never_moves_a_label_further_away(core_model, core_clusters):
         out = {}
         for key, n in emap[1]["nodes"].items():
             if n.get("node_type") == "metabolite" and "label_x" in n:
-                out[key] = math.hypot(n["label_x"] - n["x"],
-                                      n["label_y"] - n["y"])
+                w, h = render.label_box(n["label_text"], n["font_size_base"],
+                                        render.METABOLITE_FONT_FACTOR)
+                out[key] = math.hypot(
+                    max(n["label_x"] - n["x"], n["x"] - n["label_x"] - w, 0.0),
+                    max(abs(n["label_y"] - n["y"]) - h / 2.0, 0.0))
         return out
 
     big = render.LabelOptions(font_base=40.0)
@@ -1099,7 +1105,7 @@ def test_recovery_never_moves_a_label_further_away(core_model, core_clusters):
     after = dists(layout_reactions(
         core_model, rxns, name,
         label_options=render.LabelOptions(font_base=40.0, recover=True)).escher_map)
-    worse = [k for k in before if after[k] > before[k] + 40.0 * 1.1 * 3]
+    worse = [k for k in before if after[k] > before[k] + 0.1]
     assert not worse, worse
 
 
@@ -1483,14 +1489,14 @@ def test_a_main_pair_can_be_set_by_the_user(core_model, tmp_path):
     from src.layout import compound
     mals = [core_model.reactions.get_by_id("MALS")]
     before = compound.build_compound_graph(core_model, mals).reactions["MALS"]
-    assert (before.main_sub, before.main_prod) == ("accoa_c", "mal__L_c")
+    assert (before.main_sub, before.main_prod) == ("glx_c", "mal__L_c")
 
     listing = tmp_path / "pairs.tsv"
-    listing.write_text("# reaction substrate product\nMALS\tmal__L_c\tglx_c\n", encoding="utf-8")
+    listing.write_text("# reaction substrate product\nMALS\tmal__L_c\taccoa_c\n", encoding="utf-8")
     try:
         compound.set_pair_overrides(compound.read_pair_overrides(str(listing), core_model))
         after = compound.build_compound_graph(core_model, mals).reactions["MALS"]
-        assert (after.main_sub, after.main_prod) == ("glx_c", "mal__L_c")   # put the right way round
+        assert (after.main_sub, after.main_prod) == ("accoa_c", "mal__L_c")   # put the right way round
     finally:
         compound.set_pair_overrides(None)
 
@@ -1565,3 +1571,394 @@ def test_map_files_anchor_labels_where_escher_draws_them(core_model, core_cluste
     assert back[1]["nodes"][key]["label_y"] == pytest.approx(node["label_y"])
     assert metrics.score(back)["label_overlaps"] == metrics.score(escher_map)["label_overlaps"]
     assert render.from_viewer(escher_map) is escher_map       # an unmarked map is left alone
+
+
+# --- cofactor couples, protons, spines, ladders -----------------------------
+
+def test_a_cofactor_couple_is_not_what_the_reaction_is_about():
+    """Glutamine is spent to glutamate, succinyl-CoA to CoA, ATP to ADP; the
+    pair drawn is what is left. Each of these was drawn along its couple."""
+    from src.layout.compound import build_compound_graph
+    model = _optional_model("iJO1366")
+    expected = {
+        "CTPS2": ("utp_c", "ctp_c"), "GMPS2": ("xmp_c", "gmp_c"),
+        "ASNS1": ("asp__L_c", "asn__L_c"), "GTHS": ("glucys_c", "gthrd_c"),
+        "HSST": ("hom__L_c", "suchms_c"), "SERAT": ("ser__L_c", "acser_c"),
+        "AST": ("arg__L_c", "sucarg_c"), "ADK1": ("amp_c", "adp_c"),
+        # Still about the acyl group, or about the carrier itself.
+        "PDH": ("pyr_c", "accoa_c"), "PTAr": ("accoa_c", "actp_c"),
+        "PFL": ("pyr_c", "accoa_c"), "TRDR": ("trdox_c", "trdrd_c"),
+    }
+    reactions = [model.reactions.get_by_id(r) for r in expected]
+    records = build_compound_graph(model, reactions).reactions
+    drawn = {r: (records[r].main_sub, records[r].main_prod) for r in expected}
+    assert drawn == expected
+
+
+def test_protons_are_drawn_where_they_cross_a_membrane(core_model):
+    from src.layout.engine import layout_reactions
+    ids = ["ATPS4r", "NADH16", "CYTBD", "PFK", "GAPD"]
+    body = layout_reactions(core_model, [core_model.reactions.get_by_id(i) for i in ids],
+                            "protons").escher_map[1]
+    protons = {}
+    for reaction in body["reactions"].values():
+        ends = {e for s in reaction["segments"].values()
+                for e in (s["from_node_id"], s["to_node_id"])}
+        protons[reaction["bigg_id"]] = sorted(
+            body["nodes"][e]["bigg_id"] for e in ends
+            if body["nodes"][e].get("bigg_id") in ("h_c", "h_e", "h2o_c"))
+    assert protons == {"ATPS4r": ["h_c", "h_e"], "NADH16": ["h_c", "h_e"],
+                       "CYTBD": ["h_c", "h_e"], "PFK": [], "GAPD": []}
+
+
+def _core_carbon(core_model):
+    from src.layout.engine import layout_reactions
+    ids = ("PGI PFK FBP FBA TPI GAPD PGK PGM ENO PYK PPS PDH G6PDH2r PGL GND RPI RPE TKT1 "
+           "TKT2 TALA CS ACONTa ACONTb ICDHyr AKGDH SUCOAS SUCDi FRD7 FUM MDH ICL MALS PPC PPCK").split()
+    return layout_reactions(core_model, [core_model.reactions.get_by_id(i) for i in ids], "core")
+
+
+def test_glycolysis_is_one_unbroken_line(core_model):
+    """Every step from glucose 6-phosphate to pyruvate spans one layer. The
+    first used to span seven, pushed down by the pentose phosphate pathway."""
+    result = _core_carbon(core_model)
+    layer = result.layering.layer_of
+    line = ["g6p_c", "f6p_c", "fdp_c", "g3p_c", "13dpg_c", "3pg_c", "2pg_c", "pep_c", "pyr_c"]
+    steps = [abs(layer[b] - layer[a]) for a, b in zip(line, line[1:])]
+    assert all(s == 1 for i, s in enumerate(steps) if i != 2), steps
+    assert steps[2] <= 2, steps                  # through dihydroxyacetone phosphate
+
+
+def test_the_tca_cycle_turns_clockwise_beside_acetyl_coa(core_model):
+    result = _core_carbon(core_model)
+    pos = result.pos
+    ring = ["oaa_c", "cit_c", "icit_c", "akg_c", "succoa_c", "succ_c", "fum_c", "mal__L_c"]
+    area = sum(pos[a][0] * pos[b][1] - pos[b][0] * pos[a][1]
+               for a, b in zip(ring, ring[1:] + ring[:1]))
+    assert area > 0                              # y grows downwards on the page
+    centre = tuple(sum(pos[n][i] for n in ring) / len(ring) for i in (0, 1))
+    radius = math.dist(pos["cit_c"], centre)
+    assert math.dist(pos["accoa_c"], centre) < 3.5 * radius
+
+
+def test_a_large_fan_is_a_ladder_without_crossings():
+    """Fifty precursors of growth, fanned on one circle, crossed 4165 times."""
+    from src.layout.crossings import meetings
+    from src.layout.engine import layout_reactions
+    model = _optional_model("iSB619")
+    growth = max(model.reactions, key=lambda r: len(r.metabolites))
+    body = layout_reactions(model, [growth], "growth").escher_map[1]
+    assert len(body["nodes"]) > 40
+    assert meetings(body)["within"] == 0
+
+
+def test_network_simplex_finds_the_shortest_layers():
+    """Against exhaustive search on small random graphs."""
+    import itertools
+    import random
+    from src.layout.sugiyama import assign_layers
+    for seed in range(25):
+        rng = random.Random(seed)
+        nodes = list(range(6))
+        edges = [(a, b) for a, b in itertools.combinations(nodes, 2) if rng.random() < 0.45]
+        weight = {e: rng.randint(1, 5) for e in edges}
+        cost = lambda layer: sum(weight[e] * (layer[e[1]] - layer[e[0]]) for e in edges)
+        got = assign_layers(edges, nodes, weight=lambda u, v: weight[u, v])
+        assert all(got[b] > got[a] for a, b in edges)
+        best = min(cost(layer) for layer in itertools.product(range(6), repeat=6)
+                   if all(layer[b] > layer[a] for a, b in edges)) if edges else 0
+        assert cost(got) <= best
+
+
+def test_a_strip_is_cut_into_slabs_that_keep_their_chains():
+    """RECON1's fatty acids run to a few pools in sixty short chains, twenty
+    times wider than tall. Cut into rows layer by layer it had 663 crossings."""
+    from src.layout.sugiyama import layered_layout
+    import networkx as nx
+    D = nx.DiGraph()
+    for i in range(60):
+        nx.add_path(D, [f"acid{i:02d}", f"ester{i:02d}", f"pool{i // 15}"])
+    size = {n: 160.0 for n in D}, {n: 80.0 for n in D}
+    nx.add_path(D, ["pool0", "all"]); D.add_edges_from((f"pool{k}", "all") for k in (1, 2, 3))
+    size = {n: 160.0 for n in D}, {n: 80.0 for n in D}
+    pos, layering = layered_layout(D, *size, max_width=2000.0, wrap="slabs")
+    assert layering.wrapped
+    upright = sum(abs(pos[f"acid{i:02d}"][0] - pos[f"ester{i:02d}"][0]) < 1.0 for i in range(60))
+    assert upright >= 55
+    xs, ys = zip(*pos.values())
+    assert (max(xs) - min(xs)) < 6.0 * (max(ys) - min(ys))
+
+
+def test_one_methyltransferase_closes_the_methionine_cycle():
+    """Every methyltransferase turns SAM into SAH; only one may give up its
+    own substrate to close the ring."""
+    import layout_v2
+    from src.layout.compound import build_compound_graph
+    from src.layout.direction import orient_compound_graph
+
+    model = layout_v2.load_model(os.path.join("data", "bigg", "models", "iMM904.json"))
+    wanted = ["NNMT", "DIPS", "UPP3MT", "SAM24MT", "METAT", "AHCi", "METS", "HCYSMT"]
+    cgraph = build_compound_graph(model, [model.reactions.get_by_id(r) for r in wanted
+                                          if r in model.reactions])
+    orient_compound_graph(cgraph, model=model, use_fba=False)
+    assert cgraph.canonical_rings
+    on_arc = [r for r in ("NNMT", "DIPS", "UPP3MT", "SAM24MT")
+              if {cgraph.reactions[r].main_sub, cgraph.reactions[r].main_prod}
+              == {"amet_c", "ahcys_c"}]
+    assert len(on_arc) <= 1
+    pairs = [(cgraph.reactions[r].main_sub, cgraph.reactions[r].main_prod) for r in ("NNMT",)
+             if r not in on_arc]
+    assert pairs in ([], [("ncam_c", "1mncam_c")])
+
+
+def test_three_reactions_on_one_ring_step_have_a_line_each():
+    """The middle of three lanes has offset zero, which put it on the first."""
+    import layout_v2
+    from src.layout import engine
+
+    model = layout_v2.load_model(os.path.join("data", "bigg", "models", "iJO1366.json"))
+    wanted = ["CS", "ACONTa", "ACONTb", "ICDHyr", "AKGDH", "SUCOAS", "SUCDi", "FRD2", "FRD3",
+              "FUM", "MDH", "MDH2", "MDH3"]
+    body = engine.layout_reactions(model, [model.reactions.get_by_id(r) for r in wanted],
+                                   "TCA").escher_map[1]
+    mids = {}
+    for reaction in body["reactions"].values():
+        for segment in reaction["segments"].values():
+            node = body["nodes"][str(segment["from_node_id"])]
+            if node["node_type"] == "midmarker":
+                mids[reaction["bigg_id"]] = (node["x"], node["y"])
+    for step in (("SUCDi", "FRD2", "FRD3"), ("MDH", "MDH2", "MDH3")):
+        for i, a in enumerate(step):
+            for b in step[i + 1:]:
+                assert math.dist(mids[a], mids[b]) > 22.0, (a, b)
+
+
+def test_unrelated_routes_do_not_turn_on_one_spot():
+    """Two routes of reactions with nothing in common, bending at one point,
+    read as one line that branches; one of them steps aside."""
+    from types import SimpleNamespace
+    from src.layout import render
+
+    def node(kind, x, y):
+        return {"node_type": kind, "x": float(x), "y": float(y), "node_is_primary": True}
+
+    nodes = {"a": node("metabolite", 0, 0), "p": node("multimarker", 0, 300),
+             "q": node("multimarker", 300, 300), "b": node("metabolite", 300, 600),
+             "c": node("metabolite", 600, 0), "r": node("multimarker", 600, 300),
+             "s": node("multimarker", 300, 300), "d": node("metabolite", 300, -300)}
+
+    def chain(*ids):
+        return {"segments": {str(i): {"from_node_id": u, "to_node_id": v, "b1": None, "b2": None}
+                             for i, (u, v) in enumerate(zip(ids, ids[1:]))}}
+
+    builder = SimpleNamespace(nodes=nodes, reactions={"R1": chain("a", "p", "q", "b"),
+                                                      "R2": chain("c", "r", "s", "d")})
+    fixed = {k: (nodes[k]["x"], nodes[k]["y"]) for k in "abcd"}
+    render._part_corners(builder)
+    assert math.dist((nodes["q"]["x"], nodes["q"]["y"]),
+                     (nodes["s"]["x"], nodes["s"]["y"])) >= render.CORNER_GAP
+    assert fixed == {k: (nodes[k]["x"], nodes[k]["y"]) for k in "abcd"}
+    for reaction in builder.reactions.values():         # still orthogonal
+        for q in reaction["segments"].values():
+            u, v = nodes[q["from_node_id"]], nodes[q["to_node_id"]]
+            assert u["x"] == v["x"] or u["y"] == v["y"]
+
+
+def _shaft_free_heads(escher_map):
+    """Arrowheads on a primary metabolite whose line turns under the disc, so
+    that nothing is seen behind the head."""
+    nodes = escher_map[1]["nodes"]
+    out = []
+    for reaction in escher_map[1]["reactions"].values():
+        makes = {m["bigg_id"] for m in reaction["metabolites"]
+                 if m["coefficient"] > 0 or reaction["reversibility"]}
+        at = {}
+        for segment in reaction["segments"].values():
+            for end in (segment["from_node_id"], segment["to_node_id"]):
+                at.setdefault(end, []).append(segment)
+        for segment in reaction["segments"].values():
+            for m, t in ((segment["from_node_id"], segment["to_node_id"]),
+                         (segment["to_node_id"], segment["from_node_id"])):
+                node, turn = nodes[m], nodes[t]
+                if (node["node_type"] != "metabolite" or not node["node_is_primary"]
+                        or node["bigg_id"] not in makes or segment.get("b1")):
+                    continue
+                dx, dy = node["x"] - turn["x"], node["y"] - turn["y"]
+                length = math.hypot(dx, dy)
+                if not 1.0 <= length < 34.0:
+                    continue
+                for after in at[t]:
+                    if after is segment:
+                        continue
+                    far = nodes[after["to_node_id"] if after["from_node_id"] == t
+                                else after["from_node_id"]]
+                    ex, ey = turn["x"] - far["x"], turn["y"] - far["y"]
+                    if dx * ex + dy * ey > 0.9 * length * math.hypot(ex, ey):
+                        break
+                else:
+                    out.append((reaction["bigg_id"], node["bigg_id"]))
+    return out
+
+
+def test_an_arrowhead_has_a_line_behind_it(core_model, core_clusters, monkeypatch):
+    """Nudging a run aside left the step under the metabolite's disc: 5,197
+    heads in the collection pointed at a compound from nowhere. What is left is
+    where every way out would run into something else."""
+    from src.layout import render
+    from src.layout.engine import layout_reactions
+    from layout_v2 import merge_by_function
+    name, reactions = max(merge_by_function(core_clusters, max_size=120).items(),
+                          key=lambda kv: (len(kv[1]), kv[0]))
+
+    def heads():
+        return len(_shaft_free_heads(layout_reactions(core_model, reactions, name).escher_map))
+
+    assert heads() <= 1
+    monkeypatch.setattr(render, "_lead_out", lambda builder: None)
+    assert heads() >= 3
+
+
+def test_a_turn_under_a_disc_moves_out_along_its_route():
+    from types import SimpleNamespace
+    from src.layout import render
+
+    def node(kind, x, y):
+        return {"node_type": kind, "x": float(x), "y": float(y), "node_is_primary": True}
+
+    def build(length, blocker=None):
+        nodes = {"m": node("metabolite", 0, 0), "t": node("multimarker", 20, 0),
+                 "u": node("multimarker", 20, length), "v": node("multimarker", 300, length)}
+        if blocker:
+            nodes["x"] = node("metabolite", *blocker)
+        ids = "mtuv"
+        segments = {str(i): {"from_node_id": a, "to_node_id": b, "b1": None, "b2": None}
+                    for i, (a, b) in enumerate(zip(ids, ids[1:]))}
+        builder = SimpleNamespace(nodes=nodes, reactions={"R": {"segments": segments}})
+        render._lead_out(builder)
+        return builder
+
+    long = build(300)
+    assert (long.nodes["t"]["x"], long.nodes["t"]["y"]) == (20.0, render.LEAD_OUT[0])
+    short = build(30)                       # no room for a turn: the step is dropped
+    assert "t" not in short.nodes
+    ends = [(s["from_node_id"], s["to_node_id"]) for s in short.reactions["R"]["segments"].values()]
+    assert ends == [("m", "u"), ("u", "v")]
+
+
+def test_labels_are_measured_in_the_font_escher_sets():
+    """At 0.58 em a character, capitals came out wider than their box and were
+    drawn across the line the box had been kept off."""
+    from src.layout import render, textmetrics
+    for text in ("ACONTa", "GAPD", "glyoxylate", "D-Fructose 6-phosphate"):
+        width, _h = render.label_box(text, 20.0, render.REACTION_FONT_FACTOR)
+        assert width == pytest.approx(
+            20.0 * render.REACTION_FONT_FACTOR * textmetrics.arial_bold(text))
+    assert render.text_em("MMMM") > 4 * render.CHAR_WIDTH_RATIO > render.text_em("illi")
+
+
+def test_stock_labels_are_clean_in_escher_as_distributed(core_model, core_clusters, tmp_path):
+    """Escher as distributed writes full ids at 20 and 30 px whatever the map
+    says; `--stock-labels` places the labels for that."""
+    import layout_v2
+    from src.layout import metrics, render
+    from src.layout.engine import LAYER_GAP
+    name, reactions = _largest_cluster(core_model, core_clusters)
+    made = layout_v2.emit(core_model, reactions, name, str(tmp_path), False, True,
+                          False, LAYER_GAP, stock_labels=True)
+    path = next(p for p in tmp_path.iterdir() if p.suffix == ".json")
+    written = render.from_viewer(render.as_stock(json.loads(path.read_text(encoding="utf-8"))))
+    values = metrics.score(written)
+    assert (values["label_overlaps"], values["label_on_node"], values["label_on_edge"]) == (0, 0, 0)
+    assert all(n["label_text"] == n["bigg_id"] for n in made[1]["nodes"].values()
+               if n["node_type"] == "metabolite")
+
+
+def test_the_finishing_passes_only_ever_help(core_model, core_clusters, monkeypatch):
+    """A run takes the track, and a reaction's cofactors the place, that crosses
+    least -- and not at the price of ink on a compound or on an arrow."""
+    from src.layout import metrics, render
+    from src.layout.crossings import meetings
+    from src.layout.engine import layout_reactions
+    from layout_v2 import merge_by_function
+    name, reactions = max(merge_by_function(core_clusters, max_size=120).items(),
+                          key=lambda kv: (len(kv[1]), kv[0]))
+
+    def drawn():
+        made = layout_reactions(core_model, reactions, name).escher_map
+        return (meetings(made[1])["cross"], metrics.ink_on_nodes(made)["line_on_node"],
+                sorted(r["bigg_id"] for r in made[1]["reactions"].values()),
+                sorted(n["bigg_id"] for n in made[1]["nodes"].values()
+                       if n["node_type"] == "metabolite"))
+
+    after = drawn()
+    for name_of in ("_uncross_runs", "_reseat_fans"):
+        monkeypatch.setattr(render, name_of, lambda builder: None)
+    before = drawn()
+    assert after[0] < before[0] and after[1] <= before[1]
+    assert after[2:] == before[2:]              # nothing gained or lost on the way
+
+
+def _hand_drawn(nodes, chains):
+    """A builder holding these nodes and {reaction: [(from, to[, b1, b2])]}."""
+    from types import SimpleNamespace
+    made = {k: {"node_type": kind, "x": float(x), "y": float(y), "bigg_id": k,
+                "node_is_primary": primary}
+            for k, (kind, x, y, primary) in nodes.items()}
+    reactions = {}
+    for rid, segments in chains.items():
+        reactions[rid] = {"_anchor": (0.0, 0.0), "label_x": 0.0, "label_y": 0.0, "segments": {
+            str(i): {"from_node_id": seg[0], "to_node_id": seg[1],
+                     "b1": seg[2] if len(seg) > 2 else None,
+                     "b2": seg[3] if len(seg) > 2 else None}
+            for i, seg in enumerate(segments)}}
+    return SimpleNamespace(nodes=made, reactions=reactions)
+
+
+def test_two_nested_routes_are_drawn_without_a_crossing():
+    """a->d and b->c, one turning inside the other: on the wrong tracks they
+    cross twice, on the right ones not at all."""
+    from src.layout import render
+    from src.layout.crossings import meetings
+    M, T = "metabolite", "multimarker"
+    builder = _hand_drawn(
+        {"a": (M, 0, 0, True), "a1": (T, 0, 180, True), "a2": (T, 600, 180, True),
+         "d": (M, 600, 0, True),
+         "b": (M, 200, 0, True), "b1": (T, 200, 210, True), "b2": (T, 400, 210, True),
+         "c": (M, 400, 0, True)},
+        {"R1": [("a", "a1"), ("a1", "a2"), ("a2", "d")],
+         "R2": [("b", "b1"), ("b1", "b2"), ("b2", "c")]})
+
+    def crossings():
+        body = {"nodes": builder.nodes, "reactions": builder.reactions}
+        return meetings(body)["cross"]
+
+    assert crossings() == 2
+    render._uncross_runs(builder)
+    assert crossings() == 0
+    assert (builder.nodes["a"]["y"], builder.nodes["d"]["x"]) == (0.0, 600.0)
+    assert builder.nodes["b1"]["y"] == builder.nodes["b2"]["y"]
+
+
+def test_cofactors_move_off_another_reactions_line():
+    from src.layout import render
+    from src.layout.crossings import meetings
+    M, T, C = "metabolite", "multimarker", "midmarker"
+    down = (0.0, 1.0)
+    atp = render._stub_positions((0.0, 270.0), down, 1, 1, False)[0]
+    adp = render._stub_positions((0.0, 330.0), down, 1, 1, True)[0]
+    b1, b2 = render._bezier_to_stub((0.0, 270.0), atp, down, False)
+    c1, c2 = render._bezier_to_stub((0.0, 330.0), adp, down, True)
+    wall = (atp[0] / 2.0)
+    builder = _hand_drawn(
+        {"s": (M, 0, 0, True), "i": (T, 0, 270, True), "m": (C, 0, 300, True),
+         "o": (T, 0, 330, True), "p": (M, 0, 600, True),
+         "atp": (M, *atp, False), "adp": (M, *adp, False),
+         "u": (M, wall, -200, True), "v": (M, wall, 800, True)},
+        {"R": [("s", "i"), ("i", "m"), ("m", "o"), ("o", "p"),
+               ("atp", "i", b2, b1), ("o", "adp", c1, c2)],
+         "X": [("u", "v")]})
+    body = {"nodes": builder.nodes, "reactions": builder.reactions}
+    assert meetings(body)["cross"] == 2
+    render._reseat_fans(builder)
+    assert meetings(body)["cross"] == 0
+    assert builder.nodes["atp"]["x"] * wall < 0 and builder.nodes["adp"]["x"] * wall < 0

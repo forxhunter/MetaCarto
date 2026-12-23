@@ -54,7 +54,7 @@ import numpy as np
 
 from .compose import _offset_tile
 from .metrics import _bezier_points, _label_boxes, blank_space
-from .render import CHAR_WIDTH_RATIO, LINE_HEIGHT_RATIO
+from .render import LINE_HEIGHT_RATIO, text_em
 from . import taxonomy
 
 CELL = 80.0              # map units per grid cell
@@ -140,7 +140,7 @@ def _correlate(grid, kernel):
 
 def _text_box(text, font):
     size = font * TEXT_SCALE
-    return len(str(text)) * size * CHAR_WIDTH_RATIO, size * LINE_HEIGHT_RATIO
+    return text_em(text) * size, size * LINE_HEIGHT_RATIO
 
 
 def rasterise(body, cell=CELL, fill=True):
@@ -504,8 +504,9 @@ WIDE_PATHWAY_ASPECTS = (0.4, 0.7, 1.0, 1.4, 2.5)
 # variants of e_coli_core exactly one was both tight and cohesive (0.199 blank
 # at cohesion 0.659 against a floor of 0.65); moving its cofactors a few units
 # was enough to lose that one and leave a canvas 0.265 blank. Of 144 the best
-# is 0.212 at cohesion 0.746.
-VARIANT_BUDGET = ((150, 144), (400, 48), (1500, 16), (3000, 8), (6000, 3), (10 ** 9, 2))
+# is 0.212 at cohesion 0.746. When the finishing passes that remove crossings
+# moved them again, the best of 288 was 0.225 and the best of 432, 0.200.
+VARIANT_BUDGET = ((100, 432), (150, 144), (400, 48), (1500, 16), (3000, 8), (6000, 3), (10 ** 9, 2))
 FRAME_FILLS = (0.55, 0.45)  # ink share of the page a framed variant aims for
 FRAME_OUTSIDE = 0.25        # cost per cell a shape reaches past the frame
 ORDER_JITTER = 0.7

@@ -64,6 +64,75 @@ CANONICAL_CYCLES = {
 }
 _MAX_GAP = 3
 
+# Pathways every reader expects as one unbroken line, by the same anchors. The
+# layering keeps them on consecutive layers and lets what branches off and
+# comes back do the travelling: the pentose phosphate pathway leaves glucose
+# 6-phosphate and rejoins at fructose 6-phosphate seven steps later, and laid
+# out as a longest path that pushed fructose 6-phosphate seven layers down and
+# stretched the first step of glycolysis to six times the length of the next.
+CANONICAL_PATHS = {
+    "glycolysis": (
+        ("g6p", "C00092", ("glucose 6-phosphate", "d-glucose 6-phosphate",
+                           "glucose-6-phosphate", "d-glucose-6-phosphate")),
+        ("f6p", "C00085", ("fructose 6-phosphate", "d-fructose 6-phosphate",
+                           "fructose-6-phosphate", "d-fructose-6-phosphate")),
+        ("fdp", "C00354", ("fructose 1,6-bisphosphate", "d-fructose 1,6-bisphosphate",
+                           "fructose-1,6-bisphosphate")),
+        ("g3p", "C00118", ("glyceraldehyde 3-phosphate", "gap", "glyceraldehyde-3-phosphate",
+                           "d-glyceraldehyde 3-phosphate")),
+        ("13dpg", "C00236", ("1,3-bisphospho-d-glycerate", "3-phospho-d-glyceroyl phosphate",
+                             "1,3-bisphosphoglycerate")),
+        ("3pg", "C00197", ("3-phospho-d-glycerate", "3-phosphoglycerate")),
+        ("2pg", "C00631", ("2-phospho-d-glycerate", "d-glycerate 2-phosphate",
+                           "2-phosphoglycerate")),
+        ("pep", "C00074", ("phosphoenolpyruvate", "pep")),
+        ("pyr", "C00022", ("pyruvate",)),
+        ("accoa", "C00024", ("acetyl-coa", "acetyl coenzyme a")),
+    ),
+}
+
+
+def canonical_paths(D, ring_of=()):
+    """Maximal runs of each canonical path present in `D`, as directed node
+    lists in the direction they are drawn (gluconeogenic flux runs glycolysis
+    upwards, and it is still one line).
+
+    One compound may stand between two anchors: fructose bisphosphate to
+    glyceraldehyde 3-phosphate through dihydroxyacetone phosphate, where the
+    aldolase is drawn that way.
+    """
+    from . import identity
+
+    runs = []
+    nodes = sorted((n for n in D.nodes if n not in ring_of), key=str)
+    for anchors in CANONICAL_PATHS.values():
+        found = [[n for n in nodes if _anchor_matches(n, a)] for a in anchors]
+        for home in sorted({identity.compartment(n) for ns in found for n in ns}):
+            chain = [next((n for n in ns if identity.compartment(n) == home), None)
+                     for ns in found]
+            for step in (1, -1):
+                run = []
+                for a, b in zip(chain[::step], chain[::step][1:]):
+                    leg = None
+                    if a is not None and b is not None:
+                        if D.has_edge(a, b):
+                            leg = [b]
+                        else:
+                            via = sorted((n for n in D.successors(a)
+                                          if n not in ring_of and D.has_edge(n, b)
+                                          and n not in run), key=str)
+                            if via:
+                                leg = [via[0], b]
+                    if leg:
+                        run = (run or [a]) + leg
+                    else:
+                        if len(run) > 1:
+                            runs.append(run)
+                        run = []
+                if len(run) > 1:
+                    runs.append(run)
+    return runs
+
 
 def _currency_keys():
     from .compound import NEVER_PRIMARY, SUPPRESSED
@@ -219,12 +288,33 @@ def canonical_cycles(cgraph):
             if used.isdisjoint(cycle):
                 for x, y in zip(cycle, cycle[1:] + cycle[:1]):
                     if not (D.has_edge(x, y) or D.has_edge(y, x)):
-                        for rid in sorted(links.get(frozenset((x, y)), ())):
-                            if _can_run(cgraph, rid, x, y):
-                                _repair(cgraph, rid, x, y)
+                        for rid in _arc_carriers(cgraph, links.get(frozenset((x, y)), ()), x, y):
+                            _repair(cgraph, rid, x, y)
                 found.append((name, cycle))
                 used.update(cycle)
     return found
+
+
+def _arc_carriers(cgraph, rids, x, y):
+    """Which reactions give up their own pair to close the arc x -> y.
+
+    One, with its isoenzymes. Every methyltransferase turns
+    S-adenosylmethionine into S-adenosylhomocysteine, and when all of them
+    closed the methionine cycle a map drew fourteen reactions along one arc and
+    none along its own substrate: nicotinamide N-methyltransferase makes
+    methylnicotinamide. The one to give up its pair is the one whose pair the
+    rest of the map uses least.
+    """
+    D, pairs = cgraph.D, {}
+    for rid in rids:
+        if _can_run(cgraph, rid, x, y):
+            rec = cgraph.reactions[rid]
+            pairs.setdefault((rec.main_sub, rec.main_prod), []).append(rid)
+    if not pairs:
+        return []
+    least = min(pairs, key=lambda pair: (sum(D.degree(m) for m in pair if m in D),
+                                         min(pairs[pair])))
+    return sorted(pairs[least])
 
 
 def _repair(cgraph, rid, x, y):
@@ -394,8 +484,13 @@ def contract_rings(D, rings, pitch):
     return C, records, ring_of
 
 
-def expand_rings(pos, records, ring_of, D):
+def expand_rings(pos, records, ring_of, D, ghosts=(), turns=None):
     """Place ring members on their circle, rotated to face their outside world.
+
+    A canonical cycle is a list in its textbook direction and is always drawn
+    clockwise; other rings turn whichever way costs less. `ghosts` are extra
+    (outside node, member) attractions: acetyl-CoA to citrate. `turns` fixes
+    {ring: (offset, winding)}, for a caller that has tried them.
 
     The rotation (and winding direction) is chosen by brute force over the
     2n possibilities -- n is at most 14 -- minimising the distance from each
@@ -421,6 +516,7 @@ def expand_rings(pos, records, ring_of, D):
                 anchor = ring_of.get(nb, nb)
                 if anchor in pos:
                     targets.append(pos[anchor])
+            targets.extend(pos[a] for a, b in ghosts if b == m and a in pos)
             external[m] = targets
 
         def positions(offset, winding):
@@ -438,8 +534,14 @@ def expand_rings(pos, records, ring_of, D):
                     total += (mx - tx) ** 2 + (my - ty) ** 2
             return total
 
+        if super_id in (turns or {}):
+            placed.pop(super_id, None)
+            placed.update(positions(*turns[super_id]))
+            continue
+
         best = min(
-            (positions(offset, winding) for offset in range(n) for winding in (1, -1)),
+            (positions(offset, winding) for offset in range(n)
+             for winding in ((1,) if record.get("clockwise") else (1, -1))),
             key=cost,
         )
         placed.pop(super_id, None)
