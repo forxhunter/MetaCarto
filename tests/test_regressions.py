@@ -1696,6 +1696,7 @@ def test_one_methyltransferase_closes_the_methionine_cycle():
     from src.layout.compound import build_compound_graph
     from src.layout.direction import orient_compound_graph
 
+    _optional_model("iMM904")                      # skips where it was not fetched
     model = layout_v2.load_model(os.path.join("data", "bigg", "models", "iMM904.json"))
     wanted = ["NNMT", "DIPS", "UPP3MT", "SAM24MT", "METAT", "AHCi", "METS", "HCYSMT"]
     cgraph = build_compound_graph(model, [model.reactions.get_by_id(r) for r in wanted
@@ -1716,6 +1717,7 @@ def test_three_reactions_on_one_ring_step_have_a_line_each():
     import layout_v2
     from src.layout import engine
 
+    _optional_model("iJO1366")                      # skips where it was not fetched
     model = layout_v2.load_model(os.path.join("data", "bigg", "models", "iJO1366.json"))
     wanted = ["CS", "ACONTa", "ACONTb", "ICDHyr", "AKGDH", "SUCOAS", "SUCDi", "FRD2", "FRD3",
               "FUM", "MDH", "MDH2", "MDH3"]
