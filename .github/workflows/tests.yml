@@ -14,7 +14,9 @@ jobs:
         with:
           python-version: '3.11'
       - name: Install
-        run: pip install cobra networkx numpy pytest
+        # The versions the maps and benchmarks were made with: which packing of a
+        # small canvas wins is close enough to change with the solver.
+        run: pip install cobra==0.29.1 networkx==3.6.1 numpy==1.26.4 pytest
       # data/ is gitignored, so the BiGG model the fixtures need is fetched
       # here rather than committed. Without it the suite skips rather than
       # fails, which would make a green run meaningless -- so the fetch is a
@@ -33,6 +35,16 @@ jobs:
           python -c "import json; m = json.load(open('data/bigg/models/e_coli_core.json')); \
             assert len(m['reactions']) > 90, m.keys(); \
             print('fixture ok:', len(m['reactions']), 'reactions')"
+      # Tests of cases that only larger models have. Fetched, not skipped, for
+      # the same reason.
+      - name: Fetch the larger fixtures
+        run: |
+          for m in iMM904 iJO1366 iJN678 iSB619 RECON1; do
+            curl -sSfL -o data/bigg/models/$m.json https://bigg.ucsd.edu/static/models/$m.json
+            python -c "import json, sys; m = json.load(open(sys.argv[1])); \
+              assert len(m['reactions']) > 500; print(sys.argv[1], len(m['reactions']))" \
+              data/bigg/models/$m.json
+          done
       - name: Test
         run: python -m pytest tests/ -q
 

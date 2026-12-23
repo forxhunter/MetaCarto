@@ -22,11 +22,12 @@ differently from one run to the next.)
 
 ## The generated collection
 
-All 108 models in the [BiGG database](http://bigg.ucsd.edu/), drawn as **2,763 pathway maps and
-one whole-model canvas per model** — 251,405 of BiGG's 251,424 reactions — are published under
+All 108 models in the [BiGG database](http://bigg.ucsd.edu/), drawn as **2,759 pathway maps and
+one whole-model canvas per model** — 251,422 of BiGG's 251,424 reactions — are published under
 CC BY 4.0, as Escher JSON and as SVG, at
 [forxhunter/Awesome_visualization_Metabolic_Network](https://github.com/forxhunter/Awesome_visualization_Metabolic_Network).
-No map has text on a node, an edge or other text.
+In the viewer below, no map has text on a node, an edge or other text; for Escher as distributed,
+which shows full identifiers, draw a model with `--stock-labels`.
 
 Browse them in the viewer at **[forxhunter.github.io/escher](https://forxhunter.github.io/escher/)**:
 it opens on e_coli_core's canvas, and *Map ▸ Load map from library…* reads the whole collection
@@ -36,8 +37,8 @@ directly — nothing to download.
 
 Every model in v2 also comes as a single canvas: each pathway keeps the drawing it has on its own
 map, and the pathways are packed by the shape their ink covers — related pathways together, each
-KEGG superclass one captioned region. Nothing overlaps, and no text sits on a node, an edge or
-other text. Both canvases below are the published SVGs; open one and zoom in.
+KEGG superclass one captioned region. No two pathways overlap, and no text sits on a node, an edge
+or other text. Both canvases below are the published SVGs; open one and zoom in.
 
 **e_coli_core** — 95 reactions. Carbohydrate metabolism (glycolysis, the TCA
 cycle with glutamate metabolism off 2-oxoglutarate, the pentose phosphate pathway, pyruvate
@@ -45,8 +46,8 @@ metabolism), oxidative phosphorylation as energy metabolism, and transport and e
 
 [<img src="docs/figures/v2_e_coli_core_Canvas.svg" alt="e_coli_core on one canvas" width="100%">](docs/figures/v2_e_coli_core_Canvas.svg)
 
-**Recon3D** — 10,598 of the human reconstruction's 10,600 reactions on one page
-(19 MB; it takes a few seconds to appear).
+**Recon3D** — all 10,600 reactions of the human reconstruction on one page
+(18 MB; it takes a few seconds to appear).
 
 [<img src="docs/figures/v2_Recon3D_Canvas.svg" alt="Recon3D on one canvas" width="100%">](docs/figures/v2_Recon3D_Canvas.svg)
 
@@ -276,30 +277,30 @@ The v2 collection, all 108 models:
 
 | | v2, all 108 models |
 |---|---|
-| reactions drawn | 251,405 of 251,424 (99.99%), none twice |
-| pathway maps / whole-model canvases | 2,763 / 108 |
+| reactions drawn | 251,422 of 251,424, none twice |
+| pathway maps / whole-model canvases | 2,759 / 108 |
 | text on a node, an edge or other text | 0, in every map and canvas |
 | pathways overlapping on a canvas (`cross_overlaps`) | 0 |
-| segments axis-aligned, median map | 0.985; 2,742 of 2,763 maps at 0.90 or above |
-| crossings per edge, median map | 0.068 (90th percentile 0.41) |
-| `hairball_index`, median map | 2.98 (target 3.0) |
-| canvas blank share, median (worst) | 0.228 (0.307) |
-| largest empty rectangle, median (worst) canvas | 2.1% (5.0%) of the canvas |
-| region cohesion on a canvas, median (worst) | 0.67 (0.51) |
-| edges through an unrelated metabolite | 37 per 1,000 reactions |
-| nodes of unrelated reactions overlapping | 17 per 1,000 reactions |
-| TCA cycle drawn as a complete ring | 98 of 108 models |
+| segments axis-aligned, median map | 0.968; 2,473 of 2,759 maps at 0.90 or above |
+| crossings per edge, median map | 0.032 (90th percentile 0.11) |
+| `hairball_index`, median map | 2.80 (target 3.0) |
+| canvas blank share, median (worst) | 0.216 (0.302) |
+| largest empty rectangle, median (worst) canvas | 1.9% (6.8%) of the canvas |
+| region cohesion on a canvas, median (worst), previous collection | 0.67 (0.51) |
+| edges through an unrelated metabolite | 13 per 1,000 reactions |
+| nodes of unrelated reactions overlapping | 0.3 per 1,000 reactions |
+| TCA cycle drawn as a complete ring | 99 of 108 models; the other nine lack a step of it |
 
-The last two are what is left to do: reactions that share nothing should never touch, and
-nearly four reactions in a hundred still run through a metabolite they have nothing to do with,
-mostly a long route passing a stub on the way. Text overlaps are zero by construction.
+Reactions that share nothing should never touch, and that is what is left to do: a line still runs
+across an unrelated metabolite in 462 places, and two unrelated reactions share a stretch of line in
+559. 1,989 of the 2,759 maps have no such contact. Text overlaps are zero by construction.
 
 ## Known limitations
 
-- 19 of 251,424 BiGG reactions have no drawable primary pair and are omitted.
+- 2 of 251,424 BiGG reactions have no drawable primary pair and are omitted.
 - Large merged pages (around 120 reactions, several compartments) still cross themselves:
-  the median page has 0.068 crossings per edge, the median page of 100 or more
-  reactions 0.10, and one page in ten more than 0.4.
+  the median page has 0.032 crossings per edge, the median page of 100 or more
+  reactions 0.04, and one page in ten more than 0.1.
 - Whole-model maps (`--combined`, `--canvas`) are not print figures. Putting 10,600 reactions
   on one page leaves each so little area that labels land well under a point, however densely
   the page is packed. They are for zooming in the SVG or in Escher; the per-cluster maps are
