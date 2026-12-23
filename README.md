@@ -2,7 +2,7 @@
 
 **Constructive layout synthesis for genome-scale metabolic networks**
 
-> **MetaCarto 2** (release [`v2.0.0`](https://github.com/forxhunter/MetaCarto/releases/tag/v2.0.0)).
+> **MetaCarto 2** (release [`v2.1.0`](https://github.com/forxhunter/MetaCarto/releases/tag/v2.1.0)).
 > MetaCarto 1 is frozen as release
 > [`v1.0.0`](https://github.com/forxhunter/MetaCarto/releases/tag/v1.0.0) — see
 > [MetaCarto 1](#metacarto-1) at the end.

@@ -2,6 +2,8 @@ cff-version: 1.2.0
 title: "MetaCarto: constructive layout synthesis for genome-scale metabolic networks"
 message: "If you use this software or the maps it generates, please cite it."
 type: software
+version: 2.1.0
+date-released: 2026-12-22
 authors:
   - family-names: Wu
     given-names: Tianyu
