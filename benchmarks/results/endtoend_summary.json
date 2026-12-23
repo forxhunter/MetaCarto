@@ -11,7 +11,7 @@
   "iYO844"
  ],
  "commits": [
-  "2ff366d"
+  "13c9a8f"
  ],
  "seeds": [
   3
@@ -21,168 +21,178 @@
    "label": "MetaCarto",
    "maps": 204,
    "reactions": 18367,
-   "crossings_pooled": 0.4512440790548266,
-   "backbone_crossings_pooled": 0.2668917079544836,
+   "crossings_pooled": 0.31246256873740946,
+   "backbone_crossings_pooled": 0.23912451679642838,
    "pooled": {
-    "crossings": 0.4512440790548266,
-    "passing_crossings": 0.31926825284477595,
-    "passing_unrelated": 0.04469973321718299,
-    "junctions": 0.13197582621005063,
-    "backbone_crossings": 0.2668917079544836,
-    "backbone_passing": 0.13861817389884032,
-    "backbone_passing_unrelated": 0.0373495943812272,
-    "backbone_junctions": 0.12827353405564326
+    "crossings": 0.31246256873740946,
+    "passing_crossings": 0.18560461697609842,
+    "passing_unrelated": 0.03059835574671966,
+    "junctions": 0.12685795176131104,
+    "backbone_crossings": 0.23912451679642838,
+    "backbone_passing": 0.11482550225948712,
+    "backbone_passing_unrelated": 0.034137311482550226,
+    "backbone_junctions": 0.12429901453694125
    },
-   "worst_map_crossings_per_reaction": 3.7844827586206895,
+   "worst_map_crossings_per_reaction": 2.69811320754717,
    "maps_changing_with_seed": 0,
    "median_map": {
     "flow_agreement": 0.9102469902794206,
     "straight_continuation": 0.6414285714285715,
-    "crossings_per_reaction": 0.17916666666666664,
-    "backbone_crossings_per_reaction": 0.10263157894736842,
-    "lines_together_per_reaction": 0.17619825708061004,
+    "crossings_per_reaction": 0.14269858886951006,
+    "backbone_crossings_per_reaction": 0.09661016949152543,
+    "lines_together_per_reaction": 0.1547008547008547,
     "node_overlaps_unrelated_per_reaction": 0.0,
     "text_collisions_per_reaction": 0.0,
-    "passing_per_reaction": 0.1444906444906445,
+    "passing_per_reaction": 0.09838709677419355,
     "passing_unrelated_per_reaction": 0.0,
-    "backbone_passing_per_reaction": 0.06225806451612903,
-    "backbone_passing_unrelated_per_reaction": 0.0
+    "backbone_passing_per_reaction": 0.05334281650071124,
+    "backbone_passing_unrelated_per_reaction": 0.0,
+    "area_per_reaction": 264845.08823950693
    },
    "per_model": {
     "RECON1": {
-     "crossings": 0.3541833734295643,
-     "passing_crossings": 0.2256081261694734,
-     "passing_unrelated": 0.024057738572574178,
-     "junctions": 0.1285752472600909,
-     "backbone_crossings": 0.2210638866613205,
-     "backbone_passing": 0.09649826249665865,
-     "backbone_passing_unrelated": 0.02165196471531676,
-     "backbone_junctions": 0.12456562416466185,
-     "crossings_pooled": 0.3541833734295643,
-     "backbone_crossings_pooled": 0.2210638866613205,
+     "crossings": 0.24485431702753274,
+     "passing_crossings": 0.13205025394279604,
+     "passing_unrelated": 0.016305800588078054,
+     "junctions": 0.1128040630847367,
+     "backbone_crossings": 0.19566960705693665,
+     "backbone_passing": 0.08446939321037156,
+     "backbone_passing_unrelated": 0.020048115477145148,
+     "backbone_junctions": 0.11120021384656509,
+     "crossings_pooled": 0.24485431702753274,
+     "backbone_crossings_pooled": 0.19566960705693665,
      "flow_agreement": 0.9463096227962097,
+     "area_per_reaction": 251382.15475236153,
      "straight_continuation": 0.631578947368421
     },
     "e_coli_core": {
-     "crossings": 0.4421052631578947,
-     "passing_crossings": 0.3263157894736842,
+     "crossings": 0.28421052631578947,
+     "passing_crossings": 0.15789473684210525,
      "passing_unrelated": 0.021052631578947368,
-     "junctions": 0.11578947368421053,
-     "backbone_crossings": 0.2631578947368421,
-     "backbone_passing": 0.14736842105263157,
+     "junctions": 0.12631578947368421,
+     "backbone_crossings": 0.23157894736842105,
+     "backbone_passing": 0.10526315789473684,
      "backbone_passing_unrelated": 0.021052631578947368,
-     "backbone_junctions": 0.11578947368421053,
-     "crossings_pooled": 0.4421052631578947,
-     "backbone_crossings_pooled": 0.2631578947368421,
+     "backbone_junctions": 0.12631578947368421,
+     "crossings_pooled": 0.28421052631578947,
+     "backbone_crossings_pooled": 0.23157894736842105,
      "flow_agreement": 1.0,
+     "area_per_reaction": 82359.63074073527,
      "straight_continuation": 0.6818181818181819
     },
     "iAF692": {
-     "crossings": 0.3072463768115942,
-     "passing_crossings": 0.2246376811594203,
-     "passing_unrelated": 0.002898550724637681,
-     "junctions": 0.08260869565217391,
-     "backbone_crossings": 0.18840579710144928,
-     "backbone_passing": 0.11159420289855072,
+     "crossings": 0.1753623188405797,
+     "passing_crossings": 0.09855072463768116,
+     "passing_unrelated": 0.0014492753623188406,
+     "junctions": 0.07681159420289856,
+     "backbone_crossings": 0.14492753623188406,
+     "backbone_passing": 0.07246376811594203,
      "backbone_passing_unrelated": 0.0014492753623188406,
-     "backbone_junctions": 0.07681159420289856,
-     "crossings_pooled": 0.3072463768115942,
-     "backbone_crossings_pooled": 0.18840579710144928,
+     "backbone_junctions": 0.07246376811594203,
+     "crossings_pooled": 0.1753623188405797,
+     "backbone_crossings_pooled": 0.14492753623188406,
      "flow_agreement": 0.8912153670720322,
+     "area_per_reaction": 283484.8861095511,
      "straight_continuation": 0.6666666666666666
     },
     "iCHOv1": {
-     "crossings": 0.46615638601230674,
-     "passing_crossings": 0.3375356446045325,
-     "passing_unrelated": 0.04292360798439142,
-     "junctions": 0.12862074140777427,
-     "backbone_crossings": 0.26564610535794686,
-     "backbone_passing": 0.13882635449497224,
-     "backbone_passing_unrelated": 0.034368902896593126,
-     "backbone_junctions": 0.12681975086297465,
-     "crossings_pooled": 0.46615638601230674,
-     "backbone_crossings_pooled": 0.26564610535794686,
+     "crossings": 0.3127720246135374,
+     "passing_crossings": 0.1921056581119616,
+     "passing_unrelated": 0.030166591625393965,
+     "junctions": 0.12066636650157586,
+     "backbone_crossings": 0.23007654209815398,
+     "backbone_passing": 0.11136124868677773,
+     "backbone_passing_unrelated": 0.03256791235179349,
+     "backbone_junctions": 0.11871529341137625,
+     "crossings_pooled": 0.3127720246135374,
+     "backbone_crossings_pooled": 0.23007654209815398,
      "flow_agreement": 0.9084063782880968,
+     "area_per_reaction": 282203.9788026079,
      "straight_continuation": 0.6282894736842105
     },
     "iJO1366": {
-     "crossings": 0.44173441734417346,
-     "passing_crossings": 0.31823461091753774,
-     "passing_unrelated": 0.06349206349206349,
-     "junctions": 0.12349980642663569,
-     "backbone_crossings": 0.28068137824235384,
-     "backbone_passing": 0.16066589237320944,
-     "backbone_passing_unrelated": 0.05032907471931862,
-     "backbone_junctions": 0.1200154858691444,
-     "crossings_pooled": 0.44173441734417346,
-     "backbone_crossings_pooled": 0.28068137824235384,
+     "crossings": 0.3213317847464189,
+     "passing_crossings": 0.1997677119628339,
+     "passing_unrelated": 0.03832752613240418,
+     "junctions": 0.12156407278358498,
+     "backbone_crossings": 0.2601626016260163,
+     "backbone_passing": 0.14130855594270228,
+     "backbone_passing_unrelated": 0.04413472706155633,
+     "backbone_junctions": 0.11885404568331398,
+     "crossings_pooled": 0.3213317847464189,
+     "backbone_crossings_pooled": 0.2601626016260163,
      "flow_agreement": 0.8961618702703299,
+     "area_per_reaction": 265815.81357434735,
      "straight_continuation": 0.6153846153846154
     },
     "iMM904": {
-     "crossings": 0.5909955611921369,
-     "passing_crossings": 0.40583386176284086,
-     "passing_unrelated": 0.07292327203551047,
-     "junctions": 0.18516169942929614,
-     "backbone_crossings": 0.37159162967660114,
-     "backbone_passing": 0.19720989220038046,
-     "backbone_passing_unrelated": 0.061509194673430564,
-     "backbone_junctions": 0.17438173747622068,
-     "crossings_pooled": 0.5909955611921369,
-     "backbone_crossings_pooled": 0.37159162967660114,
+     "crossings": 0.4438807863031072,
+     "passing_crossings": 0.2549143944197844,
+     "passing_unrelated": 0.055168040583386174,
+     "junctions": 0.18896639188332276,
+     "backbone_crossings": 0.3538363982244769,
+     "backbone_passing": 0.1686746987951807,
+     "backbone_passing_unrelated": 0.05833861762840837,
+     "backbone_junctions": 0.18516169942929614,
+     "crossings_pooled": 0.4438807863031072,
+     "backbone_crossings_pooled": 0.3538363982244769,
      "flow_agreement": 0.918493123156704,
+     "area_per_reaction": 262599.3925441953,
      "straight_continuation": 0.7204301075268817
     },
     "iNJ661": {
-     "crossings": 0.4575609756097561,
-     "passing_crossings": 0.34829268292682924,
-     "passing_unrelated": 0.04682926829268293,
-     "junctions": 0.10926829268292683,
-     "backbone_crossings": 0.2448780487804878,
-     "backbone_passing": 0.13951219512195123,
-     "backbone_passing_unrelated": 0.041951219512195125,
-     "backbone_junctions": 0.10536585365853658,
-     "crossings_pooled": 0.4575609756097561,
-     "backbone_crossings_pooled": 0.2448780487804878,
+     "crossings": 0.3180487804878049,
+     "passing_crossings": 0.20195121951219513,
+     "passing_unrelated": 0.026341463414634145,
+     "junctions": 0.11609756097560976,
+     "backbone_crossings": 0.22829268292682928,
+     "backbone_passing": 0.11414634146341464,
+     "backbone_passing_unrelated": 0.03414634146341464,
+     "backbone_junctions": 0.11414634146341464,
+     "crossings_pooled": 0.3180487804878049,
+     "backbone_crossings_pooled": 0.22829268292682928,
      "flow_agreement": 0.898309831322897,
+     "area_per_reaction": 298779.3324502507,
      "straight_continuation": 0.6481481481481481
     },
     "iSB619": {
-     "crossings": 0.40242261103633914,
-     "passing_crossings": 0.3122476446837147,
-     "passing_unrelated": 0.03095558546433378,
-     "junctions": 0.0901749663526245,
-     "backbone_crossings": 0.20053835800807537,
-     "backbone_passing": 0.11440107671601615,
-     "backbone_passing_unrelated": 0.02826379542395693,
-     "backbone_junctions": 0.08613728129205922,
-     "crossings_pooled": 0.40242261103633914,
-     "backbone_crossings_pooled": 0.20053835800807537,
+     "crossings": 0.2718707940780619,
+     "passing_crossings": 0.18304172274562583,
+     "passing_unrelated": 0.02557200538358008,
+     "junctions": 0.08882907133243607,
+     "backbone_crossings": 0.180349932705249,
+     "backbone_passing": 0.0955585464333782,
+     "backbone_passing_unrelated": 0.02557200538358008,
+     "backbone_junctions": 0.0847913862718708,
+     "crossings_pooled": 0.2718707940780619,
+     "backbone_crossings_pooled": 0.180349932705249,
      "flow_agreement": 0.9774418358644082,
+     "area_per_reaction": 266555.0609036137,
      "straight_continuation": 0.7738095238095238
     },
     "iYO844": {
-     "crossings": 0.6096,
-     "passing_crossings": 0.4272,
-     "passing_unrelated": 0.0728,
-     "junctions": 0.1824,
-     "backbone_crossings": 0.3512,
-     "backbone_passing": 0.172,
-     "backbone_passing_unrelated": 0.0656,
-     "backbone_junctions": 0.1792,
-     "crossings_pooled": 0.6096,
-     "backbone_crossings_pooled": 0.3512,
+     "crossings": 0.4264,
+     "passing_crossings": 0.2328,
+     "passing_unrelated": 0.052,
+     "junctions": 0.1936,
+     "backbone_crossings": 0.3256,
+     "backbone_passing": 0.1376,
+     "backbone_passing_unrelated": 0.0576,
+     "backbone_junctions": 0.188,
+     "crossings_pooled": 0.4264,
+     "backbone_crossings_pooled": 0.3256,
      "flow_agreement": 0.8667873313874441,
+     "area_per_reaction": 218233.11900601565,
      "straight_continuation": 0.5
     }
    },
    "range_crossings_pooled": [
-    0.3072463768115942,
-    0.6096
+    0.1753623188405797,
+    0.4438807863031072
    ],
    "range_backbone_crossings_pooled": [
-    0.18840579710144928,
-    0.37159162967660114
+    0.14492753623188406,
+    0.3538363982244769
    ],
    "range_flow_agreement": [
     0.8667873313874441,
@@ -222,7 +232,8 @@
     "passing_per_reaction": 8.367924528301888,
     "passing_unrelated_per_reaction": 1.5594117647058825,
     "backbone_passing_per_reaction": 1.2261178861788617,
-    "backbone_passing_unrelated_per_reaction": 0.9958333333333333
+    "backbone_passing_unrelated_per_reaction": 0.9958333333333333,
+    "area_per_reaction": 74469.49103530476
    },
    "per_model": {
     "RECON1": {
@@ -237,6 +248,7 @@
      "crossings_pooled": 10.655439721999466,
      "backbone_crossings_pooled": 1.5276663993584603,
      "flow_agreement": 0.1365121082517654,
+     "area_per_reaction": 93908.59589918554,
      "straight_continuation": 0.21428571428571427
     },
     "e_coli_core": {
@@ -251,6 +263,7 @@
      "crossings_pooled": 4.484210526315789,
      "backbone_crossings_pooled": 0.6736842105263158,
      "flow_agreement": 0.3146063402406852,
+     "area_per_reaction": 59296.250469116996,
      "straight_continuation": 0.21212121212121213
     },
     "iAF692": {
@@ -265,6 +278,7 @@
      "crossings_pooled": 13.22463768115942,
      "backbone_crossings_pooled": 1.8942028985507247,
      "flow_agreement": 0.16026043036020868,
+     "area_per_reaction": 47646.82460652079,
      "straight_continuation": 0.28
     },
     "iCHOv1": {
@@ -279,6 +293,7 @@
      "crossings_pooled": 19.435239381659912,
      "backbone_crossings_pooled": 2.814948221521837,
      "flow_agreement": 0.1724418005292734,
+     "area_per_reaction": 83790.36770836786,
      "straight_continuation": 0.22868061142397425
     },
     "iJO1366": {
@@ -293,6 +308,7 @@
      "crossings_pooled": 16.332946186604723,
      "backbone_crossings_pooled": 1.8168795973674023,
      "flow_agreement": 0.15638037773851662,
+     "area_per_reaction": 42226.16126569657,
      "straight_continuation": 0.2356687898089172
     },
     "iMM904": {
@@ -307,6 +323,7 @@
      "crossings_pooled": 12.402663284717818,
      "backbone_crossings_pooled": 1.4400760938490806,
      "flow_agreement": 0.20832454746448728,
+     "area_per_reaction": 66138.92132292462,
      "straight_continuation": 0.25287356321839083
     },
     "iNJ661": {
@@ -321,6 +338,7 @@
      "crossings_pooled": 16.149268292682926,
      "backbone_crossings_pooled": 1.8234146341463415,
      "flow_agreement": 0.14317083555553925,
+     "area_per_reaction": 58580.65676180661,
      "straight_continuation": 0.25
     },
     "iSB619": {
@@ -335,6 +353,7 @@
      "crossings_pooled": 54.690444145356665,
      "backbone_crossings_pooled": 1.5531628532974429,
      "flow_agreement": 0.12683499107465834,
+     "area_per_reaction": 82093.0806315159,
      "straight_continuation": 0.21825396825396826
     },
     "iYO844": {
@@ -349,6 +368,7 @@
      "crossings_pooled": 23.5752,
      "backbone_crossings_pooled": 2.204,
      "flow_agreement": 0.15851341743830627,
+     "area_per_reaction": 58750.378680673675,
      "straight_continuation": 0.24812030075187969
     }
    },
@@ -398,7 +418,8 @@
     "passing_per_reaction": 0.2303846153846154,
     "passing_unrelated_per_reaction": 0.0,
     "backbone_passing_per_reaction": 0.06694677871148459,
-    "backbone_passing_unrelated_per_reaction": 0.008620689655172414
+    "backbone_passing_unrelated_per_reaction": 0.008620689655172414,
+    "area_per_reaction": 252840.2714711547
    },
    "per_model": {
     "RECON1": {
@@ -413,6 +434,7 @@
      "crossings_pooled": 0.9403902699812884,
      "backbone_crossings_pooled": 0.2881582464581663,
      "flow_agreement": 0.18608891810054837,
+     "area_per_reaction": 250498.23975828072,
      "straight_continuation": 0.3333333333333333
     },
     "e_coli_core": {
@@ -427,6 +449,7 @@
      "crossings_pooled": 0.6526315789473685,
      "backbone_crossings_pooled": 0.22105263157894736,
      "flow_agreement": 0.25160204349820225,
+     "area_per_reaction": 244402.5428891433,
      "straight_continuation": 0.30303030303030304
     },
     "iAF692": {
@@ -441,6 +464,7 @@
      "crossings_pooled": 0.9173913043478261,
      "backbone_crossings_pooled": 0.2768115942028985,
      "flow_agreement": 0.19296603960096104,
+     "area_per_reaction": 240234.00357812978,
      "straight_continuation": 0.3598901098901099
     },
     "iCHOv1": {
@@ -455,6 +479,7 @@
      "crossings_pooled": 0.9013957676722197,
      "backbone_crossings_pooled": 0.32402821551853517,
      "flow_agreement": 0.17036712539545218,
+     "area_per_reaction": 249265.30010605152,
      "straight_continuation": 0.3252032520325203
     },
     "iJO1366": {
@@ -469,6 +494,7 @@
      "crossings_pooled": 0.686411149825784,
      "backbone_crossings_pooled": 0.18118466898954705,
      "flow_agreement": 0.18817605652621375,
+     "area_per_reaction": 258215.3961917694,
      "straight_continuation": 0.336283185840708
     },
     "iMM904": {
@@ -483,6 +509,7 @@
      "crossings_pooled": 1.192136968928345,
      "backbone_crossings_pooled": 0.2561826252377933,
      "flow_agreement": 0.14080585041459806,
+     "area_per_reaction": 238766.8024188974,
      "straight_continuation": 0.3148148148148148
     },
     "iNJ661": {
@@ -497,6 +524,7 @@
      "crossings_pooled": 0.8146341463414634,
      "backbone_crossings_pooled": 0.2048780487804878,
      "flow_agreement": 0.14285857163791327,
+     "area_per_reaction": 244795.86765073446,
      "straight_continuation": 0.2828282828282828
     },
     "iSB619": {
@@ -511,6 +539,7 @@
      "crossings_pooled": 28.519515477792734,
      "backbone_crossings_pooled": 0.18438761776581428,
      "flow_agreement": 0.19644400475481452,
+     "area_per_reaction": 285625.25276539667,
      "straight_continuation": 0.4166666666666667
     },
     "iYO844": {
@@ -525,6 +554,7 @@
      "crossings_pooled": 0.6064,
      "backbone_crossings_pooled": 0.1736,
      "flow_agreement": 0.19483844828870456,
+     "area_per_reaction": 258056.1231851152,
      "straight_continuation": 0.3068711180124224
     }
    },
@@ -574,7 +604,8 @@
     "passing_per_reaction": 0.13782051282051283,
     "passing_unrelated_per_reaction": 0.0,
     "backbone_passing_per_reaction": 0.03208647906657515,
-    "backbone_passing_unrelated_per_reaction": 0.0
+    "backbone_passing_unrelated_per_reaction": 0.0,
+    "area_per_reaction": 263268.8960778096
    },
    "per_model": {
     "RECON1": {
@@ -589,6 +620,7 @@
      "crossings_pooled": 0.3870622828120823,
      "backbone_crossings_pooled": 0.1454156642608928,
      "flow_agreement": 0.18510759601046786,
+     "area_per_reaction": 260093.44578001916,
      "straight_continuation": 0.37383177570093457
     },
     "e_coli_core": {
@@ -603,6 +635,7 @@
      "crossings_pooled": 0.4421052631578947,
      "backbone_crossings_pooled": 0.031578947368421054,
      "flow_agreement": 0.387287535414853,
+     "area_per_reaction": 214765.57502682574,
      "straight_continuation": 0.3787878787878788
     },
     "iAF692": {
@@ -617,6 +650,7 @@
      "crossings_pooled": 0.28695652173913044,
      "backbone_crossings_pooled": 0.03188405797101449,
      "flow_agreement": 0.17287367704585868,
+     "area_per_reaction": 297543.62451559585,
      "straight_continuation": 0.3541666666666667
     },
     "iCHOv1": {
@@ -631,6 +665,7 @@
      "crossings_pooled": 0.9255590574816149,
      "backbone_crossings_pooled": 0.44919705838211016,
      "flow_agreement": 0.1819693526017102,
+     "area_per_reaction": 258215.3961917694,
      "straight_continuation": 0.38753629662720573
     },
     "iJO1366": {
@@ -645,6 +680,7 @@
      "crossings_pooled": 0.27448703058459156,
      "backbone_crossings_pooled": 0.10336817653890824,
      "flow_agreement": 0.16806401101054977,
+     "area_per_reaction": 263119.427987953,
      "straight_continuation": 0.358974358974359
     },
     "iMM904": {
@@ -659,6 +695,7 @@
      "crossings_pooled": 0.33417882054533926,
      "backbone_crossings_pooled": 0.09511731135066583,
      "flow_agreement": 0.1882202723647843,
+     "area_per_reaction": 258215.3961917694,
      "straight_continuation": 0.2978723404255319
     },
     "iNJ661": {
@@ -673,6 +710,7 @@
      "crossings_pooled": 0.3297560975609756,
      "backbone_crossings_pooled": 0.05268292682926829,
      "flow_agreement": 0.15853847427749068,
+     "area_per_reaction": 276602.78236347303,
      "straight_continuation": 0.3684210526315789
     },
     "iSB619": {
@@ -687,6 +725,7 @@
      "crossings_pooled": 0.22072678331090176,
      "backbone_crossings_pooled": 0.06729475100942127,
      "flow_agreement": 0.22076020308073338,
+     "area_per_reaction": 335187.0755484861,
      "straight_continuation": 0.41025641025641024
     },
     "iYO844": {
@@ -701,6 +740,7 @@
      "crossings_pooled": 0.3712,
      "backbone_crossings_pooled": 0.0736,
      "flow_agreement": 0.1781838595867561,
+     "area_per_reaction": 264328.1876306782,
      "straight_continuation": 0.3333333333333333
     }
    },
@@ -750,7 +790,8 @@
     "passing_per_reaction": 0.5306633291614518,
     "passing_unrelated_per_reaction": 0.017470247177296307,
     "backbone_passing_per_reaction": 0.04939024390243903,
-    "backbone_passing_unrelated_per_reaction": 0.0
+    "backbone_passing_unrelated_per_reaction": 0.0,
+    "area_per_reaction": 269474.11220151826
    },
    "per_model": {
     "RECON1": {
@@ -765,6 +806,7 @@
      "crossings_pooled": 0.8850574712643678,
      "backbone_crossings_pooled": 0.12643678160919541,
      "flow_agreement": 0.8789847846679872,
+     "area_per_reaction": 276877.8089774058,
      "straight_continuation": 0.5909090909090909
     },
     "e_coli_core": {
@@ -779,6 +821,7 @@
      "crossings_pooled": 0.7052631578947368,
      "backbone_crossings_pooled": 0.06315789473684211,
      "flow_agreement": 0.9658532646450166,
+     "area_per_reaction": 211409.15229906925,
      "straight_continuation": 0.5
     },
     "iAF692": {
@@ -793,6 +836,7 @@
      "crossings_pooled": 0.5840579710144927,
      "backbone_crossings_pooled": 0.06376811594202898,
      "flow_agreement": 0.8379242180938109,
+     "area_per_reaction": 334742.16627613106,
      "straight_continuation": 0.5
     },
     "iCHOv1": {
@@ -807,6 +851,7 @@
      "crossings_pooled": 1.8062434338886388,
      "backbone_crossings_pooled": 0.2054630046525589,
      "flow_agreement": 0.8747104222287716,
+     "area_per_reaction": 258215.3961917694,
      "straight_continuation": 0.5461233729485002
     },
     "iJO1366": {
@@ -821,6 +866,7 @@
      "crossings_pooled": 0.7034456058846302,
      "backbone_crossings_pooled": 0.14595431668602402,
      "flow_agreement": 0.857232646237175,
+     "area_per_reaction": 260863.17253473966,
      "straight_continuation": 0.5714285714285714
     },
     "iMM904": {
@@ -835,6 +881,7 @@
      "crossings_pooled": 0.9575142675967026,
      "backbone_crossings_pooled": 0.19340519974635384,
      "flow_agreement": 0.8650870942760222,
+     "area_per_reaction": 265802.37816870003,
      "straight_continuation": 0.5
     },
     "iNJ661": {
@@ -849,6 +896,7 @@
      "crossings_pooled": 0.7882926829268293,
      "backbone_crossings_pooled": 0.10536585365853658,
      "flow_agreement": 0.861063563110247,
+     "area_per_reaction": 301930.2452752666,
      "straight_continuation": 0.52
     },
     "iSB619": {
@@ -863,6 +911,7 @@
      "crossings_pooled": 0.5895020188425303,
      "backbone_crossings_pooled": 0.13055181695827725,
      "flow_agreement": 0.8893491495153767,
+     "area_per_reaction": 367679.5776015327,
      "straight_continuation": 0.5972906403940887
     },
     "iYO844": {
@@ -877,6 +926,7 @@
      "crossings_pooled": 0.8512,
      "backbone_crossings_pooled": 0.156,
      "flow_agreement": 0.8475664265493008,
+     "area_per_reaction": 295018.30390317267,
      "straight_continuation": 0.5161290322580645
     }
    },
@@ -926,7 +976,8 @@
     "passing_per_reaction": 0.5689001264222503,
     "passing_unrelated_per_reaction": 0.016807909604519774,
     "backbone_passing_per_reaction": 0.05217785843920145,
-    "backbone_passing_unrelated_per_reaction": 0.0
+    "backbone_passing_unrelated_per_reaction": 0.0,
+    "area_per_reaction": 258452.20570956817
    },
    "per_model": {
     "RECON1": {
@@ -941,6 +992,7 @@
      "crossings_pooled": 0.9002940390269981,
      "backbone_crossings_pooled": 0.12670408981555734,
      "flow_agreement": 0.9214773138433195,
+     "area_per_reaction": 260087.83198094368,
      "straight_continuation": 0.6559139784946236
     },
     "e_coli_core": {
@@ -955,6 +1007,7 @@
      "crossings_pooled": 0.7578947368421053,
      "backbone_crossings_pooled": 0.06315789473684211,
      "flow_agreement": 0.9707504597230979,
+     "area_per_reaction": 211409.15229906925,
      "straight_continuation": 0.5
     },
     "iAF692": {
@@ -969,6 +1022,7 @@
      "crossings_pooled": 0.618840579710145,
      "backbone_crossings_pooled": 0.07971014492753623,
      "flow_agreement": 0.9079486482932457,
+     "area_per_reaction": 299746.6137598612,
      "straight_continuation": 0.6904761904761905
     },
     "iCHOv1": {
@@ -983,6 +1037,7 @@
      "crossings_pooled": 1.8365601080594327,
      "backbone_crossings_pooled": 0.21086597628695783,
      "flow_agreement": 0.9138956474838207,
+     "area_per_reaction": 239212.5983521381,
      "straight_continuation": 0.6477108749836022
     },
     "iJO1366": {
@@ -997,6 +1052,7 @@
      "crossings_pooled": 0.7502903600464577,
      "backbone_crossings_pooled": 0.1467286101432443,
      "flow_agreement": 0.8894968774383429,
+     "area_per_reaction": 258215.3961917694,
      "straight_continuation": 0.5853658536585366
     },
     "iMM904": {
@@ -1011,6 +1067,7 @@
      "crossings_pooled": 0.9093214965123653,
      "backbone_crossings_pooled": 0.1781864299302473,
      "flow_agreement": 0.8849159181142842,
+     "area_per_reaction": 253240.31151301818,
      "straight_continuation": 0.5698924731182796
     },
     "iNJ661": {
@@ -1025,6 +1082,7 @@
      "crossings_pooled": 0.806829268292683,
      "backbone_crossings_pooled": 0.10439024390243902,
      "flow_agreement": 0.8916869293996497,
+     "area_per_reaction": 276330.01505892177,
      "straight_continuation": 0.6296296296296297
     },
     "iSB619": {
@@ -1039,6 +1097,7 @@
      "crossings_pooled": 0.5195154777927322,
      "backbone_crossings_pooled": 0.11036339165545088,
      "flow_agreement": 0.9465074587531356,
+     "area_per_reaction": 344339.1921890005,
      "straight_continuation": 0.775
     },
     "iYO844": {
@@ -1053,6 +1112,7 @@
      "crossings_pooled": 0.9592,
      "backbone_crossings_pooled": 0.16,
      "flow_agreement": 0.8715571475099804,
+     "area_per_reaction": 270139.08987973747,
      "straight_continuation": 0.5954198473282443
     }
    },
@@ -1102,7 +1162,8 @@
     "passing_per_reaction": 0.5689001264222503,
     "passing_unrelated_per_reaction": 0.012751786874593891,
     "backbone_passing_per_reaction": 0.05217785843920145,
-    "backbone_passing_unrelated_per_reaction": 0.0
+    "backbone_passing_unrelated_per_reaction": 0.0,
+    "area_per_reaction": 258215.3961917694
    },
    "per_model": {
     "RECON1": {
@@ -1117,6 +1178,7 @@
      "crossings_pooled": 0.8914728682170543,
      "backbone_crossings_pooled": 0.12456562416466185,
      "flow_agreement": 0.9214773138433195,
+     "area_per_reaction": 258215.3961917694,
      "straight_continuation": 0.6344086021505376
     },
     "e_coli_core": {
@@ -1131,6 +1193,7 @@
      "crossings_pooled": 0.8105263157894737,
      "backbone_crossings_pooled": 0.10526315789473684,
      "flow_agreement": 0.9707504597230979,
+     "area_per_reaction": 211409.15229906925,
      "straight_continuation": 0.5757575757575758
     },
     "iAF692": {
@@ -1145,6 +1208,7 @@
      "crossings_pooled": 0.6115942028985507,
      "backbone_crossings_pooled": 0.09420289855072464,
      "flow_agreement": 0.8623620050601579,
+     "area_per_reaction": 304628.11543370056,
      "straight_continuation": 0.6904761904761905
     },
     "iCHOv1": {
@@ -1159,6 +1223,7 @@
      "crossings_pooled": 1.8075941767972385,
      "backbone_crossings_pooled": 0.20426234428935916,
      "flow_agreement": 0.9138956474838207,
+     "area_per_reaction": 239212.5983521381,
      "straight_continuation": 0.6423140495867768
     },
     "iJO1366": {
@@ -1173,6 +1238,7 @@
      "crossings_pooled": 0.746031746031746,
      "backbone_crossings_pooled": 0.1440185830429733,
      "flow_agreement": 0.8884388138653303,
+     "area_per_reaction": 258215.3961917694,
      "straight_continuation": 0.5853658536585366
     },
     "iMM904": {
@@ -1187,6 +1253,7 @@
      "crossings_pooled": 0.9099556119213696,
      "backbone_crossings_pooled": 0.16930881420418517,
      "flow_agreement": 0.8849159181142842,
+     "area_per_reaction": 253240.31151301818,
      "straight_continuation": 0.5698924731182796
     },
     "iNJ661": {
@@ -1201,6 +1268,7 @@
      "crossings_pooled": 0.8790243902439024,
      "backbone_crossings_pooled": 0.12292682926829268,
      "flow_agreement": 0.8916869293996497,
+     "area_per_reaction": 276330.01505892177,
      "straight_continuation": 0.6296296296296297
     },
     "iSB619": {
@@ -1215,6 +1283,7 @@
      "crossings_pooled": 0.5895020188425303,
      "backbone_crossings_pooled": 0.12920592193808883,
      "flow_agreement": 0.9465074587531356,
+     "area_per_reaction": 344339.1921890005,
      "straight_continuation": 0.775
     },
     "iYO844": {
@@ -1229,6 +1298,7 @@
      "crossings_pooled": 0.96,
      "backbone_crossings_pooled": 0.1648,
      "flow_agreement": 0.8715571475099804,
+     "area_per_reaction": 270139.08987973747,
      "straight_continuation": 0.5954198473282443
     }
    },
@@ -1253,167 +1323,177 @@
    "label": "fCoSE, reduced graph",
    "maps": 204,
    "reactions": 18367,
-   "crossings_pooled": 2.380682746229651,
-   "backbone_crossings_pooled": 0.0769314531496706,
+   "crossings_pooled": 2.2964555997168836,
+   "backbone_crossings_pooled": 0.07682256220395274,
    "pooled": {
-    "crossings": 2.380682746229651,
-    "passing_crossings": 2.380682746229651,
-    "passing_unrelated": 0.11711221211956226,
+    "crossings": 2.2964555997168836,
+    "passing_crossings": 2.2964555997168836,
+    "passing_unrelated": 0.1051886535634562,
     "junctions": 0.0,
-    "backbone_crossings": 0.0769314531496706,
-    "backbone_passing": 0.0769314531496706,
+    "backbone_crossings": 0.07682256220395274,
+    "backbone_passing": 0.07682256220395274,
     "backbone_passing_unrelated": 0.04943648935591006,
     "backbone_junctions": 0.0
    },
    "worst_map_crossings_per_reaction": 74.775,
-   "maps_changing_with_seed": 171,
+   "maps_changing_with_seed": 166,
    "median_map": {
     "flow_agreement": 0.1827540696144913,
     "straight_continuation": 0.28891129032258067,
-    "crossings_per_reaction": 0.4754273504273504,
+    "crossings_per_reaction": 0.36252289377289376,
     "backbone_crossings_per_reaction": 0.033473389355742296,
     "lines_together_per_reaction": 0.0,
     "node_overlaps_unrelated_per_reaction": 0.0,
     "text_collisions_per_reaction": null,
-    "passing_per_reaction": 0.4754273504273504,
-    "passing_unrelated_per_reaction": 0.016736694677871148,
+    "passing_per_reaction": 0.36252289377289376,
+    "passing_unrelated_per_reaction": 0.012751786874593891,
     "backbone_passing_per_reaction": 0.033473389355742296,
-    "backbone_passing_unrelated_per_reaction": 0.00858384910109048
+    "backbone_passing_unrelated_per_reaction": 0.00858384910109048,
+    "area_per_reaction": 203307.98359071897
    },
    "per_model": {
     "RECON1": {
-     "crossings": 1.2400427693130178,
-     "passing_crossings": 1.2400427693130178,
-     "passing_unrelated": 0.12510024057738572,
+     "crossings": 1.1462175888799786,
+     "passing_crossings": 1.1462175888799786,
+     "passing_unrelated": 0.10986367281475541,
      "junctions": 0.0,
      "backbone_crossings": 0.07965784549585672,
      "backbone_passing": 0.07965784549585672,
      "backbone_passing_unrelated": 0.057203956161454156,
      "backbone_junctions": 0.0,
-     "crossings_pooled": 1.2400427693130178,
+     "crossings_pooled": 1.1462175888799786,
      "backbone_crossings_pooled": 0.07965784549585672,
      "flow_agreement": 0.1886777407004922,
+     "area_per_reaction": 207133.8541737147,
      "straight_continuation": 0.28421052631578947
     },
     "e_coli_core": {
-     "crossings": 0.4421052631578947,
-     "passing_crossings": 0.4421052631578947,
+     "crossings": 0.43157894736842106,
+     "passing_crossings": 0.43157894736842106,
      "passing_unrelated": 0.021052631578947368,
      "junctions": 0.0,
      "backbone_crossings": 0.042105263157894736,
      "backbone_passing": 0.042105263157894736,
      "backbone_passing_unrelated": 0.010526315789473684,
      "backbone_junctions": 0.0,
-     "crossings_pooled": 0.4421052631578947,
+     "crossings_pooled": 0.43157894736842106,
      "backbone_crossings_pooled": 0.042105263157894736,
      "flow_agreement": 0.7442279464618996,
+     "area_per_reaction": 94585.10001648532,
      "straight_continuation": 0.1590909090909091
     },
     "iAF692": {
-     "crossings": 0.38405797101449274,
-     "passing_crossings": 0.38405797101449274,
-     "passing_unrelated": 0.05217391304347826,
+     "crossings": 0.3159420289855073,
+     "passing_crossings": 0.3159420289855073,
+     "passing_unrelated": 0.043478260869565216,
      "junctions": 0.0,
      "backbone_crossings": 0.042028985507246375,
      "backbone_passing": 0.042028985507246375,
      "backbone_passing_unrelated": 0.020289855072463767,
      "backbone_junctions": 0.0,
-     "crossings_pooled": 0.38405797101449274,
+     "crossings_pooled": 0.3159420289855073,
      "backbone_crossings_pooled": 0.042028985507246375,
      "flow_agreement": 0.2237434035799877,
+     "area_per_reaction": 221103.292227559,
      "straight_continuation": 0.4166666666666667
     },
     "iCHOv1": {
-     "crossings": 5.015608584721597,
-     "passing_crossings": 5.015608584721597,
-     "passing_unrelated": 0.10055530541797988,
+     "crossings": 4.945369953474411,
+     "passing_crossings": 4.945369953474411,
+     "passing_unrelated": 0.09140027014858172,
      "junctions": 0.0,
      "backbone_crossings": 0.07083896142878583,
      "backbone_passing": 0.07083896142878583,
      "backbone_passing_unrelated": 0.040372204712591925,
      "backbone_junctions": 0.0,
-     "crossings_pooled": 5.015608584721597,
+     "crossings_pooled": 4.945369953474411,
      "backbone_crossings_pooled": 0.07083896142878583,
      "flow_agreement": 0.1809689826290831,
+     "area_per_reaction": 197479.33716786042,
      "straight_continuation": 0.26477697209404527
     },
     "iJO1366": {
-     "crossings": 0.8060394889663183,
-     "passing_crossings": 0.8060394889663183,
-     "passing_unrelated": 0.16376306620209058,
+     "crossings": 0.7286101432442896,
+     "passing_crossings": 0.7286101432442896,
+     "passing_unrelated": 0.15176151761517614,
      "junctions": 0.0,
      "backbone_crossings": 0.11498257839721254,
      "backbone_passing": 0.11498257839721254,
      "backbone_passing_unrelated": 0.07355787843592722,
      "backbone_junctions": 0.0,
-     "crossings_pooled": 0.8060394889663183,
+     "crossings_pooled": 0.7286101432442896,
      "backbone_crossings_pooled": 0.11498257839721254,
      "flow_agreement": 0.17656023011952715,
+     "area_per_reaction": 194040.0,
      "straight_continuation": 0.3418803418803419
     },
     "iMM904": {
-     "crossings": 0.7571337983512999,
-     "passing_crossings": 0.7571337983512999,
-     "passing_unrelated": 0.18452758402029168,
+     "crossings": 0.6429930247305009,
+     "passing_crossings": 0.6429930247305009,
+     "passing_unrelated": 0.16613823715916295,
      "junctions": 0.0,
      "backbone_crossings": 0.09828788839568801,
      "backbone_passing": 0.09828788839568801,
      "backbone_passing_unrelated": 0.06848446417247939,
      "backbone_junctions": 0.0,
-     "crossings_pooled": 0.7571337983512999,
+     "crossings_pooled": 0.6429930247305009,
      "backbone_crossings_pooled": 0.09828788839568801,
      "flow_agreement": 0.17175736035400446,
+     "area_per_reaction": 207267.82043979486,
      "straight_continuation": 0.2857142857142857
     },
     "iNJ661": {
-     "crossings": 0.7804878048780488,
-     "passing_crossings": 0.7804878048780488,
-     "passing_unrelated": 0.08682926829268292,
+     "crossings": 0.6848780487804879,
+     "passing_crossings": 0.6848780487804879,
+     "passing_unrelated": 0.07414634146341463,
      "junctions": 0.0,
      "backbone_crossings": 0.06439024390243903,
      "backbone_passing": 0.06439024390243903,
      "backbone_passing_unrelated": 0.041951219512195125,
      "backbone_junctions": 0.0,
-     "crossings_pooled": 0.7804878048780488,
+     "crossings_pooled": 0.6848780487804879,
      "backbone_crossings_pooled": 0.06439024390243903,
      "flow_agreement": 0.18334661015672168,
+     "area_per_reaction": 219181.39534883722,
      "straight_continuation": 0.2631578947368421
     },
     "iSB619": {
-     "crossings": 0.5154777927321669,
-     "passing_crossings": 0.5154777927321669,
-     "passing_unrelated": 0.10901749663526245,
+     "crossings": 0.43337819650067294,
+     "passing_crossings": 0.43337819650067294,
+     "passing_unrelated": 0.09286675639300135,
      "junctions": 0.0,
      "backbone_crossings": 0.05518169582772544,
      "backbone_passing": 0.05518169582772544,
      "backbone_passing_unrelated": 0.047106325706594884,
      "backbone_junctions": 0.0,
-     "crossings_pooled": 0.5154777927321669,
+     "crossings_pooled": 0.43337819650067294,
      "backbone_crossings_pooled": 0.05518169582772544,
      "flow_agreement": 0.2800857207721597,
+     "area_per_reaction": 255348.40233300332,
      "straight_continuation": 0.2141732283464567
     },
     "iYO844": {
-     "crossings": 0.7216,
-     "passing_crossings": 0.7216,
-     "passing_unrelated": 0.0728,
+     "crossings": 0.6088,
+     "passing_crossings": 0.6088,
+     "passing_unrelated": 0.0648,
      "junctions": 0.0,
-     "backbone_crossings": 0.0408,
-     "backbone_passing": 0.0408,
+     "backbone_crossings": 0.0392,
+     "backbone_passing": 0.0392,
      "backbone_passing_unrelated": 0.0272,
      "backbone_junctions": 0.0,
-     "crossings_pooled": 0.7216,
-     "backbone_crossings_pooled": 0.0408,
+     "crossings_pooled": 0.6088,
+     "backbone_crossings_pooled": 0.0392,
      "flow_agreement": 0.1731360895683825,
+     "area_per_reaction": 205621.88432333615,
      "straight_continuation": 0.29310344827586204
     }
    },
    "range_crossings_pooled": [
-    0.38405797101449274,
-    5.015608584721597
+    0.3159420289855073,
+    4.945369953474411
    ],
    "range_backbone_crossings_pooled": [
-    0.0408,
+    0.0392,
     0.11498257839721254
    ],
    "range_flow_agreement": [
@@ -1429,168 +1509,178 @@
    "label": "fCoSE, reduced graph + flow constraints",
    "maps": 204,
    "reactions": 18367,
-   "crossings_pooled": 2.518810910872761,
-   "backbone_crossings_pooled": 0.10856427288070997,
+   "crossings_pooled": 2.3924974138400392,
+   "backbone_crossings_pooled": 0.10818315457069745,
    "pooled": {
-    "crossings": 2.518810910872761,
-    "passing_crossings": 2.518810910872761,
-    "passing_unrelated": 0.1937714379049382,
+    "crossings": 2.3924974138400392,
+    "passing_crossings": 2.3924974138400392,
+    "passing_unrelated": 0.16638536505689552,
     "junctions": 0.0,
-    "backbone_crossings": 0.10856427288070997,
-    "backbone_passing": 0.10856427288070997,
+    "backbone_crossings": 0.10818315457069745,
+    "backbone_passing": 0.10818315457069745,
     "backbone_passing_unrelated": 0.08166820928839767,
     "backbone_junctions": 0.0
    },
-   "worst_map_crossings_per_reaction": 72.925,
-   "maps_changing_with_seed": 150,
+   "worst_map_crossings_per_reaction": 72.825,
+   "maps_changing_with_seed": 142,
    "median_map": {
     "flow_agreement": 0.8411408653902415,
     "straight_continuation": 0.511,
-    "crossings_per_reaction": 0.5133376707872479,
+    "crossings_per_reaction": 0.4087378640776699,
     "backbone_crossings_per_reaction": 0.016666666666666666,
     "lines_together_per_reaction": 0.0,
     "node_overlaps_unrelated_per_reaction": 0.0,
     "text_collisions_per_reaction": null,
-    "passing_per_reaction": 0.5133376707872479,
+    "passing_per_reaction": 0.4087378640776699,
     "passing_unrelated_per_reaction": 0.0,
     "backbone_passing_per_reaction": 0.016666666666666666,
-    "backbone_passing_unrelated_per_reaction": 0.0
+    "backbone_passing_unrelated_per_reaction": 0.0,
+    "area_per_reaction": 220753.551895349
    },
    "per_model": {
     "RECON1": {
-     "crossings": 1.3327987169206095,
-     "passing_crossings": 1.3327987169206095,
-     "passing_unrelated": 0.16546377973803797,
+     "crossings": 1.2090350173750335,
+     "passing_crossings": 1.2090350173750335,
+     "passing_unrelated": 0.14247527399091153,
      "junctions": 0.0,
-     "backbone_crossings": 0.09275594760759155,
-     "backbone_passing": 0.09275594760759155,
+     "backbone_crossings": 0.09168671478214381,
+     "backbone_passing": 0.09168671478214381,
      "backbone_passing_unrelated": 0.07003475006682705,
      "backbone_junctions": 0.0,
-     "crossings_pooled": 1.3327987169206095,
-     "backbone_crossings_pooled": 0.09275594760759155,
+     "crossings_pooled": 1.2090350173750335,
+     "backbone_crossings_pooled": 0.09168671478214381,
      "flow_agreement": 0.8573750544402284,
+     "area_per_reaction": 221276.53182872033,
      "straight_continuation": 0.5367647058823529
     },
     "e_coli_core": {
-     "crossings": 0.9473684210526315,
-     "passing_crossings": 0.9473684210526315,
-     "passing_unrelated": 0.2736842105263158,
+     "crossings": 0.7473684210526316,
+     "passing_crossings": 0.7473684210526316,
+     "passing_unrelated": 0.23157894736842105,
      "junctions": 0.0,
      "backbone_crossings": 0.15789473684210525,
      "backbone_passing": 0.15789473684210525,
      "backbone_passing_unrelated": 0.11578947368421053,
      "backbone_junctions": 0.0,
-     "crossings_pooled": 0.9473684210526315,
+     "crossings_pooled": 0.7473684210526316,
      "backbone_crossings_pooled": 0.15789473684210525,
      "flow_agreement": 0.8984803035396878,
+     "area_per_reaction": 171444.32889234388,
      "straight_continuation": 0.7045454545454546
     },
     "iAF692": {
-     "crossings": 0.43768115942028984,
-     "passing_crossings": 0.43768115942028984,
-     "passing_unrelated": 0.10144927536231885,
+     "crossings": 0.34202898550724636,
+     "passing_crossings": 0.34202898550724636,
+     "passing_unrelated": 0.08550724637681159,
      "junctions": 0.0,
      "backbone_crossings": 0.07101449275362319,
      "backbone_passing": 0.07101449275362319,
      "backbone_passing_unrelated": 0.050724637681159424,
      "backbone_junctions": 0.0,
-     "crossings_pooled": 0.43768115942028984,
+     "crossings_pooled": 0.34202898550724636,
      "backbone_crossings_pooled": 0.07101449275362319,
      "flow_agreement": 0.8091937598432554,
+     "area_per_reaction": 277878.9906264499,
      "straight_continuation": 0.4594594594594595
     },
     "iCHOv1": {
-     "crossings": 4.95212366801741,
-     "passing_crossings": 4.95212366801741,
-     "passing_unrelated": 0.1595377457601681,
+     "crossings": 4.844814648056431,
+     "passing_crossings": 4.844814648056431,
+     "passing_unrelated": 0.14017709740357195,
      "junctions": 0.0,
      "backbone_crossings": 0.09515233378358097,
      "backbone_passing": 0.09515233378358097,
      "backbone_passing_unrelated": 0.06723698033918656,
      "backbone_junctions": 0.0,
-     "crossings_pooled": 4.95212366801741,
+     "crossings_pooled": 4.844814648056431,
      "backbone_crossings_pooled": 0.09515233378358097,
      "flow_agreement": 0.8442137861915305,
+     "area_per_reaction": 199920.0,
      "straight_continuation": 0.5218992248062015
     },
     "iJO1366": {
-     "crossings": 1.294618660472319,
-     "passing_crossings": 1.294618660472319,
-     "passing_unrelated": 0.24235385210994967,
+     "crossings": 1.1904761904761905,
+     "passing_crossings": 1.1904761904761905,
+     "passing_unrelated": 0.20789779326364694,
      "junctions": 0.0,
-     "backbone_crossings": 0.14634146341463414,
-     "backbone_passing": 0.14634146341463414,
+     "backbone_crossings": 0.14595431668602402,
+     "backbone_passing": 0.14595431668602402,
      "backbone_passing_unrelated": 0.10840108401084012,
      "backbone_junctions": 0.0,
-     "crossings_pooled": 1.294618660472319,
-     "backbone_crossings_pooled": 0.14634146341463414,
+     "crossings_pooled": 1.1904761904761905,
+     "backbone_crossings_pooled": 0.14595431668602402,
      "flow_agreement": 0.8509143472786271,
+     "area_per_reaction": 194040.0,
      "straight_continuation": 0.5
     },
     "iMM904": {
-     "crossings": 1.1610653138871274,
-     "passing_crossings": 1.1610653138871274,
-     "passing_unrelated": 0.3709575142675967,
+     "crossings": 0.9720989220038047,
+     "passing_crossings": 0.9720989220038047,
+     "passing_unrelated": 0.3183259353202283,
      "junctions": 0.0,
-     "backbone_crossings": 0.1699429296131896,
-     "backbone_passing": 0.1699429296131896,
+     "backbone_crossings": 0.16930881420418517,
+     "backbone_passing": 0.16930881420418517,
      "backbone_passing_unrelated": 0.14204185161699429,
      "backbone_junctions": 0.0,
-     "crossings_pooled": 1.1610653138871274,
-     "backbone_crossings_pooled": 0.1699429296131896,
+     "crossings_pooled": 0.9720989220038047,
+     "backbone_crossings_pooled": 0.16930881420418517,
      "flow_agreement": 0.8245467298036251,
+     "area_per_reaction": 216947.1225637217,
      "straight_continuation": 0.47560975609756095
     },
     "iNJ661": {
-     "crossings": 0.975609756097561,
-     "passing_crossings": 0.975609756097561,
-     "passing_unrelated": 0.17268292682926828,
+     "crossings": 0.7960975609756098,
+     "passing_crossings": 0.7960975609756098,
+     "passing_unrelated": 0.1375609756097561,
      "junctions": 0.0,
-     "backbone_crossings": 0.10439024390243902,
-     "backbone_passing": 0.10439024390243902,
+     "backbone_crossings": 0.10341463414634146,
+     "backbone_passing": 0.10341463414634146,
      "backbone_passing_unrelated": 0.07707317073170732,
      "backbone_junctions": 0.0,
-     "crossings_pooled": 0.975609756097561,
-     "backbone_crossings_pooled": 0.10439024390243902,
+     "crossings_pooled": 0.7960975609756098,
+     "backbone_crossings_pooled": 0.10341463414634146,
      "flow_agreement": 0.8181803730858961,
+     "area_per_reaction": 248865.11025253648,
      "straight_continuation": 0.5
     },
     "iSB619": {
-     "crossings": 0.8209959623149394,
-     "passing_crossings": 0.8209959623149394,
-     "passing_unrelated": 0.19515477792732167,
+     "crossings": 0.6985195154777928,
+     "passing_crossings": 0.6985195154777928,
+     "passing_unrelated": 0.16285329744279947,
      "junctions": 0.0,
      "backbone_crossings": 0.10228802153432032,
      "backbone_passing": 0.10228802153432032,
      "backbone_passing_unrelated": 0.0847913862718708,
      "backbone_junctions": 0.0,
-     "crossings_pooled": 0.8209959623149394,
+     "crossings_pooled": 0.6985195154777928,
      "backbone_crossings_pooled": 0.10228802153432032,
      "flow_agreement": 0.8343282188079005,
+     "area_per_reaction": 326384.01362659,
      "straight_continuation": 0.5633620689655172
     },
     "iYO844": {
-     "crossings": 0.8832,
-     "passing_crossings": 0.8832,
-     "passing_unrelated": 0.1984,
+     "crossings": 0.7112,
+     "passing_crossings": 0.7112,
+     "passing_unrelated": 0.1656,
      "junctions": 0.0,
      "backbone_crossings": 0.096,
      "backbone_passing": 0.096,
      "backbone_passing_unrelated": 0.0784,
      "backbone_junctions": 0.0,
-     "crossings_pooled": 0.8832,
+     "crossings_pooled": 0.7112,
      "backbone_crossings_pooled": 0.096,
      "flow_agreement": 0.8362496081907038,
+     "area_per_reaction": 229594.1222038566,
      "straight_continuation": 0.46551724137931033
     }
    },
    "range_crossings_pooled": [
-    0.43768115942028984,
-    4.95212366801741
+    0.34202898550724636,
+    4.844814648056431
    ],
    "range_backbone_crossings_pooled": [
     0.07101449275362319,
-    0.1699429296131896
+    0.16930881420418517
    ],
    "range_flow_agreement": [
     0.8091937598432554,
@@ -1605,168 +1695,178 @@
    "label": "fCoSE, reduced graph + flow + alignment",
    "maps": 204,
    "reactions": 18367,
-   "crossings_pooled": 2.5206620569499645,
-   "backbone_crossings_pooled": 0.10230304350193281,
+   "crossings_pooled": 2.409429955899167,
+   "backbone_crossings_pooled": 0.1020852616104971,
    "pooled": {
-    "crossings": 2.5206620569499645,
-    "passing_crossings": 2.518810910872761,
-    "passing_unrelated": 0.20259160450808517,
-    "junctions": 0.0018511460772036804,
-    "backbone_crossings": 0.10230304350193281,
-    "backbone_passing": 0.10186747971906136,
+    "crossings": 2.409429955899167,
+    "passing_crossings": 2.407197691511951,
+    "passing_unrelated": 0.17498774976860673,
+    "junctions": 0.002232264387216203,
+    "backbone_crossings": 0.1020852616104971,
+    "backbone_passing": 0.10164969782762563,
     "backbone_passing_unrelated": 0.0736647247781347,
     "backbone_junctions": 0.0004355637828714542
    },
-   "worst_map_crossings_per_reaction": 72.925,
-   "maps_changing_with_seed": 142,
+   "worst_map_crossings_per_reaction": 72.825,
+   "maps_changing_with_seed": 138,
    "median_map": {
     "flow_agreement": 0.8682770396887071,
     "straight_continuation": 0.6047149122807017,
-    "crossings_per_reaction": 0.5200155763239875,
+    "crossings_per_reaction": 0.44302805868109957,
     "backbone_crossings_per_reaction": 0.01702405099971023,
     "lines_together_per_reaction": 0.0,
     "node_overlaps_unrelated_per_reaction": 0.0,
     "text_collisions_per_reaction": null,
-    "passing_per_reaction": 0.5163978494623656,
+    "passing_per_reaction": 0.430448717948718,
     "passing_unrelated_per_reaction": 0.0,
     "backbone_passing_per_reaction": 0.016736694677871148,
-    "backbone_passing_unrelated_per_reaction": 0.0
+    "backbone_passing_unrelated_per_reaction": 0.0,
+    "area_per_reaction": 206846.80185810226
    },
    "per_model": {
     "RECON1": {
-     "crossings": 1.2993851911253675,
-     "passing_crossings": 1.2956428762363004,
-     "passing_unrelated": 0.1710772520716386,
-     "junctions": 0.0037423148890670943,
+     "crossings": 1.1970061480887464,
+     "passing_crossings": 1.1921946003742314,
+     "passing_unrelated": 0.152900294039027,
+     "junctions": 0.0048115477145148355,
      "backbone_crossings": 0.08874632451216252,
      "backbone_passing": 0.08767709168671478,
      "backbone_passing_unrelated": 0.06709435979684576,
      "backbone_junctions": 0.0010692328254477412,
-     "crossings_pooled": 1.2993851911253675,
+     "crossings_pooled": 1.1970061480887464,
      "backbone_crossings_pooled": 0.08874632451216252,
      "flow_agreement": 0.8775302974786269,
+     "area_per_reaction": 202394.25294973084,
      "straight_continuation": 0.6333333333333333
     },
     "e_coli_core": {
-     "crossings": 0.7789473684210526,
-     "passing_crossings": 0.7789473684210526,
-     "passing_unrelated": 0.22105263157894736,
+     "crossings": 0.6,
+     "passing_crossings": 0.6,
+     "passing_unrelated": 0.18947368421052632,
      "junctions": 0.0,
      "backbone_crossings": 0.1368421052631579,
      "backbone_passing": 0.1368421052631579,
      "backbone_passing_unrelated": 0.09473684210526316,
      "backbone_junctions": 0.0,
-     "crossings_pooled": 0.7789473684210526,
+     "crossings_pooled": 0.6,
      "backbone_crossings_pooled": 0.1368421052631579,
      "flow_agreement": 0.8926849603454947,
+     "area_per_reaction": 171444.32889234388,
      "straight_continuation": 0.7803030303030303
     },
     "iAF692": {
-     "crossings": 0.4956521739130435,
-     "passing_crossings": 0.4927536231884058,
-     "passing_unrelated": 0.13478260869565217,
+     "crossings": 0.41884057971014493,
+     "passing_crossings": 0.41594202898550725,
+     "passing_unrelated": 0.11014492753623188,
      "junctions": 0.002898550724637681,
      "backbone_crossings": 0.07246376811594203,
      "backbone_passing": 0.06956521739130435,
      "backbone_passing_unrelated": 0.043478260869565216,
      "backbone_junctions": 0.002898550724637681,
-     "crossings_pooled": 0.4956521739130435,
+     "crossings_pooled": 0.41884057971014493,
      "backbone_crossings_pooled": 0.07246376811594203,
      "flow_agreement": 0.8581285934719504,
+     "area_per_reaction": 235688.3656294441,
      "straight_continuation": 0.6216216216216216
     },
     "iCHOv1": {
-     "crossings": 4.957076392015608,
-     "passing_crossings": 4.957076392015608,
-     "passing_unrelated": 0.16644154284856671,
+     "crossings": 4.858622242233229,
+     "passing_crossings": 4.858622242233229,
+     "passing_unrelated": 0.14693081194657062,
      "junctions": 0.0,
-     "backbone_crossings": 0.09380159087498124,
-     "backbone_passing": 0.09380159087498124,
+     "backbone_crossings": 0.09365150832958127,
+     "backbone_passing": 0.09365150832958127,
      "backbone_passing_unrelated": 0.06513582470358698,
      "backbone_junctions": 0.0,
-     "crossings_pooled": 4.957076392015608,
-     "backbone_crossings_pooled": 0.09380159087498124,
+     "crossings_pooled": 4.858622242233229,
+     "backbone_crossings_pooled": 0.09365150832958127,
      "flow_agreement": 0.8638699902196971,
+     "area_per_reaction": 199920.0,
      "straight_continuation": 0.611842105263158
     },
     "iJO1366": {
-     "crossings": 1.3255903987611304,
-     "passing_crossings": 1.3221060782036391,
-     "passing_unrelated": 0.25319396051103366,
+     "crossings": 1.2253193960511033,
+     "passing_crossings": 1.221835075493612,
+     "passing_unrelated": 0.21641502129307008,
      "junctions": 0.003484320557491289,
-     "backbone_crossings": 0.13704994192799072,
-     "backbone_passing": 0.13627564847077042,
+     "backbone_crossings": 0.13627564847077042,
+     "backbone_passing": 0.13550135501355012,
      "backbone_passing_unrelated": 0.09446380178087495,
      "backbone_junctions": 0.0007742934572202865,
-     "crossings_pooled": 1.3255903987611304,
-     "backbone_crossings_pooled": 0.13704994192799072,
+     "crossings_pooled": 1.2253193960511033,
+     "backbone_crossings_pooled": 0.13627564847077042,
      "flow_agreement": 0.8823150533217147,
+     "area_per_reaction": 186813.8674707756,
      "straight_continuation": 0.6
     },
     "iMM904": {
-     "crossings": 1.119847812301839,
-     "passing_crossings": 1.119847812301839,
-     "passing_unrelated": 0.3398858592263792,
+     "crossings": 0.9575142675967026,
+     "passing_crossings": 0.9575142675967026,
+     "passing_unrelated": 0.28408370323398857,
      "junctions": 0.0,
-     "backbone_crossings": 0.12872542802790107,
-     "backbone_passing": 0.12872542802790107,
+     "backbone_crossings": 0.12809131261889664,
+     "backbone_passing": 0.12809131261889664,
      "backbone_passing_unrelated": 0.09765377298668358,
      "backbone_junctions": 0.0,
-     "crossings_pooled": 1.119847812301839,
-     "backbone_crossings_pooled": 0.12872542802790107,
+     "crossings_pooled": 0.9575142675967026,
+     "backbone_crossings_pooled": 0.12809131261889664,
      "flow_agreement": 0.8591024833154035,
+     "area_per_reaction": 216947.1225637217,
      "straight_continuation": 0.5384615384615384
     },
     "iNJ661": {
-     "crossings": 0.9990243902439024,
-     "passing_crossings": 0.9990243902439024,
-     "passing_unrelated": 0.21170731707317073,
+     "crossings": 0.8585365853658536,
+     "passing_crossings": 0.8585365853658536,
+     "passing_unrelated": 0.18926829268292683,
      "junctions": 0.0,
      "backbone_crossings": 0.10634146341463414,
      "backbone_passing": 0.10634146341463414,
      "backbone_passing_unrelated": 0.07707317073170732,
      "backbone_junctions": 0.0,
-     "crossings_pooled": 0.9990243902439024,
+     "crossings_pooled": 0.8585365853658536,
      "backbone_crossings_pooled": 0.10634146341463414,
      "flow_agreement": 0.8372781737901168,
+     "area_per_reaction": 247149.53460950358,
      "straight_continuation": 0.5789473684210527
     },
     "iSB619": {
-     "crossings": 0.775235531628533,
-     "passing_crossings": 0.7671601615074024,
-     "passing_unrelated": 0.18304172274562583,
+     "crossings": 0.6541049798115747,
+     "passing_crossings": 0.6460296096904441,
+     "passing_unrelated": 0.13458950201884254,
      "junctions": 0.008075370121130552,
      "backbone_crossings": 0.08075370121130551,
      "backbone_passing": 0.08075370121130551,
      "backbone_passing_unrelated": 0.059219380888290714,
      "backbone_junctions": 0.0,
-     "crossings_pooled": 0.775235531628533,
+     "crossings_pooled": 0.6541049798115747,
      "backbone_crossings_pooled": 0.08075370121130551,
      "flow_agreement": 0.8557908034854701,
+     "area_per_reaction": 301412.78512507654,
      "straight_continuation": 0.7222222222222223
     },
     "iYO844": {
-     "crossings": 0.9608,
-     "passing_crossings": 0.9584,
-     "passing_unrelated": 0.252,
-     "junctions": 0.0024,
+     "crossings": 0.8128,
+     "passing_crossings": 0.808,
+     "passing_unrelated": 0.2144,
+     "junctions": 0.0048,
      "backbone_crossings": 0.1064,
      "backbone_passing": 0.1064,
      "backbone_passing_unrelated": 0.0864,
      "backbone_junctions": 0.0,
-     "crossings_pooled": 0.9608,
+     "crossings_pooled": 0.8128,
      "backbone_crossings_pooled": 0.1064,
      "flow_agreement": 0.8670950064154237,
+     "area_per_reaction": 217893.85626289574,
      "straight_continuation": 0.6290322580645161
     }
    },
    "range_crossings_pooled": [
-    0.4956521739130435,
-    4.957076392015608
+    0.41884057971014493,
+    4.858622242233229
    ],
    "range_backbone_crossings_pooled": [
     0.07246376811594203,
-    0.13704994192799072
+    0.1368421052631579
    ],
    "range_flow_agreement": [
     0.8372781737901168,
@@ -1775,6 +1875,378 @@
    "range_straight_continuation": [
     0.5384615384615384,
     0.7803030303030303
+   ]
+  },
+  "fcose_sides_tuned": {
+   "label": "fCoSE, side compounds cloned, repulsion 320,000",
+   "maps": 204,
+   "reactions": 18367,
+   "crossings_pooled": 0.37785158164098653,
+   "backbone_crossings_pooled": 0.20297272281809767,
+   "pooled": {
+    "crossings": 0.37785158164098653,
+    "passing_crossings": 0.37785158164098653,
+    "passing_unrelated": 0.042685250721402515,
+    "junctions": 0.0,
+    "backbone_crossings": 0.20297272281809767,
+    "backbone_passing": 0.20297272281809767,
+    "backbone_passing_unrelated": 0.01529917787335983,
+    "backbone_junctions": 0.0
+   },
+   "worst_map_crossings_per_reaction": 9.191666666666666,
+   "maps_changing_with_seed": 152,
+   "median_map": {
+    "flow_agreement": 0.1858663750643641,
+    "straight_continuation": 0.375,
+    "crossings_per_reaction": 0.07151979565772669,
+    "backbone_crossings_per_reaction": 0.02564102564102564,
+    "lines_together_per_reaction": 0.0,
+    "node_overlaps_unrelated_per_reaction": 0.0,
+    "text_collisions_per_reaction": null,
+    "passing_per_reaction": 0.07151979565772669,
+    "passing_unrelated_per_reaction": 0.0,
+    "backbone_passing_per_reaction": 0.02564102564102564,
+    "backbone_passing_unrelated_per_reaction": 0.0,
+    "area_per_reaction": 396786.65623898467
+   },
+   "per_model": {
+    "RECON1": {
+     "crossings": 0.2453889334402566,
+     "passing_crossings": 0.2453889334402566,
+     "passing_unrelated": 0.043036621224271585,
+     "junctions": 0.0,
+     "backbone_crossings": 0.11948676824378508,
+     "backbone_passing": 0.11948676824378508,
+     "backbone_passing_unrelated": 0.013900026730820636,
+     "backbone_junctions": 0.0,
+     "crossings_pooled": 0.2453889334402566,
+     "backbone_crossings_pooled": 0.11948676824378508,
+     "flow_agreement": 0.2015346662636788,
+     "area_per_reaction": 402773.9041929763,
+     "straight_continuation": 0.375
+    },
+    "e_coli_core": {
+     "crossings": 0.16842105263157894,
+     "passing_crossings": 0.16842105263157894,
+     "passing_unrelated": 0.06315789473684211,
+     "junctions": 0.0,
+     "backbone_crossings": 0.021052631578947368,
+     "backbone_passing": 0.021052631578947368,
+     "backbone_passing_unrelated": 0.010526315789473684,
+     "backbone_junctions": 0.0,
+     "crossings_pooled": 0.16842105263157894,
+     "backbone_crossings_pooled": 0.021052631578947368,
+     "flow_agreement": 0.5716345076020354,
+     "area_per_reaction": 356983.9151288991,
+     "straight_continuation": 0.36363636363636365
+    },
+    "iAF692": {
+     "crossings": 0.25217391304347825,
+     "passing_crossings": 0.25217391304347825,
+     "passing_unrelated": 0.09420289855072464,
+     "junctions": 0.0,
+     "backbone_crossings": 0.02608695652173913,
+     "backbone_passing": 0.02608695652173913,
+     "backbone_passing_unrelated": 0.0014492753623188406,
+     "backbone_junctions": 0.0,
+     "crossings_pooled": 0.25217391304347825,
+     "backbone_crossings_pooled": 0.02608695652173913,
+     "flow_agreement": 0.19995960332002943,
+     "area_per_reaction": 499338.71898147,
+     "straight_continuation": 0.36936936936936937
+    },
+    "iCHOv1": {
+     "crossings": 0.6836259942968633,
+     "passing_crossings": 0.6836259942968633,
+     "passing_unrelated": 0.03662014107759268,
+     "junctions": 0.0,
+     "backbone_crossings": 0.4331382260243134,
+     "backbone_passing": 0.4331382260243134,
+     "backbone_passing_unrelated": 0.015158337085396968,
+     "backbone_junctions": 0.0,
+     "crossings_pooled": 0.6836259942968633,
+     "backbone_crossings_pooled": 0.4331382260243134,
+     "flow_agreement": 0.17906228626713605,
+     "area_per_reaction": 373805.1457810788,
+     "straight_continuation": 0.3725
+    },
+    "iJO1366": {
+     "crossings": 0.14440572977158342,
+     "passing_crossings": 0.14440572977158342,
+     "passing_unrelated": 0.025938830816879598,
+     "junctions": 0.0,
+     "backbone_crossings": 0.0600077429345722,
+     "backbone_passing": 0.0600077429345722,
+     "backbone_passing_unrelated": 0.018583042973286876,
+     "backbone_junctions": 0.0,
+     "crossings_pooled": 0.14440572977158342,
+     "backbone_crossings_pooled": 0.0600077429345722,
+     "flow_agreement": 0.17628609283251792,
+     "area_per_reaction": 390771.25036624353,
+     "straight_continuation": 0.3949579831932773
+    },
+    "iMM904": {
+     "crossings": 0.18452758402029168,
+     "passing_crossings": 0.18452758402029168,
+     "passing_unrelated": 0.054533925174381735,
+     "junctions": 0.0,
+     "backbone_crossings": 0.04755865567533291,
+     "backbone_passing": 0.04755865567533291,
+     "backbone_passing_unrelated": 0.022828154724159798,
+     "backbone_junctions": 0.0,
+     "crossings_pooled": 0.18452758402029168,
+     "backbone_crossings_pooled": 0.04755865567533291,
+     "flow_agreement": 0.16324002369559354,
+     "area_per_reaction": 405609.81546798145,
+     "straight_continuation": 0.35365853658536583
+    },
+    "iNJ661": {
+     "crossings": 0.2253658536585366,
+     "passing_crossings": 0.2253658536585366,
+     "passing_unrelated": 0.05951219512195122,
+     "junctions": 0.0,
+     "backbone_crossings": 0.04878048780487805,
+     "backbone_passing": 0.04878048780487805,
+     "backbone_passing_unrelated": 0.0175609756097561,
+     "backbone_junctions": 0.0,
+     "crossings_pooled": 0.2253658536585366,
+     "backbone_crossings_pooled": 0.04878048780487805,
+     "flow_agreement": 0.14969831224046726,
+     "area_per_reaction": 438191.9338502923,
+     "straight_continuation": 0.4166666666666667
+    },
+    "iSB619": {
+     "crossings": 0.13324360699865412,
+     "passing_crossings": 0.13324360699865412,
+     "passing_unrelated": 0.02826379542395693,
+     "junctions": 0.0,
+     "backbone_crossings": 0.05383580080753701,
+     "backbone_passing": 0.05383580080753701,
+     "backbone_passing_unrelated": 0.012113055181695828,
+     "backbone_junctions": 0.0,
+     "crossings_pooled": 0.13324360699865412,
+     "backbone_crossings_pooled": 0.05383580080753701,
+     "flow_agreement": 0.24646793777459283,
+     "area_per_reaction": 461944.78128556116,
+     "straight_continuation": 0.45
+    },
+    "iYO844": {
+     "crossings": 0.2264,
+     "passing_crossings": 0.2264,
+     "passing_unrelated": 0.0584,
+     "junctions": 0.0,
+     "backbone_crossings": 0.044,
+     "backbone_passing": 0.044,
+     "backbone_passing_unrelated": 0.012,
+     "backbone_junctions": 0.0,
+     "crossings_pooled": 0.2264,
+     "backbone_crossings_pooled": 0.044,
+     "flow_agreement": 0.1491783815433651,
+     "area_per_reaction": 387112.7994145776,
+     "straight_continuation": 0.3392857142857143
+    }
+   },
+   "range_crossings_pooled": [
+    0.13324360699865412,
+    0.6836259942968633
+   ],
+   "range_backbone_crossings_pooled": [
+    0.021052631578947368,
+    0.4331382260243134
+   ],
+   "range_flow_agreement": [
+    0.1491783815433651,
+    0.5716345076020354
+   ],
+   "range_straight_continuation": [
+    0.3392857142857143,
+    0.45
+   ]
+  },
+  "fcose_sides_flow_align_tuned": {
+   "label": "fCoSE, side compounds cloned + flow + alignment, repulsion 5,120,000",
+   "maps": 204,
+   "reactions": 18367,
+   "crossings_pooled": 0.5556704959982578,
+   "backbone_crossings_pooled": 0.1375837099145206,
+   "pooled": {
+    "crossings": 0.5556704959982578,
+    "passing_crossings": 0.5556704959982578,
+    "passing_unrelated": 0.06250340284205368,
+    "junctions": 0.0,
+    "backbone_crossings": 0.1375837099145206,
+    "backbone_passing": 0.1375837099145206,
+    "backbone_passing_unrelated": 0.03087058311101432,
+    "backbone_junctions": 0.0
+   },
+   "worst_map_crossings_per_reaction": 12.35,
+   "maps_changing_with_seed": 162,
+   "median_map": {
+    "flow_agreement": 0.8585348554324606,
+    "straight_continuation": 0.5873015873015873,
+    "crossings_per_reaction": 0.12486126526082131,
+    "backbone_crossings_per_reaction": 0.03279569892473118,
+    "lines_together_per_reaction": 0.0,
+    "node_overlaps_unrelated_per_reaction": 0.0,
+    "text_collisions_per_reaction": null,
+    "passing_per_reaction": 0.12486126526082131,
+    "passing_unrelated_per_reaction": 0.0,
+    "backbone_passing_per_reaction": 0.03279569892473118,
+    "backbone_passing_unrelated_per_reaction": 0.0,
+    "area_per_reaction": 654692.9187531765
+   },
+   "per_model": {
+    "RECON1": {
+     "crossings": 0.3656776263031275,
+     "passing_crossings": 0.3656776263031275,
+     "passing_unrelated": 0.060144346431435444,
+     "junctions": 0.0,
+     "backbone_crossings": 0.08821170809943865,
+     "backbone_passing": 0.08821170809943865,
+     "backbone_passing_unrelated": 0.02459235498529805,
+     "backbone_junctions": 0.0,
+     "crossings_pooled": 0.3656776263031275,
+     "backbone_crossings_pooled": 0.08821170809943865,
+     "flow_agreement": 0.8700258784931755,
+     "area_per_reaction": 611598.3709926987,
+     "straight_continuation": 0.5979381443298969
+    },
+    "e_coli_core": {
+     "crossings": 0.3894736842105263,
+     "passing_crossings": 0.3894736842105263,
+     "passing_unrelated": 0.12631578947368421,
+     "junctions": 0.0,
+     "backbone_crossings": 0.12631578947368421,
+     "backbone_passing": 0.12631578947368421,
+     "backbone_passing_unrelated": 0.10526315789473684,
+     "backbone_junctions": 0.0,
+     "crossings_pooled": 0.3894736842105263,
+     "backbone_crossings_pooled": 0.12631578947368421,
+     "flow_agreement": 0.9094420040588194,
+     "area_per_reaction": 554358.8238282613,
+     "straight_continuation": 0.4696969696969697
+    },
+    "iAF692": {
+     "crossings": 0.40144927536231884,
+     "passing_crossings": 0.40144927536231884,
+     "passing_unrelated": 0.17101449275362318,
+     "junctions": 0.0,
+     "backbone_crossings": 0.04492753623188406,
+     "backbone_passing": 0.04492753623188406,
+     "backbone_passing_unrelated": 0.021739130434782608,
+     "backbone_junctions": 0.0,
+     "crossings_pooled": 0.40144927536231884,
+     "backbone_crossings_pooled": 0.04492753623188406,
+     "flow_agreement": 0.8342084371146464,
+     "area_per_reaction": 830567.6572920474,
+     "straight_continuation": 0.6190476190476191
+    },
+    "iCHOv1": {
+     "crossings": 0.9872429836410026,
+     "passing_crossings": 0.9872429836410026,
+     "passing_unrelated": 0.032267747260993546,
+     "junctions": 0.0,
+     "backbone_crossings": 0.25063785081794987,
+     "backbone_passing": 0.25063785081794987,
+     "backbone_passing_unrelated": 0.025814197808794837,
+     "backbone_junctions": 0.0,
+     "crossings_pooled": 0.9872429836410026,
+     "backbone_crossings_pooled": 0.25063785081794987,
+     "flow_agreement": 0.8635646485164947,
+     "area_per_reaction": 580340.7871586736,
+     "straight_continuation": 0.6035379329557062
+    },
+    "iJO1366": {
+     "crossings": 0.23306233062330622,
+     "passing_crossings": 0.23306233062330622,
+     "passing_unrelated": 0.04916763453348819,
+     "junctions": 0.0,
+     "backbone_crossings": 0.07355787843592722,
+     "backbone_passing": 0.07355787843592722,
+     "backbone_passing_unrelated": 0.03871467286101433,
+     "backbone_junctions": 0.0,
+     "crossings_pooled": 0.23306233062330622,
+     "backbone_crossings_pooled": 0.07355787843592722,
+     "flow_agreement": 0.8536776628187709,
+     "area_per_reaction": 626163.7386996222,
+     "straight_continuation": 0.5609756097560976
+    },
+    "iMM904": {
+     "crossings": 0.29549778059606846,
+     "passing_crossings": 0.29549778059606846,
+     "passing_unrelated": 0.09004438807863031,
+     "junctions": 0.0,
+     "backbone_crossings": 0.08370323398858592,
+     "backbone_passing": 0.08370323398858592,
+     "backbone_passing_unrelated": 0.05580215599239061,
+     "backbone_junctions": 0.0,
+     "crossings_pooled": 0.29549778059606846,
+     "backbone_crossings_pooled": 0.08370323398858592,
+     "flow_agreement": 0.8285071365811638,
+     "area_per_reaction": 678970.0792926134,
+     "straight_continuation": 0.5098039215686274
+    },
+    "iNJ661": {
+     "crossings": 0.2946341463414634,
+     "passing_crossings": 0.2946341463414634,
+     "passing_unrelated": 0.1024390243902439,
+     "junctions": 0.0,
+     "backbone_crossings": 0.05268292682926829,
+     "backbone_passing": 0.05268292682926829,
+     "backbone_passing_unrelated": 0.027317073170731707,
+     "backbone_junctions": 0.0,
+     "crossings_pooled": 0.2946341463414634,
+     "backbone_crossings_pooled": 0.05268292682926829,
+     "flow_agreement": 0.8391371341651283,
+     "area_per_reaction": 744576.494072595,
+     "straight_continuation": 0.5689655172413793
+    },
+    "iSB619": {
+     "crossings": 0.20995962314939434,
+     "passing_crossings": 0.20995962314939434,
+     "passing_unrelated": 0.06998654104979811,
+     "junctions": 0.0,
+     "backbone_crossings": 0.04576043068640646,
+     "backbone_passing": 0.04576043068640646,
+     "backbone_passing_unrelated": 0.026917900403768506,
+     "backbone_junctions": 0.0,
+     "crossings_pooled": 0.20995962314939434,
+     "backbone_crossings_pooled": 0.04576043068640646,
+     "flow_agreement": 0.9139278798022101,
+     "area_per_reaction": 809447.7305311528,
+     "straight_continuation": 0.7333333333333334
+    },
+    "iYO844": {
+     "crossings": 0.336,
+     "passing_crossings": 0.336,
+     "passing_unrelated": 0.1216,
+     "junctions": 0.0,
+     "backbone_crossings": 0.0592,
+     "backbone_passing": 0.0592,
+     "backbone_passing_unrelated": 0.0336,
+     "backbone_junctions": 0.0,
+     "crossings_pooled": 0.336,
+     "backbone_crossings_pooled": 0.0592,
+     "flow_agreement": 0.8182967454131315,
+     "area_per_reaction": 724695.7986749668,
+     "straight_continuation": 0.5959595959595959
+    }
+   },
+   "range_crossings_pooled": [
+    0.20995962314939434,
+    0.9872429836410026
+   ],
+   "range_backbone_crossings_pooled": [
+    0.04492753623188406,
+    0.25063785081794987
+   ],
+   "range_flow_agreement": [
+    0.8182967454131315,
+    0.9139278798022101
+   ],
+   "range_straight_continuation": [
+    0.4696969696969697,
+    0.7333333333333334
    ]
   }
  },
@@ -1787,10 +2259,11 @@
     "metacarto_worse": 0,
     "models_metacarto_better": 9,
     "models": 9,
-    "p": 4.137502875154218e-32,
+    "p_over_models": 0.00390625,
+    "p": 4.1375709905265783e-32,
     "pairs_tested": 185,
     "rank_biserial": -1.0,
-    "p_holm": 2.8548769838564103e-30
+    "p_holm": 3.930692441000249e-30
    },
    "passing_per_reaction": {
     "maps": 204,
@@ -1799,22 +2272,24 @@
     "metacarto_worse": 0,
     "models_metacarto_better": 9,
     "models": 9,
+    "p_over_models": 0.00390625,
     "p": 4.1375709905265783e-32,
     "pairs_tested": 185,
     "rank_biserial": -1.0,
-    "p_holm": 2.8548769838564103e-30
+    "p_holm": 3.930692441000249e-30
    },
    "passing_unrelated_per_reaction": {
     "maps": 204,
-    "metacarto_better": 170,
+    "metacarto_better": 171,
     "equal": 33,
-    "metacarto_worse": 1,
+    "metacarto_worse": 0,
     "models_metacarto_better": 9,
     "models": 9,
-    "p": 1.1056580924891112e-29,
+    "p_over_models": 0.00390625,
+    "p": 8.19670913938547e-30,
     "pairs_tested": 171,
-    "rank_biserial": -0.997688018495852,
-    "p_holm": 6.855080173432489e-28
+    "rank_biserial": -1.0,
+    "p_holm": 7.131136951265359e-28
    },
    "backbone_crossings_per_reaction": {
     "maps": 204,
@@ -1823,22 +2298,24 @@
     "metacarto_worse": 4,
     "models_metacarto_better": 9,
     "models": 9,
-    "p": 7.027538101744191e-30,
+    "p_over_models": 0.00390625,
+    "p": 6.243021171604541e-30,
     "pairs_tested": 176,
-    "rank_biserial": -0.9869029275808937,
-    "p_holm": 4.427349004098841e-28
+    "rank_biserial": -0.9878017462763226,
+    "p_holm": 5.493858631011996e-28
    },
    "backbone_passing_per_reaction": {
     "maps": 204,
     "metacarto_better": 173,
-    "equal": 30,
-    "metacarto_worse": 1,
+    "equal": 31,
+    "metacarto_worse": 0,
     "models_metacarto_better": 9,
     "models": 9,
-    "p": 2.927104132907455e-30,
-    "pairs_tested": 174,
-    "rank_biserial": -0.9992118226600986,
-    "p_holm": 1.9026176863898457e-28
+    "p_over_models": 0.00390625,
+    "p": 3.849488244632921e-30,
+    "pairs_tested": 173,
+    "rank_biserial": -1.0,
+    "p_holm": 3.4260445377232995e-28
    },
    "backbone_passing_unrelated_per_reaction": {
     "maps": 204,
@@ -1847,10 +2324,11 @@
     "metacarto_worse": 0,
     "models_metacarto_better": 9,
     "models": 9,
-    "p": 1.7450669485814578e-29,
+    "p_over_models": 0.00390625,
+    "p": 1.7449292301518548e-29,
     "pairs_tested": 169,
     "rank_biserial": -1.0,
-    "p_holm": 1.0644908386346893e-27
+    "p_holm": 1.5006391379305951e-27
    },
    "flow_agreement": {
     "maps": 190,
@@ -1859,10 +2337,11 @@
     "metacarto_worse": 1,
     "models_metacarto_better": 9,
     "models": 9,
+    "p_over_models": 0.00390625,
     "p": 1.3543170116389647e-32,
     "pairs_tested": 188,
     "rank_biserial": -0.9998874254193403,
-    "p_holm": 9.751082483800546e-31
+    "p_holm": 1.3272306714061853e-30
    },
    "straight_continuation": {
     "maps": 175,
@@ -1871,84 +2350,104 @@
     "metacarto_worse": 2,
     "models_metacarto_better": 9,
     "models": 9,
+    "p_over_models": 0.00390625,
     "p": 2.8734008072045523e-30,
     "pairs_tested": 174,
     "rank_biserial": -0.9993431855500821,
-    "p_holm": 1.8964445327550046e-28
+    "p_holm": 2.6147947345561425e-28
+   },
+   "area_per_reaction": {
+    "maps": 204,
+    "metacarto_better": 42,
+    "equal": 0,
+    "metacarto_worse": 162,
+    "models_metacarto_better": 0,
+    "models": 9,
+    "p_over_models": 0.00390625,
+    "p": 2.9489919862187468e-21,
+    "pairs_tested": 204,
+    "rank_biserial": 0.7642276422764228,
+    "p_holm": 2.0348044704909352e-19
    }
   },
   "fcose_cloned": {
    "crossings_per_reaction": {
     "maps": 204,
-    "metacarto_better": 88,
-    "equal": 44,
-    "metacarto_worse": 72,
-    "models_metacarto_better": 8,
+    "metacarto_better": 105,
+    "equal": 43,
+    "metacarto_worse": 56,
+    "models_metacarto_better": 9,
     "models": 9,
-    "p": 0.0017202008243048942,
-    "pairs_tested": 160,
-    "rank_biserial": -0.2857142857142857,
-    "p_holm": 0.022362610715963623
+    "p_over_models": 0.00390625,
+    "p": 2.4610347353527754e-09,
+    "pairs_tested": 161,
+    "rank_biserial": -0.5419062955294839,
+    "p_holm": 1.009024241494638e-07
    },
    "passing_per_reaction": {
     "maps": 204,
-    "metacarto_better": 107,
-    "equal": 43,
-    "metacarto_worse": 54,
+    "metacarto_better": 124,
+    "equal": 46,
+    "metacarto_worse": 34,
     "models_metacarto_better": 9,
     "models": 9,
-    "p": 9.152680440210153e-10,
-    "pairs_tested": 161,
-    "rank_biserial": -0.5563990491526724,
-    "p_holm": 2.105116501248335e-08
+    "p_over_models": 0.00390625,
+    "p": 4.755643605055198e-19,
+    "pairs_tested": 158,
+    "rank_biserial": -0.8179285088766818,
+    "p_holm": 3.0911683432858785e-17
    },
    "passing_unrelated_per_reaction": {
     "maps": 204,
-    "metacarto_better": 80,
-    "equal": 103,
-    "metacarto_worse": 21,
+    "metacarto_better": 85,
+    "equal": 104,
+    "metacarto_worse": 15,
     "models_metacarto_better": 9,
     "models": 9,
-    "p": 3.10527124758579e-11,
-    "pairs_tested": 101,
-    "rank_biserial": -0.761211415259173,
-    "p_holm": 9.005286617998791e-10
+    "p_over_models": 0.00390625,
+    "p": 1.218063585019309e-13,
+    "pairs_tested": 100,
+    "rank_biserial": -0.854059405940594,
+    "p_holm": 6.942962434610061e-12
    },
    "backbone_crossings_per_reaction": {
     "maps": 204,
-    "metacarto_better": 51,
-    "equal": 53,
-    "metacarto_worse": 100,
-    "models_metacarto_better": 3,
+    "metacarto_better": 54,
+    "equal": 51,
+    "metacarto_worse": 99,
+    "models_metacarto_better": 4,
     "models": 9,
-    "p": 0.000840160391230969,
-    "pairs_tested": 151,
-    "rank_biserial": 0.3132624607877309,
-    "p_holm": 0.011762245477233566
+    "p_over_models": 1.0,
+    "p": 0.005396652194658482,
+    "pairs_tested": 153,
+    "rank_biserial": 0.2593158475511417,
+    "p_holm": 0.10793304389316964
    },
    "backbone_passing_per_reaction": {
     "maps": 204,
-    "metacarto_better": 84,
-    "equal": 52,
-    "metacarto_worse": 68,
+    "metacarto_better": 93,
+    "equal": 53,
+    "metacarto_worse": 58,
     "models_metacarto_better": 9,
     "models": 9,
-    "p": 0.012012458722142216,
-    "pairs_tested": 152,
-    "rank_biserial": -0.2348641210870313,
-    "p_holm": 0.13213704594356437
+    "p_over_models": 0.00390625,
+    "p": 3.66238968300781e-05,
+    "pairs_tested": 151,
+    "rank_biserial": -0.387242941791565,
+    "p_holm": 0.001098716904902343
    },
    "backbone_passing_unrelated_per_reaction": {
     "maps": 204,
     "metacarto_better": 93,
-    "equal": 85,
-    "metacarto_worse": 26,
+    "equal": 86,
+    "metacarto_worse": 25,
     "models_metacarto_better": 9,
     "models": 9,
-    "p": 2.1051371817343953e-12,
-    "pairs_tested": 119,
-    "rank_biserial": -0.742296918767507,
-    "p_holm": 6.946952699723504e-11
+    "p_over_models": 0.00390625,
+    "p": 2.3718529158263506e-13,
+    "pairs_tested": 118,
+    "rank_biserial": -0.777097279589802,
+    "p_holm": 1.3045191037044929e-11
    },
    "flow_agreement": {
     "maps": 190,
@@ -1957,10 +2456,11 @@
     "metacarto_worse": 2,
     "models_metacarto_better": 9,
     "models": 9,
+    "p_over_models": 0.00390625,
     "p": 1.42097956554859e-32,
     "pairs_tested": 188,
     "rank_biserial": -0.9995497016773612,
-    "p_holm": 1.0088954915394988e-30
+    "p_holm": 1.3783501785821322e-30
    },
    "straight_continuation": {
     "maps": 172,
@@ -1969,84 +2469,104 @@
     "metacarto_worse": 3,
     "models_metacarto_better": 9,
     "models": 9,
+    "p_over_models": 0.00390625,
     "p": 1.7643657974076736e-29,
     "pairs_tested": 170,
     "rank_biserial": -0.9969728242174063,
-    "p_holm": 1.0644908386346893e-27
+    "p_holm": 1.5006391379305951e-27
+   },
+   "area_per_reaction": {
+    "maps": 204,
+    "metacarto_better": 83,
+    "equal": 0,
+    "metacarto_worse": 121,
+    "models_metacarto_better": 3,
+    "models": 9,
+    "p_over_models": 0.5078125,
+    "p": 0.02955441536079485,
+    "pairs_tested": 204,
+    "rank_biserial": 0.17570540411286467,
+    "p_holm": 0.5319794764943073
    }
   },
   "fcose_sides": {
    "crossings_per_reaction": {
     "maps": 204,
-    "metacarto_better": 51,
-    "equal": 32,
-    "metacarto_worse": 121,
-    "models_metacarto_better": 2,
+    "metacarto_better": 60,
+    "equal": 33,
+    "metacarto_worse": 111,
+    "models_metacarto_better": 5,
     "models": 9,
-    "p": 1.877933249110647e-05,
-    "pairs_tested": 172,
-    "rank_biserial": 0.376193036698481,
-    "p_holm": 0.0003004693198577035
+    "p_over_models": 1.0,
+    "p": 0.041290879651742496,
+    "pairs_tested": 171,
+    "rank_biserial": 0.1799265605875153,
+    "p_holm": 0.7019449540796224
    },
    "passing_per_reaction": {
     "maps": 204,
-    "metacarto_better": 66,
+    "metacarto_better": 99,
     "equal": 36,
-    "metacarto_worse": 102,
-    "models_metacarto_better": 4,
+    "metacarto_worse": 69,
+    "models_metacarto_better": 9,
     "models": 9,
-    "p": 0.08037929132031077,
+    "p_over_models": 0.00390625,
+    "p": 1.7144663885361487e-05,
     "pairs_tested": 168,
-    "rank_biserial": 0.15553677092138632,
-    "p_holm": 0.8037929132031076
+    "rank_biserial": -0.38243167089320934,
+    "p_holm": 0.0005314845804462061
    },
    "passing_unrelated_per_reaction": {
     "maps": 204,
-    "metacarto_better": 46,
-    "equal": 113,
-    "metacarto_worse": 45,
+    "metacarto_better": 53,
+    "equal": 114,
+    "metacarto_worse": 37,
     "models_metacarto_better": 9,
     "models": 9,
-    "p": 0.204607429121604,
-    "pairs_tested": 91,
-    "rank_biserial": -0.15312947921643574,
-    "p_holm": 1.0
+    "p_over_models": 0.00390625,
+    "p": 0.0009478431335769691,
+    "pairs_tested": 90,
+    "rank_biserial": -0.40122100122100124,
+    "p_holm": 0.02180039207227029
    },
    "backbone_crossings_per_reaction": {
     "maps": 204,
-    "metacarto_better": 30,
-    "equal": 46,
+    "metacarto_better": 31,
+    "equal": 45,
     "metacarto_worse": 128,
     "models_metacarto_better": 1,
     "models": 9,
-    "p": 1.8449281436136273e-10,
-    "pairs_tested": 158,
-    "rank_biserial": 0.5845872143937585,
-    "p_holm": 5.1657988021181566e-09
+    "p_over_models": 0.0390625,
+    "p": 7.935959395101232e-10,
+    "pairs_tested": 159,
+    "rank_biserial": 0.5619496855345912,
+    "p_holm": 3.4918221338445424e-08
    },
    "backbone_passing_per_reaction": {
     "maps": 204,
-    "metacarto_better": 42,
-    "equal": 50,
-    "metacarto_worse": 112,
+    "metacarto_better": 44,
+    "equal": 53,
+    "metacarto_worse": 107,
     "models_metacarto_better": 2,
     "models": 9,
-    "p": 1.7542617906033326e-05,
-    "pairs_tested": 154,
-    "rank_biserial": 0.39891076665270214,
-    "p_holm": 0.0002982245044025665
+    "p_over_models": 0.1796875,
+    "p": 0.0007520394896331696,
+    "pairs_tested": 151,
+    "rank_biserial": 0.3161380271871732,
+    "p_holm": 0.018048947751196073
    },
    "backbone_passing_unrelated_per_reaction": {
     "maps": 204,
-    "metacarto_better": 24,
-    "equal": 128,
-    "metacarto_worse": 52,
-    "models_metacarto_better": 1,
+    "metacarto_better": 26,
+    "equal": 129,
+    "metacarto_worse": 49,
+    "models_metacarto_better": 2,
     "models": 9,
-    "p": 0.002433562866757707,
-    "pairs_tested": 76,
-    "rank_biserial": 0.40020505809979495,
-    "p_holm": 0.029202754401092483
+    "p_over_models": 0.1796875,
+    "p": 0.00959091752454968,
+    "pairs_tested": 75,
+    "rank_biserial": 0.34421052631578947,
+    "p_holm": 0.18222743296644392
    },
    "flow_agreement": {
     "maps": 190,
@@ -2055,10 +2575,11 @@
     "metacarto_worse": 3,
     "models_metacarto_better": 9,
     "models": 9,
+    "p_over_models": 0.00390625,
     "p": 1.5394411000962625e-32,
     "pairs_tested": 188,
     "rank_biserial": -0.9989868287740629,
-    "p_holm": 1.0776087700673838e-30
+    "p_holm": 1.4778634560924119e-30
    },
    "straight_continuation": {
     "maps": 175,
@@ -2067,84 +2588,104 @@
     "metacarto_worse": 2,
     "models_metacarto_better": 9,
     "models": 9,
+    "p_over_models": 0.00390625,
     "p": 1.9967835626535737e-29,
     "pairs_tested": 170,
     "rank_biserial": -0.9960096319229447,
-    "p_holm": 1.1781023019656086e-27
+    "p_holm": 1.6772981926290018e-27
+   },
+   "area_per_reaction": {
+    "maps": 204,
+    "metacarto_better": 96,
+    "equal": 0,
+    "metacarto_worse": 108,
+    "models_metacarto_better": 5,
+    "models": 9,
+    "p_over_models": 1.0,
+    "p": 0.692371765146478,
+    "pairs_tested": 204,
+    "rank_biserial": 0.031946437111429936,
+    "p_holm": 1.0
    }
   },
   "fcose_sides_flow": {
    "crossings_per_reaction": {
     "maps": 204,
-    "metacarto_better": 136,
-    "equal": 33,
-    "metacarto_worse": 35,
-    "models_metacarto_better": 9,
-    "models": 9,
-    "p": 8.702771155288602e-17,
-    "pairs_tested": 171,
-    "rank_biserial": -0.7337141302869578,
-    "p_holm": 3.6551638852212125e-15
-   },
-   "passing_per_reaction": {
-    "maps": 204,
-    "metacarto_better": 154,
-    "equal": 34,
+    "metacarto_better": 153,
+    "equal": 35,
     "metacarto_worse": 16,
     "models_metacarto_better": 9,
     "models": 9,
-    "p": 5.317317660192645e-26,
-    "pairs_tested": 170,
-    "rank_biserial": -0.9325765393876849,
-    "p_holm": 2.8713515365040285e-24
+    "p_over_models": 0.00390625,
+    "p": 7.993819660618453e-26,
+    "pairs_tested": 169,
+    "rank_biserial": -0.9319178558997564,
+    "p_holm": 5.915426548857655e-24
+   },
+   "passing_per_reaction": {
+    "maps": 204,
+    "metacarto_better": 165,
+    "equal": 32,
+    "metacarto_worse": 7,
+    "models_metacarto_better": 9,
+    "models": 9,
+    "p_over_models": 0.00390625,
+    "p": 3.7415143846993696e-29,
+    "pairs_tested": 172,
+    "rank_biserial": -0.9853474929425998,
+    "p_holm": 3.0306266516064895e-27
    },
    "passing_unrelated_per_reaction": {
     "maps": 204,
-    "metacarto_better": 103,
-    "equal": 96,
-    "metacarto_worse": 5,
+    "metacarto_better": 108,
+    "equal": 93,
+    "metacarto_worse": 3,
     "models_metacarto_better": 9,
     "models": 9,
-    "p": 1.2950927552067578e-17,
-    "pairs_tested": 108,
-    "rank_biserial": -0.9471627590893646,
-    "p_holm": 5.827917398430411e-16
+    "p_over_models": 0.00390625,
+    "p": 1.5437561016044692e-19,
+    "pairs_tested": 111,
+    "rank_biserial": -0.9887387387387387,
+    "p_holm": 1.0343165880749943e-17
    },
    "backbone_crossings_per_reaction": {
     "maps": 204,
-    "metacarto_better": 24,
-    "equal": 50,
-    "metacarto_worse": 130,
+    "metacarto_better": 26,
+    "equal": 49,
+    "metacarto_worse": 129,
     "models_metacarto_better": 0,
     "models": 9,
-    "p": 7.00417592336532e-14,
-    "pairs_tested": 154,
-    "rank_biserial": 0.6956011730205278,
-    "p_holm": 2.5915450916451682e-12
+    "p_over_models": 0.00390625,
+    "p": 5.886495348733077e-13,
+    "pairs_tested": 155,
+    "rank_biserial": 0.6669975186104219,
+    "p_holm": 3.119842534828531e-11
    },
    "backbone_passing_per_reaction": {
     "maps": 204,
-    "metacarto_better": 58,
-    "equal": 54,
-    "metacarto_worse": 92,
-    "models_metacarto_better": 3,
+    "metacarto_better": 69,
+    "equal": 56,
+    "metacarto_worse": 79,
+    "models_metacarto_better": 6,
     "models": 9,
-    "p": 0.08950689861785051,
-    "pairs_tested": 150,
-    "rank_biserial": 0.1598233995584989,
-    "p_holm": 0.8055620875606546
+    "p_over_models": 0.5078125,
+    "p": 0.4931463835259443,
+    "pairs_tested": 148,
+    "rank_biserial": -0.06493742064211863,
+    "p_holm": 1.0
    },
    "backbone_passing_unrelated_per_reaction": {
     "maps": 204,
-    "metacarto_better": 80,
-    "equal": 114,
-    "metacarto_worse": 10,
+    "metacarto_better": 82,
+    "equal": 113,
+    "metacarto_worse": 9,
     "models_metacarto_better": 9,
     "models": 9,
-    "p": 2.9063721483083646e-11,
-    "pairs_tested": 90,
-    "rank_biserial": -0.8073260073260073,
-    "p_holm": 8.719116444925094e-10
+    "p_over_models": 0.00390625,
+    "p": 2.602857214534744e-12,
+    "pairs_tested": 91,
+    "rank_biserial": -0.84472049689441,
+    "p_holm": 1.3410339508058286e-10
    },
    "flow_agreement": {
     "maps": 190,
@@ -2153,10 +2694,11 @@
     "metacarto_worse": 56,
     "models_metacarto_better": 9,
     "models": 9,
+    "p_over_models": 0.00390625,
     "p": 1.4195010018378233e-05,
     "pairs_tested": 188,
     "rank_biserial": -0.36507936507936506,
-    "p_holm": 0.0002555101803308082
+    "p_holm": 0.00046843533060648165
    },
    "straight_continuation": {
     "maps": 175,
@@ -2165,48 +2707,65 @@
     "metacarto_worse": 55,
     "models_metacarto_better": 8,
     "models": 9,
+    "p_over_models": 0.0390625,
     "p": 1.0715902192265924e-06,
     "pairs_tested": 153,
     "rank_biserial": -0.45463033698327815,
-    "p_holm": 2.1431804384531848e-05
+    "p_holm": 3.9648838111383914e-05
+   },
+   "area_per_reaction": {
+    "maps": 204,
+    "metacarto_better": 107,
+    "equal": 0,
+    "metacarto_worse": 97,
+    "models_metacarto_better": 7,
+    "models": 9,
+    "p_over_models": 0.1796875,
+    "p": 0.3231959499806718,
+    "pairs_tested": 204,
+    "rank_biserial": -0.07977044476327116,
+    "p_holm": 1.0
    }
   },
   "fcose_sides_flow_align": {
    "crossings_per_reaction": {
     "maps": 204,
-    "metacarto_better": 141,
-    "equal": 30,
-    "metacarto_worse": 33,
+    "metacarto_better": 160,
+    "equal": 32,
+    "metacarto_worse": 12,
     "models_metacarto_better": 9,
     "models": 9,
-    "p": 3.135629607959404e-18,
-    "pairs_tested": 174,
-    "rank_biserial": -0.7610509031198687,
-    "p_holm": 1.4423896196613258e-16
+    "p_over_models": 0.00390625,
+    "p": 2.7907273321385758e-27,
+    "pairs_tested": 172,
+    "rank_biserial": -0.9512031186987498,
+    "p_holm": 2.204674592389475e-25
    },
    "passing_per_reaction": {
     "maps": 204,
-    "metacarto_better": 157,
-    "equal": 29,
-    "metacarto_worse": 18,
+    "metacarto_better": 166,
+    "equal": 32,
+    "metacarto_worse": 6,
     "models_metacarto_better": 9,
     "models": 9,
-    "p": 1.1456217798455531e-26,
-    "pairs_tested": 175,
-    "rank_biserial": -0.9316883116883117,
-    "p_holm": 6.415481967135098e-25
+    "p_over_models": 0.00390625,
+    "p": 2.3045934694869262e-29,
+    "pairs_tested": 172,
+    "rank_biserial": -0.9891114397096384,
+    "p_holm": 1.9128125796741488e-27
    },
    "passing_unrelated_per_reaction": {
     "maps": 204,
-    "metacarto_better": 103,
+    "metacarto_better": 108,
     "equal": 90,
-    "metacarto_worse": 11,
+    "metacarto_worse": 6,
     "models_metacarto_better": 9,
     "models": 9,
-    "p": 3.673998262613268e-17,
+    "p_over_models": 0.00390625,
+    "p": 1.915309059114288e-19,
     "pairs_tested": 114,
-    "rank_biserial": -0.9089244851258581,
-    "p_holm": 1.616559235549838e-15
+    "rank_biserial": -0.9731502669717773,
+    "p_holm": 1.26410397901543e-17
    },
    "backbone_crossings_per_reaction": {
     "maps": 204,
@@ -2215,21 +2774,23 @@
     "metacarto_worse": 126,
     "models_metacarto_better": 0,
     "models": 9,
-    "p": 3.9342928413636724e-13,
+    "p_over_models": 0.00390625,
+    "p": 2.5789114438573624e-12,
     "pairs_tested": 154,
-    "rank_biserial": 0.6742354419773775,
-    "p_holm": 1.416345422890922e-11
+    "rank_biserial": 0.6501885211562631,
+    "p_holm": 1.3410339508058286e-10
    },
    "backbone_passing_per_reaction": {
     "maps": 204,
-    "metacarto_better": 57,
-    "equal": 57,
-    "metacarto_worse": 90,
-    "models_metacarto_better": 2,
+    "metacarto_better": 73,
+    "equal": 56,
+    "metacarto_worse": 75,
+    "models_metacarto_better": 7,
     "models": 9,
-    "p": 0.14777583470941463,
-    "pairs_tested": 147,
-    "rank_biserial": 0.13761720904578048,
+    "p_over_models": 0.1796875,
+    "p": 0.34677116184985124,
+    "pairs_tested": 148,
+    "rank_biserial": -0.08915291130056231,
     "p_holm": 1.0
    },
    "backbone_passing_unrelated_per_reaction": {
@@ -2239,10 +2800,11 @@
     "metacarto_worse": 13,
     "models_metacarto_better": 9,
     "models": 9,
-    "p": 3.54602091899949e-12,
+    "p_over_models": 0.00390625,
+    "p": 3.2273272183926315e-13,
     "pairs_tested": 95,
-    "rank_biserial": -0.8217105263157894,
-    "p_holm": 1.1347266940798368e-10
+    "rank_biserial": -0.8607456140350878,
+    "p_holm": 1.742756697932021e-11
    },
    "flow_agreement": {
     "maps": 190,
@@ -2251,6 +2813,7 @@
     "metacarto_worse": 81,
     "models_metacarto_better": 6,
     "models": 9,
+    "p_over_models": 0.5078125,
     "p": 0.3761007132564974,
     "pairs_tested": 187,
     "rank_biserial": 0.0746387529866879,
@@ -2263,71 +2826,90 @@
     "metacarto_worse": 80,
     "models_metacarto_better": 4,
     "models": 9,
+    "p_over_models": 1.0,
     "p": 0.4415731752435791,
     "pairs_tested": 148,
     "rank_biserial": 0.07291855614003265,
+    "p_holm": 1.0
+   },
+   "area_per_reaction": {
+    "maps": 204,
+    "metacarto_better": 95,
+    "equal": 0,
+    "metacarto_worse": 109,
+    "models_metacarto_better": 5,
+    "models": 9,
+    "p_over_models": 1.0,
+    "p": 0.568835906780419,
+    "pairs_tested": 204,
+    "rank_biserial": 0.046006695361071256,
     "p_holm": 1.0
    }
   },
   "fcose_sides_flow_align_rings": {
    "crossings_per_reaction": {
     "maps": 204,
-    "metacarto_better": 144,
-    "equal": 29,
-    "metacarto_worse": 31,
+    "metacarto_better": 159,
+    "equal": 32,
+    "metacarto_worse": 13,
     "models_metacarto_better": 9,
     "models": 9,
-    "p": 1.6839711930947103e-18,
-    "pairs_tested": 175,
-    "rank_biserial": -0.765,
-    "p_holm": 7.914664607545139e-17
+    "p_over_models": 0.00390625,
+    "p": 2.933912575457209e-27,
+    "pairs_tested": 172,
+    "rank_biserial": -0.9507998386879957,
+    "p_holm": 2.288451808856623e-25
    },
    "passing_per_reaction": {
     "maps": 204,
-    "metacarto_better": 156,
-    "equal": 29,
-    "metacarto_worse": 19,
+    "metacarto_better": 166,
+    "equal": 32,
+    "metacarto_worse": 6,
     "models_metacarto_better": 9,
     "models": 9,
-    "p": 1.2413963576826789e-26,
-    "pairs_tested": 175,
-    "rank_biserial": -0.931038961038961,
-    "p_holm": 6.827679967254734e-25
+    "p_over_models": 0.00390625,
+    "p": 2.4697050086610083e-29,
+    "pairs_tested": 172,
+    "rank_biserial": -0.9885737330286328,
+    "p_holm": 2.0251581071020267e-27
    },
    "passing_unrelated_per_reaction": {
     "maps": 204,
-    "metacarto_better": 102,
+    "metacarto_better": 107,
     "equal": 92,
-    "metacarto_worse": 10,
+    "metacarto_worse": 5,
     "models_metacarto_better": 9,
     "models": 9,
-    "p": 4.680760947222693e-17,
+    "p_over_models": 0.00390625,
+    "p": 4.917927830643959e-19,
     "pairs_tested": 112,
-    "rank_biserial": -0.9138748419721872,
-    "p_holm": 2.012727207305758e-15
+    "rank_biserial": -0.970448798988622,
+    "p_holm": 3.147473811612134e-17
    },
    "backbone_crossings_per_reaction": {
     "maps": 204,
-    "metacarto_better": 29,
+    "metacarto_better": 30,
     "equal": 49,
-    "metacarto_worse": 126,
+    "metacarto_worse": 125,
     "models_metacarto_better": 0,
     "models": 9,
-    "p": 4.12722917590326e-13,
+    "p_over_models": 0.00390625,
+    "p": 3.786117047109531e-12,
     "pairs_tested": 155,
-    "rank_biserial": 0.6714640198511166,
-    "p_holm": 1.444530211566141e-11
+    "rank_biserial": 0.6430934656741109,
+    "p_holm": 1.8930585235547655e-10
    },
    "backbone_passing_per_reaction": {
     "maps": 204,
-    "metacarto_better": 58,
-    "equal": 59,
-    "metacarto_worse": 87,
-    "models_metacarto_better": 3,
+    "metacarto_better": 74,
+    "equal": 57,
+    "metacarto_worse": 73,
+    "models_metacarto_better": 8,
     "models": 9,
-    "p": 0.2022857408268499,
-    "pairs_tested": 145,
-    "rank_biserial": 0.12205951818611242,
+    "p_over_models": 0.0390625,
+    "p": 0.1830532616991959,
+    "pairs_tested": 147,
+    "rank_biserial": -0.1265857694429123,
     "p_holm": 1.0
    },
    "backbone_passing_unrelated_per_reaction": {
@@ -2337,10 +2919,11 @@
     "metacarto_worse": 11,
     "models_metacarto_better": 9,
     "models": 9,
-    "p": 1.5145139323920194e-12,
+    "p_over_models": 0.00390625,
+    "p": 2.0842855666068043e-13,
     "pairs_tested": 93,
-    "rank_biserial": -0.8446579730038892,
-    "p_holm": 5.149347370132866e-11
+    "rank_biserial": -0.8769160375200183,
+    "p_holm": 1.1671999172998105e-11
    },
    "flow_agreement": {
     "maps": 190,
@@ -2349,6 +2932,7 @@
     "metacarto_worse": 73,
     "models_metacarto_better": 7,
     "models": 9,
+    "p_over_models": 0.1796875,
     "p": 0.5446407324710194,
     "pairs_tested": 187,
     "rank_biserial": -0.05108658550460803,
@@ -2361,48 +2945,65 @@
     "metacarto_worse": 78,
     "models_metacarto_better": 4,
     "models": 9,
+    "p_over_models": 1.0,
     "p": 0.7895757633776289,
     "pairs_tested": 147,
     "rank_biserial": 0.0253723110865968,
+    "p_holm": 1.0
+   },
+   "area_per_reaction": {
+    "maps": 204,
+    "metacarto_better": 95,
+    "equal": 0,
+    "metacarto_worse": 109,
+    "models_metacarto_better": 5,
+    "models": 9,
+    "p_over_models": 1.0,
+    "p": 0.5441909547946393,
+    "pairs_tested": 204,
+    "rank_biserial": 0.048971783835485415,
     "p_holm": 1.0
    }
   },
   "fcose_reduced": {
    "crossings_per_reaction": {
     "maps": 204,
-    "metacarto_better": 121,
-    "equal": 35,
-    "metacarto_worse": 48,
-    "models_metacarto_better": 8,
+    "metacarto_better": 128,
+    "equal": 37,
+    "metacarto_worse": 39,
+    "models_metacarto_better": 9,
     "models": 9,
-    "p": 8.531678950538756e-12,
-    "pairs_tested": 169,
-    "rank_biserial": -0.6057083188304908,
-    "p_holm": 2.6448204746670145e-10
+    "p_over_models": 0.00390625,
+    "p": 4.657107615667867e-16,
+    "pairs_tested": 167,
+    "rank_biserial": -0.7244796122041631,
+    "p_holm": 2.7942645694007203e-14
    },
    "passing_per_reaction": {
     "maps": 204,
     "metacarto_better": 149,
-    "equal": 33,
-    "metacarto_worse": 22,
+    "equal": 37,
+    "metacarto_worse": 18,
     "models_metacarto_better": 9,
     "models": 9,
-    "p": 1.8482152058627548e-24,
-    "pairs_tested": 171,
-    "rank_biserial": -0.8999728002175983,
-    "p_holm": 9.795540591072601e-23
+    "p_over_models": 0.00390625,
+    "p": 5.308499415070908e-26,
+    "pairs_tested": 167,
+    "rank_biserial": -0.9409039064727688,
+    "p_holm": 3.981374561303181e-24
    },
    "passing_unrelated_per_reaction": {
     "maps": 204,
-    "metacarto_better": 97,
-    "equal": 97,
-    "metacarto_worse": 10,
-    "models_metacarto_better": 7,
+    "metacarto_better": 103,
+    "equal": 94,
+    "metacarto_worse": 7,
+    "models_metacarto_better": 8,
     "models": 9,
-    "p": 3.699398989941375e-14,
-    "pairs_tested": 107,
-    "rank_biserial": -0.8431983385254413,
-    "p_holm": 1.4057716161777224e-12
+    "p_over_models": 0.0390625,
+    "p": 5.344614997949286e-17,
+    "pairs_tested": 110,
+    "rank_biserial": -0.9203931203931204,
+    "p_holm": 3.3671074487080502e-15
    },
    "backbone_crossings_per_reaction": {
     "maps": 204,
@@ -2411,34 +3012,37 @@
     "metacarto_worse": 130,
     "models_metacarto_better": 0,
     "models": 9,
-    "p": 1.7907156904914108e-22,
+    "p_over_models": 0.00390625,
+    "p": 2.826172719406773e-22,
     "pairs_tested": 147,
-    "rank_biserial": 0.9272844272844273,
-    "p_holm": 8.953578452457054e-21
+    "rank_biserial": 0.92287185144328,
+    "p_holm": 1.9783209035847408e-20
    },
    "backbone_passing_per_reaction": {
     "maps": 204,
-    "metacarto_better": 29,
-    "equal": 64,
-    "metacarto_worse": 111,
+    "metacarto_better": 38,
+    "equal": 66,
+    "metacarto_worse": 100,
     "models_metacarto_better": 0,
     "models": 9,
-    "p": 4.472298870251386e-15,
-    "pairs_tested": 140,
-    "rank_biserial": 0.7638297872340426,
-    "p_holm": 1.7441965593980407e-13
+    "p_over_models": 0.00390625,
+    "p": 3.9797009763843337e-10,
+    "pairs_tested": 138,
+    "rank_biserial": 0.613700344072568,
+    "p_holm": 1.7908654393729502e-08
    },
    "backbone_passing_unrelated_per_reaction": {
     "maps": 204,
     "metacarto_better": 84,
-    "equal": 97,
-    "metacarto_worse": 23,
-    "models_metacarto_better": 6,
+    "equal": 98,
+    "metacarto_worse": 22,
+    "models_metacarto_better": 7,
     "models": 9,
-    "p": 1.2875668798949459e-05,
-    "pairs_tested": 107,
-    "rank_biserial": -0.48580823814468677,
-    "p_holm": 0.0002446377071800397
+    "p_over_models": 0.1796875,
+    "p": 4.2162849365917855e-07,
+    "pairs_tested": 106,
+    "rank_biserial": -0.5660377358490566,
+    "p_holm": 1.6021882759048786e-05
    },
    "flow_agreement": {
     "maps": 190,
@@ -2447,10 +3051,11 @@
     "metacarto_worse": 2,
     "models_metacarto_better": 9,
     "models": 9,
+    "p_over_models": 0.00390625,
     "p": 4.4163271118346406e-32,
     "pairs_tested": 185,
     "rank_biserial": -0.9995350188898576,
-    "p_holm": 2.9589391649292092e-30
+    "p_holm": 4.107184214006216e-30
    },
    "straight_continuation": {
     "maps": 176,
@@ -2459,10 +3064,24 @@
     "metacarto_worse": 6,
     "models_metacarto_better": 9,
     "models": 9,
+    "p_over_models": 0.00390625,
     "p": 3.4786311222486335e-30,
     "pairs_tested": 176,
     "rank_biserial": -0.9921674370826913,
-    "p_holm": 2.2263239182391254e-28
+    "p_holm": 3.1307680100237703e-28
+   },
+   "area_per_reaction": {
+    "maps": 204,
+    "metacarto_better": 62,
+    "equal": 0,
+    "metacarto_worse": 142,
+    "models_metacarto_better": 1,
+    "models": 9,
+    "p_over_models": 0.0390625,
+    "p": 3.76267943209358e-09,
+    "pairs_tested": 204,
+    "rank_biserial": 0.47594452415112387,
+    "p_holm": 1.5050717728374322e-07
    }
   },
   "fcose_flow": {
@@ -2473,70 +3092,76 @@
     "metacarto_worse": 32,
     "models_metacarto_better": 9,
     "models": 9,
-    "p": 1.2752892849697164e-19,
+    "p_over_models": 0.00390625,
+    "p": 8.099655930171633e-21,
     "pairs_tested": 166,
-    "rank_biserial": -0.8109804487410721,
-    "p_holm": 6.248917496351611e-18
+    "rank_biserial": -0.8374576148907005,
+    "p_holm": 5.50776603251671e-19
    },
    "passing_per_reaction": {
     "maps": 204,
-    "metacarto_better": 153,
-    "equal": 37,
-    "metacarto_worse": 14,
+    "metacarto_better": 150,
+    "equal": 39,
+    "metacarto_worse": 15,
     "models_metacarto_better": 9,
     "models": 9,
-    "p": 2.430822730194772e-27,
-    "pairs_tested": 167,
-    "rank_biserial": -0.9664242942686057,
-    "p_holm": 1.4098771835129677e-25
+    "p_over_models": 0.00390625,
+    "p": 6.044651732151377e-27,
+    "pairs_tested": 165,
+    "rank_biserial": -0.9647316538882804,
+    "p_holm": 4.593935316435047e-25
    },
    "passing_unrelated_per_reaction": {
     "maps": 204,
-    "metacarto_better": 93,
-    "equal": 107,
+    "metacarto_better": 90,
+    "equal": 110,
     "metacarto_worse": 4,
     "models_metacarto_better": 9,
     "models": 9,
-    "p": 5.27159681370136e-16,
-    "pairs_tested": 97,
-    "rank_biserial": -0.9478224279402483,
-    "p_holm": 2.1086387254805438e-14
+    "p_over_models": 0.00390625,
+    "p": 5.080321352654441e-16,
+    "pairs_tested": 94,
+    "rank_biserial": -0.9632698768197089,
+    "p_holm": 2.9973895980661204e-14
    },
    "backbone_crossings_per_reaction": {
     "maps": 204,
-    "metacarto_better": 10,
-    "equal": 61,
-    "metacarto_worse": 133,
+    "metacarto_better": 11,
+    "equal": 63,
+    "metacarto_worse": 130,
     "models_metacarto_better": 0,
     "models": 9,
-    "p": 4.575230103940206e-23,
-    "pairs_tested": 143,
-    "rank_biserial": 0.9533799533799534,
-    "p_holm": 2.333367353009505e-21
+    "p_over_models": 0.00390625,
+    "p": 8.504580704637234e-23,
+    "pairs_tested": 141,
+    "rank_biserial": 0.9540505444011588,
+    "p_holm": 6.123298107338809e-21
    },
    "backbone_passing_per_reaction": {
     "maps": 204,
-    "metacarto_better": 36,
-    "equal": 62,
-    "metacarto_worse": 106,
-    "models_metacarto_better": 1,
+    "metacarto_better": 46,
+    "equal": 60,
+    "metacarto_worse": 98,
+    "models_metacarto_better": 5,
     "models": 9,
-    "p": 3.5769944308723965e-09,
-    "pairs_tested": 142,
-    "rank_biserial": 0.570964247020585,
-    "p_holm": 7.511688304832033e-08
+    "p_over_models": 1.0,
+    "p": 0.0005339041616958453,
+    "pairs_tested": 144,
+    "rank_biserial": 0.33266283524904217,
+    "p_holm": 0.013347604042396133
    },
    "backbone_passing_unrelated_per_reaction": {
     "maps": 204,
-    "metacarto_better": 68,
+    "metacarto_better": 70,
     "equal": 124,
-    "metacarto_worse": 12,
+    "metacarto_worse": 10,
     "models_metacarto_better": 9,
     "models": 9,
-    "p": 2.4333477804010506e-10,
+    "p_over_models": 0.00390625,
+    "p": 2.9766594415504204e-11,
     "pairs_tested": 80,
-    "rank_biserial": -0.8148148148148148,
-    "p_holm": 6.570039007082837e-09
+    "rank_biserial": -0.8555555555555555,
+    "p_holm": 1.428796531944202e-09
    },
    "flow_agreement": {
     "maps": 190,
@@ -2545,10 +3170,11 @@
     "metacarto_worse": 50,
     "models_metacarto_better": 9,
     "models": 9,
+    "p_over_models": 0.00390625,
     "p": 3.612007822825148e-10,
     "pairs_tested": 187,
     "rank_biserial": -0.5287290931846627,
-    "p_holm": 8.668818774780355e-09
+    "p_holm": 1.661523598499568e-08
    },
    "straight_continuation": {
     "maps": 176,
@@ -2557,84 +3183,104 @@
     "metacarto_worse": 41,
     "models_metacarto_better": 8,
     "models": 9,
+    "p_over_models": 0.0390625,
     "p": 1.5431383045335195e-09,
     "pairs_tested": 145,
     "rank_biserial": -0.5781766650921115,
-    "p_holm": 3.394904269973743e-08
+    "p_holm": 6.481180879040782e-08
+   },
+   "area_per_reaction": {
+    "maps": 204,
+    "metacarto_better": 73,
+    "equal": 0,
+    "metacarto_worse": 131,
+    "models_metacarto_better": 3,
+    "models": 9,
+    "p_over_models": 0.5078125,
+    "p": 0.00015248072756028383,
+    "pairs_tested": 204,
+    "rank_biserial": 0.3057867049258728,
+    "p_holm": 0.004269460371687947
    }
   },
   "fcose_flow_align": {
    "crossings_per_reaction": {
     "maps": 204,
-    "metacarto_better": 135,
-    "equal": 35,
-    "metacarto_worse": 34,
+    "metacarto_better": 139,
+    "equal": 38,
+    "metacarto_worse": 27,
     "models_metacarto_better": 9,
     "models": 9,
-    "p": 1.5727651551703567e-19,
-    "pairs_tested": 169,
-    "rank_biserial": -0.801740341106857,
-    "p_holm": 7.549272744817712e-18
+    "p_over_models": 0.00390625,
+    "p": 1.1888642275544333e-22,
+    "pairs_tested": 166,
+    "rank_biserial": -0.8764879878796623,
+    "p_holm": 8.440936015636477e-21
    },
    "passing_per_reaction": {
     "maps": 204,
-    "metacarto_better": 151,
-    "equal": 38,
-    "metacarto_worse": 15,
+    "metacarto_better": 152,
+    "equal": 39,
+    "metacarto_worse": 13,
     "models_metacarto_better": 9,
     "models": 9,
-    "p": 2.9700903917664853e-27,
-    "pairs_tested": 166,
-    "rank_biserial": -0.9676790996320612,
-    "p_holm": 1.6929515233068965e-25
+    "p_over_models": 0.00390625,
+    "p": 3.2555041454284515e-27,
+    "pairs_tested": 165,
+    "rank_biserial": -0.9698430083972253,
+    "p_holm": 2.506738191979908e-25
    },
    "passing_unrelated_per_reaction": {
     "maps": 204,
     "metacarto_better": 94,
-    "equal": 104,
-    "metacarto_worse": 6,
+    "equal": 106,
+    "metacarto_worse": 4,
     "models_metacarto_better": 9,
     "models": 9,
-    "p": 3.0085714352182114e-16,
-    "pairs_tested": 100,
-    "rank_biserial": -0.9413861386138613,
-    "p_holm": 1.2335142884394667e-14
+    "p_over_models": 0.00390625,
+    "p": 1.4322969718733039e-16,
+    "pairs_tested": 98,
+    "rank_biserial": -0.961245104102247,
+    "p_holm": 8.880241225614484e-15
    },
    "backbone_crossings_per_reaction": {
     "maps": 204,
-    "metacarto_better": 10,
+    "metacarto_better": 11,
     "equal": 63,
-    "metacarto_worse": 131,
+    "metacarto_worse": 130,
     "models_metacarto_better": 0,
     "models": 9,
-    "p": 4.458999831074781e-23,
+    "p_over_models": 0.00390625,
+    "p": 6.859785507118843e-23,
     "pairs_tested": 141,
-    "rank_biserial": 0.9603436220157826,
-    "p_holm": 2.318679912158886e-21
+    "rank_biserial": 0.9561482369393667,
+    "p_holm": 5.007643420196755e-21
    },
    "backbone_passing_per_reaction": {
     "maps": 204,
-    "metacarto_better": 37,
-    "equal": 63,
-    "metacarto_worse": 104,
-    "models_metacarto_better": 0,
+    "metacarto_better": 43,
+    "equal": 64,
+    "metacarto_worse": 97,
+    "models_metacarto_better": 2,
     "models": 9,
-    "p": 2.807975482130108e-10,
-    "pairs_tested": 141,
-    "rank_biserial": 0.6124263310358605,
-    "p_holm": 7.3007362535382806e-09
+    "p_over_models": 0.1796875,
+    "p": 0.000405978294257636,
+    "pairs_tested": 140,
+    "rank_biserial": 0.3444782168186423,
+    "p_holm": 0.010555435650698535
    },
    "backbone_passing_unrelated_per_reaction": {
     "maps": 204,
-    "metacarto_better": 69,
-    "equal": 121,
-    "metacarto_worse": 14,
+    "metacarto_better": 72,
+    "equal": 120,
+    "metacarto_worse": 12,
     "models_metacarto_better": 9,
     "models": 9,
-    "p": 3.4063879423594426e-10,
-    "pairs_tested": 83,
-    "rank_biserial": -0.7934595524956971,
-    "p_holm": 8.515969855898606e-09
+    "p_over_models": 0.00390625,
+    "p": 8.386466808584209e-11,
+    "pairs_tested": 84,
+    "rank_biserial": -0.8156862745098039,
+    "p_holm": 3.9416394000345785e-09
    },
    "flow_agreement": {
     "maps": 190,
@@ -2643,10 +3289,11 @@
     "metacarto_worse": 69,
     "models_metacarto_better": 8,
     "models": 9,
+    "p_over_models": 0.0390625,
     "p": 0.00020639308745473147,
     "pairs_tested": 186,
     "rank_biserial": -0.31378299120234604,
-    "p_holm": 0.003095896311820972
+    "p_holm": 0.00557261336127775
    },
    "straight_continuation": {
     "maps": 176,
@@ -2655,10 +3302,262 @@
     "metacarto_worse": 66,
     "models_metacarto_better": 6,
     "models": 9,
+    "p_over_models": 0.5078125,
     "p": 0.12960123364823276,
     "pairs_tested": 144,
     "rank_biserial": -0.14559386973180077,
     "p_holm": 1.0
+   },
+   "area_per_reaction": {
+    "maps": 204,
+    "metacarto_better": 70,
+    "equal": 0,
+    "metacarto_worse": 134,
+    "models_metacarto_better": 2,
+    "models": 9,
+    "p_over_models": 0.1796875,
+    "p": 5.584203428432434e-06,
+    "pairs_tested": 204,
+    "rank_biserial": 0.3667144906743185,
+    "p_holm": 0.00019544711999513518
+   }
+  },
+  "fcose_sides_tuned": {
+   "crossings_per_reaction": {
+    "maps": 204,
+    "metacarto_better": 46,
+    "equal": 31,
+    "metacarto_worse": 127,
+    "models_metacarto_better": 3,
+    "models": 9,
+    "p_over_models": 0.5078125,
+    "p": 1.9687258831051205e-06,
+    "pairs_tested": 173,
+    "rank_biserial": 0.41698226031492924,
+    "p_holm": 7.087413179178434e-05
+   },
+   "passing_per_reaction": {
+    "maps": 204,
+    "metacarto_better": 59,
+    "equal": 34,
+    "metacarto_worse": 111,
+    "models_metacarto_better": 5,
+    "models": 9,
+    "p_over_models": 1.0,
+    "p": 0.05847918110898527,
+    "pairs_tested": 170,
+    "rank_biserial": 0.16732026143790849,
+    "p_holm": 0.877187716634779
+   },
+   "passing_unrelated_per_reaction": {
+    "maps": 204,
+    "metacarto_better": 39,
+    "equal": 113,
+    "metacarto_worse": 52,
+    "models_metacarto_better": 7,
+    "models": 9,
+    "p_over_models": 0.1796875,
+    "p": 0.886693926869716,
+    "pairs_tested": 91,
+    "rank_biserial": -0.017200191113234592,
+    "p_holm": 1.0
+   },
+   "backbone_crossings_per_reaction": {
+    "maps": 204,
+    "metacarto_better": 37,
+    "equal": 43,
+    "metacarto_worse": 124,
+    "models_metacarto_better": 1,
+    "models": 9,
+    "p_over_models": 0.0390625,
+    "p": 1.0446772788333046e-09,
+    "pairs_tested": 161,
+    "rank_biserial": 0.5544820182501342,
+    "p_holm": 4.4921122989832096e-08
+   },
+   "backbone_passing_per_reaction": {
+    "maps": 204,
+    "metacarto_better": 44,
+    "equal": 51,
+    "metacarto_worse": 109,
+    "models_metacarto_better": 2,
+    "models": 9,
+    "p_over_models": 0.1796875,
+    "p": 6.917644354370173e-05,
+    "pairs_tested": 153,
+    "rank_biserial": 0.3708513708513709,
+    "p_holm": 0.0020061168627673502
+   },
+   "backbone_passing_unrelated_per_reaction": {
+    "maps": 204,
+    "metacarto_better": 13,
+    "equal": 132,
+    "metacarto_worse": 59,
+    "models_metacarto_better": 0,
+    "models": 9,
+    "p_over_models": 0.00390625,
+    "p": 1.61764591250115e-07,
+    "pairs_tested": 72,
+    "rank_biserial": 0.7104261796042618,
+    "p_holm": 6.308819058754485e-06
+   },
+   "flow_agreement": {
+    "maps": 190,
+    "metacarto_better": 186,
+    "equal": 1,
+    "metacarto_worse": 3,
+    "models_metacarto_better": 9,
+    "models": 9,
+    "p_over_models": 0.00390625,
+    "p": 1.0544908696396883e-32,
+    "pairs_tested": 189,
+    "rank_biserial": -0.9989974937343359,
+    "p_holm": 1.0439459609432914e-30
+   },
+   "straight_continuation": {
+    "maps": 175,
+    "metacarto_better": 162,
+    "equal": 9,
+    "metacarto_worse": 4,
+    "models_metacarto_better": 9,
+    "models": 9,
+    "p_over_models": 0.00390625,
+    "p": 1.1599235417237797e-28,
+    "pairs_tested": 166,
+    "rank_biserial": -0.9939398311810115,
+    "p_holm": 9.279388333790238e-27
+   },
+   "area_per_reaction": {
+    "maps": 204,
+    "metacarto_better": 156,
+    "equal": 0,
+    "metacarto_worse": 48,
+    "models_metacarto_better": 9,
+    "models": 9,
+    "p_over_models": 0.00390625,
+    "p": 1.6593268465661615e-16,
+    "pairs_tested": 204,
+    "rank_biserial": -0.6657101865136298,
+    "p_holm": 1.0121893764053586e-14
+   }
+  },
+  "fcose_sides_flow_align_tuned": {
+   "crossings_per_reaction": {
+    "maps": 204,
+    "metacarto_better": 52,
+    "equal": 35,
+    "metacarto_worse": 117,
+    "models_metacarto_better": 4,
+    "models": 9,
+    "p_over_models": 1.0,
+    "p": 0.0019076868636289355,
+    "pairs_tested": 169,
+    "rank_biserial": 0.27532196310476853,
+    "p_holm": 0.04196911099983658
+   },
+   "passing_per_reaction": {
+    "maps": 204,
+    "metacarto_better": 79,
+    "equal": 44,
+    "metacarto_worse": 81,
+    "models_metacarto_better": 9,
+    "models": 9,
+    "p_over_models": 0.00390625,
+    "p": 0.04176381557734082,
+    "pairs_tested": 160,
+    "rank_biserial": -0.18555900621118013,
+    "p_holm": 0.7019449540796224
+   },
+   "passing_unrelated_per_reaction": {
+    "maps": 204,
+    "metacarto_better": 63,
+    "equal": 116,
+    "metacarto_worse": 25,
+    "models_metacarto_better": 9,
+    "models": 9,
+    "p_over_models": 0.00390625,
+    "p": 1.3466336571306147e-05,
+    "pairs_tested": 88,
+    "rank_biserial": -0.5342185903983657,
+    "p_holm": 0.000457855443424409
+   },
+   "backbone_crossings_per_reaction": {
+    "maps": 204,
+    "metacarto_better": 32,
+    "equal": 45,
+    "metacarto_worse": 127,
+    "models_metacarto_better": 1,
+    "models": 9,
+    "p_over_models": 0.0390625,
+    "p": 3.830649364933516e-12,
+    "pairs_tested": 159,
+    "rank_biserial": 0.6348270440251572,
+    "p_holm": 1.8930585235547655e-10
+   },
+   "backbone_passing_per_reaction": {
+    "maps": 204,
+    "metacarto_better": 44,
+    "equal": 48,
+    "metacarto_worse": 112,
+    "models_metacarto_better": 3,
+    "models": 9,
+    "p_over_models": 0.5078125,
+    "p": 1.57939535086891e-05,
+    "pairs_tested": 156,
+    "rank_biserial": 0.3984974685611628,
+    "p_holm": 0.0005054065122780512
+   },
+   "backbone_passing_unrelated_per_reaction": {
+    "maps": 204,
+    "metacarto_better": 42,
+    "equal": 128,
+    "metacarto_worse": 34,
+    "models_metacarto_better": 4,
+    "models": 9,
+    "p_over_models": 1.0,
+    "p": 0.5602516344675231,
+    "pairs_tested": 76,
+    "rank_biserial": -0.07689678742310321,
+    "p_holm": 1.0
+   },
+   "flow_agreement": {
+    "maps": 190,
+    "metacarto_better": 152,
+    "equal": 2,
+    "metacarto_worse": 36,
+    "models_metacarto_better": 9,
+    "models": 9,
+    "p_over_models": 0.00390625,
+    "p": 2.5328360566859082e-14,
+    "pairs_tested": 188,
+    "rank_biserial": -0.6408870876955983,
+    "p_holm": 1.4690449128778268e-12
+   },
+   "straight_continuation": {
+    "maps": 175,
+    "metacarto_better": 80,
+    "equal": 34,
+    "metacarto_worse": 61,
+    "models_metacarto_better": 8,
+    "models": 9,
+    "p_over_models": 0.0390625,
+    "p": 0.004732493896476869,
+    "pairs_tested": 141,
+    "rank_biserial": -0.27419838178004197,
+    "p_holm": 0.09938237182601425
+   },
+   "area_per_reaction": {
+    "maps": 204,
+    "metacarto_better": 193,
+    "equal": 0,
+    "metacarto_worse": 11,
+    "models_metacarto_better": 9,
+    "models": 9,
+    "p_over_models": 0.00390625,
+    "p": 9.53065113242002e-32,
+    "pairs_tested": 204,
+    "rank_biserial": -0.9467240554758489,
+    "p_holm": 8.768199041826418e-30
    }
   }
  },

@@ -17,13 +17,19 @@ import subprocess
 from concurrent.futures import ProcessPoolExecutor
 
 from src.bench import endtoend
-from src.layout import compound, engine
+from src.layout import compound, engine, render
+
+def _nothing(builder):
+    """Stands in for a pass that is switched off."""
+
 
 VARIANTS = {
     "full": [],
     "one placement": [(engine, "STARTS", 1)],
     "longest-path layers": [(engine, "LAYERINGS", (False,))],
     "no reserved boxes": [(engine, "BOXES", False)],
+    "no finishing passes": [(render, "_uncross_runs", _nothing),
+                            (render, "_reseat_fans", _nothing)],
     "no spines or ring feeds": [(engine, "SPINES", False), (engine, "RING_FEEDS", False)],
     "no cofactor couples": [(compound, "USE_COUPLES", False)],
 }

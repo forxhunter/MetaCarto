@@ -1,5 +1,5 @@
 {
-  "commit": "3817ae4",
+  "commit": "13c9a8f",
   "model": "iJO1366",
   "clusters": 27,
   "cells": [
@@ -8,7 +8,7 @@
       "variant": "no_cofactor_tiering",
       "full": 0.0,
       "ablated": 0.0,
-      "effect": 0.4909090909090909,
+      "effect": 0.45454545454545453,
       "pairs": 10,
       "p_holm": 1.0
     },
@@ -35,8 +35,8 @@
       "variant": "no_bk",
       "full": 0.0,
       "ablated": 0.0,
-      "effect": 0.16363636363636364,
-      "pairs": 10,
+      "effect": 0.24444444444444444,
+      "pairs": 9,
       "p_holm": 1.0
     },
     {
@@ -71,8 +71,8 @@
       "variant": "no_cofactor_handling",
       "full": 0.6739130434782609,
       "ablated": 0.7285714285714285,
-      "effect": 0.22529644268774704,
-      "pairs": 22,
+      "effect": 0.2318840579710145,
+      "pairs": 23,
       "p_holm": 1.0
     },
     {
@@ -91,7 +91,7 @@
       "ablated": 0.16666666666666666,
       "effect": -1.0,
       "pairs": 24,
-      "p_holm": 2.6226043701171875e-06
+      "p_holm": 2.7418136596679688e-06
     },
     {
       "metric": "axis_aligned",
@@ -109,59 +109,59 @@
       "ablated": 0.6847826086956522,
       "effect": 0.7333333333333333,
       "pairs": 9,
-      "p_holm": 0.984375
+      "p_holm": 1.0
     },
     {
       "metric": "hairball_index",
       "variant": "no_cofactor_tiering",
-      "full": 3.0979228486646884,
-      "ablated": 2.9112426035502956,
-      "effect": 0.5816993464052288,
+      "full": 2.983050847457627,
+      "ablated": 2.8976377952755907,
+      "effect": 0.5032679738562091,
       "pairs": 17,
-      "p_holm": 0.6610107421875
+      "p_holm": 1.0
     },
     {
       "metric": "hairball_index",
       "variant": "no_cofactor_handling",
-      "full": 3.0979228486646884,
-      "ablated": 3.435114503816794,
-      "effect": -0.27384615384615385,
+      "full": 2.983050847457627,
+      "ablated": 3.4,
+      "effect": -0.2676923076923077,
       "pairs": 25,
       "p_holm": 1.0
     },
     {
       "metric": "hairball_index",
       "variant": "no_rings",
-      "full": 3.0979228486646884,
+      "full": 2.983050847457627,
       "ablated": 3.0979228486646884,
-      "effect": -0.3333333333333333,
+      "effect": -1.0,
       "pairs": 2,
       "p_holm": null
     },
     {
       "metric": "hairball_index",
       "variant": "no_bk",
-      "full": 3.0979228486646884,
-      "ablated": 2.7874015748031495,
-      "effect": 0.4492753623188406,
-      "pairs": 23,
+      "full": 2.983050847457627,
+      "ablated": 2.817518248175183,
+      "effect": 0.31225296442687744,
+      "pairs": 22,
       "p_holm": 1.0
     },
     {
       "metric": "hairball_index",
       "variant": "no_gap_filling",
-      "full": 3.0979228486646884,
-      "ablated": 2.5839416058394162,
-      "effect": 0.5584415584415584,
+      "full": 2.983050847457627,
+      "ablated": 2.7621951219512195,
+      "effect": 0.3593073593073593,
       "pairs": 21,
-      "p_holm": 0.4770851135253906
+      "p_holm": 1.0
     },
     {
       "metric": "hairball_index",
       "variant": "no_fba",
-      "full": 3.0979228486646884,
-      "ablated": 2.9198813056379826,
-      "effect": 0.3333333333333333,
+      "full": 2.983050847457627,
+      "ablated": 2.9554896142433233,
+      "effect": 0.20512820512820512,
       "pairs": 12,
       "p_holm": 1.0
     },
@@ -170,7 +170,7 @@
       "variant": "no_cofactor_tiering",
       "full": 0.9259918019208325,
       "ablated": 0.9259918019208325,
-      "effect": -0.16339869281045752,
+      "effect": -0.12418300653594772,
       "pairs": 17,
       "p_holm": 1.0
     },
@@ -179,7 +179,7 @@
       "variant": "no_cofactor_handling",
       "full": 0.9259918019208325,
       "ablated": 1.0709335608623298,
-      "effect": -0.2553846153846154,
+      "effect": -0.28,
       "pairs": 25,
       "p_holm": 1.0
     },
@@ -197,7 +197,7 @@
       "variant": "no_bk",
       "full": 0.9259918019208325,
       "ablated": 0.9216457094117084,
-      "effect": 0.16,
+      "effect": 0.20666666666666667,
       "pairs": 24,
       "p_holm": 1.0
     },
@@ -206,7 +206,7 @@
       "variant": "no_gap_filling",
       "full": 0.9259918019208325,
       "ablated": 0.8932196646410899,
-      "effect": 0.3473684210526316,
+      "effect": 0.37894736842105264,
       "pairs": 19,
       "p_holm": 1.0
     },
@@ -223,19 +223,19 @@
       "metric": "min_separation_ratio",
       "variant": "no_cofactor_tiering",
       "full": 0.37729100939371213,
-      "ablated": 0.35989590852780456,
-      "effect": -0.8526315789473684,
+      "ablated": 0.35900354250949607,
+      "effect": -0.7894736842105263,
       "pairs": 19,
-      "p_holm": 0.00881195068359375
+      "p_holm": 0.02964019775390625
     },
     {
       "metric": "min_separation_ratio",
       "variant": "no_cofactor_handling",
       "full": 0.37729100939371213,
       "ablated": 0.319577447481337,
-      "effect": -1.0,
+      "effect": -0.84,
       "pairs": 25,
-      "p_holm": 1.3709068298339844e-06
+      "p_holm": 0.0014004707336425781
     },
     {
       "metric": "min_separation_ratio",
@@ -251,7 +251,7 @@
       "variant": "no_bk",
       "full": 0.37729100939371213,
       "ablated": 0.3666666666666669,
-      "effect": 0.06666666666666667,
+      "effect": -0.02,
       "pairs": 24,
       "p_holm": 1.0
     },
@@ -259,8 +259,8 @@
       "metric": "min_separation_ratio",
       "variant": "no_gap_filling",
       "full": 0.37729100939371213,
-      "ablated": 0.3736492949941905,
-      "effect": 0.16363636363636364,
+      "ablated": 0.3772910093937014,
+      "effect": 0.38181818181818183,
       "pairs": 10,
       "p_holm": 1.0
     },
@@ -268,8 +268,8 @@
       "metric": "min_separation_ratio",
       "variant": "no_fba",
       "full": 0.37729100939371213,
-      "ablated": 0.3721450833484167,
-      "effect": -0.41025641025641024,
+      "ablated": 0.37729100939372223,
+      "effect": -0.02564102564102564,
       "pairs": 12,
       "p_holm": 1.0
     }

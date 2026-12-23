@@ -1,5 +1,5 @@
 {
- "commit": "2ff366d",
+ "commit": "13c9a8f",
  "figure_mm": 180.0,
  "published": [
   120,
@@ -18,14 +18,14 @@
     "reactions_drawn": 3741,
     "median_map": 38.0,
     "largest_map": 40,
-    "label_pt_median": 3.7595979496822913,
+    "label_pt_median": 3.7428870697308945,
     "maps_legible": 0.36538461538461536,
-    "crossings_per_reaction_pooled": 0.3440256615878107,
-    "crossings_per_reaction_median": 0.10128205128205128,
+    "crossings_per_reaction_pooled": 0.2518043303929431,
+    "crossings_per_reaction_median": 0.08333333333333333,
     "flow_agreement_median": 0.919800879024417,
     "straight_continuation_median": 0.6111111111111112,
     "text_collisions": 0.0,
-    "seconds": 59.71979839995038
+    "seconds": 207.9935928999912
    },
    {
     "max": 60,
@@ -34,14 +34,14 @@
     "reactions_drawn": 3741,
     "median_map": 58.0,
     "largest_map": 60,
-    "label_pt_median": 2.855933976072559,
+    "label_pt_median": 2.8230781068507627,
     "maps_legible": 0.20833333333333334,
-    "crossings_per_reaction_pooled": 0.35926222935044105,
-    "crossings_per_reaction_median": 0.1471953578336557,
+    "crossings_per_reaction_pooled": 0.25608126169473405,
+    "crossings_per_reaction_median": 0.1136698599852616,
     "flow_agreement_median": 0.9155574330273437,
     "straight_continuation_median": 0.625,
     "text_collisions": 0.0,
-    "seconds": 69.14946300000884
+    "seconds": 198.89975640003104
    },
    {
     "max": 80,
@@ -52,12 +52,12 @@
     "largest_map": 80,
     "label_pt_median": 2.4327923693105644,
     "maps_legible": 0.22413793103448276,
-    "crossings_per_reaction_pooled": 0.39561614541566426,
-    "crossings_per_reaction_median": 0.09950859950859951,
+    "crossings_per_reaction_pooled": 0.28575247260090886,
+    "crossings_per_reaction_median": 0.08465818759936408,
     "flow_agreement_median": 0.918861336514673,
     "straight_continuation_median": 0.6158955565735227,
     "text_collisions": 0.0,
-    "seconds": 97.89226829994004
+    "seconds": 217.42792020004708
    },
    {
     "max": 120,
@@ -68,12 +68,12 @@
     "largest_map": 120,
     "label_pt_median": 1.921493790455864,
     "maps_legible": 0.18421052631578946,
-    "crossings_per_reaction_pooled": 0.3541833734295643,
-    "crossings_per_reaction_median": 0.07207792207792207,
+    "crossings_per_reaction_pooled": 0.24485431702753274,
+    "crossings_per_reaction_median": 0.06753246753246753,
     "flow_agreement_median": 0.9463096227962097,
     "straight_continuation_median": 0.631578947368421,
     "text_collisions": 0.0,
-    "seconds": 120.89643070008606
+    "seconds": 291.0515079998877
    },
    {
     "max": 160,
@@ -84,12 +84,12 @@
     "largest_map": 160,
     "label_pt_median": 1.5725620115895806,
     "maps_legible": 0.12903225806451613,
-    "crossings_per_reaction_pooled": 0.4477412456562416,
-    "crossings_per_reaction_median": 0.12738853503184713,
+    "crossings_per_reaction_pooled": 0.31756214915797915,
+    "crossings_per_reaction_median": 0.12,
     "flow_agreement_median": 0.907981904731142,
     "straight_continuation_median": 0.631578947368421,
     "text_collisions": 0.0,
-    "seconds": 104.6015096999472
+    "seconds": 316.86969959991984
    },
    {
     "max": 120,
@@ -100,12 +100,12 @@
     "largest_map": 120,
     "label_pt_median": 2.0538940357081223,
     "maps_legible": 0.1794871794871795,
-    "crossings_per_reaction_pooled": 0.30927559476075916,
-    "crossings_per_reaction_median": 0.1016949152542373,
+    "crossings_per_reaction_pooled": 0.22453889334402566,
+    "crossings_per_reaction_median": 0.07142857142857142,
     "flow_agreement_median": 0.9279952664756879,
     "straight_continuation_median": 0.6796187683284457,
     "text_collisions": 0.0,
-    "seconds": 92.37128659989685
+    "seconds": 198.98573879990727
    },
    {
     "max": 120,
@@ -116,12 +116,12 @@
     "largest_map": 120,
     "label_pt_median": 1.9279918254493,
     "maps_legible": 0.20512820512820512,
-    "crossings_per_reaction_pooled": 0.3589949211440791,
-    "crossings_per_reaction_median": 0.06542056074766354,
+    "crossings_per_reaction_pooled": 0.2504677893611334,
+    "crossings_per_reaction_median": 0.061224489795918366,
     "flow_agreement_median": 0.919338392343924,
     "straight_continuation_median": 0.6066330209084354,
     "text_collisions": 0.0,
-    "seconds": 128.23541949992068
+    "seconds": 257.7769614000572
    }
   ],
   "iJO1366": [
@@ -134,12 +134,12 @@
     "largest_map": 40,
     "label_pt_median": 3.9989204295186793,
     "maps_legible": 0.5,
-    "crossings_per_reaction_pooled": 0.2868757259001161,
-    "crossings_per_reaction_median": 0.16869095816464236,
+    "crossings_per_reaction_pooled": 0.2373209446380178,
+    "crossings_per_reaction_median": 0.13553113553113552,
     "flow_agreement_median": 0.9178266982872787,
     "straight_continuation_median": 0.681159420289855,
     "text_collisions": 0.0,
-    "seconds": 43.22482969996054
+    "seconds": 141.7121636000229
    },
    {
     "max": 60,
@@ -150,12 +150,12 @@
     "largest_map": 60,
     "label_pt_median": 3.1376744808290606,
     "maps_legible": 0.22916666666666666,
-    "crossings_per_reaction_pooled": 0.32094463801780876,
-    "crossings_per_reaction_median": 0.18988095238095237,
+    "crossings_per_reaction_pooled": 0.24119241192411925,
+    "crossings_per_reaction_median": 0.15254237288135594,
     "flow_agreement_median": 0.9159923971664338,
     "straight_continuation_median": 0.6875,
     "text_collisions": 0.0,
-    "seconds": 55.46639930002857
+    "seconds": 156.06737950001843
    },
    {
     "max": 80,
@@ -164,14 +164,14 @@
     "reactions_drawn": 2583,
     "median_map": 75.0,
     "largest_map": 80,
-    "label_pt_median": 2.4995903403484014,
+    "label_pt_median": 2.5007750619361477,
     "maps_legible": 0.18421052631578946,
-    "crossings_per_reaction_pooled": 0.3732094463801781,
-    "crossings_per_reaction_median": 0.30625,
+    "crossings_per_reaction_pooled": 0.28068137824235384,
+    "crossings_per_reaction_median": 0.2375,
     "flow_agreement_median": 0.9103985296608786,
     "straight_continuation_median": 0.6596082089552239,
     "text_collisions": 0.0,
-    "seconds": 73.95221489993855
+    "seconds": 196.56184630002826
    },
    {
     "max": 120,
@@ -182,12 +182,12 @@
     "largest_map": 120,
     "label_pt_median": 1.7587485493586388,
     "maps_legible": 0.1111111111111111,
-    "crossings_per_reaction_pooled": 0.44173441734417346,
-    "crossings_per_reaction_median": 0.2627118644067797,
+    "crossings_per_reaction_pooled": 0.3213317847464189,
+    "crossings_per_reaction_median": 0.21153846153846154,
     "flow_agreement_median": 0.8961618702703299,
     "straight_continuation_median": 0.6153846153846154,
     "text_collisions": 0.0,
-    "seconds": 75.02759319997858
+    "seconds": 286.29456079995725
    },
    {
     "max": 160,
@@ -198,12 +198,12 @@
     "largest_map": 160,
     "label_pt_median": 1.4484124968249938,
     "maps_legible": 0.047619047619047616,
-    "crossings_per_reaction_pooled": 0.44057297715834304,
-    "crossings_per_reaction_median": 0.2839506172839506,
+    "crossings_per_reaction_pooled": 0.32984901277584205,
+    "crossings_per_reaction_median": 0.22077922077922077,
     "flow_agreement_median": 0.8958884564279961,
     "straight_continuation_median": 0.5798319327731093,
     "text_collisions": 0.0,
-    "seconds": 120.39714580005966
+    "seconds": 297.35241409996524
    },
    {
     "max": 120,
@@ -214,12 +214,12 @@
     "largest_map": 120,
     "label_pt_median": 1.9837222626098414,
     "maps_legible": 0.11538461538461539,
-    "crossings_per_reaction_pooled": 0.44986449864498645,
-    "crossings_per_reaction_median": 0.28865596193874515,
+    "crossings_per_reaction_pooled": 0.3224932249322493,
+    "crossings_per_reaction_median": 0.22551434366850187,
     "flow_agreement_median": 0.906626443986021,
     "straight_continuation_median": 0.6799056603773584,
     "text_collisions": 0.0,
-    "seconds": 70.67045810003765
+    "seconds": 283.5747850999469
    },
    {
     "max": 120,
@@ -230,12 +230,12 @@
     "largest_map": 120,
     "label_pt_median": 1.8691687446918692,
     "maps_legible": 0.1111111111111111,
-    "crossings_per_reaction_pooled": 0.4359272164150213,
-    "crossings_per_reaction_median": 0.2818181818181818,
+    "crossings_per_reaction_pooled": 0.31281455671699576,
+    "crossings_per_reaction_median": 0.21666666666666667,
     "flow_agreement_median": 0.8888028228155811,
     "straight_continuation_median": 0.6105939716312057,
     "text_collisions": 0.0,
-    "seconds": 71.14205640007276
+    "seconds": 231.4651334999362
    }
   ],
   "iMM904": [
@@ -248,12 +248,12 @@
     "largest_map": 40,
     "label_pt_median": 4.032101654839058,
     "maps_legible": 0.5306122448979592,
-    "crossings_per_reaction_pooled": 0.4102726696258719,
-    "crossings_per_reaction_median": 0.2857142857142857,
+    "crossings_per_reaction_pooled": 0.29549778059606846,
+    "crossings_per_reaction_median": 0.22727272727272727,
     "flow_agreement_median": 0.9120020923187406,
     "straight_continuation_median": 0.6848275862068967,
     "text_collisions": 0.0,
-    "seconds": 34.339240700006485
+    "seconds": 116.12582079996355
    },
    {
     "max": 60,
@@ -264,12 +264,12 @@
     "largest_map": 60,
     "label_pt_median": 3.017189276083263,
     "maps_legible": 0.25,
-    "crossings_per_reaction_pooled": 0.45973367152821815,
-    "crossings_per_reaction_median": 0.2413793103448276,
+    "crossings_per_reaction_pooled": 0.3183259353202283,
+    "crossings_per_reaction_median": 0.2117816091954023,
     "flow_agreement_median": 0.9123406386906785,
     "straight_continuation_median": 0.6742424242424242,
     "text_collisions": 0.0,
-    "seconds": 35.2098563000327
+    "seconds": 149.69429950008634
    },
    {
     "max": 80,
@@ -280,12 +280,12 @@
     "largest_map": 80,
     "label_pt_median": 2.5300969610203685,
     "maps_legible": 0.2962962962962963,
-    "crossings_per_reaction_pooled": 0.5098287888395688,
-    "crossings_per_reaction_median": 0.24050632911392406,
+    "crossings_per_reaction_pooled": 0.3392517438173748,
+    "crossings_per_reaction_median": 0.2125,
     "flow_agreement_median": 0.9210850550540105,
     "straight_continuation_median": 0.7111501316944688,
     "text_collisions": 0.0,
-    "seconds": 47.7911961999489
+    "seconds": 144.8657300999621
    },
    {
     "max": 120,
@@ -296,12 +296,12 @@
     "largest_map": 120,
     "label_pt_median": 1.9930315970318273,
     "maps_legible": 0.3157894736842105,
-    "crossings_per_reaction_pooled": 0.5909955611921369,
-    "crossings_per_reaction_median": 0.3813559322033898,
+    "crossings_per_reaction_pooled": 0.4438807863031072,
+    "crossings_per_reaction_median": 0.19827586206896552,
     "flow_agreement_median": 0.918493123156704,
     "straight_continuation_median": 0.7204301075268817,
     "text_collisions": 0.0,
-    "seconds": 50.07299569994211
+    "seconds": 142.64556870004162
    },
    {
     "max": 160,
@@ -312,12 +312,12 @@
     "largest_map": 160,
     "label_pt_median": 1.6036757744424077,
     "maps_legible": 0.21428571428571427,
-    "crossings_per_reaction_pooled": 0.4629042485732403,
-    "crossings_per_reaction_median": 0.21494006849315067,
+    "crossings_per_reaction_pooled": 0.34115409004438807,
+    "crossings_per_reaction_median": 0.15719178082191781,
     "flow_agreement_median": 0.9178045877256941,
     "straight_continuation_median": 0.7708494208494209,
     "text_collisions": 0.0,
-    "seconds": 65.17248599999584
+    "seconds": 146.35989409999456
    },
    {
     "max": 120,
@@ -328,12 +328,12 @@
     "largest_map": 120,
     "label_pt_median": 1.9930315970318273,
     "maps_legible": 0.2631578947368421,
-    "crossings_per_reaction_pooled": 0.5351934051997463,
-    "crossings_per_reaction_median": 0.25,
+    "crossings_per_reaction_pooled": 0.3772986683576411,
+    "crossings_per_reaction_median": 0.18333333333333332,
     "flow_agreement_median": 0.9408163045023146,
     "straight_continuation_median": 0.7272727272727273,
     "text_collisions": 0.0,
-    "seconds": 52.54459250008222
+    "seconds": 117.2661158000119
    },
    {
     "max": 120,
@@ -344,12 +344,12 @@
     "largest_map": 120,
     "label_pt_median": 1.9732994169883082,
     "maps_legible": 0.17647058823529413,
-    "crossings_per_reaction_pooled": 0.5504121750158529,
-    "crossings_per_reaction_median": 0.4107142857142857,
+    "crossings_per_reaction_pooled": 0.4166138237159163,
+    "crossings_per_reaction_median": 0.3103448275862069,
     "flow_agreement_median": 0.9115207487077587,
     "straight_continuation_median": 0.6518847006651884,
     "text_collisions": 0.0,
-    "seconds": 49.24473819998093
+    "seconds": 136.15207050007302
    }
   ],
   "iYO844": [
@@ -360,14 +360,14 @@
     "reactions_drawn": 1250,
     "median_map": 39.0,
     "largest_map": 40,
-    "label_pt_median": 3.9591854266920645,
-    "maps_legible": 0.5,
-    "crossings_per_reaction_pooled": 0.4032,
-    "crossings_per_reaction_median": 0.15833333333333333,
+    "label_pt_median": 3.8757361733384803,
+    "maps_legible": 0.4722222222222222,
+    "crossings_per_reaction_pooled": 0.2816,
+    "crossings_per_reaction_median": 0.12452107279693486,
     "flow_agreement_median": 0.9357979791178086,
     "straight_continuation_median": 0.6291208791208791,
     "text_collisions": 0.0,
-    "seconds": 27.707183800055645
+    "seconds": 47.20257770002354
    },
    {
     "max": 60,
@@ -378,12 +378,12 @@
     "largest_map": 60,
     "label_pt_median": 3.119909235023545,
     "maps_legible": 0.25,
-    "crossings_per_reaction_pooled": 0.428,
-    "crossings_per_reaction_median": 0.35625,
+    "crossings_per_reaction_pooled": 0.3064,
+    "crossings_per_reaction_median": 0.3145833333333333,
     "flow_agreement_median": 0.8790457940937976,
     "straight_continuation_median": 0.5636363636363636,
     "text_collisions": 0.0,
-    "seconds": 28.432553500053473
+    "seconds": 78.60308430006262
    },
    {
     "max": 80,
@@ -394,12 +394,12 @@
     "largest_map": 80,
     "label_pt_median": 2.9090964697515513,
     "maps_legible": 0.25,
-    "crossings_per_reaction_pooled": 0.5184,
-    "crossings_per_reaction_median": 0.5137313432835822,
+    "crossings_per_reaction_pooled": 0.3544,
+    "crossings_per_reaction_median": 0.3434615384615385,
     "flow_agreement_median": 0.8871670381091284,
     "straight_continuation_median": 0.5909090909090909,
     "text_collisions": 0.0,
-    "seconds": 31.22784299997147
+    "seconds": 95.81220220006071
    },
    {
     "max": 120,
@@ -410,12 +410,12 @@
     "largest_map": 120,
     "label_pt_median": 2.375625921915531,
     "maps_legible": 0.26666666666666666,
-    "crossings_per_reaction_pooled": 0.6096,
-    "crossings_per_reaction_median": 0.5384615384615384,
+    "crossings_per_reaction_pooled": 0.4264,
+    "crossings_per_reaction_median": 0.3904761904761905,
     "flow_agreement_median": 0.8667873313874441,
     "straight_continuation_median": 0.5,
     "text_collisions": 0.0,
-    "seconds": 39.639010600047186
+    "seconds": 111.77802399999928
    },
    {
     "max": 160,
@@ -426,12 +426,12 @@
     "largest_map": 160,
     "label_pt_median": 2.0297544325674375,
     "maps_legible": 0.0,
-    "crossings_per_reaction_pooled": 0.6904,
-    "crossings_per_reaction_median": 0.5893293510724953,
+    "crossings_per_reaction_pooled": 0.4392,
+    "crossings_per_reaction_median": 0.38489326765188836,
     "flow_agreement_median": 0.8713388435517977,
     "straight_continuation_median": 0.6041055718475073,
     "text_collisions": 0.0,
-    "seconds": 41.05995559995063
+    "seconds": 127.59130199998617
    },
    {
     "max": 120,
@@ -442,12 +442,12 @@
     "largest_map": 120,
     "label_pt_median": 2.088863999273979,
     "maps_legible": 0.21428571428571427,
-    "crossings_per_reaction_pooled": 0.6032,
-    "crossings_per_reaction_median": 0.4458333333333333,
+    "crossings_per_reaction_pooled": 0.4096,
+    "crossings_per_reaction_median": 0.2785714285714286,
     "flow_agreement_median": 0.8942776275050951,
     "straight_continuation_median": 0.5971479500891266,
     "text_collisions": 0.0,
-    "seconds": 38.240894000045955
+    "seconds": 111.83519400004297
    },
    {
     "max": 120,
@@ -458,12 +458,12 @@
     "largest_map": 120,
     "label_pt_median": 2.105012696443875,
     "maps_legible": 0.26666666666666666,
-    "crossings_per_reaction_pooled": 0.7456,
+    "crossings_per_reaction_pooled": 0.5344,
     "crossings_per_reaction_median": 0.15384615384615385,
     "flow_agreement_median": 0.8970912704472749,
     "straight_continuation_median": 0.5887850467289719,
     "text_collisions": 0.0,
-    "seconds": 29.658687499933876
+    "seconds": 123.67835289996583
    }
   ]
  }

@@ -1,5 +1,5 @@
 {
- "commit": "2ff366d",
+ "commit": "13c9a8f",
  "round_spread": 0.15,
  "rings_per_model": {
   "RECON1": 3,
@@ -63,13 +63,13 @@
   },
   "fcose_flow": {
    "rings": 38,
-   "spread_median": 0.3815222051068021,
-   "ordered": 0.6403508771929824,
+   "spread_median": 0.3810823111896997,
+   "ordered": 0.6491228070175438,
    "round": 0.07894736842105261
   },
   "fcose_flow_align": {
    "rings": 38,
-   "spread_median": 0.4804440977185456,
+   "spread_median": 0.47100587770131563,
    "ordered": 0.6666666666666667,
    "round": 0.09649122807017543
   }
@@ -2462,7 +2462,7 @@
     "map": "Amino acid metabolism: UREA CYCLE; METHIONINE AND CYSTEINE",
     "ring": 0,
     "members": 4,
-    "spread": 0.043153067186927734,
+    "spread": 0.051714120919772615,
     "ordered": 1.0,
     "round": 1.0
    },
@@ -2525,7 +2525,7 @@
     "map": "Carbohydrate metabolism: Alternate Carbon (D-Fructuronate; D-galactose); Glycolysis/Gluconeogenesis; +4 more",
     "ring": 0,
     "members": 9,
-    "spread": 0.33809624235354613,
+    "spread": 0.3381599294711464,
     "ordered": 0.0,
     "round": 0.0
    },
@@ -2705,7 +2705,7 @@
     "map": "Cofactor and vitamin metabolism",
     "ring": 0,
     "members": 4,
-    "spread": 0.028462163317647858,
+    "spread": 0.0284621633176479,
     "ordered": 1.0,
     "round": 0.6666666666666666
    },
@@ -2770,7 +2770,7 @@
     "map": "Amino acid metabolism: Tyrosine, Tryptophan, and Phenylalanine; Alanine and Aspartate; +6 more",
     "ring": 0,
     "members": 5,
-    "spread": 0.24091567253806062,
+    "spread": 0.24076545168216498,
     "ordered": 0.3333333333333333,
     "round": 0.0
    },
@@ -2824,7 +2824,7 @@
     "map": "Carbohydrate metabolism: STARCH AND SUCROSE; PYRUVATE; FRUCTOSE AND MANNOSE; GLYOXYLATE AND DICARBOXYLATE",
     "ring": 0,
     "members": 7,
-    "spread": 0.44990880600626654,
+    "spread": 0.5058653341353809,
     "ordered": 0.0,
     "round": 0.0
    },
@@ -2833,8 +2833,8 @@
     "map": "Cofactor and vitamin metabolism: FOLATE; CYTOCHROME",
     "ring": 0,
     "members": 4,
-    "spread": 0.3037064698792869,
-    "ordered": 0.0,
+    "spread": 0.3037074951589167,
+    "ordered": 0.3333333333333333,
     "round": 0.0
    },
    {
@@ -2842,7 +2842,7 @@
     "map": "Lipid metabolism: GLYCEROPHOSPHOLIPID",
     "ring": 0,
     "members": 4,
-    "spread": 0.3938494862818363,
+    "spread": 0.17162183690814284,
     "ordered": 0.6666666666666666,
     "round": 0.0
    },
@@ -2869,7 +2869,7 @@
     "map": "Carbohydrate metabolism: Alternate Carbon (D-Fructuronate; D-galactose); Glycolysis/Gluconeogenesis; +4 more",
     "ring": 0,
     "members": 9,
-    "spread": 0.4646076891506533,
+    "spread": 0.46589510780986904,
     "ordered": 0.0,
     "round": 0.0
    },
@@ -2896,7 +2896,7 @@
     "map": "Amino acid metabolism: Arginine and Proline; Threonine and Lysine; Glycine and Serine; Methionine",
     "ring": 1,
     "members": 4,
-    "spread": 0.0393617221682236,
+    "spread": 0.03621550309504241,
     "ordered": 1.0,
     "round": 1.0
    },
@@ -2941,7 +2941,7 @@
     "map": "Amino acid metabolism: Methionine; Other Amino Acid; Phenylalanine Tyrosine Tryptophan; Glutamate; +3 more",
     "ring": 0,
     "members": 4,
-    "spread": 0.040490380503860675,
+    "spread": 0.04586479255522966,
     "ordered": 1.0,
     "round": 1.0
    },
@@ -3004,7 +3004,7 @@
     "map": "Carbohydrate metabolism",
     "ring": 0,
     "members": 8,
-    "spread": 0.47878705893545875,
+    "spread": 0.47855676434871247,
     "ordered": 0.0,
     "round": 0.0
    },
@@ -3049,7 +3049,7 @@
     "map": "Cofactor and vitamin metabolism",
     "ring": 0,
     "members": 4,
-    "spread": 0.04647626887540644,
+    "spread": 0.003278487148924116,
     "ordered": 1.0,
     "round": 0.6666666666666666
    },
@@ -3186,7 +3186,7 @@
     "map": "Lipid metabolism: GLYCEROPHOSPHOLIPID",
     "ring": 0,
     "members": 4,
-    "spread": 0.5029676118793194,
+    "spread": 0.19873943806960934,
     "ordered": 1.0,
     "round": 0.0
    },
@@ -3213,7 +3213,7 @@
     "map": "Carbohydrate metabolism: Alternate Carbon (D-Fructuronate; D-galactose); Glycolysis/Gluconeogenesis; +4 more",
     "ring": 0,
     "members": 9,
-    "spread": 0.4709114653023471,
+    "spread": 0.4833461913214058,
     "ordered": 0.0,
     "round": 0.0
    },
@@ -3240,7 +3240,7 @@
     "map": "Amino acid metabolism: Arginine and Proline; Threonine and Lysine; Glycine and Serine; Methionine",
     "ring": 1,
     "members": 4,
-    "spread": 0.03436197838883111,
+    "spread": 0.04471877625023659,
     "ordered": 1.0,
     "round": 1.0
    },
@@ -3285,7 +3285,7 @@
     "map": "Amino acid metabolism: Methionine; Other Amino Acid; Phenylalanine Tyrosine Tryptophan; Glutamate; +3 more",
     "ring": 0,
     "members": 4,
-    "spread": 0.01061902867839754,
+    "spread": 0.011243361777442005,
     "ordered": 1.0,
     "round": 1.0
    },
@@ -3366,7 +3366,7 @@
     "map": "Amino acid metabolism: Amino acids and related molecules (Amino acid ligase; L-Arginine)",
     "ring": 1,
     "members": 5,
-    "spread": 0.21851649837908083,
+    "spread": 0.21684513207747994,
     "ordered": 0.0,
     "round": 0.0
    },

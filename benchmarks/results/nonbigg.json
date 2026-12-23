@@ -1,5 +1,5 @@
 {
- "commit": "2ff366d",
+ "commit": "13c9a8f",
  "max_cluster": 120,
  "per_model": {
   "yeast-GEM": {
@@ -29,9 +29,9 @@
    "reactions_on_a_map": 4105,
    "coverage": 1.0,
    "text_collisions": 0,
-   "node_on_node_unrelated": 9,
-   "crossings_per_reaction_pooled": 1.4199756394640681,
-   "crossings_per_reaction_median": 0.2222222222222222,
+   "node_on_node_unrelated": 1,
+   "crossings_per_reaction_pooled": 0.9790499390986601,
+   "crossings_per_reaction_median": 0.1794871794871795,
    "canonical_cycles": [
     "citric acid cycle",
     "methionine cycle",
@@ -43,23 +43,23 @@
     "methionine cycle",
     "urea cycle"
    ],
-   "seconds": 214.5797475000145,
+   "seconds": 434.3013969999738,
    "per_map": [
     {
      "name": "Amino acid metabolism: Alanine, aspartate and glutamate; Arginine biosynthesis; Glutathione; Tryptophan; +3 more",
      "reactions": 117,
      "text": 0,
      "node_on_node_unrelated": 0,
-     "crossings": 26,
-     "crossings_per_reaction": 0.2222222222222222
+     "crossings": 21,
+     "crossings_per_reaction": 0.1794871794871795
     },
     {
      "name": "Amino acid metabolism: Arginine and proline; Glycine, serine and threonine; +2 more",
      "reactions": 117,
      "text": 0,
      "node_on_node_unrelated": 0,
-     "crossings": 35,
-     "crossings_per_reaction": 0.29914529914529914
+     "crossings": 28,
+     "crossings_per_reaction": 0.23931623931623933
     },
     {
      "name": "Amino acid metabolism: Lysine",
@@ -74,56 +74,56 @@
      "reactions": 116,
      "text": 0,
      "node_on_node_unrelated": 0,
-     "crossings": 75,
-     "crossings_per_reaction": 0.646551724137931
+     "crossings": 52,
+     "crossings_per_reaction": 0.4482758620689655
     },
     {
      "name": "Carbohydrate metabolism: Alternate carbon; Fructose and mannose; Pentose and glucuronate interconversions; +4 more",
      "reactions": 93,
      "text": 0,
      "node_on_node_unrelated": 0,
-     "crossings": 12,
-     "crossings_per_reaction": 0.12903225806451613
+     "crossings": 10,
+     "crossings_per_reaction": 0.10752688172043011
     },
     {
      "name": "Carbohydrate metabolism: Glycolysis / gluconeogenesis; Citrate cycle (TCA cycle); Starch and sucrose; +1 more",
      "reactions": 115,
      "text": 0,
      "node_on_node_unrelated": 0,
-     "crossings": 109,
-     "crossings_per_reaction": 0.9478260869565217
+     "crossings": 80,
+     "crossings_per_reaction": 0.6956521739130435
     },
     {
      "name": "Carbohydrate metabolism: Inositol phosphate (Phosphatase cytoplasm; myo-inositol; +1); Other carbohydrate",
      "reactions": 117,
      "text": 0,
      "node_on_node_unrelated": 0,
-     "crossings": 79,
-     "crossings_per_reaction": 0.6752136752136753
+     "crossings": 69,
+     "crossings_per_reaction": 0.5897435897435898
     },
     {
      "name": "Carbohydrate metabolism: Inositol phosphate (Phosphatidylinositol kinase; +2); Pyruvate; Methylglyoxal",
      "reactions": 120,
      "text": 0,
      "node_on_node_unrelated": 0,
-     "crossings": 70,
-     "crossings_per_reaction": 0.5833333333333334
+     "crossings": 59,
+     "crossings_per_reaction": 0.49166666666666664
     },
     {
      "name": "Cofactor and vitamin metabolism: One carbon pool by folate; Vitamin b6; Biotin",
      "reactions": 36,
      "text": 0,
      "node_on_node_unrelated": 0,
-     "crossings": 43,
-     "crossings_per_reaction": 1.1944444444444444
+     "crossings": 23,
+     "crossings_per_reaction": 0.6388888888888888
     },
     {
      "name": "Cofactor and vitamin metabolism: Porphyrin and chlorophyll; Folate biosynthesis; Nicotinate and nicotinamide; +4 more",
      "reactions": 120,
      "text": 0,
      "node_on_node_unrelated": 0,
-     "crossings": 21,
-     "crossings_per_reaction": 0.175
+     "crossings": 17,
+     "crossings_per_reaction": 0.14166666666666666
     },
     {
      "name": "Energy metabolism",
@@ -138,40 +138,40 @@
      "reactions": 34,
      "text": 0,
      "node_on_node_unrelated": 0,
-     "crossings": 4,
-     "crossings_per_reaction": 0.11764705882352941
+     "crossings": 2,
+     "crossings_per_reaction": 0.058823529411764705
     },
     {
      "name": "Lipid metabolism: Fatty acid degradation",
      "reactions": 84,
      "text": 0,
      "node_on_node_unrelated": 0,
-     "crossings": 14,
-     "crossings_per_reaction": 0.16666666666666666
+     "crossings": 8,
+     "crossings_per_reaction": 0.09523809523809523
     },
     {
      "name": "Lipid metabolism: Fatty acid ester pathway; Fatty acid biosynthesis",
      "reactions": 116,
      "text": 0,
      "node_on_node_unrelated": 0,
-     "crossings": 31,
-     "crossings_per_reaction": 0.2672413793103448
+     "crossings": 16,
+     "crossings_per_reaction": 0.13793103448275862
     },
     {
      "name": "Lipid metabolism: Glycerolipid (Diacylglycerol acyltransferase)",
      "reactions": 112,
      "text": 0,
-     "node_on_node_unrelated": 9,
-     "crossings": 2795,
-     "crossings_per_reaction": 24.955357142857142
+     "node_on_node_unrelated": 1,
+     "crossings": 1602,
+     "crossings_per_reaction": 14.303571428571429
     },
     {
      "name": "Lipid metabolism: Glycerolipid (Lipase lipid particle)",
      "reactions": 92,
      "text": 0,
      "node_on_node_unrelated": 0,
-     "crossings": 290,
-     "crossings_per_reaction": 3.152173913043478
+     "crossings": 216,
+     "crossings_per_reaction": 2.347826086956522
     },
     {
      "name": "Lipid metabolism: Glycerolipid (Transport membrane-lipid particle; +1)",
@@ -186,48 +186,48 @@
      "reactions": 93,
      "text": 0,
      "node_on_node_unrelated": 0,
-     "crossings": 354,
-     "crossings_per_reaction": 3.806451612903226
+     "crossings": 262,
+     "crossings_per_reaction": 2.817204301075269
     },
     {
      "name": "Lipid metabolism: Glycerolipid (phosphatidate; Glycerol Phosphate); +1 more",
      "reactions": 113,
      "text": 0,
      "node_on_node_unrelated": 0,
-     "crossings": 341,
-     "crossings_per_reaction": 3.017699115044248
+     "crossings": 240,
+     "crossings_per_reaction": 2.1238938053097347
     },
     {
      "name": "Lipid metabolism: Glycerophospholipid (Mlcl acyltransferase)",
      "reactions": 120,
      "text": 0,
      "node_on_node_unrelated": 0,
-     "crossings": 287,
-     "crossings_per_reaction": 2.3916666666666666
+     "crossings": 231,
+     "crossings_per_reaction": 1.925
     },
     {
      "name": "Lipid metabolism: Glycerophospholipid (Mlcl acyltransferase; Methyltransferase)",
      "reactions": 117,
      "text": 0,
      "node_on_node_unrelated": 0,
-     "crossings": 91,
-     "crossings_per_reaction": 0.7777777777777778
+     "crossings": 83,
+     "crossings_per_reaction": 0.7094017094017094
     },
     {
      "name": "Lipid metabolism: Glycerophospholipid (Mlcl acyltransferase; O-phosphoethanolamine); +1 more",
      "reactions": 119,
      "text": 0,
      "node_on_node_unrelated": 0,
-     "crossings": 76,
-     "crossings_per_reaction": 0.6386554621848739
+     "crossings": 70,
+     "crossings_per_reaction": 0.5882352941176471
     },
     {
      "name": "Lipid metabolism: Glycerophospholipid (Phospholipase cell envelope; +2)",
      "reactions": 119,
      "text": 0,
      "node_on_node_unrelated": 0,
-     "crossings": 48,
-     "crossings_per_reaction": 0.40336134453781514
+     "crossings": 40,
+     "crossings_per_reaction": 0.33613445378151263
     },
     {
      "name": "Lipid metabolism: Glycerophospholipid (Transport membrane-golgi; Mlcl acyltransferase; +1)",
@@ -242,16 +242,16 @@
      "reactions": 116,
      "text": 0,
      "node_on_node_unrelated": 0,
-     "crossings": 20,
-     "crossings_per_reaction": 0.1724137931034483
+     "crossings": 19,
+     "crossings_per_reaction": 0.16379310344827586
     },
     {
      "name": "Lipid metabolism: Sphingolipid",
      "reactions": 92,
      "text": 0,
      "node_on_node_unrelated": 0,
-     "crossings": 195,
-     "crossings_per_reaction": 2.119565217391304
+     "crossings": 166,
+     "crossings_per_reaction": 1.8043478260869565
     },
     {
      "name": "Lipid metabolism: Steroid biosynthesis; Biosynthesis of unsaturated fatty acids",
@@ -266,32 +266,32 @@
      "reactions": 99,
      "text": 0,
      "node_on_node_unrelated": 0,
-     "crossings": 62,
-     "crossings_per_reaction": 0.6262626262626263
+     "crossings": 46,
+     "crossings_per_reaction": 0.46464646464646464
     },
     {
      "name": "Nucleotide metabolism: Pyrimidine",
      "reactions": 71,
      "text": 0,
      "node_on_node_unrelated": 0,
-     "crossings": 38,
-     "crossings_per_reaction": 0.5352112676056338
+     "crossings": 30,
+     "crossings_per_reaction": 0.4225352112676056
     },
     {
      "name": "Other metabolism: SLIME reaction (Cardiolipin slime rxn; Cytoplasm slime rxn; +4); +1 more",
      "reactions": 120,
      "text": 0,
      "node_on_node_unrelated": 0,
-     "crossings": 410,
-     "crossings_per_reaction": 3.4166666666666665
+     "crossings": 362,
+     "crossings_per_reaction": 3.0166666666666666
     },
     {
      "name": "Other metabolism: SLIME reaction (Phosphorylceramide slime rxn; +5)",
      "reactions": 50,
      "text": 0,
      "node_on_node_unrelated": 0,
-     "crossings": 169,
-     "crossings_per_reaction": 3.38
+     "crossings": 163,
+     "crossings_per_reaction": 3.26
     },
     {
      "name": "Other metabolism: Sphingoglycolipid (Inositolphosphotransferase mipc-d; Mipc synthase; +3)",
@@ -314,16 +314,16 @@
      "reactions": 119,
      "text": 0,
      "node_on_node_unrelated": 0,
-     "crossings": 74,
-     "crossings_per_reaction": 0.6218487394957983
+     "crossings": 45,
+     "crossings_per_reaction": 0.37815126050420167
     },
     {
      "name": "Transport and exchange: Complex alcohol; Transport [c, e]; Transport [c, g]; Growth; Transport [erm, n]; +1 more",
      "reactions": 119,
      "text": 0,
      "node_on_node_unrelated": 0,
-     "crossings": 23,
-     "crossings_per_reaction": 0.19327731092436976
+     "crossings": 24,
+     "crossings_per_reaction": 0.20168067226890757
     },
     {
      "name": "Transport and exchange: Exchange reaction (amino acids and peptides)",
@@ -362,8 +362,8 @@
      "reactions": 120,
      "text": 0,
      "node_on_node_unrelated": 0,
-     "crossings": 6,
-     "crossings_per_reaction": 0.05
+     "crossings": 4,
+     "crossings_per_reaction": 0.03333333333333333
     },
     {
      "name": "Transport and exchange: Transport [ce, erm]; Transport [er, g]; Transport [c, vm]",
@@ -418,9 +418,9 @@
    "reactions_on_a_map": 12748,
    "coverage": 1.0,
    "text_collisions": 0,
-   "node_on_node_unrelated": 37,
-   "crossings_per_reaction_pooled": 0.8306401004079071,
-   "crossings_per_reaction_median": 0.358974358974359,
+   "node_on_node_unrelated": 46,
+   "crossings_per_reaction_pooled": 0.5346721054283025,
+   "crossings_per_reaction_median": 0.25,
    "canonical_cycles": [
     "citric acid cycle",
     "methionine cycle"
@@ -430,18 +430,58 @@
     "citric acid cycle",
     "methionine cycle"
    ],
-   "seconds": 906.2915793999564,
+   "seconds": 1315.7488102000207,
    "per_map": [
     {
      "name": "Amino acid metabolism: Acetyl isoleucine chemspider transport; Phenylalanine; Selenocompound",
      "reactions": 118,
      "text": 0,
      "node_on_node_unrelated": 0,
-     "crossings": 34,
-     "crossings_per_reaction": 0.288135593220339
+     "crossings": 22,
+     "crossings_per_reaction": 0.1864406779661017
     },
     {
      "name": "Amino acid metabolism: Arginine and proline; Alanine, aspartate and glutamate",
+     "reactions": 120,
+     "text": 0,
+     "node_on_node_unrelated": 0,
+     "crossings": 41,
+     "crossings_per_reaction": 0.3416666666666667
+    },
+    {
+     "name": "Amino acid metabolism: Cysteine and methionine; Arginine biosynthesis",
+     "reactions": 120,
+     "text": 0,
+     "node_on_node_unrelated": 0,
+     "crossings": 30,
+     "crossings_per_reaction": 0.25
+    },
+    {
+     "name": "Amino acid metabolism: Glutathione",
+     "reactions": 115,
+     "text": 0,
+     "node_on_node_unrelated": 0,
+     "crossings": 35,
+     "crossings_per_reaction": 0.30434782608695654
+    },
+    {
+     "name": "Amino acid metabolism: Glycine, serine and threonine; Histidine",
+     "reactions": 117,
+     "text": 0,
+     "node_on_node_unrelated": 0,
+     "crossings": 28,
+     "crossings_per_reaction": 0.23931623931623933
+    },
+    {
+     "name": "Amino acid metabolism: Tryptophan; beta-Alanine; D-Amino acid; Taurine and hypotaurine",
+     "reactions": 120,
+     "text": 0,
+     "node_on_node_unrelated": 0,
+     "crossings": 33,
+     "crossings_per_reaction": 0.275
+    },
+    {
+     "name": "Amino acid metabolism: Tyrosine; Aminoacyl-tRNA biosynthesis",
      "reactions": 120,
      "text": 0,
      "node_on_node_unrelated": 0,
@@ -449,60 +489,20 @@
      "crossings_per_reaction": 0.5666666666666667
     },
     {
-     "name": "Amino acid metabolism: Cysteine and methionine; Arginine biosynthesis",
-     "reactions": 120,
-     "text": 0,
-     "node_on_node_unrelated": 0,
-     "crossings": 46,
-     "crossings_per_reaction": 0.38333333333333336
-    },
-    {
-     "name": "Amino acid metabolism: Glutathione",
-     "reactions": 115,
-     "text": 0,
-     "node_on_node_unrelated": 0,
-     "crossings": 49,
-     "crossings_per_reaction": 0.4260869565217391
-    },
-    {
-     "name": "Amino acid metabolism: Glycine, serine and threonine; Histidine",
-     "reactions": 117,
-     "text": 0,
-     "node_on_node_unrelated": 0,
-     "crossings": 42,
-     "crossings_per_reaction": 0.358974358974359
-    },
-    {
-     "name": "Amino acid metabolism: Tryptophan; beta-Alanine; D-Amino acid; Taurine and hypotaurine",
-     "reactions": 120,
-     "text": 0,
-     "node_on_node_unrelated": 0,
-     "crossings": 45,
-     "crossings_per_reaction": 0.375
-    },
-    {
-     "name": "Amino acid metabolism: Tyrosine; Aminoacyl-tRNA biosynthesis",
-     "reactions": 120,
-     "text": 0,
-     "node_on_node_unrelated": 0,
-     "crossings": 94,
-     "crossings_per_reaction": 0.7833333333333333
-    },
-    {
      "name": "Amino acid metabolism: Uptake acetaminophen-glutathione-conjugate; Lysine biosynthesis; +3 more",
      "reactions": 39,
      "text": 0,
      "node_on_node_unrelated": 0,
-     "crossings": 4,
-     "crossings_per_reaction": 0.10256410256410256
+     "crossings": 3,
+     "crossings_per_reaction": 0.07692307692307693
     },
     {
      "name": "Amino acid metabolism: Valine, leucine and isoleucine degradation; Lysine degradation",
      "reactions": 118,
      "text": 0,
      "node_on_node_unrelated": 0,
-     "crossings": 46,
-     "crossings_per_reaction": 0.3898305084745763
+     "crossings": 35,
+     "crossings_per_reaction": 0.2966101694915254
     },
     {
      "name": "Carbohydrate metabolism: C5-Branched dibasic acid; Transport ascorbate",
@@ -517,72 +517,72 @@
      "reactions": 115,
      "text": 0,
      "node_on_node_unrelated": 0,
-     "crossings": 77,
-     "crossings_per_reaction": 0.6695652173913044
+     "crossings": 69,
+     "crossings_per_reaction": 0.6
     },
     {
      "name": "Carbohydrate metabolism: Glycolysis / Gluconeogenesis",
      "reactions": 119,
      "text": 0,
      "node_on_node_unrelated": 0,
-     "crossings": 12,
-     "crossings_per_reaction": 0.10084033613445378
+     "crossings": 9,
+     "crossings_per_reaction": 0.07563025210084033
     },
     {
      "name": "Carbohydrate metabolism: Inositol phosphate",
      "reactions": 115,
      "text": 0,
      "node_on_node_unrelated": 0,
-     "crossings": 351,
-     "crossings_per_reaction": 3.0521739130434784
+     "crossings": 297,
+     "crossings_per_reaction": 2.582608695652174
     },
     {
      "name": "Carbohydrate metabolism: Pentose and glucuronate interconversions (Cytochrome Cis-retinoate; drugs and xenobiotics; +1)",
      "reactions": 117,
      "text": 0,
      "node_on_node_unrelated": 0,
-     "crossings": 101,
-     "crossings_per_reaction": 0.8632478632478633
+     "crossings": 68,
+     "crossings_per_reaction": 0.5811965811965812
     },
     {
      "name": "Carbohydrate metabolism: Pentose and glucuronate interconversions (Efflux; sugars and organic acids; +1)",
      "reactions": 120,
      "text": 0,
      "node_on_node_unrelated": 0,
-     "crossings": 49,
-     "crossings_per_reaction": 0.4083333333333333
+     "crossings": 39,
+     "crossings_per_reaction": 0.325
     },
     {
      "name": "Carbohydrate metabolism: Pentose and glucuronate interconversions (Hepatic vein Acetaminophen; +5); +1 more",
      "reactions": 119,
      "text": 0,
      "node_on_node_unrelated": 0,
-     "crossings": 46,
-     "crossings_per_reaction": 0.3865546218487395
+     "crossings": 39,
+     "crossings_per_reaction": 0.3277310924369748
     },
     {
      "name": "Carbohydrate metabolism: Pentose and glucuronate interconversions (triiodothyronine; sugars and organic acids; +2)",
      "reactions": 116,
      "text": 0,
      "node_on_node_unrelated": 0,
-     "crossings": 69,
-     "crossings_per_reaction": 0.5948275862068966
+     "crossings": 51,
+     "crossings_per_reaction": 0.4396551724137931
     },
     {
      "name": "Carbohydrate metabolism: Propanoate; Amino sugar and nucleotide sugar; Butanoate; Pyruvate",
      "reactions": 117,
      "text": 0,
      "node_on_node_unrelated": 0,
-     "crossings": 52,
-     "crossings_per_reaction": 0.4444444444444444
+     "crossings": 40,
+     "crossings_per_reaction": 0.3418803418803419
     },
     {
      "name": "Carbohydrate metabolism: Starch and sucrose; Galactose; Biosynthesis of various nucleotide sugars; +1 more",
      "reactions": 119,
      "text": 0,
      "node_on_node_unrelated": 0,
-     "crossings": 63,
-     "crossings_per_reaction": 0.5294117647058824
+     "crossings": 43,
+     "crossings_per_reaction": 0.36134453781512604
     },
     {
      "name": "Cofactor and vitamin metabolism: Biotin; Previtamin Vitamin",
@@ -597,131 +597,59 @@
      "reactions": 119,
      "text": 0,
      "node_on_node_unrelated": 0,
-     "crossings": 35,
-     "crossings_per_reaction": 0.29411764705882354
+     "crossings": 31,
+     "crossings_per_reaction": 0.2605042016806723
     },
     {
      "name": "Cofactor and vitamin metabolism: Retinol; Porphyrin; Thiamine; Other cofactor and vitamin",
      "reactions": 120,
      "text": 0,
-     "node_on_node_unrelated": 0,
-     "crossings": 38,
-     "crossings_per_reaction": 0.31666666666666665
+     "node_on_node_unrelated": 1,
+     "crossings": 29,
+     "crossings_per_reaction": 0.24166666666666667
     },
     {
      "name": "Cofactor and vitamin metabolism: Ubiquinone and other terpenoid-quinone biosynthesis; Nicotinate and nicotinamide; +3 more",
      "reactions": 120,
      "text": 0,
      "node_on_node_unrelated": 0,
-     "crossings": 79,
-     "crossings_per_reaction": 0.6583333333333333
+     "crossings": 54,
+     "crossings_per_reaction": 0.45
     },
     {
      "name": "Energy metabolism",
      "reactions": 40,
      "text": 0,
      "node_on_node_unrelated": 0,
-     "crossings": 4,
-     "crossings_per_reaction": 0.1
+     "crossings": 3,
+     "crossings_per_reaction": 0.075
     },
     {
      "name": "Glycan metabolism: Glycosaminoglycan biosynthesis - chondroitin sulfate / dermatan sulfate; +2 more",
      "reactions": 68,
      "text": 0,
      "node_on_node_unrelated": 0,
-     "crossings": 6,
-     "crossings_per_reaction": 0.08823529411764706
+     "crossings": 3,
+     "crossings_per_reaction": 0.04411764705882353
     },
     {
      "name": "Glycan metabolism: Glycosaminoglycan degradation; Mucin type O-glycan biosynthesis",
      "reactions": 120,
      "text": 0,
      "node_on_node_unrelated": 0,
-     "crossings": 14,
-     "crossings_per_reaction": 0.11666666666666667
+     "crossings": 9,
+     "crossings_per_reaction": 0.075
     },
     {
      "name": "Glycan metabolism: Glycosphingolipid biosynthesis - ganglio series; Chondroitin sulfate",
      "reactions": 119,
      "text": 0,
      "node_on_node_unrelated": 0,
-     "crossings": 114,
-     "crossings_per_reaction": 0.957983193277311
+     "crossings": 71,
+     "crossings_per_reaction": 0.5966386554621849
     },
     {
      "name": "Glycan metabolism: Glycosphingolipid biosynthesis - lacto and neolacto series",
-     "reactions": 120,
-     "text": 0,
-     "node_on_node_unrelated": 0,
-     "crossings": 156,
-     "crossings_per_reaction": 1.3
-    },
-    {
-     "name": "Glycan metabolism: N-Glycan biosynthesis; +1 more",
-     "reactions": 107,
-     "text": 0,
-     "node_on_node_unrelated": 0,
-     "crossings": 45,
-     "crossings_per_reaction": 0.4205607476635514
-    },
-    {
-     "name": "Glycan metabolism: Other glycan degradation; Various types of N-glycan biosynthesis",
-     "reactions": 120,
-     "text": 0,
-     "node_on_node_unrelated": 0,
-     "crossings": 42,
-     "crossings_per_reaction": 0.35
-    },
-    {
-     "name": "Lipid metabolism: Arachidonic acid (isocitrate; lipids)",
-     "reactions": 119,
-     "text": 0,
-     "node_on_node_unrelated": 0,
-     "crossings": 54,
-     "crossings_per_reaction": 0.453781512605042
-    },
-    {
-     "name": "Lipid metabolism: Arachidonic acid (lipids)",
-     "reactions": 117,
-     "text": 0,
-     "node_on_node_unrelated": 0,
-     "crossings": 91,
-     "crossings_per_reaction": 0.7777777777777778
-    },
-    {
-     "name": "Lipid metabolism: Arachidonic acid (lipids, EPA 3; lipids, 11,12-EET; +11); +1 more",
-     "reactions": 118,
-     "text": 0,
-     "node_on_node_unrelated": 0,
-     "crossings": 53,
-     "crossings_per_reaction": 0.4491525423728814
-    },
-    {
-     "name": "Lipid metabolism: Arachidonic acid (lipids, leukotriene B4 1); +1 more",
-     "reactions": 118,
-     "text": 0,
-     "node_on_node_unrelated": 0,
-     "crossings": 69,
-     "crossings_per_reaction": 0.5847457627118644
-    },
-    {
-     "name": "Lipid metabolism: Arachidonic acid (lipids; Hydroxy pravastatin; +2)",
-     "reactions": 120,
-     "text": 0,
-     "node_on_node_unrelated": 0,
-     "crossings": 57,
-     "crossings_per_reaction": 0.475
-    },
-    {
-     "name": "Lipid metabolism: Arachidonic acid (urate)",
-     "reactions": 119,
-     "text": 0,
-     "node_on_node_unrelated": 0,
-     "crossings": 247,
-     "crossings_per_reaction": 2.0756302521008405
-    },
-    {
-     "name": "Lipid metabolism: Biosynthesis of unsaturated fatty acids; +2 more",
      "reactions": 120,
      "text": 0,
      "node_on_node_unrelated": 0,
@@ -729,151 +657,15 @@
      "crossings_per_reaction": 0.8166666666666667
     },
     {
-     "name": "Lipid metabolism: Fatty acid biosynthesis (Fatty acid elongase; Hexadecanediocacid; +4); +2 more",
-     "reactions": 118,
-     "text": 0,
-     "node_on_node_unrelated": 0,
-     "crossings": 44,
-     "crossings_per_reaction": 0.3728813559322034
-    },
-    {
-     "name": "Lipid metabolism: Fatty acid biosynthesis (Fatty acid synthase; Fatty-acyl-coa; +1)",
-     "reactions": 117,
-     "text": 0,
-     "node_on_node_unrelated": 0,
-     "crossings": 16,
-     "crossings_per_reaction": 0.13675213675213677
-    },
-    {
-     "name": "Lipid metabolism: Fatty acid degradation (Gamma-tocopheroxyl-radical Gamma-tocopherol; +3)",
-     "reactions": 119,
-     "text": 0,
-     "node_on_node_unrelated": 0,
-     "crossings": 62,
-     "crossings_per_reaction": 0.5210084033613446
-    },
-    {
-     "name": "Lipid metabolism: Fatty acid degradation (O-propanoylcarnitine; Cyclosporine Efflux; +1)",
-     "reactions": 120,
-     "text": 0,
-     "node_on_node_unrelated": 0,
-     "crossings": 55,
-     "crossings_per_reaction": 0.4583333333333333
-    },
-    {
-     "name": "Lipid metabolism: Fatty acid degradation (Tacrolimus O-desmethyl; lipids; +1)",
-     "reactions": 120,
-     "text": 0,
-     "node_on_node_unrelated": 0,
-     "crossings": 74,
-     "crossings_per_reaction": 0.6166666666666667
-    },
-    {
-     "name": "Lipid metabolism: Fatty acid degradation (hexanoyl-CoA)",
-     "reactions": 119,
-     "text": 0,
-     "node_on_node_unrelated": 0,
-     "crossings": 63,
-     "crossings_per_reaction": 0.5294117647058824
-    },
-    {
-     "name": "Lipid metabolism: Fatty acid degradation (lipids; 3-Hydroxy-Glutarate; +1)",
-     "reactions": 120,
-     "text": 0,
-     "node_on_node_unrelated": 0,
-     "crossings": 96,
-     "crossings_per_reaction": 0.8
-    },
-    {
-     "name": "Lipid metabolism: Fatty acid degradation (lipids; Hydroxy-ibuprofen Hepatic vein; +3)",
-     "reactions": 118,
-     "text": 0,
-     "node_on_node_unrelated": 0,
-     "crossings": 51,
-     "crossings_per_reaction": 0.4322033898305085
-    },
-    {
-     "name": "Lipid metabolism: Fatty acid degradation (lipids; Ibuprofen Hepatic vein; +4)",
-     "reactions": 120,
-     "text": 0,
-     "node_on_node_unrelated": 0,
-     "crossings": 31,
-     "crossings_per_reaction": 0.25833333333333336
-    },
-    {
-     "name": "Lipid metabolism: Fatty acid elongation (lipids); +1 more",
-     "reactions": 120,
-     "text": 0,
-     "node_on_node_unrelated": 0,
-     "crossings": 20,
-     "crossings_per_reaction": 0.16666666666666666
-    },
-    {
-     "name": "Lipid metabolism: Fatty acid elongation (lipids, Hydroxy-hexadeca Hydroxyacyl-coa dehydrogenase; +11)",
-     "reactions": 117,
+     "name": "Glycan metabolism: N-Glycan biosynthesis; +1 more",
+     "reactions": 107,
      "text": 0,
      "node_on_node_unrelated": 0,
      "crossings": 33,
-     "crossings_per_reaction": 0.28205128205128205
+     "crossings_per_reaction": 0.308411214953271
     },
     {
-     "name": "Lipid metabolism: Fatty acid elongation (lipids, cis-vaccenic acid; +10)",
-     "reactions": 115,
-     "text": 0,
-     "node_on_node_unrelated": 0,
-     "crossings": 85,
-     "crossings_per_reaction": 0.7391304347826086
-    },
-    {
-     "name": "Lipid metabolism: Fatty acid elongation (lipids, heptadecanoyl-CoA 1; +3)",
-     "reactions": 119,
-     "text": 0,
-     "node_on_node_unrelated": 0,
-     "crossings": 70,
-     "crossings_per_reaction": 0.5882352941176471
-    },
-    {
-     "name": "Lipid metabolism: Fatty acid elongation (lipids, oleoyl-CoA 1; lipids, arachidonoyl-CoA 1)",
-     "reactions": 120,
-     "text": 0,
-     "node_on_node_unrelated": 0,
-     "crossings": 84,
-     "crossings_per_reaction": 0.7
-    },
-    {
-     "name": "Lipid metabolism: Fatty acid elongation (lipids; Dodecenoyl-coa Hydroxy-tetradeca)",
-     "reactions": 119,
-     "text": 0,
-     "node_on_node_unrelated": 0,
-     "crossings": 25,
-     "crossings_per_reaction": 0.21008403361344538
-    },
-    {
-     "name": "Lipid metabolism: Fatty acid elongation (lipids; amino acids and peptides)",
-     "reactions": 120,
-     "text": 0,
-     "node_on_node_unrelated": 0,
-     "crossings": 25,
-     "crossings_per_reaction": 0.20833333333333334
-    },
-    {
-     "name": "Lipid metabolism: Glycerolipid (fumarate)",
-     "reactions": 118,
-     "text": 0,
-     "node_on_node_unrelated": 0,
-     "crossings": 49,
-     "crossings_per_reaction": 0.4152542372881356
-    },
-    {
-     "name": "Lipid metabolism: Glycerolipid (lipids)",
-     "reactions": 116,
-     "text": 0,
-     "node_on_node_unrelated": 0,
-     "crossings": 640,
-     "crossings_per_reaction": 5.517241379310345
-    },
-    {
-     "name": "Lipid metabolism: Glycerophospholipid",
+     "name": "Glycan metabolism: Other glycan degradation; Various types of N-glycan biosynthesis",
      "reactions": 120,
      "text": 0,
      "node_on_node_unrelated": 0,
@@ -881,71 +673,295 @@
      "crossings_per_reaction": 0.3333333333333333
     },
     {
+     "name": "Lipid metabolism: Arachidonic acid (isocitrate; lipids)",
+     "reactions": 119,
+     "text": 0,
+     "node_on_node_unrelated": 0,
+     "crossings": 40,
+     "crossings_per_reaction": 0.33613445378151263
+    },
+    {
+     "name": "Lipid metabolism: Arachidonic acid (lipids)",
+     "reactions": 117,
+     "text": 0,
+     "node_on_node_unrelated": 0,
+     "crossings": 65,
+     "crossings_per_reaction": 0.5555555555555556
+    },
+    {
+     "name": "Lipid metabolism: Arachidonic acid (lipids, EPA 3; lipids, 11,12-EET; +11); +1 more",
+     "reactions": 118,
+     "text": 0,
+     "node_on_node_unrelated": 0,
+     "crossings": 35,
+     "crossings_per_reaction": 0.2966101694915254
+    },
+    {
+     "name": "Lipid metabolism: Arachidonic acid (lipids, leukotriene B4 1); +1 more",
+     "reactions": 118,
+     "text": 0,
+     "node_on_node_unrelated": 0,
+     "crossings": 53,
+     "crossings_per_reaction": 0.4491525423728814
+    },
+    {
+     "name": "Lipid metabolism: Arachidonic acid (lipids; Hydroxy pravastatin; +2)",
+     "reactions": 120,
+     "text": 0,
+     "node_on_node_unrelated": 0,
+     "crossings": 44,
+     "crossings_per_reaction": 0.36666666666666664
+    },
+    {
+     "name": "Lipid metabolism: Arachidonic acid (urate)",
+     "reactions": 119,
+     "text": 0,
+     "node_on_node_unrelated": 0,
+     "crossings": 130,
+     "crossings_per_reaction": 1.0924369747899159
+    },
+    {
+     "name": "Lipid metabolism: Biosynthesis of unsaturated fatty acids; +2 more",
+     "reactions": 120,
+     "text": 0,
+     "node_on_node_unrelated": 0,
+     "crossings": 55,
+     "crossings_per_reaction": 0.4583333333333333
+    },
+    {
+     "name": "Lipid metabolism: Fatty acid biosynthesis (Fatty acid elongase; Hexadecanediocacid; +4); +2 more",
+     "reactions": 118,
+     "text": 0,
+     "node_on_node_unrelated": 0,
+     "crossings": 26,
+     "crossings_per_reaction": 0.22033898305084745
+    },
+    {
+     "name": "Lipid metabolism: Fatty acid biosynthesis (Fatty acid synthase; Fatty-acyl-coa; +1)",
+     "reactions": 117,
+     "text": 0,
+     "node_on_node_unrelated": 0,
+     "crossings": 11,
+     "crossings_per_reaction": 0.09401709401709402
+    },
+    {
+     "name": "Lipid metabolism: Fatty acid degradation (Gamma-tocopheroxyl-radical Gamma-tocopherol; +3)",
+     "reactions": 119,
+     "text": 0,
+     "node_on_node_unrelated": 0,
+     "crossings": 42,
+     "crossings_per_reaction": 0.35294117647058826
+    },
+    {
+     "name": "Lipid metabolism: Fatty acid degradation (O-propanoylcarnitine; Cyclosporine Efflux; +1)",
+     "reactions": 120,
+     "text": 0,
+     "node_on_node_unrelated": 0,
+     "crossings": 36,
+     "crossings_per_reaction": 0.3
+    },
+    {
+     "name": "Lipid metabolism: Fatty acid degradation (Tacrolimus O-desmethyl; lipids; +1)",
+     "reactions": 120,
+     "text": 0,
+     "node_on_node_unrelated": 0,
+     "crossings": 33,
+     "crossings_per_reaction": 0.275
+    },
+    {
+     "name": "Lipid metabolism: Fatty acid degradation (hexanoyl-CoA)",
+     "reactions": 119,
+     "text": 0,
+     "node_on_node_unrelated": 0,
+     "crossings": 47,
+     "crossings_per_reaction": 0.3949579831932773
+    },
+    {
+     "name": "Lipid metabolism: Fatty acid degradation (lipids; 3-Hydroxy-Glutarate; +1)",
+     "reactions": 120,
+     "text": 0,
+     "node_on_node_unrelated": 0,
+     "crossings": 61,
+     "crossings_per_reaction": 0.5083333333333333
+    },
+    {
+     "name": "Lipid metabolism: Fatty acid degradation (lipids; Hydroxy-ibuprofen Hepatic vein; +3)",
+     "reactions": 118,
+     "text": 0,
+     "node_on_node_unrelated": 0,
+     "crossings": 24,
+     "crossings_per_reaction": 0.2033898305084746
+    },
+    {
+     "name": "Lipid metabolism: Fatty acid degradation (lipids; Ibuprofen Hepatic vein; +4)",
+     "reactions": 120,
+     "text": 0,
+     "node_on_node_unrelated": 0,
+     "crossings": 18,
+     "crossings_per_reaction": 0.15
+    },
+    {
+     "name": "Lipid metabolism: Fatty acid elongation (lipids); +1 more",
+     "reactions": 120,
+     "text": 0,
+     "node_on_node_unrelated": 0,
+     "crossings": 12,
+     "crossings_per_reaction": 0.1
+    },
+    {
+     "name": "Lipid metabolism: Fatty acid elongation (lipids, Hydroxy-hexadeca Hydroxyacyl-coa dehydrogenase; +11)",
+     "reactions": 117,
+     "text": 0,
+     "node_on_node_unrelated": 0,
+     "crossings": 20,
+     "crossings_per_reaction": 0.17094017094017094
+    },
+    {
+     "name": "Lipid metabolism: Fatty acid elongation (lipids, cis-vaccenic acid; +10)",
+     "reactions": 115,
+     "text": 0,
+     "node_on_node_unrelated": 0,
+     "crossings": 50,
+     "crossings_per_reaction": 0.43478260869565216
+    },
+    {
+     "name": "Lipid metabolism: Fatty acid elongation (lipids, heptadecanoyl-CoA 1; +3)",
+     "reactions": 119,
+     "text": 0,
+     "node_on_node_unrelated": 0,
+     "crossings": 50,
+     "crossings_per_reaction": 0.42016806722689076
+    },
+    {
+     "name": "Lipid metabolism: Fatty acid elongation (lipids, oleoyl-CoA 1; lipids, arachidonoyl-CoA 1)",
+     "reactions": 120,
+     "text": 0,
+     "node_on_node_unrelated": 0,
+     "crossings": 74,
+     "crossings_per_reaction": 0.6166666666666667
+    },
+    {
+     "name": "Lipid metabolism: Fatty acid elongation (lipids; Dodecenoyl-coa Hydroxy-tetradeca)",
+     "reactions": 119,
+     "text": 0,
+     "node_on_node_unrelated": 0,
+     "crossings": 15,
+     "crossings_per_reaction": 0.12605042016806722
+    },
+    {
+     "name": "Lipid metabolism: Fatty acid elongation (lipids; amino acids and peptides)",
+     "reactions": 120,
+     "text": 0,
+     "node_on_node_unrelated": 0,
+     "crossings": 21,
+     "crossings_per_reaction": 0.175
+    },
+    {
+     "name": "Lipid metabolism: Glycerolipid (fumarate)",
+     "reactions": 118,
+     "text": 0,
+     "node_on_node_unrelated": 0,
+     "crossings": 27,
+     "crossings_per_reaction": 0.2288135593220339
+    },
+    {
+     "name": "Lipid metabolism: Glycerolipid (lipids)",
+     "reactions": 116,
+     "text": 0,
+     "node_on_node_unrelated": 0,
+     "crossings": 425,
+     "crossings_per_reaction": 3.663793103448276
+    },
+    {
+     "name": "Lipid metabolism: Glycerophospholipid",
+     "reactions": 120,
+     "text": 0,
+     "node_on_node_unrelated": 0,
+     "crossings": 32,
+     "crossings_per_reaction": 0.26666666666666666
+    },
+    {
      "name": "Lipid metabolism: Linoleic acid; Transport leukotriene (leukotriene B4); Transport thromboxane",
      "reactions": 40,
      "text": 0,
      "node_on_node_unrelated": 0,
-     "crossings": 27,
-     "crossings_per_reaction": 0.675
+     "crossings": 19,
+     "crossings_per_reaction": 0.475
     },
     {
      "name": "Lipid metabolism: Primary bile acid biosynthesis (lipids); +1 more",
      "reactions": 117,
      "text": 0,
      "node_on_node_unrelated": 0,
-     "crossings": 61,
-     "crossings_per_reaction": 0.5213675213675214
+     "crossings": 47,
+     "crossings_per_reaction": 0.4017094017094017
     },
     {
      "name": "Lipid metabolism: Primary bile acid biosynthesis (lipids; drugs and xenobiotics / lipids)",
      "reactions": 119,
      "text": 0,
      "node_on_node_unrelated": 0,
-     "crossings": 105,
-     "crossings_per_reaction": 0.8823529411764706
+     "crossings": 66,
+     "crossings_per_reaction": 0.5546218487394958
     },
     {
      "name": "Lipid metabolism: Sphingolipid",
      "reactions": 117,
      "text": 0,
      "node_on_node_unrelated": 0,
-     "crossings": 135,
-     "crossings_per_reaction": 1.1538461538461537
+     "crossings": 106,
+     "crossings_per_reaction": 0.905982905982906
     },
     {
      "name": "Lipid metabolism: Steroid biosynthesis (9-heptadecenoyl-CoA)",
      "reactions": 119,
      "text": 0,
      "node_on_node_unrelated": 0,
-     "crossings": 33,
-     "crossings_per_reaction": 0.2773109243697479
+     "crossings": 28,
+     "crossings_per_reaction": 0.23529411764705882
     },
     {
      "name": "Lipid metabolism: Steroid biosynthesis (Alpha-methylsterol monooxygenase; Cytochrome; +3)",
      "reactions": 116,
      "text": 0,
      "node_on_node_unrelated": 0,
-     "crossings": 89,
-     "crossings_per_reaction": 0.7672413793103449
+     "crossings": 54,
+     "crossings_per_reaction": 0.46551724137931033
     },
     {
      "name": "Lipid metabolism: Steroid biosynthesis (Fatty acid; Long-chain-fatty-acid-coa ligase tha; +9); +1 more",
      "reactions": 117,
      "text": 0,
      "node_on_node_unrelated": 0,
-     "crossings": 98,
-     "crossings_per_reaction": 0.8376068376068376
+     "crossings": 58,
+     "crossings_per_reaction": 0.49572649572649574
     },
     {
      "name": "Lipid metabolism: Steroid biosynthesis (SM pool)",
      "reactions": 120,
      "text": 0,
      "node_on_node_unrelated": 0,
-     "crossings": 29,
-     "crossings_per_reaction": 0.24166666666666667
+     "crossings": 19,
+     "crossings_per_reaction": 0.15833333333333333
     },
     {
      "name": "Lipid metabolism: Steroid biosynthesis (linoelaidic acid ACP)",
+     "reactions": 120,
+     "text": 0,
+     "node_on_node_unrelated": 0,
+     "crossings": 31,
+     "crossings_per_reaction": 0.25833333333333336
+    },
+    {
+     "name": "Lipid metabolism: Steroid hormone biosynthesis (lipids)",
+     "reactions": 117,
+     "text": 0,
+     "node_on_node_unrelated": 1,
+     "crossings": 241,
+     "crossings_per_reaction": 2.0598290598290596
+    },
+    {
+     "name": "Lipid metabolism: Steroid hormone biosynthesis (lipids; Transport acetaldehyde; +1); +1 more",
      "reactions": 120,
      "text": 0,
      "node_on_node_unrelated": 0,
@@ -953,52 +969,36 @@
      "crossings_per_reaction": 0.30833333333333335
     },
     {
-     "name": "Lipid metabolism: Steroid hormone biosynthesis (lipids)",
-     "reactions": 117,
-     "text": 0,
-     "node_on_node_unrelated": 0,
-     "crossings": 423,
-     "crossings_per_reaction": 3.6153846153846154
-    },
-    {
-     "name": "Lipid metabolism: Steroid hormone biosynthesis (lipids; Transport acetaldehyde; +1); +1 more",
-     "reactions": 120,
-     "text": 0,
-     "node_on_node_unrelated": 0,
-     "crossings": 51,
-     "crossings_per_reaction": 0.425
-    },
-    {
      "name": "Lipid metabolism: Steroid hormone biosynthesis (lipids; benzoate); +1 more",
      "reactions": 120,
      "text": 0,
      "node_on_node_unrelated": 0,
-     "crossings": 72,
-     "crossings_per_reaction": 0.6
+     "crossings": 40,
+     "crossings_per_reaction": 0.3333333333333333
     },
     {
      "name": "Nucleotide metabolism: Purine",
      "reactions": 120,
      "text": 0,
      "node_on_node_unrelated": 0,
-     "crossings": 92,
-     "crossings_per_reaction": 0.7666666666666667
+     "crossings": 80,
+     "crossings_per_reaction": 0.6666666666666666
     },
     {
      "name": "Nucleotide metabolism: Pyrimidine (Uridine Phosphotransferase; +2)",
      "reactions": 119,
      "text": 0,
      "node_on_node_unrelated": 0,
-     "crossings": 141,
-     "crossings_per_reaction": 1.184873949579832
+     "crossings": 105,
+     "crossings_per_reaction": 0.8823529411764706
     },
     {
      "name": "Nucleotide metabolism: Pyrimidine (Uridine monophosphate kinase; +4)",
      "reactions": 56,
      "text": 0,
      "node_on_node_unrelated": 0,
-     "crossings": 27,
-     "crossings_per_reaction": 0.48214285714285715
+     "crossings": 16,
+     "crossings_per_reaction": 0.2857142857142857
     },
     {
      "name": "Other metabolism",
@@ -1013,40 +1013,40 @@
      "reactions": 65,
      "text": 0,
      "node_on_node_unrelated": 0,
-     "crossings": 4,
-     "crossings_per_reaction": 0.06153846153846154
+     "crossings": 2,
+     "crossings_per_reaction": 0.03076923076923077
     },
     {
      "name": "Terpenoid and polyketide metabolism",
      "reactions": 54,
      "text": 0,
      "node_on_node_unrelated": 0,
-     "crossings": 28,
-     "crossings_per_reaction": 0.5185185185185185
+     "crossings": 13,
+     "crossings_per_reaction": 0.24074074074074073
     },
     {
      "name": "Transport and exchange: Acetate transport; Transport bilirubin; +1 more",
      "reactions": 120,
      "text": 0,
      "node_on_node_unrelated": 0,
-     "crossings": 13,
-     "crossings_per_reaction": 0.10833333333333334
+     "crossings": 11,
+     "crossings_per_reaction": 0.09166666666666666
     },
     {
      "name": "Transport and exchange: Acetyl-coa; Torasemide Torasemide-m; Efflux cyclosporine; Transport inositol; +7 more",
      "reactions": 118,
      "text": 0,
      "node_on_node_unrelated": 0,
-     "crossings": 24,
-     "crossings_per_reaction": 0.2033898305084746
+     "crossings": 18,
+     "crossings_per_reaction": 0.15254237288135594
     },
     {
      "name": "Transport and exchange: Alpha-d-glucosyl alpha-d Alpha-d-mannosyl; Lithocholate; Losartan-m Losartan; +3 more",
      "reactions": 120,
      "text": 0,
      "node_on_node_unrelated": 0,
-     "crossings": 71,
-     "crossings_per_reaction": 0.5916666666666667
+     "crossings": 53,
+     "crossings_per_reaction": 0.44166666666666665
     },
     {
      "name": "Transport and exchange: Biomass and exchange (Cholesterol Ester)",
@@ -1101,8 +1101,8 @@
      "reactions": 120,
      "text": 0,
      "node_on_node_unrelated": 0,
-     "crossings": 2,
-     "crossings_per_reaction": 0.016666666666666666
+     "crossings": 4,
+     "crossings_per_reaction": 0.03333333333333333
     },
     {
      "name": "Transport and exchange: Biomass and exchange (lipids, fatty acid pool)",
@@ -1117,8 +1117,8 @@
      "reactions": 115,
      "text": 0,
      "node_on_node_unrelated": 0,
-     "crossings": 19,
-     "crossings_per_reaction": 0.16521739130434782
+     "crossings": 7,
+     "crossings_per_reaction": 0.06086956521739131
     },
     {
      "name": "Transport and exchange: Biomass and exchange (murideoxycholic acid)",
@@ -1165,24 +1165,24 @@
      "reactions": 120,
      "text": 0,
      "node_on_node_unrelated": 0,
-     "crossings": 1067,
-     "crossings_per_reaction": 8.891666666666667
+     "crossings": 583,
+     "crossings_per_reaction": 4.858333333333333
     },
     {
      "name": "Transport and exchange: Other transport and exchange (Hydrolysis, Phenylalanyl-Aspartate)",
      "reactions": 120,
      "text": 0,
      "node_on_node_unrelated": 0,
-     "crossings": 891,
-     "crossings_per_reaction": 7.425
+     "crossings": 547,
+     "crossings_per_reaction": 4.558333333333334
     },
     {
      "name": "Transport and exchange: Other transport and exchange (Hydrolysis, Valyl-Valine)",
      "reactions": 120,
      "text": 0,
      "node_on_node_unrelated": 0,
-     "crossings": 82,
-     "crossings_per_reaction": 0.6833333333333333
+     "crossings": 33,
+     "crossings_per_reaction": 0.275
     },
     {
      "name": "Transport and exchange: Other transport and exchange (Isoleucine Valine)",
@@ -1213,8 +1213,8 @@
      "reactions": 120,
      "text": 0,
      "node_on_node_unrelated": 0,
-     "crossings": 21,
-     "crossings_per_reaction": 0.175
+     "crossings": 16,
+     "crossings_per_reaction": 0.13333333333333333
     },
     {
      "name": "Transport and exchange: Other transport and exchange (amino acids and peptides, Cysteine Phenylalanine)",
@@ -1237,24 +1237,24 @@
      "reactions": 120,
      "text": 0,
      "node_on_node_unrelated": 0,
-     "crossings": 5,
-     "crossings_per_reaction": 0.041666666666666664
+     "crossings": 4,
+     "crossings_per_reaction": 0.03333333333333333
     },
     {
      "name": "Transport and exchange: Other transport and exchange (amino acids and peptides, ubiquinol)",
      "reactions": 120,
      "text": 0,
      "node_on_node_unrelated": 0,
-     "crossings": 4,
-     "crossings_per_reaction": 0.03333333333333333
+     "crossings": 3,
+     "crossings_per_reaction": 0.025
     },
     {
      "name": "Transport and exchange: Other transport and exchange (inorganic ions, sulfite 1)",
      "reactions": 120,
      "text": 0,
      "node_on_node_unrelated": 0,
-     "crossings": 31,
-     "crossings_per_reaction": 0.25833333333333336
+     "crossings": 26,
+     "crossings_per_reaction": 0.21666666666666667
     },
     {
      "name": "Transport and exchange: Other transport and exchange (inorganic ions, sulfite 2)",
@@ -1269,8 +1269,8 @@
      "reactions": 120,
      "text": 0,
      "node_on_node_unrelated": 0,
-     "crossings": 36,
-     "crossings_per_reaction": 0.3
+     "crossings": 30,
+     "crossings_per_reaction": 0.25
     },
     {
      "name": "Transport and exchange: Other transport and exchange (nucleotides and nucleosides)",
@@ -1285,32 +1285,32 @@
      "reactions": 119,
      "text": 0,
      "node_on_node_unrelated": 0,
-     "crossings": 16,
-     "crossings_per_reaction": 0.13445378151260504
+     "crossings": 12,
+     "crossings_per_reaction": 0.10084033613445378
     },
     {
      "name": "Transport and exchange: Phosphorylation; Acid beta oxidation",
      "reactions": 118,
      "text": 0,
-     "node_on_node_unrelated": 37,
-     "crossings": 2571,
-     "crossings_per_reaction": 21.78813559322034
+     "node_on_node_unrelated": 44,
+     "crossings": 1559,
+     "crossings_per_reaction": 13.211864406779661
     },
     {
      "name": "Transport and exchange: Transport serotonin; Coq; Hydroxy-atorvastatin-acid; Melatonin Hydroxymelatonin; +12 more",
      "reactions": 120,
      "text": 0,
      "node_on_node_unrelated": 0,
-     "crossings": 15,
-     "crossings_per_reaction": 0.125
+     "crossings": 11,
+     "crossings_per_reaction": 0.09166666666666666
     },
     {
      "name": "Transport and exchange: Transport sialyl sialyl; Transport sulfotaurolithocholate; Transport thymidine; +1 more",
      "reactions": 24,
      "text": 0,
      "node_on_node_unrelated": 0,
-     "crossings": 7,
-     "crossings_per_reaction": 0.2916666666666667
+     "crossings": 4,
+     "crossings_per_reaction": 0.16666666666666666
     },
     {
      "name": "Transport and exchange: Transport uridine; Alpha-n-acetyl-neuraminide alpha sialyltransfe; +17 more",
@@ -1325,32 +1325,32 @@
      "reactions": 115,
      "text": 0,
      "node_on_node_unrelated": 0,
-     "crossings": 22,
-     "crossings_per_reaction": 0.19130434782608696
+     "crossings": 16,
+     "crossings_per_reaction": 0.1391304347826087
     },
     {
      "name": "Xenobiotic degradation: Bisphenol degradation",
      "reactions": 27,
      "text": 0,
      "node_on_node_unrelated": 0,
-     "crossings": 1,
-     "crossings_per_reaction": 0.037037037037037035
+     "crossings": 0,
+     "crossings_per_reaction": 0.0
     },
     {
      "name": "Xenobiotic degradation: Metabolism of xenobiotics by cytochrome P450 (Naphthalene oxide; Aflatoxin; +6); +2 more",
      "reactions": 115,
      "text": 0,
      "node_on_node_unrelated": 0,
-     "crossings": 90,
-     "crossings_per_reaction": 0.782608695652174
+     "crossings": 52,
+     "crossings_per_reaction": 0.45217391304347826
     },
     {
      "name": "Xenobiotic degradation: Metabolism of xenobiotics by cytochrome P450 (ursodeoxycholate; Microsomal epoxide hydrolase; +2)",
      "reactions": 120,
      "text": 0,
      "node_on_node_unrelated": 0,
-     "crossings": 92,
-     "crossings_per_reaction": 0.7666666666666667
+     "crossings": 54,
+     "crossings_per_reaction": 0.45
     }
    ]
   },
@@ -1382,7 +1382,7 @@
    "coverage": 1.0,
    "text_collisions": 0,
    "node_on_node_unrelated": 0,
-   "crossings_per_reaction_pooled": 0.26964285714285713,
+   "crossings_per_reaction_pooled": 0.20714285714285716,
    "crossings_per_reaction_median": 0.0,
    "canonical_cycles": [
     "citric acid cycle",
@@ -1393,31 +1393,31 @@
     "citric acid cycle",
     "urea cycle"
    ],
-   "seconds": 23.64464339998085,
+   "seconds": 30.027875300031155,
    "per_map": [
     {
      "name": "Amino acid metabolism: Boundary conditions - nonessential amino acids; Cysteine degradation I; +7 more",
      "reactions": 118,
      "text": 0,
      "node_on_node_unrelated": 0,
-     "crossings": 84,
-     "crossings_per_reaction": 0.711864406779661
+     "crossings": 70,
+     "crossings_per_reaction": 0.5932203389830508
     },
     {
      "name": "Amino acid metabolism: Lysine degradation (L-pipecolate pathway); Proline synthesis; +6 more",
      "reactions": 55,
      "text": 0,
      "node_on_node_unrelated": 0,
-     "crossings": 5,
-     "crossings_per_reaction": 0.09090909090909091
+     "crossings": 3,
+     "crossings_per_reaction": 0.05454545454545454
     },
     {
      "name": "Carbohydrate metabolism",
      "reactions": 56,
      "text": 0,
      "node_on_node_unrelated": 0,
-     "crossings": 46,
-     "crossings_per_reaction": 0.8214285714285714
+     "crossings": 34,
+     "crossings_per_reaction": 0.6071428571428571
     },
     {
      "name": "Cofactor and vitamin metabolism",
@@ -1456,8 +1456,8 @@
      "reactions": 80,
      "text": 0,
      "node_on_node_unrelated": 0,
-     "crossings": 14,
-     "crossings_per_reaction": 0.175
+     "crossings": 7,
+     "crossings_per_reaction": 0.0875
     },
     {
      "name": "Transport and exchange: Biomass and exchange; Mitochondrial transporters - characterised; +1 more",

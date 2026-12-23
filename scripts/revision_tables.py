@@ -97,11 +97,19 @@ ARMS = (("metacarto", r"\mytool"),
         ("fcose_sides_flow_align_rings", "(vi) = (v), rings free"),
         ("fcose_reduced", "(vii) reduced graph"),
         ("fcose_flow", "(viii) = (vii) + flow"),
-        ("fcose_flow_align", "(ix) = (viii) + alignment"))
+        ("fcose_flow_align", "(ix) = (viii) + alignment"),
+        ("fcose_sides_tuned", "(iii), repulsion 320\\,000"),
+        ("fcose_sides_flow_align_tuned", "(v), repulsion 5\\,120\\,000"))
+# Arms run in a folder of their own: name -> (folder, name of the arm there).
+ELSEWHERE = {"fcose_sides_tuned": ("fcose_tuned_free", "fcose_sides"),
+             "fcose_sides_flow_align_tuned": ("fcose_tuned", "fcose_sides_flow_align")}
 
 
 def fcose():
     s, rings = load("endtoend_summary"), load("roundness")["summary"]
+    for arm, (folder, name) in ELSEWHERE.items():
+        rings[arm] = load(folder + "/roundness")["summary"][name]
+    room = s["arms"]["metacarto"]["median_map"]["area_per_reaction"]
     body = []
     for arm, label in ARMS:
         a = s["arms"][arm]
@@ -112,10 +120,11 @@ def fcose():
             wins = "%d/%d/%d" % (w["metacarto_better"], w["equal"], w["metacarto_worse"])
         body.append([label, "%.2f" % m["flow_agreement"], "%.2f" % m["straight_continuation"],
                      "%.2f" % m["passing_per_reaction"], "%.2f" % p["passing_crossings"], wins,
-                     "%.2f" % p["backbone_passing"], pct(rings[arm]["round"], 0),
+                     "%.2f" % p["backbone_passing"],
+                     "%.1f" % (m["area_per_reaction"] / room), pct(rings[arm]["round"], 0),
                      a["maps_changing_with_seed"]])
-    return tabular("lrrrrrrrr", ["Layout", "Flow", "Straight", "Cross.\\ (median)",
-                                 "Cross.\\ (pooled)", "Fewer/same/more", "Backbone",
+    return tabular("lrrrrrrrrr", ["Layout", "Flow", "Straight", "Cross.\\ (median)",
+                                 "Cross.\\ (pooled)", "Fewer/same/more", "Backbone", "Area",
                                  r"Rings round (\%)", "Seed-dep."], body)
 
 
@@ -130,8 +139,10 @@ def fcose_ink():
             ("lines_on_metabolites_per_reaction", "Line on metabolite"))
     totals = {}
     for model in s["models"]:
-        d = load("endtoend_" + model)
-        for arm, rows in d["arms"].items():
+        arms = dict(load("endtoend_" + model)["arms"])
+        for arm, (folder, name) in ELSEWHERE.items():
+            arms[arm] = load("%s/endtoend_%s" % (folder, model))["arms"][name]
+        for arm, rows in arms.items():
             rows = rows["per_map"] if isinstance(rows, dict) else rows
             for row in rows:
                 cell = totals.setdefault(arm, {"n": 0})
@@ -275,6 +286,9 @@ def numbers():
     ref, dirc = load("kegg_reference"), load("direction_check")["pooled"]
     lab, scale = load("labels")["pooled"], load("scaling")["models"]
     ours, best = end["arms"]["metacarto"], end["arms"]["fcose_sides_flow_align"]
+    tuned = end["arms"]["fcose_sides_flow_align_tuned"]
+    held = load("holdout/endtoend_summary")["arms"]
+    viewer = load("stock_viewer")
     drawn = audit["union_drawn"]
     r3 = scale.get("Recon3D")
     out = {
@@ -301,6 +315,15 @@ def numbers():
         "fTheirsMedian": "%.2f" % best["median_map"]["passing_per_reaction"],
         "fOursPooled": "%.2f" % ours["pooled"]["passing_crossings"],
         "fTheirsPooled": "%.2f" % best["pooled"]["passing_crossings"],
+        "fTunedMedian": "%.2f" % tuned["median_map"]["passing_per_reaction"],
+        "fTunedPooled": "%.2f" % tuned["pooled"]["passing_crossings"],
+        "fTunedArea": "%.1f" % (tuned["median_map"]["area_per_reaction"]
+                                / ours["median_map"]["area_per_reaction"]),
+        "hOursPooled": "%.2f" % held["metacarto"]["pooled"]["passing_crossings"],
+        "hTheirsPooled": "%.2f" % held["fcose_sides_flow_align"]["pooled"]["passing_crossings"],
+        "hTunedPooled": "%.2f" % held["fcose_sides_flow_align_tuned"]["pooled"]["passing_crossings"],
+        "sStockClean": viewer["stock_escher"]["clean_maps"],
+        "sStockPlacedClean": thousands(viewer["placed_for_stock_escher"]["clean_maps"]),
         "fRawMedian": "%.2f" % end["arms"]["fcose_bipartite"]["median_map"]["passing_per_reaction"],
         "dFlux": pct(cen["by_flux"]), "dFluxOnly": pct(cen["by_flux_reversible"]),
         "dBounds": pct(cen["by_irreversibility"]), "dCarried": pct(cen["carried_along"]),

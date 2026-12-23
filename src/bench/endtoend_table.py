@@ -17,6 +17,7 @@ which is the part every arm draws from the same information.
 import argparse
 import glob
 import json
+import math
 import os
 import statistics
 
@@ -44,6 +45,15 @@ PAIRED = (
     ("backbone_passing_unrelated_per_reaction", "  between unrelated reactions", True),
     ("flow_agreement", "flow agreement", False),
     ("straight_continuation", "straight continuation", False),
+    ("area_per_reaction", "area taken", True),
+)
+# The same two arms at the node repulsion that suits each best, found by a sweep
+# on two models (results/fcose_repulsion): (folder suffix, arm, name, label).
+TUNED = (
+    ("tuned_free", "fcose_sides", "fcose_sides_tuned",
+     "fCoSE, side compounds cloned, repulsion 320,000"),
+    ("tuned", "fcose_sides_flow_align", "fcose_sides_flow_align_tuned",
+     "fCoSE, side compounds cloned + flow + alignment, repulsion 5,120,000"),
 )
 # counts stored per map, pooled here as count / reactions
 COUNTS = ("crossings", "passing_crossings", "passing_unrelated", "junctions",
@@ -57,7 +67,8 @@ PER_MAP = ("flow_agreement", "straight_continuation", "crossings_per_reaction",
            "backbone_crossings_per_reaction", "lines_together_per_reaction",
            "node_overlaps_unrelated_per_reaction", "text_collisions_per_reaction",
            "passing_per_reaction", "passing_unrelated_per_reaction",
-           "backbone_passing_per_reaction", "backbone_passing_unrelated_per_reaction")
+           "backbone_passing_per_reaction", "backbone_passing_unrelated_per_reaction",
+           "area_per_reaction")
 
 
 def load(results):
@@ -70,6 +81,30 @@ def load(results):
         if all(arm in run["arms"] for arm, _ in ARMS):
             runs[run["model"]] = run
     return runs
+
+
+def add_tuned(runs, results):
+    """Put the tuned arms beside the others, so one correction covers them all."""
+    global ARMS
+    stem = "fcose_" if os.path.basename(os.path.normpath(results)) == "results" else \
+        os.path.normpath(results) + "_"
+    for suffix, arm, name, label in TUNED:
+        folder = stem + suffix if os.path.dirname(stem) else os.path.join(results, stem + suffix)
+        for model, run in runs.items():
+            with open(os.path.join(folder, "endtoend_%s.json" % model)) as handle:
+                other = json.load(handle)
+            count = lambda r: {m["cluster"]: m["passing_crossings"]
+                               for m in r["arms"]["metacarto"]["per_map"]}
+            if count(other) != count(run):
+                raise SystemExit("%s: %s was run on another layout" % (folder, model))
+            run["arms"][name] = other["arms"][arm]
+        ARMS = tuple(ARMS) + ((name, label),)
+
+
+def sign_test(better, n):
+    """Two-sided, over models: maps of one model are not independent."""
+    tail = sum(math.comb(n, k) for k in range(max(better, n - better), n + 1)) / 2 ** n
+    return min(1.0, 2 * tail)
 
 
 def median(values):
@@ -121,6 +156,7 @@ def summarise(runs):
                 "crossings_pooled": sum(x["crossings"] for x in own) / n,
                 "backbone_crossings_pooled": sum(x["backbone_crossings"] for x in own) / n,
                 "flow_agreement": median(x["flow_agreement"] for x in own),
+                "area_per_reaction": median(x["area_per_reaction"] for x in own),
                 "straight_continuation": median(x["straight_continuation"] for x in own)}
         for key in ("crossings_pooled", "backbone_crossings_pooled", "flow_agreement",
                     "straight_continuation"):
@@ -152,6 +188,7 @@ def summarise(runs):
             record = {"maps": len(pairs), "metacarto_better": better, "equal": equal,
                       "metacarto_worse": len(pairs) - better - equal,
                       "models_metacarto_better": models_better, "models": len(shared),
+                      "p_over_models": sign_test(models_better, len(shared)),
                       "p": p, "pairs_tested": used,
                       "rank_biserial": rank_biserial(pairs) * (1 if lower else -1)}
             out["paired"][arm][key] = record
@@ -193,11 +230,15 @@ def main(argv=None):
     parser.add_argument("--results", default=os.path.join("benchmarks", "results"))
     parser.add_argument("--arms", default=None,
                         help="summarise these arms only, for runs that did not draw all of them")
+    parser.add_argument("--tuned", action="store_true",
+                        help="add fCoSE at its best repulsion, from the runs beside this folder")
     args = parser.parse_args(argv)
     global ARMS
     if args.arms:
         ARMS = [(arm, label) for arm, label in ARMS if arm in args.arms.split(",")]
     runs = load(args.results)
+    if args.tuned:
+        add_tuned(runs, args.results)
     out = summarise(runs)
     show(out)
     path = os.path.join(args.results, "endtoend_summary.json")

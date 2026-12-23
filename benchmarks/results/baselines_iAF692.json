@@ -1,5 +1,5 @@
 {
-  "commit": "3817ae4",
+  "commit": "13c9a8f",
   "model": "iAF692",
   "clusters_in_model": 11,
   "clusters_drawn": 11,
@@ -9,7 +9,7 @@
   "methods": {
     "metacarto": {
       "maps": 11,
-      "median_seconds": 1.7328600999899209,
+      "median_seconds": 3.298818700015545,
       "metrics": {
         "crossings_per_graph_edge": {
           "median": 0.0,
@@ -17,19 +17,19 @@
         },
         "axis_aligned": {
           "median": 0.7429906542056075,
-          "mean": 0.7699913914330477
+          "mean": 0.7617662832079394
         },
         "hairball_index": {
-          "median": 3.2514619883040936,
-          "mean": 3.388308667964264
+          "median": 3.2280701754385968,
+          "mean": 3.3723545398655457
         },
         "aspect_ratio": {
           "median": 0.8596703006818335,
-          "mean": 0.936483631514474
+          "mean": 0.9375935690496384
         },
         "occupancy": {
-          "median": 0.590170844450847,
-          "mean": 0.5549551678766723
+          "median": 0.5867759967814488,
+          "mean": 0.558784057646203
         },
         "min_separation_ratio": {
           "median": 0.36274860180475116,
@@ -41,27 +41,27 @@
           "cluster": "Amino acid metabolism: Arginine and Proline; Methionine; Glutamine; Glycine and Serine",
           "crossings_per_graph_edge": 0.0,
           "axis_aligned": 0.5483870967741935,
-          "hairball_index": 2.5641025641025643,
-          "aspect_ratio": 1.7022755844004567,
-          "occupancy": 0.5727444507683261,
+          "hairball_index": 2.3846153846153846,
+          "aspect_ratio": 1.7212302885294903,
+          "occupancy": 0.580185444365854,
           "min_separation_ratio": 0.7549507537077651
         },
         {
           "cluster": "Amino acid metabolism: Tyrosine, Tryptophan, and Phenylalanine; Alanine and Aspartate; +6 more",
           "crossings_per_graph_edge": 0.043478260869565216,
           "axis_aligned": 0.6160714285714286,
-          "hairball_index": 3.3740053050397876,
-          "aspect_ratio": 0.5936307854034694,
-          "occupancy": 0.6188655655961746,
+          "hairball_index": 3.3103448275862073,
+          "aspect_ratio": 0.5901832205555865,
+          "occupancy": 0.6161261632621314,
           "min_separation_ratio": 0.36274860180475116
         },
         {
           "cluster": "Carbohydrate metabolism",
           "crossings_per_graph_edge": 0.0,
           "axis_aligned": 0.5,
-          "hairball_index": 3.8352272727272725,
-          "aspect_ratio": 1.135324350928904,
-          "occupancy": 0.6456747033186402,
+          "hairball_index": 3.920454545454546,
+          "aspect_ratio": 1.1320265245345618,
+          "occupancy": 0.643086816759743,
           "min_separation_ratio": 0.3366536648953257
         },
         {
@@ -70,16 +70,16 @@
           "axis_aligned": 1.0,
           "hairball_index": 1.75,
           "aspect_ratio": 0.5444059510339346,
-          "occupancy": 0.3829853626214972,
+          "occupancy": 0.4280170671826929,
           "min_separation_ratio": 0.31195389997763445
         },
         {
           "cluster": "Cofactor and vitamin metabolism: Vitamins & Cofactor Biosynthesis; Coenzyme B Biosynthesis",
           "crossings_per_graph_edge": 0.0,
           "axis_aligned": 0.7429906542056075,
-          "hairball_index": 3.769230769230769,
+          "hairball_index": 3.7877984084880634,
           "aspect_ratio": 1.1135109481263827,
-          "occupancy": 0.6535958458316331,
+          "occupancy": 0.6517681556985985,
           "min_separation_ratio": 0.31679580765623366
         },
         {
@@ -88,43 +88,43 @@
           "axis_aligned": 0.8461538461538461,
           "hairball_index": 1.893617021276596,
           "aspect_ratio": 0.9519615631125136,
-          "occupancy": 0.4769306773385875,
+          "occupancy": 0.479414676040703,
           "min_separation_ratio": 0.3347038795247662
         },
         {
           "cluster": "Lipid metabolism",
           "crossings_per_graph_edge": 0.0,
           "axis_aligned": 0.7391304347826086,
-          "hairball_index": 3.3488372093023258,
+          "hairball_index": 3.410852713178295,
           "aspect_ratio": 0.660651187382234,
-          "occupancy": 0.590170844450847,
+          "occupancy": 0.5867759967814488,
           "min_separation_ratio": 0.4100263123568646
         },
         {
           "cluster": "Nucleotide metabolism",
           "crossings_per_graph_edge": 0.0,
           "axis_aligned": 0.6578947368421053,
-          "hairball_index": 3.2514619883040936,
+          "hairball_index": 3.2280701754385968,
           "aspect_ratio": 0.8596703006818335,
-          "occupancy": 0.651958640491232,
+          "occupancy": 0.6516909419442545,
           "min_separation_ratio": 0.8047491607494193
         },
         {
           "cluster": "Transport and exchange: Extracellular exchange",
           "crossings_per_graph_edge": 0.0,
-          "axis_aligned": 1.0,
+          "axis_aligned": 0.9095238095238095,
           "hairball_index": 1.0,
           "aspect_ratio": 0.855,
-          "occupancy": 0.451425220192096,
+          "occupancy": 0.45042391444504565,
           "min_separation_ratio": 1.0
         },
         {
           "cluster": "Transport and exchange: Transport; Biomass and exchange; Other transport and exchange",
           "crossings_per_graph_edge": 0.0,
           "axis_aligned": 0.8192771084337349,
-          "hairball_index": 10.542056074766355,
+          "hairball_index": 10.46728971962617,
           "aspect_ratio": 1.0311265671440304,
-          "occupancy": 0.6596944453470523,
+          "occupancy": 0.6586867310271071,
           "min_separation_ratio": 0.3557510992578931
         },
         {
@@ -133,14 +133,14 @@
           "axis_aligned": 1.0,
           "hairball_index": 1.942857142857143,
           "aspect_ratio": 0.8537627084454557,
-          "occupancy": 0.40046109068730956,
+          "occupancy": 0.4004487266006543,
           "min_separation_ratio": 0.995037190209989
         }
       ]
     },
     "dot": {
       "maps": 11,
-      "median_seconds": 1.1272891999688,
+      "median_seconds": 2.2106905999826267,
       "metrics": {
         "crossings_per_graph_edge": {
           "median": 0.0,
@@ -151,20 +151,20 @@
           "mean": 0.7907839973517532
         },
         "hairball_index": {
-          "median": 2.369318181818182,
-          "mean": 2.4055191489291667
+          "median": 1.851063829787234,
+          "mean": 2.24481385231065
         },
         "aspect_ratio": {
-          "median": 1.1501310198901644,
-          "mean": 10.744957892269785
+          "median": 1.149099484938358,
+          "mean": 10.734478634572726
         },
         "occupancy": {
-          "median": 0.502316754940608,
-          "mean": 0.4504847126744774
+          "median": 0.5077235515391476,
+          "mean": 0.455204045053164
         },
         "min_separation_ratio": {
           "median": 0.46203597197461377,
-          "mean": 0.5033245410301991
+          "mean": 0.5138057132827887
         }
       },
       "per_map": [
@@ -172,19 +172,19 @@
           "cluster": "Amino acid metabolism: Arginine and Proline; Methionine; Glutamine; Glycine and Serine",
           "crossings_per_graph_edge": 0.0,
           "axis_aligned": 0.7096774193548387,
-          "hairball_index": 2.6666666666666665,
+          "hairball_index": 1.7948717948717947,
           "aspect_ratio": 1.589175857390882,
-          "occupancy": 0.5652536175592712,
+          "occupancy": 0.5662878190146031,
           "min_separation_ratio": 0.46203597197461377
         },
         {
           "cluster": "Amino acid metabolism: Tyrosine, Tryptophan, and Phenylalanine; Alanine and Aspartate; +6 more",
           "crossings_per_graph_edge": 0.008695652173913044,
           "axis_aligned": 0.6607142857142857,
-          "hairball_index": 3.03448275862069,
-          "aspect_ratio": 1.0007505663487704,
-          "occupancy": 0.6751859169819721,
-          "min_separation_ratio": 0.21216799514822882
+          "hairball_index": 2.7480106100795756,
+          "aspect_ratio": 0.9935428500395108,
+          "occupancy": 0.6732295745284325,
+          "min_separation_ratio": 0.3666666666666662
         },
         {
           "cluster": "Carbohydrate metabolism",
@@ -192,8 +192,8 @@
           "axis_aligned": 0.41964285714285715,
           "hairball_index": 2.369318181818182,
           "aspect_ratio": 0.726948638040088,
-          "occupancy": 0.6239181517096105,
-          "min_separation_ratio": 0.4746005044879429
+          "occupancy": 0.6234701710897732,
+          "min_separation_ratio": 0.39999999999999786
         },
         {
           "cluster": "Cofactor and vitamin metabolism: Tetrahydramethanopterin Biosynthesis; Coenzyme A Biosynthesis; +1 more",
@@ -201,43 +201,43 @@
           "axis_aligned": 1.0,
           "hairball_index": 1.6875,
           "aspect_ratio": 0.3809430292795508,
-          "occupancy": 0.37687509605306213,
+          "occupancy": 0.4190846333632491,
           "min_separation_ratio": 0.48220048384215725
         },
         {
           "cluster": "Cofactor and vitamin metabolism: Vitamins & Cofactor Biosynthesis; Coenzyme B Biosynthesis",
           "crossings_per_graph_edge": 0.0,
           "axis_aligned": 0.7383177570093458,
-          "hairball_index": 4.448275862068965,
-          "aspect_ratio": 0.957385747352535,
-          "occupancy": 0.6659992898192089,
-          "min_separation_ratio": 0.3666666666666671
+          "hairball_index": 4.20159151193634,
+          "aspect_ratio": 0.9538850792892013,
+          "occupancy": 0.6684371943853552,
+          "min_separation_ratio": 0.48220048384215725
         },
         {
           "cluster": "Energy metabolism",
           "crossings_per_graph_edge": 0.0,
           "axis_aligned": 0.9230769230769231,
-          "hairball_index": 1.8297872340425534,
+          "hairball_index": 1.851063829787234,
           "aspect_ratio": 2.094565936859901,
-          "occupancy": 0.502316754940608,
+          "occupancy": 0.5077235515391476,
           "min_separation_ratio": 0.2948140107149394
         },
         {
           "cluster": "Lipid metabolism",
           "crossings_per_graph_edge": 0.0,
           "axis_aligned": 0.717391304347826,
-          "hairball_index": 1.689922480620155,
+          "hairball_index": 1.7054263565891474,
           "aspect_ratio": 0.3154546595078215,
-          "occupancy": 0.48018352281654314,
-          "min_separation_ratio": 0.6303235418258979
+          "occupancy": 0.4785011437048891,
+          "min_separation_ratio": 0.5501844523984007
         },
         {
           "cluster": "Nucleotide metabolism",
           "crossings_per_graph_edge": 0.0,
           "axis_aligned": 0.7105263157894737,
-          "hairball_index": 2.6666666666666665,
-          "aspect_ratio": 1.1501310198901644,
-          "occupancy": 0.637645678471489,
+          "hairball_index": 2.619883040935673,
+          "aspect_ratio": 1.149099484938358,
+          "occupancy": 0.6376269228804617,
           "min_separation_ratio": 0.38446582066696233
         },
         {
@@ -246,16 +246,16 @@
           "axis_aligned": 1.0,
           "hairball_index": 1.1428571428571428,
           "aspect_ratio": 77.625,
-          "occupancy": 0.047555055636928995,
+          "occupancy": 0.04753177563225239,
           "min_separation_ratio": 0.9999999999999974
         },
         {
           "cluster": "Transport and exchange: Transport; Biomass and exchange; Other transport and exchange",
           "crossings_per_graph_edge": 0.0,
           "axis_aligned": 0.8192771084337349,
-          "hairball_index": 3.9252336448598135,
+          "hairball_index": 3.572429906542056,
           "aspect_ratio": 24.52932381065253,
-          "occupancy": 0.1432579622129248,
+          "occupancy": 0.14388638643167162,
           "min_separation_ratio": 0.2292949560047829
         },
         {
@@ -263,15 +263,15 @@
           "crossings_per_graph_edge": 0.0,
           "axis_aligned": 1.0,
           "hairball_index": 1.0,
-          "aspect_ratio": 7.824857549645387,
-          "occupancy": 0.23714079321763287,
+          "aspect_ratio": 7.721325634302141,
+          "occupancy": 0.2414653230149678,
           "min_separation_ratio": 1.0
         }
       ]
     },
     "neato": {
       "maps": 11,
-      "median_seconds": 1.1690043000271544,
+      "median_seconds": 1.7264897000277415,
       "metrics": {
         "crossings_per_graph_edge": {
           "median": 0.0,
@@ -279,19 +279,19 @@
         },
         "axis_aligned": {
           "median": 0.026785714285714284,
-          "mean": 0.10964704717693502
+          "mean": 0.10531804284793068
         },
         "hairball_index": {
           "median": 2.75,
-          "mean": 3.05345350715205
+          "mean": 3.05578995575018
         },
         "aspect_ratio": {
           "median": 1.084802606362591,
-          "mean": 1.1685243791809599
+          "mean": 1.1752238158350006
         },
         "occupancy": {
-          "median": 0.6095308104050372,
-          "mean": 0.567179616622038
+          "median": 0.6111113717488238,
+          "mean": 0.569865897032403
         },
         "min_separation_ratio": {
           "median": 0.367719828902688,
@@ -305,7 +305,7 @@
           "axis_aligned": 0.04838709677419355,
           "hairball_index": 3.9316239316239314,
           "aspect_ratio": 1.0146663912352296,
-          "occupancy": 0.538730265268163,
+          "occupancy": 0.541848915229335,
           "min_separation_ratio": 0.4388890919582851
         },
         {
@@ -314,7 +314,7 @@
           "axis_aligned": 0.03571428571428571,
           "hairball_index": 3.5225464190981435,
           "aspect_ratio": 1.6737637108690993,
-          "occupancy": 0.6095308104050372,
+          "occupancy": 0.6111113717488238,
           "min_separation_ratio": 0.35183111176664245
         },
         {
@@ -323,7 +323,7 @@
           "axis_aligned": 0.026785714285714284,
           "hairball_index": 3.1136363636363638,
           "aspect_ratio": 1.099886513017697,
-          "occupancy": 0.6358708846011201,
+          "occupancy": 0.6357183744108249,
           "min_separation_ratio": 0.2673815097134356
         },
         {
@@ -332,7 +332,7 @@
           "axis_aligned": 0.034482758620689655,
           "hairball_index": 2.75,
           "aspect_ratio": 1.5990358112864986,
-          "occupancy": 0.582094870703683,
+          "occupancy": 0.5790284336910091,
           "min_separation_ratio": 0.6393464122393954
         },
         {
@@ -341,7 +341,7 @@
           "axis_aligned": 0.06074766355140187,
           "hairball_index": 3.6074270557029178,
           "aspect_ratio": 1.5733773620816291,
-          "occupancy": 0.61436506957686,
+          "occupancy": 0.6158471126823807,
           "min_separation_ratio": 0.3643189163323286
         },
         {
@@ -350,7 +350,7 @@
           "axis_aligned": 0.0,
           "hairball_index": 1.7659574468085104,
           "aspect_ratio": 1.1834721123348695,
-          "occupancy": 0.4724262111275228,
+          "occupancy": 0.4753651896926454,
           "min_separation_ratio": 0.3604914877889584
         },
         {
@@ -359,7 +359,7 @@
           "axis_aligned": 0.0,
           "hairball_index": 2.488372093023256,
           "aspect_ratio": 1.084802606362591,
-          "occupancy": 0.6262454112988824,
+          "occupancy": 0.6270668182374268,
           "min_separation_ratio": 0.6312258512716886
         },
         {
@@ -368,25 +368,25 @@
           "axis_aligned": 0.0,
           "hairball_index": 2.526315789473684,
           "aspect_ratio": 0.8471970630022546,
-          "occupancy": 0.6203112615702087,
+          "occupancy": 0.6224698827117554,
           "min_separation_ratio": 0.367719828902688
         },
         {
           "cluster": "Transport and exchange: Extracellular exchange",
           "crossings_per_graph_edge": 0.0,
-          "axis_aligned": 1.0,
+          "axis_aligned": 0.9523809523809523,
           "hairball_index": 1.0,
           "aspect_ratio": 0.9056603773584906,
-          "occupancy": 0.4441689414293319,
+          "occupancy": 0.44418188965908434,
           "min_separation_ratio": 1.0
         },
         {
           "cluster": "Transport and exchange: Transport; Biomass and exchange; Other transport and exchange",
           "crossings_per_graph_edge": 0.0,
           "axis_aligned": 0.0,
-          "hairball_index": 6.939252336448598,
-          "aspect_ratio": 0.9907200883835948,
-          "occupancy": 0.6516378899781908,
+          "hairball_index": 6.964953271028038,
+          "aspect_ratio": 1.0025157175470003,
+          "occupancy": 0.6651487408205365,
           "min_separation_ratio": 0.2720956124631831
         },
         {
@@ -394,39 +394,39 @@
           "crossings_per_graph_edge": 0.0,
           "axis_aligned": 0.0,
           "hairball_index": 1.942857142857143,
-          "aspect_ratio": 0.8811861350586053,
-          "occupancy": 0.4435941668834174,
+          "aspect_ratio": 0.9430843090896458,
+          "occupancy": 0.4507381384726111,
           "min_separation_ratio": 0.9766607462231769
         }
       ]
     },
     "fdp": {
       "maps": 11,
-      "median_seconds": 1.2833048000466079,
+      "median_seconds": 1.7531443000771105,
       "metrics": {
         "crossings_per_graph_edge": {
           "median": 0.043478260869565216,
-          "mean": 0.04046702151910482
+          "mean": 0.03979125969327287
         },
         "axis_aligned": {
-          "median": 0.017857142857142856,
-          "mean": 0.10528030408229426
+          "median": 0.022321428571428572,
+          "mean": 0.10144537089953497
         },
         "hairball_index": {
-          "median": 2.5568181818181817,
-          "mean": 2.9907562286660263
+          "median": 2.742857142857143,
+          "mean": 3.0514233049370434
         },
         "aspect_ratio": {
-          "median": 1.0099516615467854,
-          "mean": 1.0418774632809322
+          "median": 0.983109002025004,
+          "mean": 1.020492258165211
         },
         "occupancy": {
-          "median": 0.6155283948602239,
-          "mean": 0.5624719714186223
+          "median": 0.6004206230826212,
+          "mean": 0.569643486589949
         },
         "min_separation_ratio": {
-          "median": 0.36666666666666714,
-          "mean": 0.43921762177598
+          "median": 0.3294381820109649,
+          "mean": 0.4331517452541922
         }
       },
       "per_map": [
@@ -436,44 +436,44 @@
           "axis_aligned": 0.03225806451612903,
           "hairball_index": 2.5384615384615383,
           "aspect_ratio": 0.9420260855164917,
-          "occupancy": 0.5303325622146318,
+          "occupancy": 0.5560755239416622,
           "min_separation_ratio": 0.3666666666666669
         },
         {
           "cluster": "Amino acid metabolism: Tyrosine, Tryptophan, and Phenylalanine; Alanine and Aspartate; +6 more",
-          "crossings_per_graph_edge": 0.06956521739130435,
-          "axis_aligned": 0.017857142857142856,
-          "hairball_index": 3.3580901856763927,
-          "aspect_ratio": 0.9197108000276536,
-          "occupancy": 0.6599079882710971,
-          "min_separation_ratio": 0.31930201103873246
+          "crossings_per_graph_edge": 0.0782608695652174,
+          "axis_aligned": 0.013392857142857142,
+          "hairball_index": 3.2148541114058355,
+          "aspect_ratio": 0.8285239788769612,
+          "occupancy": 0.6506294259825268,
+          "min_separation_ratio": 0.31169096503160465
         },
         {
           "cluster": "Carbohydrate metabolism",
-          "crossings_per_graph_edge": 0.11290322580645161,
-          "axis_aligned": 0.017857142857142856,
-          "hairball_index": 2.5568181818181817,
-          "aspect_ratio": 1.127278550036209,
-          "occupancy": 0.6155283948602239,
-          "min_separation_ratio": 0.2861949874103468
+          "crossings_per_graph_edge": 0.0967741935483871,
+          "axis_aligned": 0.022321428571428572,
+          "hairball_index": 3.159090909090909,
+          "aspect_ratio": 0.983109002025004,
+          "occupancy": 0.6512533997687264,
+          "min_separation_ratio": 0.3294381820109649
         },
         {
           "cluster": "Cofactor and vitamin metabolism: Tetrahydramethanopterin Biosynthesis; Coenzyme A Biosynthesis; +1 more",
           "crossings_per_graph_edge": 0.06666666666666667,
           "axis_aligned": 0.0,
-          "hairball_index": 1.7708333333333333,
+          "hairball_index": 1.7916666666666667,
           "aspect_ratio": 1.3021170653122107,
-          "occupancy": 0.497429922371909,
+          "occupancy": 0.5363264863129148,
           "min_separation_ratio": 0.4065667112218899
         },
         {
           "cluster": "Cofactor and vitamin metabolism: Vitamins & Cofactor Biosynthesis; Coenzyme B Biosynthesis",
           "crossings_per_graph_edge": 0.045454545454545456,
           "axis_aligned": 0.04205607476635514,
-          "hairball_index": 4.344827586206897,
+          "hairball_index": 4.326259946949602,
           "aspect_ratio": 1.2061918507408873,
-          "occupancy": 0.6352535424728375,
-          "min_separation_ratio": 0.36666666666666714
+          "occupancy": 0.6342518963101252,
+          "min_separation_ratio": 0.3200899606078301
         },
         {
           "cluster": "Energy metabolism",
@@ -481,43 +481,43 @@
           "axis_aligned": 0.0,
           "hairball_index": 2.74468085106383,
           "aspect_ratio": 1.0224851830322577,
-          "occupancy": 0.4531047185081075,
+          "occupancy": 0.4518200458665385,
           "min_separation_ratio": 0.29087094930511725
         },
         {
           "cluster": "Lipid metabolism",
           "crossings_per_graph_edge": 0.043478260869565216,
-          "axis_aligned": 0.021739130434782608,
-          "hairball_index": 2.488372093023256,
-          "aspect_ratio": 1.0751331857465958,
-          "occupancy": 0.6195129106911201,
-          "min_separation_ratio": 0.3812983449006007
+          "axis_aligned": 0.02717391304347826,
+          "hairball_index": 2.6511627906976747,
+          "aspect_ratio": 1.1022568135170616,
+          "occupancy": 0.6004206230826212,
+          "min_separation_ratio": 0.3255182606262826
         },
         {
           "cluster": "Nucleotide metabolism",
           "crossings_per_graph_edge": 0.0425531914893617,
           "axis_aligned": 0.02631578947368421,
-          "hairball_index": 2.491228070175439,
+          "hairball_index": 2.508771929824561,
           "aspect_ratio": 1.0099516615467854,
-          "occupancy": 0.6369612564650662,
+          "occupancy": 0.6383553777640817,
           "min_separation_ratio": 0.40194400749571874
         },
         {
           "cluster": "Transport and exchange: Extracellular exchange",
           "crossings_per_graph_edge": 0.0,
-          "axis_aligned": 1.0,
+          "axis_aligned": 0.9523809523809523,
           "hairball_index": 1.0,
           "aspect_ratio": 0.9056603773584906,
-          "occupancy": 0.4441689414293319,
+          "occupancy": 0.44418188965908434,
           "min_separation_ratio": 1.0
         },
         {
           "cluster": "Transport and exchange: Transport; Biomass and exchange; Other transport and exchange",
           "crossings_per_graph_edge": 0.0,
           "axis_aligned": 0.0,
-          "hairball_index": 6.862149532710281,
+          "hairball_index": 6.88785046728972,
           "aspect_ratio": 0.9595596408667648,
-          "occupancy": 0.6532257346681664,
+          "occupancy": 0.655204002364304,
           "min_separation_ratio": 0.17955246392947327
         },
         {
@@ -525,15 +525,15 @@
           "crossings_per_graph_edge": 0.0,
           "axis_aligned": 0.0,
           "hairball_index": 2.742857142857143,
-          "aspect_ratio": 0.9905376959059062,
-          "occupancy": 0.4417657136523529,
-          "min_separation_ratio": 0.8323310309005665
+          "aspect_ratio": 0.9635331810244061,
+          "occupancy": 0.44755968143685315,
+          "min_separation_ratio": 0.8323310309005658
         }
       ]
     },
     "spring": {
       "maps": 11,
-      "median_seconds": 0.5130143000278622,
+      "median_seconds": 1.3173706999514252,
       "metrics": {
         "crossings_per_graph_edge": {
           "median": 0.0,
@@ -541,23 +541,23 @@
         },
         "axis_aligned": {
           "median": 0.014018691588785047,
-          "mean": 0.11341618413725509
+          "mean": 0.11255038327145422
         },
         "hairball_index": {
-          "median": 2.596491228070175,
-          "mean": 3.33592762243877
+          "median": 2.5833333333333335,
+          "mean": 3.3111406999348874
         },
         "aspect_ratio": {
           "median": 0.9837695731058308,
           "mean": 0.9945501319568083
         },
         "occupancy": {
-          "median": 0.6697590068796717,
-          "mean": 0.6629612470539152
+          "median": 0.6672742529187692,
+          "mean": 0.6629527093281544
         },
         "min_separation_ratio": {
           "median": 0.37271301272685053,
-          "mean": 0.42209328768582355
+          "mean": 0.41009479921667646
         }
       },
       "per_map": [
@@ -565,45 +565,45 @@
           "cluster": "Amino acid metabolism: Arginine and Proline; Methionine; Glutamine; Glycine and Serine",
           "crossings_per_graph_edge": 0.0,
           "axis_aligned": 0.0,
-          "hairball_index": 2.871794871794872,
+          "hairball_index": 2.8205128205128203,
           "aspect_ratio": 0.9684540170666592,
-          "occupancy": 0.663432839443191,
+          "occupancy": 0.6621932029661345,
           "min_separation_ratio": 0.24985463295490418
         },
         {
           "cluster": "Amino acid metabolism: Tyrosine, Tryptophan, and Phenylalanine; Alanine and Aspartate; +6 more",
           "crossings_per_graph_edge": 0.08695652173913043,
           "axis_aligned": 0.03125,
-          "hairball_index": 4.137931034482759,
+          "hairball_index": 4.0,
           "aspect_ratio": 1.0523371201063871,
-          "occupancy": 0.6750202921223318,
+          "occupancy": 0.6746861344415569,
           "min_separation_ratio": 0.340755340975356
         },
         {
           "cluster": "Carbohydrate metabolism",
           "crossings_per_graph_edge": 0.0,
           "axis_aligned": 0.008928571428571428,
-          "hairball_index": 2.443181818181818,
+          "hairball_index": 2.414772727272727,
           "aspect_ratio": 1.1009211389052078,
-          "occupancy": 0.6591752452974176,
+          "occupancy": 0.6627430403088921,
           "min_separation_ratio": 0.36666666666666636
         },
         {
           "cluster": "Cofactor and vitamin metabolism: Tetrahydramethanopterin Biosynthesis; Coenzyme A Biosynthesis; +1 more",
           "crossings_per_graph_edge": 0.0,
           "axis_aligned": 0.0,
-          "hairball_index": 2.5416666666666665,
+          "hairball_index": 2.5833333333333335,
           "aspect_ratio": 0.910896895655207,
-          "occupancy": 0.6697590068796717,
+          "occupancy": 0.6672742529187692,
           "min_separation_ratio": 0.37271301272685053
         },
         {
           "cluster": "Cofactor and vitamin metabolism: Vitamins & Cofactor Biosynthesis; Coenzyme B Biosynthesis",
           "crossings_per_graph_edge": 0.045454545454545456,
           "axis_aligned": 0.014018691588785047,
-          "hairball_index": 3.103448275862069,
+          "hairball_index": 3.076923076923077,
           "aspect_ratio": 0.9268863648260602,
-          "occupancy": 0.6752882860456884,
+          "occupancy": 0.6754057778392129,
           "min_separation_ratio": 0.39132480283435556
         },
         {
@@ -612,7 +612,7 @@
           "axis_aligned": 0.0,
           "hairball_index": 2.0851063829787235,
           "aspect_ratio": 1.0431049495792577,
-          "occupancy": 0.6526178177858963,
+          "occupancy": 0.653406193170986,
           "min_separation_ratio": 0.37729100939371585
         },
         {
@@ -621,25 +621,25 @@
           "axis_aligned": 0.06521739130434782,
           "hairball_index": 2.4651162790697674,
           "aspect_ratio": 0.9484807584045404,
-          "occupancy": 0.6342781599586836,
-          "min_separation_ratio": 0.5515232447613972
+          "occupancy": 0.632525434669275,
+          "min_separation_ratio": 0.41953987160077943
         },
         {
           "cluster": "Nucleotide metabolism",
           "crossings_per_graph_edge": 0.0,
           "axis_aligned": 0.013157894736842105,
-          "hairball_index": 2.596491228070175,
+          "hairball_index": 2.526315789473684,
           "aspect_ratio": 1.029349655178651,
-          "occupancy": 0.6846216266578681,
+          "occupancy": 0.6842632571181289,
           "min_separation_ratio": 0.3182757686464078
         },
         {
           "cluster": "Transport and exchange: Extracellular exchange",
           "crossings_per_graph_edge": 0.0,
-          "axis_aligned": 1.0,
+          "axis_aligned": 0.9904761904761905,
           "hairball_index": 1.9714285714285713,
           "aspect_ratio": 1.0124794332356921,
-          "occupancy": 0.6074579922568379,
+          "occupancy": 0.6067408469082695,
           "min_separation_ratio": 0.5409671869742254
         },
         {
@@ -648,7 +648,7 @@
           "axis_aligned": 0.024096385542168676,
           "hairball_index": 9.850467289719626,
           "aspect_ratio": 0.9837695731058308,
-          "occupancy": 0.6872254947182594,
+          "occupancy": 0.6890770363349672,
           "min_separation_ratio": 0.21981288302282273
         },
         {
@@ -657,34 +657,34 @@
           "axis_aligned": 0.09090909090909091,
           "hairball_index": 2.6285714285714286,
           "aspect_ratio": 0.9633715454613966,
-          "occupancy": 0.683696956427222,
+          "occupancy": 0.6841646259335071,
           "min_separation_ratio": 0.9138416155873574
         }
       ]
     },
     "kamada_kawai": {
       "maps": 11,
-      "median_seconds": 1.2058880999684334,
+      "median_seconds": 4.880933200009167,
       "metrics": {
         "crossings_per_graph_edge": {
           "median": 0.41935483870967744,
-          "mean": 1.036783863278841
+          "mean": 1.0480489443636016
         },
         "axis_aligned": {
           "median": 0.018072289156626505,
-          "mean": 0.11746162425289836
+          "mean": 0.11650503123124362
         },
         "hairball_index": {
-          "median": 2.905982905982906,
-          "mean": 4.458471600330855
+          "median": 2.659090909090909,
+          "mean": 4.37489467083331
         },
         "aspect_ratio": {
           "median": 1.1494424163472257,
-          "mean": 1.2501302053632943
+          "mean": 1.2504605505761643
         },
         "occupancy": {
-          "median": 0.6079363894957186,
-          "mean": 0.6130275666829087
+          "median": 0.6106471687944035,
+          "mean": 0.6137075649152809
         },
         "min_separation_ratio": {
           "median": 0.18571957405006675,
@@ -695,55 +695,55 @@
         {
           "cluster": "Amino acid metabolism: Arginine and Proline; Methionine; Glutamine; Glycine and Serine",
           "crossings_per_graph_edge": 0.41935483870967744,
-          "axis_aligned": 0.04838709677419355,
-          "hairball_index": 2.905982905982906,
+          "axis_aligned": 0.04032258064516129,
+          "hairball_index": 2.9743589743589745,
           "aspect_ratio": 1.2251243375728127,
-          "occupancy": 0.6153093730037031,
+          "occupancy": 0.6189321211558307,
           "min_separation_ratio": 0.16383104086482023
         },
         {
           "cluster": "Amino acid metabolism: Tyrosine, Tryptophan, and Phenylalanine; Alanine and Aspartate; +6 more",
           "crossings_per_graph_edge": 0.6,
           "axis_aligned": 0.026785714285714284,
-          "hairball_index": 5.538461538461538,
+          "hairball_index": 6.710875331564987,
           "aspect_ratio": 1.7693715205772131,
-          "occupancy": 0.6098294980272787,
+          "occupancy": 0.6106471687944035,
           "min_separation_ratio": 0.0348675636556835
         },
         {
           "cluster": "Carbohydrate metabolism",
           "crossings_per_graph_edge": 0.16129032258064516,
           "axis_aligned": 0.017857142857142856,
-          "hairball_index": 2.7045454545454546,
+          "hairball_index": 2.659090909090909,
           "aspect_ratio": 1.51909110221933,
-          "occupancy": 0.6079363894957186,
+          "occupancy": 0.6106708035704318,
           "min_separation_ratio": 0.01328966540710801
         },
         {
           "cluster": "Cofactor and vitamin metabolism: Tetrahydramethanopterin Biosynthesis; Coenzyme A Biosynthesis; +1 more",
           "crossings_per_graph_edge": 0.16666666666666666,
           "axis_aligned": 0.017241379310344827,
-          "hairball_index": 3.25,
+          "hairball_index": 2.40625,
           "aspect_ratio": 0.8224184026303547,
-          "occupancy": 0.6478831066813591,
+          "occupancy": 0.6485635962972569,
           "min_separation_ratio": 0.27266661344377363
         },
         {
           "cluster": "Cofactor and vitamin metabolism: Vitamins & Cofactor Biosynthesis; Coenzyme B Biosynthesis",
           "crossings_per_graph_edge": 0.9181818181818182,
-          "axis_aligned": 0.009324009324009324,
-          "hairball_index": 5.660477453580902,
+          "axis_aligned": 0.011627906976744186,
+          "hairball_index": 5.092838196286472,
           "aspect_ratio": 1.1404857801221282,
-          "occupancy": 0.669212198808987,
+          "occupancy": 0.6710242075244189,
           "min_separation_ratio": 0.07097173478935523
         },
         {
           "cluster": "Energy metabolism",
           "crossings_per_graph_edge": 0.15789473684210525,
           "axis_aligned": 0.0,
-          "hairball_index": 2.521276595744681,
+          "hairball_index": 2.553191489361702,
           "aspect_ratio": 1.3264203657708673,
-          "occupancy": 0.5775279941811051,
+          "occupancy": 0.5771426454505186,
           "min_separation_ratio": 0.18571957405006675
         },
         {
@@ -752,43 +752,43 @@
           "axis_aligned": 0.010869565217391304,
           "hairball_index": 2.3488372093023258,
           "aspect_ratio": 0.6992119245605606,
-          "occupancy": 0.5957617035148457,
+          "occupancy": 0.5947916464169801,
           "min_separation_ratio": 0.028392241741679092
         },
         {
           "cluster": "Nucleotide metabolism",
-          "crossings_per_graph_edge": 0.44680851063829796,
+          "crossings_per_graph_edge": 0.46808510638297873,
           "axis_aligned": 0.05263157894736842,
-          "hairball_index": 3.56140350877193,
+          "hairball_index": 3.0526315789473686,
           "aspect_ratio": 2.088575265257405,
-          "occupancy": 0.5827240580819555,
+          "occupancy": 0.5824701698422446,
           "min_separation_ratio": 0.30022649482075925
         },
         {
           "cluster": "Transport and exchange: Extracellular exchange",
           "crossings_per_graph_edge": 0.0,
-          "axis_aligned": 1.0,
+          "axis_aligned": 0.9952380952380953,
           "hairball_index": 1.6,
           "aspect_ratio": 1.0010079128430212,
-          "occupancy": 0.5861812200649745,
+          "occupancy": 0.5839559061341915,
           "min_separation_ratio": 0.9999983898724432
         },
         {
           "cluster": "Transport and exchange: Transport; Biomass and exchange; Other transport and exchange",
-          "crossings_per_graph_edge": 7.741935483870968,
+          "crossings_per_graph_edge": 7.935483870967742,
           "axis_aligned": 0.018072289156626505,
-          "hairball_index": 17.009345794392523,
+          "hairball_index": 16.897196261682243,
           "aspect_ratio": 1.1494424163472257,
-          "occupancy": 0.6846417420472319,
+          "occupancy": 0.6854890735239163,
           "min_separation_ratio": 0.35988369981701773
         },
         {
           "cluster": "Xenobiotic degradation",
-          "crossings_per_graph_edge": 0.7272727272727273,
+          "crossings_per_graph_edge": 0.6363636363636364,
           "axis_aligned": 0.09090909090909091,
-          "hairball_index": 1.942857142857143,
-          "aspect_ratio": 1.0102832310953183,
-          "occupancy": 0.5662959496048361,
+          "hairball_index": 1.8285714285714285,
+          "aspect_ratio": 1.0139170284368886,
+          "occupancy": 0.5670958753578967,
           "min_separation_ratio": 0.9999990820253211
         }
       ]

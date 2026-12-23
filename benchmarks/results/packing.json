@@ -1,5 +1,5 @@
 {
- "commit": "2ff366d",
+ "commit": "13c9a8f",
  "max_cluster": 120,
  "per_model": {
   "e_coli_core": {
@@ -8,34 +8,34 @@
    "regions": 3,
    "arms": {
     "polyomino": {
-     "blank_share": 0.3324299909665763,
-     "largest_blank_rect_share": 0.13279132791327913,
+     "blank_share": 0.3127358490566038,
+     "largest_blank_rect_share": 0.12264150943396226,
      "region_cohesion": 0.0,
-     "link_ratio": 0.9819597977490778,
+     "link_ratio": 0.9954628188601361,
      "pathway_overlaps": 0,
-     "width": 5360.0,
-     "height": 6880.0,
-     "seconds": 0.8475378999719396
+     "width": 5280.0,
+     "height": 6800.0,
+     "seconds": 0.2882918000686914
     },
     "flow-aware": {
-     "blank_share": 0.5867346938775511,
-     "largest_blank_rect_share": 0.2857142857142857,
+     "blank_share": 0.36574074074074076,
+     "largest_blank_rect_share": 0.11574074074074074,
      "region_cohesion": 0.0,
-     "link_ratio": 0.4845643560810908,
+     "link_ratio": 0.8118550848669577,
      "pathway_overlaps": 0,
-     "width": 8880.0,
-     "height": 7120.0,
-     "seconds": 1.2251590000232682
+     "width": 6320.0,
+     "height": 6880.0,
+     "seconds": 0.4559338000835851
     },
     "metacarto": {
-     "blank_share": 0.28122308354866493,
-     "largest_blank_rect_share": 0.056847545219638244,
+     "blank_share": 0.3102880658436214,
+     "largest_blank_rect_share": 0.1111111111111111,
      "region_cohesion": 0.0,
-     "link_ratio": 0.8771669596098164,
+     "link_ratio": 0.8032172930124313,
      "pathway_overlaps": 0,
-     "width": 5680.0,
+     "width": 5920.0,
      "height": 6880.0,
-     "seconds": 131.60420729999896
+     "seconds": 60.83621790003963
     }
    }
   },
@@ -45,34 +45,34 @@
    "regions": 8,
    "arms": {
     "polyomino": {
-     "blank_share": 0.34965986394557824,
-     "largest_blank_rect_share": 0.09948979591836735,
+     "blank_share": 0.3290814066790681,
+     "largest_blank_rect_share": 0.07547169811320754,
      "region_cohesion": 0.0,
-     "link_ratio": 0.9163514893367092,
+     "link_ratio": 0.9322731210415675,
      "pathway_overlaps": 0,
-     "width": 20560.0,
-     "height": 17200.0,
-     "seconds": 7.554920600028709
+     "width": 19520.0,
+     "height": 17440.0,
+     "seconds": 10.128944500000216
     },
     "flow-aware": {
-     "blank_share": 0.33235656346880704,
-     "largest_blank_rect_share": 0.05962542999108167,
-     "region_cohesion": 0.18649045521292218,
-     "link_ratio": 1.0794774346573583,
+     "blank_share": 0.3950223604899864,
+     "largest_blank_rect_share": 0.0699980556095664,
+     "region_cohesion": 0.2909090909090909,
+     "link_ratio": 1.0119208378944016,
      "pathway_overlaps": 0,
-     "width": 20560.0,
-     "height": 17360.0,
-     "seconds": 14.819648000062443
+     "width": 22720.0,
+     "height": 17040.0,
+     "seconds": 21.69250720005948
     },
     "metacarto": {
-     "blank_share": 0.3364354920958695,
-     "largest_blank_rect_share": 0.05328913819479857,
-     "region_cohesion": 0.21604938271604937,
-     "link_ratio": 0.9537412265295296,
+     "blank_share": 0.29305190687562277,
+     "largest_blank_rect_share": 0.03397046833952351,
+     "region_cohesion": 0.28350515463917525,
+     "link_ratio": 0.9037830319036385,
      "pathway_overlaps": 0,
-     "width": 19600.0,
-     "height": 18160.0,
-     "seconds": 303.87153399991803
+     "width": 20400.0,
+     "height": 16400.0,
+     "seconds": 151.03196579997893
     }
    }
   },
@@ -82,34 +82,34 @@
    "regions": 8,
    "arms": {
     "polyomino": {
-     "blank_share": 0.4237792261535278,
-     "largest_blank_rect_share": 0.07875543140906269,
-     "region_cohesion": 0.06507731958762887,
-     "link_ratio": 1.0549859319667343,
+     "blank_share": 0.4077094941990363,
+     "largest_blank_rect_share": 0.08094430536488197,
+     "region_cohesion": 0.10861182519280206,
+     "link_ratio": 1.108145885147546,
      "pathway_overlaps": 0,
-     "width": 26320.0,
-     "height": 21840.0,
-     "seconds": 30.332400699961
+     "width": 24800.0,
+     "height": 22320.0,
+     "seconds": 14.750818899949081
     },
     "flow-aware": {
-     "blank_share": 0.39766081871345027,
-     "largest_blank_rect_share": 0.06244019138755981,
-     "region_cohesion": 0.42010502625656415,
-     "link_ratio": 1.0152730720082237,
+     "blank_share": 0.4026730183935424,
+     "largest_blank_rect_share": 0.05780071456927352,
+     "region_cohesion": 0.4891666666666667,
+     "link_ratio": 0.9643584288254751,
      "pathway_overlaps": 0,
-     "width": 27760.0,
+     "width": 27920.0,
      "height": 20240.0,
-     "seconds": 62.89013359998353
+     "seconds": 37.97295890003443
     },
     "metacarto": {
-     "blank_share": 0.313595423563778,
-     "largest_blank_rect_share": 0.024434031158714703,
-     "region_cohesion": 0.43945469125902165,
-     "link_ratio": 0.9353579476201891,
+     "blank_share": 0.3606990622335891,
+     "largest_blank_rect_share": 0.05814151747655584,
+     "region_cohesion": 0.47914963205233035,
+     "link_ratio": 1.0477464866499213,
      "pathway_overlaps": 0,
-     "width": 25440.0,
-     "height": 19360.0,
-     "seconds": 497.39836600003764
+     "width": 25280.0,
+     "height": 20800.0,
+     "seconds": 409.41127100004815
     }
    }
   },
@@ -119,34 +119,34 @@
    "regions": 9,
    "arms": {
     "polyomino": {
-     "blank_share": 0.3647170393895285,
-     "largest_blank_rect_share": 0.09384235366768118,
-     "region_cohesion": 0.0,
-     "link_ratio": 1.0368889540810748,
+     "blank_share": 0.3685234305923961,
+     "largest_blank_rect_share": 0.04986737400530504,
+     "region_cohesion": 0.16675779114270092,
+     "link_ratio": 1.0353535686018158,
      "pathway_overlaps": 0,
-     "width": 27920.0,
-     "height": 24160.0,
-     "seconds": 46.01006730005611
+     "width": 28240.0,
+     "height": 23840.0,
+     "seconds": 37.286459299968556
     },
     "flow-aware": {
-     "blank_share": 0.34822743356996855,
-     "largest_blank_rect_share": 0.06116617947647201,
-     "region_cohesion": 0.6373546511627907,
-     "link_ratio": 0.9647191478741269,
+     "blank_share": 0.35648087431693987,
+     "largest_blank_rect_share": 0.05560655737704918,
+     "region_cohesion": 0.44126786824114356,
+     "link_ratio": 0.9901875489635236,
      "pathway_overlaps": 0,
-     "width": 32000.0,
-     "height": 21200.0,
-     "seconds": 100.41669940005522
+     "width": 30480.0,
+     "height": 22320.0,
+     "seconds": 51.35186239995528
     },
     "metacarto": {
-     "blank_share": 0.3294877711121366,
-     "largest_blank_rect_share": 0.050102182081877514,
-     "region_cohesion": 0.314992428066633,
-     "link_ratio": 0.89244582290877,
+     "blank_share": 0.3464010420002989,
+     "largest_blank_rect_share": 0.05150214592274678,
+     "region_cohesion": 0.3221601489757914,
+     "link_ratio": 0.9334930043881827,
      "pathway_overlaps": 0,
-     "width": 28320.0,
-     "height": 24000.0,
-     "seconds": 235.5401247999398
+     "width": 28400.0,
+     "height": 24480.0,
+     "seconds": 261.455580900074
     }
    }
   },
@@ -156,34 +156,34 @@
    "regions": 8,
    "arms": {
     "polyomino": {
-     "blank_share": 0.3403628117913832,
-     "largest_blank_rect_share": 0.03957671957671958,
-     "region_cohesion": 0.12028026469443363,
-     "link_ratio": 0.9949836638457382,
+     "blank_share": 0.3363953120050681,
+     "largest_blank_rect_share": 0.037558260554776235,
+     "region_cohesion": 0.13779239766081872,
+     "link_ratio": 1.0027051903254025,
      "pathway_overlaps": 0,
-     "width": 35760.0,
-     "height": 27360.0,
-     "seconds": 24.2138090999797
+     "width": 34880.0,
+     "height": 28080.0,
+     "seconds": 43.38985410006717
     },
     "flow-aware": {
-     "blank_share": 0.3016923173173173,
-     "largest_blank_rect_share": 0.03265765765765766,
-     "region_cohesion": 0.5387205387205387,
-     "link_ratio": 0.9483167309261549,
+     "blank_share": 0.3093106052432841,
+     "largest_blank_rect_share": 0.04438758996963765,
+     "region_cohesion": 0.48286604361370716,
+     "link_ratio": 0.7757007675432123,
      "pathway_overlaps": 0,
-     "width": 36000.0,
-     "height": 26320.0,
-     "seconds": 75.88372029992752
+     "width": 36320.0,
+     "height": 26480.0,
+     "seconds": 100.2850044000661
     },
     "metacarto": {
-     "blank_share": 0.3024500183981357,
-     "largest_blank_rect_share": 0.02606402551208144,
-     "region_cohesion": 0.46510020732550106,
-     "link_ratio": 0.8929904362571189,
+     "blank_share": 0.31345454545454543,
+     "largest_blank_rect_share": 0.03436363636363637,
+     "region_cohesion": 0.45768282662284304,
+     "link_ratio": 0.8405186471075978,
      "pathway_overlaps": 0,
-     "width": 30160.0,
-     "height": 32000.0,
-     "seconds": 262.3827001999598
+     "width": 36480.0,
+     "height": 26800.0,
+     "seconds": 428.52252280001994
     }
    }
   },
@@ -193,34 +193,34 @@
    "regions": 12,
    "arms": {
     "polyomino": {
-     "blank_share": 0.3542075623491553,
-     "largest_blank_rect_share": 0.05329042638777152,
-     "region_cohesion": 0.1885046273745738,
-     "link_ratio": 1.0739872445497591,
+     "blank_share": 0.31418732782369146,
+     "largest_blank_rect_share": 0.02262396694214876,
+     "region_cohesion": 0.09898267803134451,
+     "link_ratio": 1.1276524527724163,
      "pathway_overlaps": 0,
-     "width": 41120.0,
-     "height": 33360.0,
-     "seconds": 26.961197099997662
+     "width": 40080.0,
+     "height": 32080.0,
+     "seconds": 46.246292200055905
     },
     "flow-aware": {
-     "blank_share": 0.3198342689120556,
-     "largest_blank_rect_share": 0.021830170186224716,
-     "region_cohesion": 0.6092538111794598,
-     "link_ratio": 0.9079429054954137,
+     "blank_share": 0.3302027888971979,
+     "largest_blank_rect_share": 0.084986583380988,
+     "region_cohesion": 0.4827675563617517,
+     "link_ratio": 0.9620206942300409,
      "pathway_overlaps": 0,
-     "width": 41760.0,
-     "height": 31680.0,
-     "seconds": 114.62163119995967
+     "width": 43360.0,
+     "height": 30880.0,
+     "seconds": 158.65812260005623
     },
     "metacarto": {
-     "blank_share": 0.26270699722408347,
-     "largest_blank_rect_share": 0.020005743275581505,
-     "region_cohesion": 0.43829236739974126,
-     "link_ratio": 0.8184831449155356,
+     "blank_share": 0.2544789938195897,
+     "largest_blank_rect_share": 0.025635476035880046,
+     "region_cohesion": 0.2869150386188096,
+     "link_ratio": 0.9058189196916052,
      "pathway_overlaps": 0,
-     "width": 40880.0,
-     "height": 30160.0,
-     "seconds": 127.11053950001951
+     "width": 40640.0,
+     "height": 30240.0,
+     "seconds": 315.69530540006235
     }
    }
   }

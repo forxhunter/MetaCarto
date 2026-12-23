@@ -1,23 +1,23 @@
 {
-  "commit": "3817ae4",
+  "commit": "13c9a8f",
   "models": {
     "e_coli_core": {
       "reactions": 95,
       "maps": 3,
-      "load_s": 0.027173500042408705,
-      "decompose_s": 0.10238349996507168,
-      "draw_total_s": 0.6187146999873221,
+      "load_s": 0.12755480001214892,
+      "decompose_s": 0.30596949998289347,
+      "draw_total_s": 3.512705400120467,
       "per_map": [
         {
           "reactions": 46,
           "compound_nodes": 35,
           "compound_edges": 38,
-          "drawn_nodes": 335,
+          "drawn_nodes": 336,
           "cluster": "Carbohydrate metabolism",
-          "compound_graph_s": 0.004724600003100932,
-          "orientation_s": 0.001324299955740571,
-          "layout_and_render_s": 0.35965800005942583,
-          "total_s": 0.36570690001826733
+          "compound_graph_s": 0.015889900038018823,
+          "orientation_s": 0.002953000017441809,
+          "layout_and_render_s": 2.5607945999363437,
+          "total_s": 2.5796374999918044
         },
         {
           "reactions": 43,
@@ -25,10 +25,10 @@
           "compound_edges": 21,
           "drawn_nodes": 229,
           "cluster": "Transport and exchange",
-          "compound_graph_s": 0.0034617999335750937,
-          "orientation_s": 0.000874500023201108,
-          "layout_and_render_s": 0.17675740004051477,
-          "total_s": 0.18109369999729097
+          "compound_graph_s": 0.008597400039434433,
+          "orientation_s": 0.0020173999946564436,
+          "layout_and_render_s": 0.7367924000136554,
+          "total_s": 0.7474072000477463
         },
         {
           "reactions": 6,
@@ -36,19 +36,19 @@
           "compound_edges": 3,
           "drawn_nodes": 41,
           "cluster": "Energy metabolism",
-          "compound_graph_s": 0.0010464000515639782,
-          "orientation_s": 0.00024049996864050627,
-          "layout_and_render_s": 0.0706271999515593,
-          "total_s": 0.07191409997176379
+          "compound_graph_s": 0.0020041000097990036,
+          "orientation_s": 0.0004592000041157007,
+          "layout_and_render_s": 0.18319740006700158,
+          "total_s": 0.18566070008091629
         }
       ]
     },
     "iYO844": {
       "reactions": 1250,
       "maps": 15,
-      "load_s": 0.4029067000374198,
-      "decompose_s": 0.8330663999076933,
-      "draw_total_s": 16.001959099899977,
+      "load_s": 1.3165335999801755,
+      "decompose_s": 2.8942047000164166,
+      "draw_total_s": 82.63301979983225,
       "per_map": [
         {
           "reactions": 120,
@@ -56,21 +56,21 @@
           "compound_edges": 0,
           "drawn_nodes": 480,
           "cluster": "Transport and exchange: Extracellular exchange (sugars and organic acids)",
-          "compound_graph_s": 0.00292780005838722,
-          "orientation_s": 0.0017034999327734113,
-          "layout_and_render_s": 0.23801520001143217,
-          "total_s": 0.2426465000025928
+          "compound_graph_s": 0.0084703000029549,
+          "orientation_s": 0.004866599920205772,
+          "layout_and_render_s": 0.7480676000704989,
+          "total_s": 0.7614044999936596
         },
         {
           "reactions": 109,
           "compound_nodes": 111,
           "compound_edges": 2,
-          "drawn_nodes": 534,
+          "drawn_nodes": 528,
           "cluster": "Transport and exchange: Extracellular exchange (Zinc); Other transport and exchange",
-          "compound_graph_s": 0.0061085999477654696,
-          "orientation_s": 0.0016335999825969338,
-          "layout_and_render_s": 0.22082220006268471,
-          "total_s": 0.22856439999304712
+          "compound_graph_s": 0.01455680001527071,
+          "orientation_s": 0.0034697999944910407,
+          "layout_and_render_s": 0.7377150000538677,
+          "total_s": 0.7557416000636294
         },
         {
           "reactions": 117,
@@ -78,10 +78,10 @@
           "compound_edges": 89,
           "drawn_nodes": 848,
           "cluster": "Transport and exchange: Transport; Membrane bioenergetics",
-          "compound_graph_s": 0.01597439998295158,
-          "orientation_s": 0.003522600047290325,
-          "layout_and_render_s": 1.0109797000186518,
-          "total_s": 1.0304767000488937
+          "compound_graph_s": 0.04689419991336763,
+          "orientation_s": 0.013307100045494735,
+          "layout_and_render_s": 3.649229699978605,
+          "total_s": 3.7094309999374673
         },
         {
           "reactions": 34,
@@ -89,32 +89,32 @@
           "compound_edges": 27,
           "drawn_nodes": 229,
           "cluster": "Transport and exchange: Biomass and exchange",
-          "compound_graph_s": 0.006212300038896501,
-          "orientation_s": 0.0009517999133095145,
-          "layout_and_render_s": 0.1774360000854358,
-          "total_s": 0.18460010003764182
+          "compound_graph_s": 0.023138800053857267,
+          "orientation_s": 0.0024206999223679304,
+          "layout_and_render_s": 0.606013200012967,
+          "total_s": 0.6315726999891922
         },
         {
           "reactions": 81,
           "compound_nodes": 96,
           "compound_edges": 81,
-          "drawn_nodes": 532,
+          "drawn_nodes": 530,
           "cluster": "Cofactor and vitamin metabolism",
-          "compound_graph_s": 0.010333699989132583,
-          "orientation_s": 0.0020773999858647585,
-          "layout_and_render_s": 1.0936054999474436,
-          "total_s": 1.106016599922441
+          "compound_graph_s": 0.0258272000355646,
+          "orientation_s": 0.004650300019420683,
+          "layout_and_render_s": 3.372821699944325,
+          "total_s": 3.40329919999931
         },
         {
           "reactions": 117,
           "compound_nodes": 108,
           "compound_edges": 109,
-          "drawn_nodes": 911,
+          "drawn_nodes": 908,
           "cluster": "Amino acid metabolism: Amino acids and related molecules (Amino acid ligase; L-Arginine)",
-          "compound_graph_s": 0.014954799902625382,
-          "orientation_s": 0.0038663999876007438,
-          "layout_and_render_s": 2.4345837000291795,
-          "total_s": 2.4534048999194056
+          "compound_graph_s": 0.03102170000784099,
+          "orientation_s": 0.007764099980704486,
+          "layout_and_render_s": 14.331252600066364,
+          "total_s": 14.37003840005491
         },
         {
           "reactions": 114,
@@ -122,10 +122,10 @@
           "compound_edges": 108,
           "drawn_nodes": 876,
           "cluster": "Amino acid metabolism: Amino acids and related molecules (Amino acid ligase; Amino acid ligase His; +3)",
-          "compound_graph_s": 0.016062900074757636,
-          "orientation_s": 0.0025770999491214752,
-          "layout_and_render_s": 1.8874947000294924,
-          "total_s": 1.9061347000533715
+          "compound_graph_s": 0.04898469999898225,
+          "orientation_s": 0.010524599929340184,
+          "layout_and_render_s": 13.686873200000264,
+          "total_s": 13.746382499928586
         },
         {
           "reactions": 14,
@@ -133,10 +133,10 @@
           "compound_edges": 13,
           "drawn_nodes": 91,
           "cluster": "Amino acid metabolism: Other function",
-          "compound_graph_s": 0.004017499973997474,
-          "orientation_s": 0.0005636999849230051,
-          "layout_and_render_s": 0.06950680003501475,
-          "total_s": 0.07408799999393523
+          "compound_graph_s": 0.02054709999356419,
+          "orientation_s": 0.0021734999027103186,
+          "layout_and_render_s": 0.3488890000153333,
+          "total_s": 0.3716095999116078
         },
         {
           "reactions": 34,
@@ -144,10 +144,10 @@
           "compound_edges": 34,
           "drawn_nodes": 250,
           "cluster": "Other metabolism",
-          "compound_graph_s": 0.006856000050902367,
-          "orientation_s": 0.000893099932000041,
-          "layout_and_render_s": 0.41273520002141595,
-          "total_s": 0.42048430000431836
+          "compound_graph_s": 0.030460799927823246,
+          "orientation_s": 0.003312600078061223,
+          "layout_and_render_s": 1.7673216999974102,
+          "total_s": 1.8010951000032946
         },
         {
           "reactions": 120,
@@ -155,10 +155,10 @@
           "compound_edges": 114,
           "drawn_nodes": 862,
           "cluster": "Carbohydrate metabolism: Carbohydrates and related molecules (Phosphate Symport)",
-          "compound_graph_s": 0.013129499973729253,
-          "orientation_s": 0.002740900032222271,
-          "layout_and_render_s": 1.506809699931182,
-          "total_s": 1.5226800999371335
+          "compound_graph_s": 0.0693089000415057,
+          "orientation_s": 0.013642099918797612,
+          "layout_and_render_s": 9.464750700048171,
+          "total_s": 9.547701700008474
         },
         {
           "reactions": 118,
@@ -166,10 +166,10 @@
           "compound_edges": 116,
           "drawn_nodes": 832,
           "cluster": "Carbohydrate metabolism: Carbohydrates and related molecules (Aldehyde dehydrogenase; Symport; +4)",
-          "compound_graph_s": 0.01255639991723001,
-          "orientation_s": 0.0038241000147536397,
-          "layout_and_render_s": 2.149782699998468,
-          "total_s": 2.166163199930452
+          "compound_graph_s": 0.050598899950273335,
+          "orientation_s": 0.010620699962601066,
+          "layout_and_render_s": 8.228602300048806,
+          "total_s": 8.28982189996168
         },
         {
           "reactions": 13,
@@ -177,32 +177,32 @@
           "compound_edges": 13,
           "drawn_nodes": 87,
           "cluster": "Carbohydrate metabolism: Carbohydrates and related molecules (Beta glucosidase; Epimerase N-acetylneuraminate)",
-          "compound_graph_s": 0.0036385999992489815,
-          "orientation_s": 0.0003727000439539552,
-          "layout_and_render_s": 0.03975470003206283,
-          "total_s": 0.043766000075265765
+          "compound_graph_s": 0.00795030000153929,
+          "orientation_s": 0.0005903999553993344,
+          "layout_and_render_s": 0.17081849998794496,
+          "total_s": 0.17935919994488358
         },
         {
           "reactions": 105,
           "compound_nodes": 112,
           "compound_edges": 104,
-          "drawn_nodes": 794,
+          "drawn_nodes": 793,
           "cluster": "Lipid metabolism",
-          "compound_graph_s": 0.015606299974024296,
-          "orientation_s": 0.0023442000383511186,
-          "layout_and_render_s": 2.258974099997431,
-          "total_s": 2.2769246000098065
+          "compound_graph_s": 0.04429300001356751,
+          "orientation_s": 0.0035601999843493104,
+          "layout_and_render_s": 12.014926300034858,
+          "total_s": 12.062779500032775
         },
         {
           "reactions": 120,
           "compound_nodes": 107,
           "compound_edges": 106,
-          "drawn_nodes": 861,
+          "drawn_nodes": 862,
           "cluster": "Nucleotide metabolism",
-          "compound_graph_s": 0.01753029995597899,
-          "orientation_s": 0.0028108999831601977,
-          "layout_and_render_s": 1.631895099999383,
-          "total_s": 1.6522362999385223
+          "compound_graph_s": 0.04519520001485944,
+          "orientation_s": 0.006722999969497323,
+          "layout_and_render_s": 9.116830600076355,
+          "total_s": 9.168748800060712
         },
         {
           "reactions": 34,
@@ -210,30 +210,30 @@
           "compound_edges": 34,
           "drawn_nodes": 264,
           "cluster": "Glycan metabolism",
-          "compound_graph_s": 0.00836069998331368,
-          "orientation_s": 0.0009950000094249845,
-          "layout_and_render_s": 0.684417000040412,
-          "total_s": 0.6937727000331506
+          "compound_graph_s": 0.020692299935035408,
+          "orientation_s": 0.0017077000811696053,
+          "layout_and_render_s": 3.811634099925868,
+          "total_s": 3.8340340999420732
         }
       ]
     },
     "iJO1366": {
       "reactions": 2583,
       "maps": 27,
-      "load_s": 0.839641600032337,
-      "decompose_s": 2.995045999996364,
-      "draw_total_s": 32.715104400296696,
+      "load_s": 3.164590699947439,
+      "decompose_s": 10.446823399979621,
+      "draw_total_s": 84.62621140002739,
       "per_map": [
         {
           "reactions": 120,
           "compound_nodes": 120,
           "compound_edges": 0,
-          "drawn_nodes": 481,
+          "drawn_nodes": 480,
           "cluster": "Transport and exchange: Extracellular exchange (Xanthosine)",
-          "compound_graph_s": 0.0051382000092417,
-          "orientation_s": 0.0017671999521553516,
-          "layout_and_render_s": 0.18788710003718734,
-          "total_s": 0.1947924999985844
+          "compound_graph_s": 0.016942600021138787,
+          "orientation_s": 0.005328599945642054,
+          "layout_and_render_s": 0.6592123000882566,
+          "total_s": 0.6814835000550374
         },
         {
           "reactions": 120,
@@ -241,21 +241,21 @@
           "compound_edges": 0,
           "drawn_nodes": 480,
           "cluster": "Transport and exchange: Extracellular exchange (sugars and organic acids)",
-          "compound_graph_s": 0.005176400067284703,
-          "orientation_s": 0.001739199971780181,
-          "layout_and_render_s": 0.2359817000105977,
-          "total_s": 0.2428973000496626
+          "compound_graph_s": 0.015396100003272295,
+          "orientation_s": 0.003968000062741339,
+          "layout_and_render_s": 0.6841070000082254,
+          "total_s": 0.7034711000742391
         },
         {
           "reactions": 117,
           "compound_nodes": 117,
           "compound_edges": 22,
-          "drawn_nodes": 545,
+          "drawn_nodes": 535,
           "cluster": "Transport and exchange: Extracellular exchange (Zinc); Transport, Inner Membrane (Transport symport); +1 more",
-          "compound_graph_s": 0.00810139998793602,
-          "orientation_s": 0.0020523000275716186,
-          "layout_and_render_s": 0.2585652999114245,
-          "total_s": 0.26871899992693216
+          "compound_graph_s": 0.03643680003006011,
+          "orientation_s": 0.009058899944648147,
+          "layout_and_render_s": 0.9777225999860093,
+          "total_s": 1.0232182999607176
         },
         {
           "reactions": 104,
@@ -263,10 +263,10 @@
           "compound_edges": 63,
           "drawn_nodes": 655,
           "cluster": "Transport and exchange: Transport, Inner Membrane (Glycine betaine; Transport symport Succinate; +3); +1 more",
-          "compound_graph_s": 0.014681799919344485,
-          "orientation_s": 0.0027522000018507242,
-          "layout_and_render_s": 1.3783446000888944,
-          "total_s": 1.3957786000100896
+          "compound_graph_s": 0.04410389997065067,
+          "orientation_s": 0.00448340002913028,
+          "layout_and_render_s": 5.106969599961303,
+          "total_s": 5.155556899961084
         },
         {
           "reactions": 120,
@@ -274,10 +274,10 @@
           "compound_edges": 84,
           "drawn_nodes": 840,
           "cluster": "Transport and exchange: Inorganic Ion Transport and Metabolism",
-          "compound_graph_s": 0.01745200005825609,
-          "orientation_s": 0.002538600005209446,
-          "layout_and_render_s": 1.7775225000223145,
-          "total_s": 1.79751310008578
+          "compound_graph_s": 0.06241240003146231,
+          "orientation_s": 0.005353699903935194,
+          "layout_and_render_s": 6.00525380007457,
+          "total_s": 6.073019900009967
         },
         {
           "reactions": 82,
@@ -285,32 +285,32 @@
           "compound_edges": 82,
           "drawn_nodes": 435,
           "cluster": "Transport and exchange: Transport, Outer Membrane Porin",
-          "compound_graph_s": 0.01002909999806434,
-          "orientation_s": 0.00482280005235225,
-          "layout_and_render_s": 0.2547962999669835,
-          "total_s": 0.2696482000174001
+          "compound_graph_s": 0.04291169997304678,
+          "orientation_s": 0.017855299985967577,
+          "layout_and_render_s": 0.6381089000497013,
+          "total_s": 0.6988759000087157
         },
         {
           "reactions": 80,
           "compound_nodes": 90,
           "compound_edges": 62,
-          "drawn_nodes": 801,
+          "drawn_nodes": 805,
           "cluster": "Transport and exchange: Biomass and exchange",
-          "compound_graph_s": 0.024963300093077123,
-          "orientation_s": 0.0018407999305054545,
-          "layout_and_render_s": 4.262199699995108,
-          "total_s": 4.2890038000186905
+          "compound_graph_s": 0.059238199959509075,
+          "orientation_s": 0.0054444000124931335,
+          "layout_and_render_s": 15.696187800029293,
+          "total_s": 15.760870400001295
         },
         {
           "reactions": 119,
           "compound_nodes": 112,
           "compound_edges": 108,
-          "drawn_nodes": 820,
+          "drawn_nodes": 819,
           "cluster": "Nucleotide metabolism: Nucleotide Salvage Pathway",
-          "compound_graph_s": 0.019639900070615113,
-          "orientation_s": 0.0027779999654740095,
-          "layout_and_render_s": 1.649233300006017,
-          "total_s": 1.6716512000421062
+          "compound_graph_s": 0.05966310005169362,
+          "orientation_s": 0.012192699941806495,
+          "layout_and_render_s": 6.415631600073539,
+          "total_s": 6.487487400067039
         },
         {
           "reactions": 25,
@@ -318,43 +318,43 @@
           "compound_edges": 22,
           "drawn_nodes": 173,
           "cluster": "Nucleotide metabolism: Purine and Pyrimidine Biosynthesis",
-          "compound_graph_s": 0.00804520002566278,
-          "orientation_s": 0.0005906000733375549,
-          "layout_and_render_s": 0.21065249992534518,
-          "total_s": 0.21928830002434552
+          "compound_graph_s": 0.01649190008174628,
+          "orientation_s": 0.0011594999814406037,
+          "layout_and_render_s": 0.40683410002384335,
+          "total_s": 0.42448550008703023
         },
         {
           "reactions": 113,
           "compound_nodes": 114,
           "compound_edges": 105,
-          "drawn_nodes": 761,
+          "drawn_nodes": 759,
           "cluster": "Lipid metabolism: Glycerophospholipid (Glycerol; Myo-Inositol; +1)",
-          "compound_graph_s": 0.018203799962066114,
-          "orientation_s": 0.0024663000367581844,
-          "layout_and_render_s": 0.9453419999917969,
-          "total_s": 0.9660120999906212
+          "compound_graph_s": 0.11404769995715469,
+          "orientation_s": 0.0032377999741584063,
+          "layout_and_render_s": 1.8800255000824109,
+          "total_s": 1.997311000013724
         },
         {
           "reactions": 116,
           "compound_nodes": 97,
           "compound_edges": 104,
-          "drawn_nodes": 889,
+          "drawn_nodes": 884,
           "cluster": "Lipid metabolism: Glycerophospholipid (S-Adenosyl-L-methionine; +2)",
-          "compound_graph_s": 0.0167346999514848,
-          "orientation_s": 0.001918500056490302,
-          "layout_and_render_s": 2.301003100001253,
-          "total_s": 2.3196563000092283
+          "compound_graph_s": 0.025096399942412972,
+          "orientation_s": 0.003195400000549853,
+          "layout_and_render_s": 8.670930300024338,
+          "total_s": 8.699222099967301
         },
         {
           "reactions": 82,
           "compound_nodes": 68,
           "compound_edges": 73,
-          "drawn_nodes": 630,
+          "drawn_nodes": 628,
           "cluster": "Lipid metabolism: Glycerophospholipid (Tetradecanoyl-phosphate; +1)",
-          "compound_graph_s": 0.01337449997663498,
-          "orientation_s": 0.0013989000581204891,
-          "layout_and_render_s": 1.2339162999996915,
-          "total_s": 1.248689700034447
+          "compound_graph_s": 0.016392100020311773,
+          "orientation_s": 0.0018801999976858497,
+          "layout_and_render_s": 3.883076500031166,
+          "total_s": 3.9013488000491634
         },
         {
           "reactions": 53,
@@ -362,10 +362,10 @@
           "compound_edges": 51,
           "drawn_nodes": 328,
           "cluster": "Lipid metabolism: Membrane Lipid",
-          "compound_graph_s": 0.017117599956691265,
-          "orientation_s": 0.0021339000668376684,
-          "layout_and_render_s": 0.403744800016284,
-          "total_s": 0.4229963000398129
+          "compound_graph_s": 0.012237300048582256,
+          "orientation_s": 0.0015782000264152884,
+          "layout_and_render_s": 0.747775899944827,
+          "total_s": 0.7615914000198245
         },
         {
           "reactions": 120,
@@ -373,10 +373,10 @@
           "compound_edges": 99,
           "drawn_nodes": 721,
           "cluster": "Carbohydrate metabolism: Alternate Carbon (Guanine; Maltodextrin; +2)",
-          "compound_graph_s": 0.014437000034376979,
-          "orientation_s": 0.003244000021368265,
-          "layout_and_render_s": 1.2492609999608248,
-          "total_s": 1.26694200001657
+          "compound_graph_s": 0.01763229991775006,
+          "orientation_s": 0.0044568000594154,
+          "layout_and_render_s": 1.8286129999905825,
+          "total_s": 1.850702099967748
         },
         {
           "reactions": 118,
@@ -384,32 +384,32 @@
           "compound_edges": 112,
           "drawn_nodes": 712,
           "cluster": "Carbohydrate metabolism: Alternate Carbon (Glycerol; Taurine C2H7NO3S; +2)",
-          "compound_graph_s": 0.02120169997215271,
-          "orientation_s": 0.0032264000037685037,
-          "layout_and_render_s": 1.245285899960436,
-          "total_s": 1.2697139999363571
+          "compound_graph_s": 0.021134900045581162,
+          "orientation_s": 0.004730899934656918,
+          "layout_and_render_s": 2.191279700025916,
+          "total_s": 2.217145500006154
         },
         {
           "reactions": 116,
           "compound_nodes": 110,
           "compound_edges": 102,
-          "drawn_nodes": 731,
+          "drawn_nodes": 733,
           "cluster": "Carbohydrate metabolism: Alternate Carbon (L-Arabinose; Transport symport; +4)",
-          "compound_graph_s": 0.014164700056426227,
-          "orientation_s": 0.002973299939185381,
-          "layout_and_render_s": 1.228095900034532,
-          "total_s": 1.2452339000301436
+          "compound_graph_s": 0.01976439997088164,
+          "orientation_s": 0.004176000016741455,
+          "layout_and_render_s": 1.9849794999463484,
+          "total_s": 2.0089198999339715
         },
         {
           "reactions": 118,
           "compound_nodes": 99,
           "compound_edges": 102,
-          "drawn_nodes": 774,
+          "drawn_nodes": 775,
           "cluster": "Carbohydrate metabolism: Alternate Carbon (D-Fructuronate; D-galactose); Glycolysis/Gluconeogenesis; +4 more",
-          "compound_graph_s": 0.014081700006499887,
-          "orientation_s": 0.003357600071467459,
-          "layout_and_render_s": 1.6070856999140233,
-          "total_s": 1.6245249999919906
+          "compound_graph_s": 0.01847400004044175,
+          "orientation_s": 0.004352299962192774,
+          "layout_and_render_s": 3.291618200019002,
+          "total_s": 3.3144445000216365
         },
         {
           "reactions": 18,
@@ -417,10 +417,10 @@
           "compound_edges": 17,
           "drawn_nodes": 125,
           "cluster": "Carbohydrate metabolism: Pentose Phosphate Pathway; Glyoxylate",
-          "compound_graph_s": 0.006549200043082237,
-          "orientation_s": 0.0004696999676525593,
-          "layout_and_render_s": 0.13539690000470728,
-          "total_s": 0.14241580001544207
+          "compound_graph_s": 0.009098300011828542,
+          "orientation_s": 0.0006225999677553773,
+          "layout_and_render_s": 0.1975375999463722,
+          "total_s": 0.20725849992595613
         },
         {
           "reactions": 120,
@@ -428,43 +428,43 @@
           "compound_edges": 103,
           "drawn_nodes": 851,
           "cluster": "Cofactor and vitamin metabolism: Cofactor and Prosthetic Group Biosynthesis (S-Adenosyl-L-methionine; FMN C17H19N4O9P)",
-          "compound_graph_s": 0.019878200022503734,
-          "orientation_s": 0.0024995000567287207,
-          "layout_and_render_s": 2.9667558999499306,
-          "total_s": 2.989133600029163
+          "compound_graph_s": 0.025226500001735985,
+          "orientation_s": 0.003210199996829033,
+          "layout_and_render_s": 5.789981700014323,
+          "total_s": 5.818418400012888
         },
         {
           "reactions": 115,
           "compound_nodes": 109,
           "compound_edges": 101,
-          "drawn_nodes": 784,
+          "drawn_nodes": 785,
           "cluster": "Cofactor and vitamin metabolism: Cofactor and Prosthetic Group Biosynthesis (Pyridoxal 5'-phosphate; L-aspartate oxidase Nmn; +1); +1 more",
-          "compound_graph_s": 0.0158506000880152,
-          "orientation_s": 0.0024748999858275056,
-          "layout_and_render_s": 1.3080820000031963,
-          "total_s": 1.326407500077039
+          "compound_graph_s": 0.022352600004523993,
+          "orientation_s": 0.003460400039330125,
+          "layout_and_render_s": 2.1762782000005245,
+          "total_s": 2.2020912000443786
         },
         {
           "reactions": 116,
           "compound_nodes": 106,
           "compound_edges": 99,
-          "drawn_nodes": 804,
+          "drawn_nodes": 806,
           "cluster": "Glycan metabolism: Cell Envelope Biosynthesis (Acyl-carrier-protein reductase; +3)",
-          "compound_graph_s": 0.017557999934069812,
-          "orientation_s": 0.002479200018569827,
-          "layout_and_render_s": 1.58744969998952,
-          "total_s": 1.6074868999421597
+          "compound_graph_s": 0.02164779999293387,
+          "orientation_s": 0.002973900060169399,
+          "layout_and_render_s": 2.5183914999943227,
+          "total_s": 2.543013200047426
         },
         {
           "reactions": 104,
           "compound_nodes": 109,
           "compound_edges": 100,
-          "drawn_nodes": 699,
+          "drawn_nodes": 698,
           "cluster": "Glycan metabolism: Lipopolysaccharide Biosynthesis / Recycling; Murein Biosynthesis; +1 more",
-          "compound_graph_s": 0.016648099990561604,
-          "orientation_s": 0.0022886000806465745,
-          "layout_and_render_s": 1.1707656999351457,
-          "total_s": 1.1897024000063539
+          "compound_graph_s": 0.023642800049856305,
+          "orientation_s": 0.003200499922968447,
+          "layout_and_render_s": 1.8259329000720754,
+          "total_s": 1.8527762000449002
         },
         {
           "reactions": 47,
@@ -472,21 +472,21 @@
           "compound_edges": 47,
           "drawn_nodes": 293,
           "cluster": "Glycan metabolism: Murein Recycling",
-          "compound_graph_s": 0.009240400046110153,
-          "orientation_s": 0.0010173000628128648,
-          "layout_and_render_s": 0.44614259991794825,
-          "total_s": 0.45640030002687126
+          "compound_graph_s": 0.011943499906919897,
+          "orientation_s": 0.0012876000255346298,
+          "layout_and_render_s": 1.2098349999869242,
+          "total_s": 1.2230660999193788
         },
         {
           "reactions": 117,
           "compound_nodes": 114,
           "compound_edges": 109,
-          "drawn_nodes": 791,
+          "drawn_nodes": 793,
           "cluster": "Amino acid metabolism: Arginine and Proline; Tyrosine, Tryptophan, and Phenylalanine; +1 more",
-          "compound_graph_s": 0.01631099998485297,
-          "orientation_s": 0.0035264999605715275,
-          "layout_and_render_s": 1.5451148999854922,
-          "total_s": 1.5649523999309167
+          "compound_graph_s": 0.023254200001247227,
+          "orientation_s": 0.005105799995362759,
+          "layout_and_render_s": 2.383163299993612,
+          "total_s": 2.411523299990222
         },
         {
           "reactions": 116,
@@ -494,10 +494,10 @@
           "compound_edges": 103,
           "drawn_nodes": 818,
           "cluster": "Amino acid metabolism: tRNA Charging; Threonine and Lysine; Valine, Leucine, and Isoleucine; Methionine; +1 more",
-          "compound_graph_s": 0.01668120000977069,
-          "orientation_s": 0.0033010999904945493,
-          "layout_and_render_s": 1.5705390000948682,
-          "total_s": 1.5905213000951335
+          "compound_graph_s": 0.02218079997692257,
+          "orientation_s": 0.005310900043696165,
+          "layout_and_render_s": 4.799368399893865,
+          "total_s": 4.826860099914484
         },
         {
           "reactions": 39,
@@ -505,30 +505,30 @@
           "compound_edges": 33,
           "drawn_nodes": 281,
           "cluster": "Amino acid metabolism: Cysteine; Alanine and Aspartate; Glutamate",
-          "compound_graph_s": 0.009299700031988323,
-          "orientation_s": 0.0008804999524727464,
-          "layout_and_render_s": 0.36421260004863143,
-          "total_s": 0.3743928000330925
+          "compound_graph_s": 0.012924600043334067,
+          "orientation_s": 0.0012400000123307109,
+          "layout_and_render_s": 0.5796028999611735,
+          "total_s": 0.5937675000168383
         },
         {
           "reactions": 68,
           "compound_nodes": 64,
           "compound_edges": 46,
-          "drawn_nodes": 469,
+          "drawn_nodes": 473,
           "cluster": "Energy metabolism",
-          "compound_graph_s": 0.011806299909949303,
-          "orientation_s": 0.0014381000073626637,
-          "layout_and_render_s": 0.74738570000045,
-          "total_s": 0.760630099917762
+          "compound_graph_s": 0.016932699945755303,
+          "orientation_s": 0.001967799966223538,
+          "layout_and_render_s": 1.1693821999942884,
+          "total_s": 1.1882826999062672
         }
       ]
     },
     "RECON1": {
       "reactions": 3741,
       "maps": 38,
-      "load_s": 1.307169499923475,
-      "decompose_s": 5.257415400003083,
-      "draw_total_s": 45.32203759998083,
+      "load_s": 1.6967576000606641,
+      "decompose_s": 6.54459169995971,
+      "draw_total_s": 81.06076880043838,
       "per_map": [
         {
           "reactions": 120,
@@ -536,10 +536,10 @@
           "compound_edges": 0,
           "drawn_nodes": 480,
           "cluster": "Transport and exchange: Extracellular exchange (amino acids and peptides / sugars and organic acids)",
-          "compound_graph_s": 0.008556399960070848,
-          "orientation_s": 0.0018287000712007284,
-          "layout_and_render_s": 0.2231506999814883,
-          "total_s": 0.23353580001275986
+          "compound_graph_s": 0.011711900006048381,
+          "orientation_s": 0.002524100011214614,
+          "layout_and_render_s": 0.2969262999249622,
+          "total_s": 0.3111622999422252
         },
         {
           "reactions": 120,
@@ -547,10 +547,10 @@
           "compound_edges": 0,
           "drawn_nodes": 480,
           "cluster": "Transport and exchange: Extracellular exchange (glycans and cell-wall precursors / cofactors and vitamins)",
-          "compound_graph_s": 0.010539900045841932,
-          "orientation_s": 0.0018451999640092254,
-          "layout_and_render_s": 0.28226380003616214,
-          "total_s": 0.2946489000460133
+          "compound_graph_s": 0.012131200055591762,
+          "orientation_s": 0.0025496999733150005,
+          "layout_and_render_s": 0.36523110000416636,
+          "total_s": 0.3799120000330731
         },
         {
           "reactions": 120,
@@ -558,10 +558,10 @@
           "compound_edges": 0,
           "drawn_nodes": 480,
           "cluster": "Transport and exchange: Extracellular exchange (lipids)",
-          "compound_graph_s": 0.00919960008468479,
-          "orientation_s": 0.0018258999334648252,
-          "layout_and_render_s": 0.3045958000002429,
-          "total_s": 0.3156213000183925
+          "compound_graph_s": 0.012207800056785345,
+          "orientation_s": 0.0023357999743893743,
+          "layout_and_render_s": 0.4115941000636667,
+          "total_s": 0.4261377000948414
         },
         {
           "reactions": 119,
@@ -569,10 +569,10 @@
           "compound_edges": 25,
           "drawn_nodes": 794,
           "cluster": "Transport and exchange: Transport, Extracellular (amino acids and peptides; cofactors and vitamins); +1 more",
-          "compound_graph_s": 0.019854000071063638,
-          "orientation_s": 0.0016396999126300216,
-          "layout_and_render_s": 0.8577785000670701,
-          "total_s": 0.8792722000507638
+          "compound_graph_s": 0.026097599999047816,
+          "orientation_s": 0.0022917999885976315,
+          "layout_and_render_s": 1.1196321999887004,
+          "total_s": 1.148021599976346
         },
         {
           "reactions": 118,
@@ -580,10 +580,10 @@
           "compound_edges": 61,
           "drawn_nodes": 782,
           "cluster": "Transport and exchange: Transport, Extracellular (inorganic ions / lipids; +2); +1 more",
-          "compound_graph_s": 0.022991799982264638,
-          "orientation_s": 0.0032630000496283174,
-          "layout_and_render_s": 0.7704126000171527,
-          "total_s": 0.7966674000490457
+          "compound_graph_s": 0.026567100081592798,
+          "orientation_s": 0.003995499922893941,
+          "layout_and_render_s": 1.1814471000107005,
+          "total_s": 1.2120097000151873
         },
         {
           "reactions": 120,
@@ -591,10 +591,10 @@
           "compound_edges": 119,
           "drawn_nodes": 605,
           "cluster": "Transport and exchange: Transport, Endoplasmic Reticular",
-          "compound_graph_s": 0.015612800023518503,
-          "orientation_s": 0.011271600029431283,
-          "layout_and_render_s": 0.39852639997843653,
-          "total_s": 0.4254108000313863
+          "compound_graph_s": 0.019707100000232458,
+          "orientation_s": 0.015665499959141016,
+          "layout_and_render_s": 0.5244883999694139,
+          "total_s": 0.5598609999287874
         },
         {
           "reactions": 120,
@@ -602,10 +602,10 @@
           "compound_edges": 109,
           "drawn_nodes": 638,
           "cluster": "Transport and exchange: Transport, Lysosomal",
-          "compound_graph_s": 0.014594999956898391,
-          "orientation_s": 0.006394400028511882,
-          "layout_and_render_s": 0.33246459998190403,
-          "total_s": 0.3534539999673143
+          "compound_graph_s": 0.017522600013762712,
+          "orientation_s": 0.007367199985310435,
+          "layout_and_render_s": 0.4477158000227064,
+          "total_s": 0.47260560002177954
         },
         {
           "reactions": 119,
@@ -613,10 +613,10 @@
           "compound_edges": 117,
           "drawn_nodes": 617,
           "cluster": "Transport and exchange: Transport, Golgi Apparatus",
-          "compound_graph_s": 0.013695500092580914,
-          "orientation_s": 0.01047919993288815,
-          "layout_and_render_s": 0.38213429995812476,
-          "total_s": 0.4063089999835938
+          "compound_graph_s": 0.018172699958086014,
+          "orientation_s": 0.013717400026507676,
+          "layout_and_render_s": 0.49813770002219826,
+          "total_s": 0.530027800006792
         },
         {
           "reactions": 111,
@@ -624,32 +624,32 @@
           "compound_edges": 101,
           "drawn_nodes": 595,
           "cluster": "Transport and exchange: Transport, Peroxisomal",
-          "compound_graph_s": 0.013198400032706559,
-          "orientation_s": 0.008904599933885038,
-          "layout_and_render_s": 0.4679574000183493,
-          "total_s": 0.4900603999849409
+          "compound_graph_s": 0.016644899966195226,
+          "orientation_s": 0.01160700002219528,
+          "layout_and_render_s": 0.4514798999298364,
+          "total_s": 0.4797317999182269
         },
         {
           "reactions": 110,
           "compound_nodes": 144,
           "compound_edges": 69,
-          "drawn_nodes": 611,
+          "drawn_nodes": 613,
           "cluster": "Transport and exchange: Biomass and exchange; Intracellular demand; +1 more",
-          "compound_graph_s": 0.015582699910737574,
-          "orientation_s": 0.002589800045825541,
-          "layout_and_render_s": 1.4355507000582293,
-          "total_s": 1.4537232000147924
+          "compound_graph_s": 0.020469600101932883,
+          "orientation_s": 0.003404199960641563,
+          "layout_and_render_s": 2.090711100026965,
+          "total_s": 2.1145849000895396
         },
         {
           "reactions": 120,
           "compound_nodes": 114,
           "compound_edges": 103,
-          "drawn_nodes": 854,
+          "drawn_nodes": 853,
           "cluster": "Cofactor and vitamin metabolism: Folate; Vitamin A; NAD; Thiamine",
-          "compound_graph_s": 0.0200702000875026,
-          "orientation_s": 0.002572899917140603,
-          "layout_and_render_s": 1.94596719997935,
-          "total_s": 1.9686102999839932
+          "compound_graph_s": 0.025076499907299876,
+          "orientation_s": 0.003141000051982701,
+          "layout_and_render_s": 3.3413629999849945,
+          "total_s": 3.369580499944277
         },
         {
           "reactions": 114,
@@ -657,32 +657,32 @@
           "compound_edges": 99,
           "drawn_nodes": 726,
           "cluster": "Cofactor and vitamin metabolism: Vitamin D; Heme Biosynthesis; Biotin; Ubiquinone Biosynthesis; Vitamin B6; +2 more",
-          "compound_graph_s": 0.017584299901500344,
-          "orientation_s": 0.0026181000284850597,
-          "layout_and_render_s": 1.071903400006704,
-          "total_s": 1.0921057999366894
+          "compound_graph_s": 0.026446199975907803,
+          "orientation_s": 0.004085600026883185,
+          "layout_and_render_s": 2.016381800058298,
+          "total_s": 2.046913600061089
         },
         {
           "reactions": 119,
           "compound_nodes": 114,
           "compound_edges": 104,
-          "drawn_nodes": 813,
+          "drawn_nodes": 814,
           "cluster": "Amino acid metabolism: Tyrosine; Tryptophan",
-          "compound_graph_s": 0.020568900043144822,
-          "orientation_s": 0.002652499941177666,
-          "layout_and_render_s": 2.090521299978718,
-          "total_s": 2.1137426999630406
+          "compound_graph_s": 0.02661529998295009,
+          "orientation_s": 0.0040951999835669994,
+          "layout_and_render_s": 3.910973699996248,
+          "total_s": 3.941684199962765
         },
         {
           "reactions": 120,
           "compound_nodes": 134,
           "compound_edges": 112,
-          "drawn_nodes": 811,
+          "drawn_nodes": 810,
           "cluster": "Amino acid metabolism: Valine, Leucine, and Isoleucine; Glycine, Serine, and Threonine; +2 more",
-          "compound_graph_s": 0.023440800025127828,
-          "orientation_s": 0.0030704999808222055,
-          "layout_and_render_s": 2.0978243000572547,
-          "total_s": 2.1243356000632048
+          "compound_graph_s": 0.03160260000731796,
+          "orientation_s": 0.004546700045466423,
+          "layout_and_render_s": 2.997390800039284,
+          "total_s": 3.0335401000920683
         },
         {
           "reactions": 119,
@@ -690,21 +690,21 @@
           "compound_edges": 111,
           "drawn_nodes": 838,
           "cluster": "Amino acid metabolism: Urea cycle/amino group; Cysteine; Lysine; Alanine and Aspartate; beta-Alanine",
-          "compound_graph_s": 0.02746879996266216,
-          "orientation_s": 0.004137200070545077,
-          "layout_and_render_s": 2.523393699899316,
-          "total_s": 2.554999699932523
+          "compound_graph_s": 0.026746400049887598,
+          "orientation_s": 0.004817200009711087,
+          "layout_and_render_s": 3.962011200026609,
+          "total_s": 3.9935748000862077
         },
         {
           "reactions": 76,
           "compound_nodes": 88,
           "compound_edges": 69,
-          "drawn_nodes": 506,
+          "drawn_nodes": 507,
           "cluster": "Amino acid metabolism: Phenylalanine; Histidine; Selenoamino acid; Glutamate; Methionine; +2 more",
-          "compound_graph_s": 0.01602189999539405,
-          "orientation_s": 0.0025128000415861607,
-          "layout_and_render_s": 1.0805995999835432,
-          "total_s": 1.0991343000205234
+          "compound_graph_s": 0.019428599975071847,
+          "orientation_s": 0.0032833999721333385,
+          "layout_and_render_s": 1.8055160000221804,
+          "total_s": 1.8282279999693856
         },
         {
           "reactions": 117,
@@ -712,10 +712,10 @@
           "compound_edges": 98,
           "drawn_nodes": 689,
           "cluster": "Nucleotide metabolism: Nucleotides (3',5'-Cyclic GMP; Cytidylate kinase dcmp; +3)",
-          "compound_graph_s": 0.01563989999704063,
-          "orientation_s": 0.006937299971468747,
-          "layout_and_render_s": 1.4545617999974638,
-          "total_s": 1.4771389999659732
+          "compound_graph_s": 0.021233500097878277,
+          "orientation_s": 0.008946799905970693,
+          "layout_and_render_s": 2.059512700070627,
+          "total_s": 2.089693000074476
         },
         {
           "reactions": 118,
@@ -723,10 +723,10 @@
           "compound_edges": 91,
           "drawn_nodes": 761,
           "cluster": "Nucleotide metabolism: Nucleotides (Reduced thioredoxin; +2); Pyrimidine Catabolism; Purine Catabolism",
-          "compound_graph_s": 0.021371499984525144,
-          "orientation_s": 0.003568400046788156,
-          "layout_and_render_s": 1.6703367999289185,
-          "total_s": 1.6952766999602318
+          "compound_graph_s": 0.025986899971030653,
+          "orientation_s": 0.00466560001950711,
+          "layout_and_render_s": 2.130766800022684,
+          "total_s": 2.161419300013222
         },
         {
           "reactions": 75,
@@ -734,32 +734,32 @@
           "compound_edges": 30,
           "drawn_nodes": 532,
           "cluster": "Nucleotide metabolism: Nucleotides (Antiport); IMP Biosynthesis; Pyrimidine Biosynthesis",
-          "compound_graph_s": 0.016459299949929118,
-          "orientation_s": 0.0009661000221967697,
-          "layout_and_render_s": 0.7900425000116229,
-          "total_s": 0.8074678999837488
+          "compound_graph_s": 0.01939610007684678,
+          "orientation_s": 0.0012605999363586307,
+          "layout_and_render_s": 1.1427414000499994,
+          "total_s": 1.1633981000632048
         },
         {
           "reactions": 120,
           "compound_nodes": 94,
           "compound_edges": 99,
-          "drawn_nodes": 892,
+          "drawn_nodes": 893,
           "cluster": "Carbohydrate metabolism: Inositol Phosphate; Pyruvate; Glyoxylate and Dicarboxylate",
-          "compound_graph_s": 0.020919600035995245,
-          "orientation_s": 0.0022226000437512994,
-          "layout_and_render_s": 1.520422099973075,
-          "total_s": 1.5435643000528216
+          "compound_graph_s": 0.025551999919116497,
+          "orientation_s": 0.0026941000251099467,
+          "layout_and_render_s": 3.1485648000380024,
+          "total_s": 3.176810899982229
         },
         {
           "reactions": 120,
           "compound_nodes": 117,
           "compound_edges": 106,
-          "drawn_nodes": 820,
+          "drawn_nodes": 822,
           "cluster": "Carbohydrate metabolism: Glycolysis/Gluconeogenesis; Aminosugar; Pentose Phosphate Pathway; Propanoate; +1 more",
-          "compound_graph_s": 0.020117999985814095,
-          "orientation_s": 0.00295890006236732,
-          "layout_and_render_s": 1.7615999999688938,
-          "total_s": 1.7846769000170752
+          "compound_graph_s": 0.025041199987754226,
+          "orientation_s": 0.003751699929125607,
+          "layout_and_render_s": 2.802377499989234,
+          "total_s": 2.8311703999061137
         },
         {
           "reactions": 107,
@@ -767,10 +767,10 @@
           "compound_edges": 94,
           "drawn_nodes": 675,
           "cluster": "Carbohydrate metabolism: Starch and Sucrose; Galactose; Pentose and Glucuronate Interconversions; +5 more",
-          "compound_graph_s": 0.01818959997035563,
-          "orientation_s": 0.0032629999332129955,
-          "layout_and_render_s": 1.9318953000474721,
-          "total_s": 1.9533478999510407
+          "compound_graph_s": 0.022546199965290725,
+          "orientation_s": 0.003974299994297326,
+          "layout_and_render_s": 2.6704885000362992,
+          "total_s": 2.6970089999958873
         },
         {
           "reactions": 108,
@@ -778,32 +778,32 @@
           "compound_edges": 108,
           "drawn_nodes": 614,
           "cluster": "Lipid metabolism: Carnitine shuttle",
-          "compound_graph_s": 0.016256700037047267,
-          "orientation_s": 0.0027311999583616853,
-          "layout_and_render_s": 0.44265049998648465,
-          "total_s": 0.4616383999818936
+          "compound_graph_s": 0.021024799905717373,
+          "orientation_s": 0.0037401000736281276,
+          "layout_and_render_s": 0.748990899999626,
+          "total_s": 0.7737557999789715
         },
         {
           "reactions": 117,
           "compound_nodes": 130,
           "compound_edges": 112,
-          "drawn_nodes": 816,
+          "drawn_nodes": 815,
           "cluster": "Lipid metabolism: Sphingolipid; Eicosanoid",
-          "compound_graph_s": 0.019743099925108254,
-          "orientation_s": 0.0026578999822959304,
-          "layout_and_render_s": 2.0262219000142068,
-          "total_s": 2.048622899921611
+          "compound_graph_s": 0.03247039997950196,
+          "orientation_s": 0.0045421000104397535,
+          "layout_and_render_s": 3.180357199977152,
+          "total_s": 3.2173696999670938
         },
         {
           "reactions": 118,
           "compound_nodes": 113,
           "compound_edges": 111,
-          "drawn_nodes": 824,
+          "drawn_nodes": 822,
           "cluster": "Lipid metabolism: Fatty acid activation; R Group Synthesis",
-          "compound_graph_s": 0.01824470004066825,
-          "orientation_s": 0.0032035999465733767,
-          "layout_and_render_s": 3.249820700031705,
-          "total_s": 3.271269000018947
+          "compound_graph_s": 0.02247750002425164,
+          "orientation_s": 0.003990800003521144,
+          "layout_and_render_s": 7.565328099997714,
+          "total_s": 7.591796400025487
         },
         {
           "reactions": 117,
@@ -811,32 +811,32 @@
           "compound_edges": 103,
           "drawn_nodes": 792,
           "cluster": "Lipid metabolism: Steroid; Fatty Acid",
-          "compound_graph_s": 0.021155300084501505,
-          "orientation_s": 0.0037423999747261405,
-          "layout_and_render_s": 2.066202500020154,
-          "total_s": 2.0911002000793815
+          "compound_graph_s": 0.02710289997048676,
+          "orientation_s": 0.004964899970218539,
+          "layout_and_render_s": 3.4472216999856755,
+          "total_s": 3.479289499926381
         },
         {
           "reactions": 120,
           "compound_nodes": 124,
           "compound_edges": 108,
-          "drawn_nodes": 825,
+          "drawn_nodes": 826,
           "cluster": "Lipid metabolism: Glycerophospholipid; Cholesterol; Triacylglycerol Synthesis",
-          "compound_graph_s": 0.02214400004595518,
-          "orientation_s": 0.002701499965041876,
-          "layout_and_render_s": 1.9065240999916568,
-          "total_s": 1.931369600002654
+          "compound_graph_s": 0.02941570000257343,
+          "orientation_s": 0.0034986999817192554,
+          "layout_and_render_s": 3.026020700111985,
+          "total_s": 3.058935100096278
         },
         {
           "reactions": 119,
           "compound_nodes": 129,
           "compound_edges": 115,
-          "drawn_nodes": 1075,
+          "drawn_nodes": 1073,
           "cluster": "Lipid metabolism: Bile Acid Biosynthesis; Fatty acid oxidation; Fatty acid elongation; +1 more",
-          "compound_graph_s": 0.03202749998308718,
-          "orientation_s": 0.0025524001102894545,
-          "layout_and_render_s": 3.8842011999804527,
-          "total_s": 3.9187811000738293
+          "compound_graph_s": 0.04054419999010861,
+          "orientation_s": 0.004231499973684549,
+          "layout_and_render_s": 13.907729499973357,
+          "total_s": 13.95250519993715
         },
         {
           "reactions": 44,
@@ -844,10 +844,10 @@
           "compound_edges": 44,
           "drawn_nodes": 249,
           "cluster": "Xenobiotic degradation",
-          "compound_graph_s": 0.012181499972939491,
-          "orientation_s": 0.0014595000538975,
-          "layout_and_render_s": 0.5400228999787942,
-          "total_s": 0.5536639000056311
+          "compound_graph_s": 0.014074500068090856,
+          "orientation_s": 0.00171849993057549,
+          "layout_and_render_s": 0.81321790011134,
+          "total_s": 0.8290109001100063
         },
         {
           "reactions": 108,
@@ -855,21 +855,21 @@
           "compound_edges": 108,
           "drawn_nodes": 679,
           "cluster": "Glycan metabolism: N-Glycan Biosynthesis",
-          "compound_graph_s": 0.017064800020307302,
-          "orientation_s": 0.0019385999767109752,
-          "layout_and_render_s": 0.9395147999748588,
-          "total_s": 0.958518199971877
+          "compound_graph_s": 0.023752800072543323,
+          "orientation_s": 0.00268759997561574,
+          "layout_and_render_s": 1.6546332000289112,
+          "total_s": 1.6810736000770703
         },
         {
           "reactions": 120,
           "compound_nodes": 109,
           "compound_edges": 120,
-          "drawn_nodes": 786,
+          "drawn_nodes": 785,
           "cluster": "Glycan metabolism: Keratan sulfate degradation; Chondroitin / heparan sulfate biosynthesis",
-          "compound_graph_s": 0.02017489995341748,
-          "orientation_s": 0.0025161000667139888,
-          "layout_and_render_s": 0.749765699962154,
-          "total_s": 0.7724566999822855
+          "compound_graph_s": 0.02910620009060949,
+          "orientation_s": 0.0038904999382793903,
+          "layout_and_render_s": 1.2722197000402957,
+          "total_s": 1.3052164000691846
         },
         {
           "reactions": 120,
@@ -877,10 +877,10 @@
           "compound_edges": 120,
           "drawn_nodes": 769,
           "cluster": "Glycan metabolism: Keratan sulfate biosynthesis; Blood Group Biosynthesis; N-Glycan Degradation",
-          "compound_graph_s": 0.020995899918489158,
-          "orientation_s": 0.0031395000405609608,
-          "layout_and_render_s": 1.917495600064285,
-          "total_s": 1.9416310000233352
+          "compound_graph_s": 0.025204199948348105,
+          "orientation_s": 0.00324330001603812,
+          "layout_and_render_s": 2.802965800045058,
+          "total_s": 2.8314133000094444
         },
         {
           "reactions": 107,
@@ -888,10 +888,10 @@
           "compound_edges": 93,
           "drawn_nodes": 691,
           "cluster": "Glycan metabolism: Chondroitin sulfate degradation; +2 more",
-          "compound_graph_s": 0.019736799993552268,
-          "orientation_s": 0.0020941001130267978,
-          "layout_and_render_s": 1.098895899951458,
-          "total_s": 1.120726800058037
+          "compound_graph_s": 0.02318699995521456,
+          "orientation_s": 0.0025027000810950994,
+          "layout_and_render_s": 1.6086779999313876,
+          "total_s": 1.6343676999676973
         },
         {
           "reactions": 15,
@@ -899,10 +899,10 @@
           "compound_edges": 15,
           "drawn_nodes": 116,
           "cluster": "Glycan metabolism: O-Glycan Biosynthesis",
-          "compound_graph_s": 0.010052200057543814,
-          "orientation_s": 0.0004517999477684498,
-          "layout_and_render_s": 0.1251160999527201,
-          "total_s": 0.13562009995803237
+          "compound_graph_s": 0.012165699969045818,
+          "orientation_s": 0.0004824000643566251,
+          "layout_and_render_s": 0.38237399992067367,
+          "total_s": 0.3950220999540761
         },
         {
           "reactions": 14,
@@ -910,10 +910,10 @@
           "compound_edges": 14,
           "drawn_nodes": 79,
           "cluster": "Terpenoid and polyketide metabolism",
-          "compound_graph_s": 0.010567000019364059,
-          "orientation_s": 0.0005589000647887588,
-          "layout_and_render_s": 0.14774639997631311,
-          "total_s": 0.15887230006046593
+          "compound_graph_s": 0.01215080008842051,
+          "orientation_s": 0.0006451999070122838,
+          "layout_and_render_s": 0.21153890003915876,
+          "total_s": 0.22433490003459156
         },
         {
           "reactions": 2,
@@ -921,10 +921,10 @@
           "compound_edges": 2,
           "drawn_nodes": 12,
           "cluster": "Unassigned clusters",
-          "compound_graph_s": 0.009624799946323037,
-          "orientation_s": 0.00016540009528398514,
-          "layout_and_render_s": 0.013623499893583357,
-          "total_s": 0.02341369993519038
+          "compound_graph_s": 0.012246700003743172,
+          "orientation_s": 0.00018750003073364496,
+          "layout_and_render_s": 0.01579700002912432,
+          "total_s": 0.028231200063601136
         },
         {
           "reactions": 5,
@@ -932,10 +932,10 @@
           "compound_edges": 4,
           "drawn_nodes": 36,
           "cluster": "Energy metabolism",
-          "compound_graph_s": 0.009876700001768768,
-          "orientation_s": 0.00023480004165321589,
-          "layout_and_render_s": 0.03227989992592484,
-          "total_s": 0.04239139996934682
+          "compound_graph_s": 0.011444500065408647,
+          "orientation_s": 0.0002470000181347132,
+          "layout_and_render_s": 0.03984039998613298,
+          "total_s": 0.05153190006967634
         },
         {
           "reactions": 5,
@@ -943,19 +943,19 @@
           "compound_edges": 5,
           "drawn_nodes": 31,
           "cluster": "Secondary metabolite biosynthesis",
-          "compound_graph_s": 0.008136300020851195,
-          "orientation_s": 0.0002133999951183796,
-          "layout_and_render_s": 0.020508499932475388,
-          "total_s": 0.028858199948444963
+          "compound_graph_s": 0.011671700049191713,
+          "orientation_s": 0.0002906000008806586,
+          "layout_and_render_s": 0.027876499923877418,
+          "total_s": 0.03983879997394979
         }
       ]
     },
     "Recon3D": {
       "reactions": 10600,
       "maps": 96,
-      "load_s": 3.304478400037624,
-      "decompose_s": 44.426877999911085,
-      "draw_total_s": 137.3594915998401,
+      "load_s": 4.3516887000296265,
+      "decompose_s": 56.57604519999586,
+      "draw_total_s": 382.254711299669,
       "per_map": [
         {
           "reactions": 120,
@@ -963,10 +963,10 @@
           "compound_edges": 0,
           "drawn_nodes": 480,
           "cluster": "Transport and exchange: Extracellular exchange (amino acids and peptides, Beta-Alanine)",
-          "compound_graph_s": 0.01836310001090169,
-          "orientation_s": 0.0019360000733286142,
-          "layout_and_render_s": 0.2669098998885602,
-          "total_s": 0.2872089999727905
+          "compound_graph_s": 0.023728400003165007,
+          "orientation_s": 0.002370000001974404,
+          "layout_and_render_s": 0.3662158999359235,
+          "total_s": 0.3923142999410629
         },
         {
           "reactions": 120,
@@ -974,10 +974,10 @@
           "compound_edges": 0,
           "drawn_nodes": 480,
           "cluster": "Transport and exchange: Extracellular exchange (amino acids and peptides, Dopamine)",
-          "compound_graph_s": 0.01874510000925511,
-          "orientation_s": 0.0018183999927714467,
-          "layout_and_render_s": 0.26468959997873753,
-          "total_s": 0.2852530999807641
+          "compound_graph_s": 0.025779000017791986,
+          "orientation_s": 0.002381599973887205,
+          "layout_and_render_s": 0.3612644000677392,
+          "total_s": 0.3894250000594184
         },
         {
           "reactions": 120,
@@ -985,10 +985,10 @@
           "compound_edges": 0,
           "drawn_nodes": 480,
           "cluster": "Transport and exchange: Extracellular exchange (amino acids and peptides, Succinate)",
-          "compound_graph_s": 0.019681400037370622,
-          "orientation_s": 0.0019700999837368727,
-          "layout_and_render_s": 0.2850732000079006,
-          "total_s": 0.3067247000290081
+          "compound_graph_s": 0.024978599976748228,
+          "orientation_s": 0.00259119994007051,
+          "layout_and_render_s": 0.38615040003787726,
+          "total_s": 0.413720199954696
         },
         {
           "reactions": 120,
@@ -996,10 +996,10 @@
           "compound_edges": 0,
           "drawn_nodes": 480,
           "cluster": "Transport and exchange: Extracellular exchange (amino acids and peptides, Tyramine)",
-          "compound_graph_s": 0.020030300016514957,
-          "orientation_s": 0.0018913999665528536,
-          "layout_and_render_s": 0.2539972000522539,
-          "total_s": 0.2759189000353217
+          "compound_graph_s": 0.024365199962630868,
+          "orientation_s": 0.0024175000144168735,
+          "layout_and_render_s": 0.33177839999552816,
+          "total_s": 0.3585610999725759
         },
         {
           "reactions": 120,
@@ -1007,10 +1007,10 @@
           "compound_edges": 0,
           "drawn_nodes": 480,
           "cluster": "Transport and exchange: Extracellular exchange (cofactors and vitamins)",
-          "compound_graph_s": 0.018854000023566186,
-          "orientation_s": 0.001825000043027103,
-          "layout_and_render_s": 0.29167960002087057,
-          "total_s": 0.31235860008746386
+          "compound_graph_s": 0.02397799992468208,
+          "orientation_s": 0.0023837999906390905,
+          "layout_and_render_s": 0.41635840001981705,
+          "total_s": 0.4427201999351382
         },
         {
           "reactions": 120,
@@ -1018,10 +1018,10 @@
           "compound_edges": 0,
           "drawn_nodes": 480,
           "cluster": "Transport and exchange: Extracellular exchange (drugs and xenobiotics, 2-hydroxy-atorvastatin-acid)",
-          "compound_graph_s": 0.019526699907146394,
-          "orientation_s": 0.0018220000201836228,
-          "layout_and_render_s": 0.3009430000092834,
-          "total_s": 0.32229169993661344
+          "compound_graph_s": 0.024427599972113967,
+          "orientation_s": 0.002482500043697655,
+          "layout_and_render_s": 0.4080511999782175,
+          "total_s": 0.4349612999940291
         },
         {
           "reactions": 120,
@@ -1029,10 +1029,10 @@
           "compound_edges": 0,
           "drawn_nodes": 480,
           "cluster": "Transport and exchange: Extracellular exchange (drugs and xenobiotics, Fluvastatin)",
-          "compound_graph_s": 0.018443799926899374,
-          "orientation_s": 0.0018577000591903925,
-          "layout_and_render_s": 0.29306309996172786,
-          "total_s": 0.3133645999478176
+          "compound_graph_s": 0.024249100009910762,
+          "orientation_s": 0.002352299983613193,
+          "layout_and_render_s": 0.3965950000565499,
+          "total_s": 0.42319640005007386
         },
         {
           "reactions": 120,
@@ -1040,10 +1040,10 @@
           "compound_edges": 0,
           "drawn_nodes": 480,
           "cluster": "Transport and exchange: Extracellular exchange (lipids, Lithocholate)",
-          "compound_graph_s": 0.019024900044314563,
-          "orientation_s": 0.001794199924916029,
-          "layout_and_render_s": 0.289986600051634,
-          "total_s": 0.3108057000208646
+          "compound_graph_s": 0.02810439991299063,
+          "orientation_s": 0.002302900073118508,
+          "layout_and_render_s": 0.4051644999999553,
+          "total_s": 0.43557179998606443
         },
         {
           "reactions": 120,
@@ -1051,10 +1051,10 @@
           "compound_edges": 0,
           "drawn_nodes": 480,
           "cluster": "Transport and exchange: Extracellular exchange (lipids, N-Acetylneuraminate)",
-          "compound_graph_s": 0.018775500007905066,
-          "orientation_s": 0.0018004000885412097,
-          "layout_and_render_s": 0.2841208999743685,
-          "total_s": 0.3046968000708148
+          "compound_graph_s": 0.025455800001509488,
+          "orientation_s": 0.0024514999240636826,
+          "layout_and_render_s": 0.39488919998984784,
+          "total_s": 0.422796499915421
         },
         {
           "reactions": 120,
@@ -1062,10 +1062,10 @@
           "compound_edges": 0,
           "drawn_nodes": 480,
           "cluster": "Transport and exchange: Extracellular exchange (lipids, Phosphatidylinositol)",
-          "compound_graph_s": 0.020626300014555454,
-          "orientation_s": 0.001996499951928854,
-          "layout_and_render_s": 0.30987360002472997,
-          "total_s": 0.3324963999912143
+          "compound_graph_s": 0.02732069999910891,
+          "orientation_s": 0.0026280999882146716,
+          "layout_and_render_s": 0.40840479999314994,
+          "total_s": 0.4383535999804735
         },
         {
           "reactions": 120,
@@ -1073,10 +1073,10 @@
           "compound_edges": 0,
           "drawn_nodes": 480,
           "cluster": "Transport and exchange: Extracellular exchange (lipids, Sphingomyelin)",
-          "compound_graph_s": 0.020557599957101047,
-          "orientation_s": 0.001846599974669516,
-          "layout_and_render_s": 0.3119209000142291,
-          "total_s": 0.3343250999459997
+          "compound_graph_s": 0.026635200018063188,
+          "orientation_s": 0.0025144999381154776,
+          "layout_and_render_s": 0.4206775000784546,
+          "total_s": 0.4498272000346333
         },
         {
           "reactions": 120,
@@ -1084,10 +1084,10 @@
           "compound_edges": 0,
           "drawn_nodes": 480,
           "cluster": "Transport and exchange: Extracellular exchange (sugars and organic acids)",
-          "compound_graph_s": 0.019773599924519658,
-          "orientation_s": 0.001812300062738359,
-          "layout_and_render_s": 0.23386199993547052,
-          "total_s": 0.25544789992272854
+          "compound_graph_s": 0.02479920000769198,
+          "orientation_s": 0.002366799977608025,
+          "layout_and_render_s": 0.337382199941203,
+          "total_s": 0.364548199926503
         },
         {
           "reactions": 118,
@@ -1095,10 +1095,10 @@
           "compound_edges": 3,
           "drawn_nodes": 521,
           "cluster": "Transport and exchange: Extracellular exchange (Thiosulfate); +1 more",
-          "compound_graph_s": 0.021082199993543327,
-          "orientation_s": 0.0017670999513939023,
-          "layout_and_render_s": 0.3216592000098899,
-          "total_s": 0.34450849995482713
+          "compound_graph_s": 0.02883349999319762,
+          "orientation_s": 0.0023076001089066267,
+          "layout_and_render_s": 0.7842808999121189,
+          "total_s": 0.8154220000142232
         },
         {
           "reactions": 120,
@@ -1106,10 +1106,10 @@
           "compound_edges": 21,
           "drawn_nodes": 871,
           "cluster": "Transport and exchange: Transport, extracellular (amino acids and peptides, Amino acid-polyamine-organocation apc 1)",
-          "compound_graph_s": 0.03817239997442812,
-          "orientation_s": 0.001672099926508963,
-          "layout_and_render_s": 0.3734583000186831,
-          "total_s": 0.41330279991962016
+          "compound_graph_s": 0.04964410001412034,
+          "orientation_s": 0.002143800025805831,
+          "layout_and_render_s": 0.5528090998996049,
+          "total_s": 0.6045969999395311
         },
         {
           "reactions": 120,
@@ -1117,10 +1117,10 @@
           "compound_edges": 7,
           "drawn_nodes": 940,
           "cluster": "Transport and exchange: Transport, extracellular (amino acids and peptides, Amino acid-polyamine-organocation apc 2)",
-          "compound_graph_s": 0.03181179997045547,
-          "orientation_s": 0.0004333000397309661,
-          "layout_and_render_s": 1.187109399936162,
-          "total_s": 1.2193544999463484
+          "compound_graph_s": 0.03874420002102852,
+          "orientation_s": 0.0006423000013455749,
+          "layout_and_render_s": 1.344567499938421,
+          "total_s": 1.383953999960795
         },
         {
           "reactions": 120,
@@ -1128,10 +1128,10 @@
           "compound_edges": 15,
           "drawn_nodes": 1102,
           "cluster": "Transport and exchange: Transport, extracellular (amino acids and peptides, Lat transport 1)",
-          "compound_graph_s": 0.035692700068466365,
-          "orientation_s": 0.0007034000009298325,
-          "layout_and_render_s": 1.3502750999759883,
-          "total_s": 1.3866712000453845
+          "compound_graph_s": 0.052394800004549325,
+          "orientation_s": 0.0016226000152528286,
+          "layout_and_render_s": 1.9561299999477342,
+          "total_s": 2.0101473999675363
         },
         {
           "reactions": 120,
@@ -1139,10 +1139,10 @@
           "compound_edges": 17,
           "drawn_nodes": 1112,
           "cluster": "Transport and exchange: Transport, extracellular (amino acids and peptides, Lat transport 2)",
-          "compound_graph_s": 0.04379339993465692,
-          "orientation_s": 0.0008456000359728932,
-          "layout_and_render_s": 1.2480712999822572,
-          "total_s": 1.292710299952887
+          "compound_graph_s": 0.04915540001820773,
+          "orientation_s": 0.0009650998981669545,
+          "layout_and_render_s": 1.621330099995248,
+          "total_s": 1.6714505999116227
         },
         {
           "reactions": 120,
@@ -1150,10 +1150,10 @@
           "compound_edges": 28,
           "drawn_nodes": 905,
           "cluster": "Transport and exchange: Transport, extracellular (amino acids and peptides, Oxidized glutathione)",
-          "compound_graph_s": 0.03408470004796982,
-          "orientation_s": 0.0016862000338733196,
-          "layout_and_render_s": 0.928804999915883,
-          "total_s": 0.9645758999977261
+          "compound_graph_s": 0.044702399987727404,
+          "orientation_s": 0.0022551000583916903,
+          "layout_and_render_s": 1.4074791999300942,
+          "total_s": 1.4544366999762133
         },
         {
           "reactions": 120,
@@ -1161,10 +1161,10 @@
           "compound_edges": 59,
           "drawn_nodes": 871,
           "cluster": "Transport and exchange: Transport, extracellular (inorganic ions)",
-          "compound_graph_s": 0.03131659992504865,
-          "orientation_s": 0.002510200021788478,
-          "layout_and_render_s": 2.547880999976769,
-          "total_s": 2.581707799923606
+          "compound_graph_s": 0.03977549995761365,
+          "orientation_s": 0.003279399941675365,
+          "layout_and_render_s": 4.017571900039911,
+          "total_s": 4.0606267999392
         },
         {
           "reactions": 120,
@@ -1172,10 +1172,10 @@
           "compound_edges": 58,
           "drawn_nodes": 933,
           "cluster": "Transport and exchange: Transport, extracellular (lipids, Hexadecanoate)",
-          "compound_graph_s": 0.033122200053185225,
-          "orientation_s": 0.0028415999840945005,
-          "layout_and_render_s": 8.02474030002486,
-          "total_s": 8.06070410006214
+          "compound_graph_s": 0.050310099963098764,
+          "orientation_s": 0.004605000023730099,
+          "layout_and_render_s": 11.341625200002454,
+          "total_s": 11.396540299989283
         },
         {
           "reactions": 120,
@@ -1183,10 +1183,10 @@
           "compound_edges": 71,
           "drawn_nodes": 799,
           "cluster": "Transport and exchange: Transport, extracellular (lipids, Prostaglandin F2alpha)",
-          "compound_graph_s": 0.02745529997628182,
-          "orientation_s": 0.004514800035394728,
-          "layout_and_render_s": 0.6164091000100598,
-          "total_s": 0.6483792000217363
+          "compound_graph_s": 0.03501130000222474,
+          "orientation_s": 0.005819000070914626,
+          "layout_and_render_s": 0.8411677998956293,
+          "total_s": 0.8819980999687687
         },
         {
           "reactions": 120,
@@ -1194,10 +1194,10 @@
           "compound_edges": 39,
           "drawn_nodes": 825,
           "cluster": "Transport and exchange: Transport, extracellular (sugars and organic acids / lipids)",
-          "compound_graph_s": 0.028040400007739663,
-          "orientation_s": 0.002619700040668249,
-          "layout_and_render_s": 0.66338879999239,
-          "total_s": 0.6940489000407979
+          "compound_graph_s": 0.03973290009889752,
+          "orientation_s": 0.003396199899725616,
+          "layout_and_render_s": 0.9519481000024825,
+          "total_s": 0.9950772000011057
         },
         {
           "reactions": 120,
@@ -1205,10 +1205,10 @@
           "compound_edges": 56,
           "drawn_nodes": 841,
           "cluster": "Transport and exchange: Transport, extracellular (Resistance-nodulation-cell division rnd; lipids; +1)",
-          "compound_graph_s": 0.02896969998255372,
-          "orientation_s": 0.002893800032325089,
-          "layout_and_render_s": 1.8857776999939233,
-          "total_s": 1.9176412000088021
+          "compound_graph_s": 0.03706929995678365,
+          "orientation_s": 0.003586800070479512,
+          "layout_and_render_s": 3.0275227999081835,
+          "total_s": 3.0681788999354467
         },
         {
           "reactions": 120,
@@ -1216,10 +1216,10 @@
           "compound_edges": 37,
           "drawn_nodes": 928,
           "cluster": "Transport and exchange: Transport, extracellular (lipids; amino acids and peptides; +1)",
-          "compound_graph_s": 0.031053400016389787,
-          "orientation_s": 0.001441099913790822,
-          "layout_and_render_s": 1.4791266000829637,
-          "total_s": 1.5116211000131443
+          "compound_graph_s": 0.03902160003781319,
+          "orientation_s": 0.001762900035828352,
+          "layout_and_render_s": 2.253265199949965,
+          "total_s": 2.2940497000236064
         },
         {
           "reactions": 118,
@@ -1227,10 +1227,10 @@
           "compound_edges": 31,
           "drawn_nodes": 939,
           "cluster": "Transport and exchange: Transport, extracellular (amino acids and peptides; lipids; +2)",
-          "compound_graph_s": 0.02974170004017651,
-          "orientation_s": 0.0013779000146314502,
-          "layout_and_render_s": 0.6779193999245763,
-          "total_s": 0.7090389999793842
+          "compound_graph_s": 0.04166880005504936,
+          "orientation_s": 0.0017174999229609966,
+          "layout_and_render_s": 0.9506770999869332,
+          "total_s": 0.9940633999649435
         },
         {
           "reactions": 119,
@@ -1238,10 +1238,10 @@
           "compound_edges": 38,
           "drawn_nodes": 898,
           "cluster": "Transport and exchange: Transport, mitochondrial (sugars and organic acids); +1 more",
-          "compound_graph_s": 0.028641499928198755,
-          "orientation_s": 0.0016763999592512846,
-          "layout_and_render_s": 2.945212100050412,
-          "total_s": 2.975529999937862
+          "compound_graph_s": 0.04631179990246892,
+          "orientation_s": 0.002464700024574995,
+          "layout_and_render_s": 3.808394700055942,
+          "total_s": 3.857171199982986
         },
         {
           "reactions": 119,
@@ -1249,21 +1249,21 @@
           "compound_edges": 80,
           "drawn_nodes": 891,
           "cluster": "Transport and exchange: Transport, mitochondrial (nucleotides and nucleosides / lipids; +3); +1 more",
-          "compound_graph_s": 0.039537600008770823,
-          "orientation_s": 0.004337299964390695,
-          "layout_and_render_s": 3.2347983999643475,
-          "total_s": 3.278673299937509
+          "compound_graph_s": 0.050204999977722764,
+          "orientation_s": 0.005515699973329902,
+          "layout_and_render_s": 8.459804500103928,
+          "total_s": 8.51552520005498
         },
         {
           "reactions": 118,
           "compound_nodes": 140,
           "compound_edges": 74,
-          "drawn_nodes": 655,
+          "drawn_nodes": 657,
           "cluster": "Transport and exchange: Transport, peroxisomal; Intracellular demand (Demand menaquinone); +1 more",
-          "compound_graph_s": 0.02343190007377416,
-          "orientation_s": 0.004016199964098632,
-          "layout_and_render_s": 1.649755800026469,
-          "total_s": 1.6772039000643417
+          "compound_graph_s": 0.037965400028042495,
+          "orientation_s": 0.005779200000688434,
+          "layout_and_render_s": 2.505936300032772,
+          "total_s": 2.549680900061503
         },
         {
           "reactions": 120,
@@ -1271,10 +1271,10 @@
           "compound_edges": 0,
           "drawn_nodes": 480,
           "cluster": "Transport and exchange: Intracellular demand (lipids / amino acids and peptides)",
-          "compound_graph_s": 0.020205699955113232,
-          "orientation_s": 0.0020213000243529677,
-          "layout_and_render_s": 0.26548179995734245,
-          "total_s": 0.28770879993680865
+          "compound_graph_s": 0.02743350004311651,
+          "orientation_s": 0.0024805000284686685,
+          "layout_and_render_s": 0.3803172999760136,
+          "total_s": 0.4102313000475988
         },
         {
           "reactions": 120,
@@ -1282,10 +1282,10 @@
           "compound_edges": 119,
           "drawn_nodes": 610,
           "cluster": "Transport and exchange: Transport, golgi apparatus",
-          "compound_graph_s": 0.022962399991229177,
-          "orientation_s": 0.013494000071659684,
-          "layout_and_render_s": 0.4252741999225691,
-          "total_s": 0.46173059998545796
+          "compound_graph_s": 0.029031500103883445,
+          "orientation_s": 0.017627299996092916,
+          "layout_and_render_s": 0.5949950999347493,
+          "total_s": 0.6416539000347257
         },
         {
           "reactions": 120,
@@ -1293,10 +1293,10 @@
           "compound_edges": 119,
           "drawn_nodes": 647,
           "cluster": "Transport and exchange: Transport, lysosomal",
-          "compound_graph_s": 0.02416609995998442,
-          "orientation_s": 0.007263500010594726,
-          "layout_and_render_s": 1.9389320999616757,
-          "total_s": 1.9703616999322549
+          "compound_graph_s": 0.029247400001622736,
+          "orientation_s": 0.00891330000013113,
+          "layout_and_render_s": 2.7359369000187144,
+          "total_s": 2.7740976000204682
         },
         {
           "reactions": 114,
@@ -1304,10 +1304,10 @@
           "compound_edges": 86,
           "drawn_nodes": 710,
           "cluster": "Transport and exchange: Biomass and exchange; Dietary fiber binding",
-          "compound_graph_s": 0.029182299971580505,
-          "orientation_s": 0.0028267999878153205,
-          "layout_and_render_s": 1.7519754000240937,
-          "total_s": 1.7839844999834895
+          "compound_graph_s": 0.04443220002576709,
+          "orientation_s": 0.00367719994392246,
+          "layout_and_render_s": 2.633429200039245,
+          "total_s": 2.6815386000089347
         },
         {
           "reactions": 95,
@@ -1315,10 +1315,10 @@
           "compound_edges": 0,
           "drawn_nodes": 380,
           "cluster": "Transport and exchange: Intracellular source/sink",
-          "compound_graph_s": 0.018224400002509356,
-          "orientation_s": 0.0014449000591412187,
-          "layout_and_render_s": 0.19470019999425858,
-          "total_s": 0.21436950005590916
+          "compound_graph_s": 0.029007499921135604,
+          "orientation_s": 0.001975800027139485,
+          "layout_and_render_s": 0.26966740004718304,
+          "total_s": 0.3006506999954581
         },
         {
           "reactions": 26,
@@ -1326,21 +1326,21 @@
           "compound_edges": 24,
           "drawn_nodes": 136,
           "cluster": "Transport and exchange: Transport, endoplasmic reticular",
-          "compound_graph_s": 0.019516099942848086,
-          "orientation_s": 0.0012525999918580055,
-          "layout_and_render_s": 0.10021489998325706,
-          "total_s": 0.12098359991796315
+          "compound_graph_s": 0.026666600024327636,
+          "orientation_s": 0.0016919999616220593,
+          "layout_and_render_s": 0.1472550000762567,
+          "total_s": 0.1756136000622064
         },
         {
           "reactions": 119,
           "compound_nodes": 125,
           "compound_edges": 111,
-          "drawn_nodes": 812,
+          "drawn_nodes": 815,
           "cluster": "Cofactor and vitamin metabolism: Folate; Cytochrome; Other cofactor and vitamin",
-          "compound_graph_s": 0.029950099997222424,
-          "orientation_s": 0.0032199000706896186,
-          "layout_and_render_s": 1.7001523999497294,
-          "total_s": 1.7333224000176415
+          "compound_graph_s": 0.03982830001041293,
+          "orientation_s": 0.004202399984933436,
+          "layout_and_render_s": 3.803417499992065,
+          "total_s": 3.8474481999874115
         },
         {
           "reactions": 120,
@@ -1348,54 +1348,54 @@
           "compound_edges": 97,
           "drawn_nodes": 805,
           "cluster": "Cofactor and vitamin metabolism: Vitamin A; Heme synthesis; Vitamin C",
-          "compound_graph_s": 0.026605800027027726,
-          "orientation_s": 0.002437199931591749,
-          "layout_and_render_s": 1.3175306000048295,
-          "total_s": 1.346573599963449
+          "compound_graph_s": 0.036668999935500324,
+          "orientation_s": 0.003477900056168437,
+          "layout_and_render_s": 2.5647834999253973,
+          "total_s": 2.604930399917066
         },
         {
           "reactions": 116,
           "compound_nodes": 106,
           "compound_edges": 103,
-          "drawn_nodes": 794,
+          "drawn_nodes": 793,
           "cluster": "Cofactor and vitamin metabolism: Vitamin D; NAD; Ubiquinone synthesis; Lipoate; CoA synthesis",
-          "compound_graph_s": 0.027969400049187243,
-          "orientation_s": 0.0024866999592632055,
-          "layout_and_render_s": 1.5456003000726923,
-          "total_s": 1.5760564000811428
+          "compound_graph_s": 0.0411336999386549,
+          "orientation_s": 0.003679300076328218,
+          "layout_and_render_s": 2.676377399940975,
+          "total_s": 2.721190399955958
         },
         {
           "reactions": 79,
           "compound_nodes": 86,
           "compound_edges": 68,
-          "drawn_nodes": 538,
+          "drawn_nodes": 539,
           "cluster": "Cofactor and vitamin metabolism: Vitamin B6; Tetrahydrobiopterin; Thiamine; Biotin; Vitamin B2; Vitamin E; +1 more",
-          "compound_graph_s": 0.024899700074456632,
-          "orientation_s": 0.0020674000261351466,
-          "layout_and_render_s": 0.9328662999905646,
-          "total_s": 0.9598334000911564
+          "compound_graph_s": 0.03214819997083396,
+          "orientation_s": 0.002652099938131869,
+          "layout_and_render_s": 1.8755569000495598,
+          "total_s": 1.9103571999585256
         },
         {
           "reactions": 120,
           "compound_nodes": 134,
           "compound_edges": 120,
-          "drawn_nodes": 861,
+          "drawn_nodes": 855,
           "cluster": "Amino acid metabolism: Peptide (Glutaminyl-Histidyl-Lysine)",
-          "compound_graph_s": 0.03433390008285642,
-          "orientation_s": 0.005426699994131923,
-          "layout_and_render_s": 2.507255999953486,
-          "total_s": 2.5470166000304744
+          "compound_graph_s": 0.04347019991837442,
+          "orientation_s": 0.006813000072725117,
+          "layout_and_render_s": 6.3191610999638215,
+          "total_s": 6.369444299954921
         },
         {
           "reactions": 120,
           "compound_nodes": 134,
           "compound_edges": 120,
-          "drawn_nodes": 873,
+          "drawn_nodes": 868,
           "cluster": "Amino acid metabolism: Peptide (Leucyl-Valine)",
-          "compound_graph_s": 0.035009599989280105,
-          "orientation_s": 0.005785399931482971,
-          "layout_and_render_s": 2.6552571000065655,
-          "total_s": 2.6960520999273285
+          "compound_graph_s": 0.04782779992092401,
+          "orientation_s": 0.007915800088085234,
+          "layout_and_render_s": 8.456499699968845,
+          "total_s": 8.512243299977854
         },
         {
           "reactions": 120,
@@ -1403,21 +1403,21 @@
           "compound_edges": 119,
           "drawn_nodes": 817,
           "cluster": "Amino acid metabolism: Peptide (Seryl-Tryptophanyl-Histidine)",
-          "compound_graph_s": 0.03161500010173768,
-          "orientation_s": 0.005618699942715466,
-          "layout_and_render_s": 2.1941056000068784,
-          "total_s": 2.2313393000513315
+          "compound_graph_s": 0.04712110001128167,
+          "orientation_s": 0.009679100010544062,
+          "layout_and_render_s": 6.521774600027129,
+          "total_s": 6.578574800048955
         },
         {
           "reactions": 120,
           "compound_nodes": 129,
           "compound_edges": 120,
-          "drawn_nodes": 851,
+          "drawn_nodes": 849,
           "cluster": "Amino acid metabolism: Peptide (Valyl-Prolyl-Tryptophan)",
-          "compound_graph_s": 0.031198600074276328,
-          "orientation_s": 0.005482299951836467,
-          "layout_and_render_s": 2.643328099977225,
-          "total_s": 2.680009000003338
+          "compound_graph_s": 0.05574540002271533,
+          "orientation_s": 0.010266700061038136,
+          "layout_and_render_s": 15.962865100009367,
+          "total_s": 16.02887720009312
         },
         {
           "reactions": 116,
@@ -1425,21 +1425,21 @@
           "compound_edges": 110,
           "drawn_nodes": 760,
           "cluster": "Amino acid metabolism: Glycine, serine, alanine, and threonine; Peptide (Valyl-Valine); +2 more",
-          "compound_graph_s": 0.029828099999576807,
-          "orientation_s": 0.0037764000007882714,
-          "layout_and_render_s": 2.407433999935165,
-          "total_s": 2.44103849993553
+          "compound_graph_s": 0.04782039998099208,
+          "orientation_s": 0.005540600046515465,
+          "layout_and_render_s": 4.71191660000477,
+          "total_s": 4.765277600032277
         },
         {
           "reactions": 119,
           "compound_nodes": 111,
           "compound_edges": 110,
-          "drawn_nodes": 840,
+          "drawn_nodes": 839,
           "cluster": "Amino acid metabolism: Tyrosine",
-          "compound_graph_s": 0.02942749997600913,
-          "orientation_s": 0.002832600031979382,
-          "layout_and_render_s": 1.6997465000022203,
-          "total_s": 1.7320066000102088
+          "compound_graph_s": 0.07128099992405623,
+          "orientation_s": 0.00759920000564307,
+          "layout_and_render_s": 6.231022700085305,
+          "total_s": 6.309902900015004
         },
         {
           "reactions": 115,
@@ -1447,10 +1447,10 @@
           "compound_edges": 107,
           "drawn_nodes": 714,
           "cluster": "Amino acid metabolism: Valine, leucine, and isoleucine; Histidine",
-          "compound_graph_s": 0.027024899958632886,
-          "orientation_s": 0.0028868999797850847,
-          "layout_and_render_s": 1.626361500006169,
-          "total_s": 1.656273299944587
+          "compound_graph_s": 0.06125689996406436,
+          "orientation_s": 0.0059578000800684094,
+          "layout_and_render_s": 4.558056999929249,
+          "total_s": 4.625271699973382
         },
         {
           "reactions": 116,
@@ -1458,10 +1458,10 @@
           "compound_edges": 92,
           "drawn_nodes": 823,
           "cluster": "Amino acid metabolism: Phenylalanine; Alanine and aspartate; Beta-Alanine",
-          "compound_graph_s": 0.03014319995418191,
-          "orientation_s": 0.00274710007943213,
-          "layout_and_render_s": 1.6163194000255316,
-          "total_s": 1.6492097000591457
+          "compound_graph_s": 0.06670520000625402,
+          "orientation_s": 0.0054506000597029924,
+          "layout_and_render_s": 3.9229528999421746,
+          "total_s": 3.9951087000081316
         },
         {
           "reactions": 115,
@@ -1469,32 +1469,32 @@
           "compound_edges": 103,
           "drawn_nodes": 777,
           "cluster": "Amino acid metabolism: Methionine and cysteine; Oxidoreductase tyrosine; Glutathione",
-          "compound_graph_s": 0.03037729999050498,
-          "orientation_s": 0.004165400052443147,
-          "layout_and_render_s": 2.134846600005403,
-          "total_s": 2.1693893000483513
+          "compound_graph_s": 0.061911000055260956,
+          "orientation_s": 0.008180100005120039,
+          "layout_and_render_s": 4.400168100022711,
+          "total_s": 4.470259200083092
         },
         {
           "reactions": 118,
           "compound_nodes": 104,
           "compound_edges": 99,
-          "drawn_nodes": 809,
+          "drawn_nodes": 810,
           "cluster": "Amino acid metabolism: Arginine and proline; Urea cycle",
-          "compound_graph_s": 0.03229570004623383,
-          "orientation_s": 0.003352800034917891,
-          "layout_and_render_s": 1.1849058999214321,
-          "total_s": 1.2205544000025839
+          "compound_graph_s": 0.06394809996709228,
+          "orientation_s": 0.005826500011608005,
+          "layout_and_render_s": 3.2662974999984726,
+          "total_s": 3.336072099977173
         },
         {
           "reactions": 113,
           "compound_nodes": 104,
           "compound_edges": 104,
-          "drawn_nodes": 762,
+          "drawn_nodes": 763,
           "cluster": "Amino acid metabolism: Tryptophan; Lysine",
-          "compound_graph_s": 0.02842569991480559,
-          "orientation_s": 0.0027777000796049833,
-          "layout_and_render_s": 1.1665045999689028,
-          "total_s": 1.1977079999633133
+          "compound_graph_s": 0.05767250002827495,
+          "orientation_s": 0.0058123000198975205,
+          "layout_and_render_s": 3.3263818999985233,
+          "total_s": 3.3898667000466958
         },
         {
           "reactions": 30,
@@ -1502,10 +1502,10 @@
           "compound_edges": 26,
           "drawn_nodes": 199,
           "cluster": "Amino acid metabolism: Glutamate; Hippurate",
-          "compound_graph_s": 0.021309399977326393,
-          "orientation_s": 0.0008456000359728932,
-          "layout_and_render_s": 0.28283709997776896,
-          "total_s": 0.30499209999106824
+          "compound_graph_s": 0.04355129995383322,
+          "orientation_s": 0.0016796999843791127,
+          "layout_and_render_s": 0.8532890999922529,
+          "total_s": 0.8985200999304652
         },
         {
           "reactions": 120,
@@ -1513,32 +1513,32 @@
           "compound_edges": 116,
           "drawn_nodes": 820,
           "cluster": "Lipid metabolism: Fatty acid oxidation (Acid beta oxidation)",
-          "compound_graph_s": 0.030915499897673726,
-          "orientation_s": 0.0030353000620380044,
-          "layout_and_render_s": 1.4040460999822244,
-          "total_s": 1.4379968999419361
+          "compound_graph_s": 0.06719129998236895,
+          "orientation_s": 0.006948100053705275,
+          "layout_and_render_s": 4.367892500013113,
+          "total_s": 4.442031900049187
         },
         {
           "reactions": 120,
           "compound_nodes": 93,
           "compound_edges": 107,
-          "drawn_nodes": 936,
+          "drawn_nodes": 934,
           "cluster": "Lipid metabolism: Fatty acid oxidation (Beta oxidation, Eicosatetranoyl coenzyme A)",
-          "compound_graph_s": 0.035019699949771166,
-          "orientation_s": 0.002834100043401122,
-          "layout_and_render_s": 1.6495362999849021,
-          "total_s": 1.6873900999780744
+          "compound_graph_s": 0.06580840004608035,
+          "orientation_s": 0.005248500034213066,
+          "layout_and_render_s": 14.025131799979135,
+          "total_s": 14.096188700059429
         },
         {
           "reactions": 120,
           "compound_nodes": 106,
           "compound_edges": 118,
-          "drawn_nodes": 899,
+          "drawn_nodes": 896,
           "cluster": "Lipid metabolism: Fatty acid oxidation (Beta oxidation, Heptadecanoyl coa)",
-          "compound_graph_s": 0.03403900004923344,
-          "orientation_s": 0.0026132999919354916,
-          "layout_and_render_s": 2.460069500026293,
-          "total_s": 2.496721800067462
+          "compound_graph_s": 0.07923110004048795,
+          "orientation_s": 0.005260700010694563,
+          "layout_and_render_s": 18.265134599991143,
+          "total_s": 18.349626400042325
         },
         {
           "reactions": 120,
@@ -1546,21 +1546,21 @@
           "compound_edges": 116,
           "drawn_nodes": 851,
           "cluster": "Lipid metabolism: Fatty acid oxidation (Carnitine)",
-          "compound_graph_s": 0.031059500062838197,
-          "orientation_s": 0.0027840000111609697,
-          "layout_and_render_s": 1.4620695000048727,
-          "total_s": 1.4959130000788718
+          "compound_graph_s": 0.11076660000253469,
+          "orientation_s": 0.010573800071142614,
+          "layout_and_render_s": 12.910284799989313,
+          "total_s": 13.03162520006299
         },
         {
           "reactions": 120,
           "compound_nodes": 111,
           "compound_edges": 110,
-          "drawn_nodes": 790,
+          "drawn_nodes": 792,
           "cluster": "Lipid metabolism: Fatty acid oxidation (Acid beta oxidation Trans; +2)",
-          "compound_graph_s": 0.03021009999793023,
-          "orientation_s": 0.0030912000220268965,
-          "layout_and_render_s": 1.3390397999901325,
-          "total_s": 1.3723411000100896
+          "compound_graph_s": 0.09745940007269382,
+          "orientation_s": 0.006746399914845824,
+          "layout_and_render_s": 4.760059599997476,
+          "total_s": 4.864265399985015
         },
         {
           "reactions": 118,
@@ -1568,21 +1568,21 @@
           "compound_edges": 105,
           "drawn_nodes": 847,
           "cluster": "Lipid metabolism: Fatty acid oxidation (Carnitine; Tetradecenoyl Carnitine; +1); Other lipid",
-          "compound_graph_s": 0.0302069999743253,
-          "orientation_s": 0.002863400033675134,
-          "layout_and_render_s": 1.6199221999850124,
-          "total_s": 1.6529925999930128
+          "compound_graph_s": 0.08154290006496012,
+          "orientation_s": 0.009394199936650693,
+          "layout_and_render_s": 4.982458700076677,
+          "total_s": 5.073395800078288
         },
         {
           "reactions": 120,
           "compound_nodes": 100,
           "compound_edges": 105,
-          "drawn_nodes": 902,
+          "drawn_nodes": 901,
           "cluster": "Lipid metabolism: Fatty acid oxidation (Beta oxidation Carnitine; +4)",
-          "compound_graph_s": 0.03188150003552437,
-          "orientation_s": 0.0025762999430298805,
-          "layout_and_render_s": 1.729253500001505,
-          "total_s": 1.7637112999800593
+          "compound_graph_s": 0.04769890010356903,
+          "orientation_s": 0.003777699894271791,
+          "layout_and_render_s": 5.661768799996935,
+          "total_s": 5.713245399994776
         },
         {
           "reactions": 120,
@@ -1590,43 +1590,43 @@
           "compound_edges": 112,
           "drawn_nodes": 839,
           "cluster": "Lipid metabolism: Fatty acid oxidation (Acid beta oxidation; Carnitine; +4)",
-          "compound_graph_s": 0.03112980001606047,
-          "orientation_s": 0.0030366999562829733,
-          "layout_and_render_s": 1.7587303000036627,
-          "total_s": 1.7928967999760062
+          "compound_graph_s": 0.0544504999415949,
+          "orientation_s": 0.005052700056694448,
+          "layout_and_render_s": 3.470002599991858,
+          "total_s": 3.5295057999901474
         },
         {
           "reactions": 120,
           "compound_nodes": 105,
           "compound_edges": 105,
-          "drawn_nodes": 834,
+          "drawn_nodes": 835,
           "cluster": "Lipid metabolism: Fatty acid oxidation (Carnitine; Fatty acid transport; +6); +1 more",
-          "compound_graph_s": 0.02870450005866587,
-          "orientation_s": 0.0028997999615967274,
-          "layout_and_render_s": 1.4710918000200763,
-          "total_s": 1.502696100040339
+          "compound_graph_s": 0.042203100048936903,
+          "orientation_s": 0.004543399903923273,
+          "layout_and_render_s": 3.3461408000439405,
+          "total_s": 3.3928872999968007
         },
         {
           "reactions": 120,
           "compound_nodes": 127,
           "compound_edges": 120,
-          "drawn_nodes": 1008,
+          "drawn_nodes": 984,
           "cluster": "Lipid metabolism: Cholesterol (Acyl cholesterol o-acyltransferase)",
-          "compound_graph_s": 0.031228399951942265,
-          "orientation_s": 0.00248780008405447,
-          "layout_and_render_s": 3.658498500008136,
-          "total_s": 3.6922147000441328
+          "compound_graph_s": 0.036318999947980046,
+          "orientation_s": 0.002962999977171421,
+          "layout_and_render_s": 30.830800100113265,
+          "total_s": 30.870082100038417
         },
         {
           "reactions": 120,
           "compound_nodes": 77,
           "compound_edges": 96,
-          "drawn_nodes": 879,
+          "drawn_nodes": 874,
           "cluster": "Lipid metabolism: Cholesterol (Lysopc A C28)",
-          "compound_graph_s": 0.029118500067852437,
-          "orientation_s": 0.0019823999609798193,
-          "layout_and_render_s": 2.8380299999844283,
-          "total_s": 2.8691309000132605
+          "compound_graph_s": 0.0407362999394536,
+          "orientation_s": 0.002819300047121942,
+          "layout_and_render_s": 23.24758019996807,
+          "total_s": 23.291135799954645
         },
         {
           "reactions": 118,
@@ -1634,54 +1634,54 @@
           "compound_edges": 104,
           "drawn_nodes": 842,
           "cluster": "Lipid metabolism: Cholesterol (Methylsterol monooxygenase; +3)",
-          "compound_graph_s": 0.03412150009535253,
-          "orientation_s": 0.0022987999254837632,
-          "layout_and_render_s": 1.610467000049539,
-          "total_s": 1.6468873000703752
+          "compound_graph_s": 0.041930099949240685,
+          "orientation_s": 0.002902999985963106,
+          "layout_and_render_s": 5.442293300060555,
+          "total_s": 5.487126399995759
         },
         {
           "reactions": 120,
           "compound_nodes": 99,
           "compound_edges": 89,
-          "drawn_nodes": 891,
+          "drawn_nodes": 895,
           "cluster": "Lipid metabolism: Bile acid synthesis (Bile acid transporter; 27-Hydroxycholesterol); +1 more",
-          "compound_graph_s": 0.03086329996585846,
-          "orientation_s": 0.0026162000140175223,
-          "layout_and_render_s": 3.3997255000285804,
-          "total_s": 3.4332050000084564
+          "compound_graph_s": 0.045961800031363964,
+          "orientation_s": 0.003876499948091805,
+          "layout_and_render_s": 6.793405000003986,
+          "total_s": 6.843243299983442
         },
         {
           "reactions": 117,
           "compound_nodes": 83,
           "compound_edges": 90,
-          "drawn_nodes": 903,
+          "drawn_nodes": 904,
           "cluster": "Lipid metabolism: Bile acid synthesis (Glycoursodeoxycholate; +1)",
-          "compound_graph_s": 0.031110400101169944,
-          "orientation_s": 0.002207999932579696,
-          "layout_and_render_s": 1.7384537999751046,
-          "total_s": 1.7717722000088543
+          "compound_graph_s": 0.04586989991366863,
+          "orientation_s": 0.003375600092113018,
+          "layout_and_render_s": 5.132585099898279,
+          "total_s": 5.18183059990406
         },
         {
           "reactions": 118,
           "compound_nodes": 111,
           "compound_edges": 109,
-          "drawn_nodes": 812,
+          "drawn_nodes": 813,
           "cluster": "Lipid metabolism: Bile acid synthesis (Amino acid n-acyltransferase; Glucuronidated; +7); +1 more",
-          "compound_graph_s": 0.0295918999472633,
-          "orientation_s": 0.002868599956855178,
-          "layout_and_render_s": 1.6784606000874192,
-          "total_s": 1.7109210999915376
+          "compound_graph_s": 0.05025040009059012,
+          "orientation_s": 0.00467589998152107,
+          "layout_and_render_s": 3.4205569999758154,
+          "total_s": 3.4754833000479266
         },
         {
           "reactions": 120,
           "compound_nodes": 98,
           "compound_edges": 105,
-          "drawn_nodes": 902,
+          "drawn_nodes": 899,
           "cluster": "Lipid metabolism: Fatty acid synthesis (Very-long-chain; Fatty acid transport)",
-          "compound_graph_s": 0.032176499953493476,
-          "orientation_s": 0.0027636000886559486,
-          "layout_and_render_s": 1.9566161999246106,
-          "total_s": 1.99155629996676
+          "compound_graph_s": 0.06610860000364482,
+          "orientation_s": 0.005485299974679947,
+          "layout_and_render_s": 7.893519600038417,
+          "total_s": 7.9651135000167415
         },
         {
           "reactions": 119,
@@ -1689,10 +1689,10 @@
           "compound_edges": 103,
           "drawn_nodes": 879,
           "cluster": "Lipid metabolism: Fatty acid synthesis (Very-long-chain; Nervonyl coenzyme A; +1)",
-          "compound_graph_s": 0.031505900085903704,
-          "orientation_s": 0.002810699981637299,
-          "layout_and_render_s": 1.485784100019373,
-          "total_s": 1.520100700086914
+          "compound_graph_s": 0.08975699997972697,
+          "orientation_s": 0.007186500006355345,
+          "layout_and_render_s": 3.9454340999946,
+          "total_s": 4.042377599980682
         },
         {
           "reactions": 119,
@@ -1700,98 +1700,98 @@
           "compound_edges": 104,
           "drawn_nodes": 922,
           "cluster": "Lipid metabolism: Glycerophospholipid (Ethanolamine; ApoE); +1 more",
-          "compound_graph_s": 0.03345500002615154,
-          "orientation_s": 0.0027790999738499522,
-          "layout_and_render_s": 2.4100532999727875,
-          "total_s": 2.446287399972789
+          "compound_graph_s": 0.06206480006221682,
+          "orientation_s": 0.00536909990478307,
+          "layout_and_render_s": 8.205402199993841,
+          "total_s": 8.272836099960841
         },
         {
           "reactions": 115,
           "compound_nodes": 171,
           "compound_edges": 107,
-          "drawn_nodes": 706,
+          "drawn_nodes": 709,
           "cluster": "Lipid metabolism: Glycerophospholipid (DITP; Tridecanoyl Thanolamide)",
-          "compound_graph_s": 0.024957200046628714,
-          "orientation_s": 0.005187199916690588,
-          "layout_and_render_s": 1.4540385999716818,
-          "total_s": 1.4841829999350011
+          "compound_graph_s": 0.054113300051540136,
+          "orientation_s": 0.012273199972696602,
+          "layout_and_render_s": 3.7364134000381455,
+          "total_s": 3.802799900062382
         },
         {
           "reactions": 117,
           "compound_nodes": 102,
           "compound_edges": 92,
-          "drawn_nodes": 745,
+          "drawn_nodes": 749,
           "cluster": "Lipid metabolism: Glycerophospholipid (Transport sphingomyelin; Cardiolipin; +2); +1 more",
-          "compound_graph_s": 0.02908989996649325,
-          "orientation_s": 0.002154099987819791,
-          "layout_and_render_s": 2.2520217000273988,
-          "total_s": 2.283265699981712
+          "compound_graph_s": 0.04914929997175932,
+          "orientation_s": 0.0037193000316619873,
+          "layout_and_render_s": 7.310757100000046,
+          "total_s": 7.3636257000034675
         },
         {
           "reactions": 110,
           "compound_nodes": 101,
           "compound_edges": 100,
-          "drawn_nodes": 780,
+          "drawn_nodes": 779,
           "cluster": "Lipid metabolism: Sphingolipid (Alpha sialyltransferase; Phosphate Sphingosine; +1)",
-          "compound_graph_s": 0.028672699932940304,
-          "orientation_s": 0.002377400058321655,
-          "layout_and_render_s": 1.2414699000073597,
-          "total_s": 1.2725199999986216
+          "compound_graph_s": 0.04983190004713833,
+          "orientation_s": 0.004370399983599782,
+          "layout_and_render_s": 3.9263283000327647,
+          "total_s": 3.980530600063503
         },
         {
           "reactions": 119,
           "compound_nodes": 109,
           "compound_edges": 97,
-          "drawn_nodes": 830,
+          "drawn_nodes": 829,
           "cluster": "Lipid metabolism: Arachidonic acid; Sphingolipid (Hexadecanoate; 1D-myo-Inositol 1-phosphate); +1 more",
-          "compound_graph_s": 0.028573199990205467,
-          "orientation_s": 0.002659299992956221,
-          "layout_and_render_s": 1.5088817999931052,
-          "total_s": 1.540114299976267
+          "compound_graph_s": 0.04925889999140054,
+          "orientation_s": 0.004863900016061962,
+          "layout_and_render_s": 5.832289300044067,
+          "total_s": 5.88641210005153
         },
         {
           "reactions": 120,
           "compound_nodes": 119,
           "compound_edges": 116,
-          "drawn_nodes": 793,
+          "drawn_nodes": 791,
           "cluster": "Lipid metabolism: Eicosanoid",
-          "compound_graph_s": 0.027834299951791763,
-          "orientation_s": 0.003559800097718835,
-          "layout_and_render_s": 1.6784333999967203,
-          "total_s": 1.7098275000462309
+          "compound_graph_s": 0.06419210007879883,
+          "orientation_s": 0.008186799939721823,
+          "layout_and_render_s": 3.2035304000601172,
+          "total_s": 3.275909300078638
         },
         {
           "reactions": 119,
           "compound_nodes": 107,
           "compound_edges": 108,
-          "drawn_nodes": 873,
+          "drawn_nodes": 872,
           "cluster": "Lipid metabolism: Steroid",
-          "compound_graph_s": 0.030084799975156784,
-          "orientation_s": 0.0026259999722242355,
-          "layout_and_render_s": 1.6287271999754012,
-          "total_s": 1.6614379999227822
+          "compound_graph_s": 0.048368100076913834,
+          "orientation_s": 0.004132400033995509,
+          "layout_and_render_s": 4.922050299937837,
+          "total_s": 4.974550800048746
         },
         {
           "reactions": 106,
           "compound_nodes": 111,
           "compound_edges": 94,
-          "drawn_nodes": 717,
+          "drawn_nodes": 716,
           "cluster": "Lipid metabolism: Androgen and estrogen synthesis and metabolism; Phosphatidylinositol phosphate",
-          "compound_graph_s": 0.028247600072063506,
-          "orientation_s": 0.0026413999730721116,
-          "layout_and_render_s": 1.5979401000076905,
-          "total_s": 1.628829100052826
+          "compound_graph_s": 0.05189190001692623,
+          "orientation_s": 0.004868200048804283,
+          "layout_and_render_s": 3.4318550999742,
+          "total_s": 3.4886152000399306
         },
         {
           "reactions": 52,
           "compound_nodes": 52,
           "compound_edges": 43,
-          "drawn_nodes": 373,
+          "drawn_nodes": 376,
           "cluster": "Lipid metabolism: Linoleate; R group synthesis; Triacylglycerol synthesis",
-          "compound_graph_s": 0.02618149993941188,
-          "orientation_s": 0.0013371000532060862,
-          "layout_and_render_s": 0.5100023000268266,
-          "total_s": 0.5375209000194445
+          "compound_graph_s": 0.040146199986338615,
+          "orientation_s": 0.002132600056938827,
+          "layout_and_render_s": 1.3746098999399692,
+          "total_s": 1.4168886999832466
         },
         {
           "reactions": 119,
@@ -1799,10 +1799,10 @@
           "compound_edges": 108,
           "drawn_nodes": 813,
           "cluster": "Glycan metabolism: Glycosphingolipid; Heparan sulfate degradation",
-          "compound_graph_s": 0.031009000027552247,
-          "orientation_s": 0.0026400999631732702,
-          "layout_and_render_s": 1.2954068999970332,
-          "total_s": 1.3290559999877587
+          "compound_graph_s": 0.08023349998984486,
+          "orientation_s": 0.006603999994695187,
+          "layout_and_render_s": 3.887233900022693,
+          "total_s": 3.974071400007233
         },
         {
           "reactions": 120,
@@ -1810,10 +1810,10 @@
           "compound_edges": 119,
           "drawn_nodes": 794,
           "cluster": "Glycan metabolism: Keratan sulfate degradation; Chondroitin sulfate degradation",
-          "compound_graph_s": 0.03009150002617389,
-          "orientation_s": 0.002546299947425723,
-          "layout_and_render_s": 0.9750089000444859,
-          "total_s": 1.0076467000180855
+          "compound_graph_s": 0.04634249990340322,
+          "orientation_s": 0.0035863000666722655,
+          "layout_and_render_s": 1.5634028000058606,
+          "total_s": 1.6133315999759361
         },
         {
           "reactions": 119,
@@ -1821,10 +1821,10 @@
           "compound_edges": 119,
           "drawn_nodes": 805,
           "cluster": "Glycan metabolism: Chondroitin synthesis; Blood group synthesis; N-glycan synthesis",
-          "compound_graph_s": 0.030254799989052117,
-          "orientation_s": 0.002422100049443543,
-          "layout_and_render_s": 2.3261502999812365,
-          "total_s": 2.358827200019732
+          "compound_graph_s": 0.044324400019831955,
+          "orientation_s": 0.003449699957855046,
+          "layout_and_render_s": 3.73561840003822,
+          "total_s": 3.783392500015907
         },
         {
           "reactions": 81,
@@ -1832,32 +1832,32 @@
           "compound_edges": 80,
           "drawn_nodes": 488,
           "cluster": "Glycan metabolism: O-glycan; Keratan sulfate synthesis; N-glycan degradation; N-glycan",
-          "compound_graph_s": 0.02394600003026426,
-          "orientation_s": 0.0019401999888941646,
-          "layout_and_render_s": 0.8667071000672877,
-          "total_s": 0.8925933000864461
+          "compound_graph_s": 0.03354520001448691,
+          "orientation_s": 0.002393099945038557,
+          "layout_and_render_s": 0.976574300089851,
+          "total_s": 1.0125126000493765
         },
         {
           "reactions": 119,
           "compound_nodes": 99,
           "compound_edges": 101,
-          "drawn_nodes": 826,
+          "drawn_nodes": 827,
           "cluster": "Carbohydrate metabolism: Pentose phosphate pathway; Pyruvate; Other carbohydrate",
-          "compound_graph_s": 0.027336099999956787,
-          "orientation_s": 0.0025019000750035048,
-          "layout_and_render_s": 1.6463167999172583,
-          "total_s": 1.6761547999922186
+          "compound_graph_s": 0.03563290007878095,
+          "orientation_s": 0.0032655999530106783,
+          "layout_and_render_s": 3.562221899977885,
+          "total_s": 3.601120400009677
         },
         {
           "reactions": 119,
           "compound_nodes": 79,
           "compound_edges": 86,
-          "drawn_nodes": 917,
+          "drawn_nodes": 916,
           "cluster": "Carbohydrate metabolism: Inositol phosphate; Glycolysis/gluconeogenesis",
-          "compound_graph_s": 0.029933499987237155,
-          "orientation_s": 0.0027369000017642975,
-          "layout_and_render_s": 1.4608831000514328,
-          "total_s": 1.4935535000404343
+          "compound_graph_s": 0.04219740000553429,
+          "orientation_s": 0.0036084000021219254,
+          "layout_and_render_s": 3.7146988000022247,
+          "total_s": 3.760504600009881
         },
         {
           "reactions": 119,
@@ -1865,21 +1865,21 @@
           "compound_edges": 103,
           "drawn_nodes": 731,
           "cluster": "Carbohydrate metabolism: Starch and sucrose; Aminosugar; Fructose and mannose",
-          "compound_graph_s": 0.027895999955944717,
-          "orientation_s": 0.002647800021804869,
-          "layout_and_render_s": 0.976558499969542,
-          "total_s": 1.0071022999472916
+          "compound_graph_s": 0.03238910005893558,
+          "orientation_s": 0.002925699925981462,
+          "layout_and_render_s": 1.4513882000464946,
+          "total_s": 1.4867030000314116
         },
         {
           "reactions": 113,
           "compound_nodes": 101,
           "compound_edges": 97,
-          "drawn_nodes": 780,
+          "drawn_nodes": 782,
           "cluster": "Carbohydrate metabolism: Propanoate; Galactose; Citric acid cycle; Glyoxylate and dicarboxylate",
-          "compound_graph_s": 0.028124899952672422,
-          "orientation_s": 0.0037058000452816486,
-          "layout_and_render_s": 1.382363999960944,
-          "total_s": 1.4141946999588981
+          "compound_graph_s": 0.03688589995726943,
+          "orientation_s": 0.004724400001578033,
+          "layout_and_render_s": 2.5049004000611603,
+          "total_s": 2.546510700020008
         },
         {
           "reactions": 20,
@@ -1887,10 +1887,10 @@
           "compound_edges": 17,
           "drawn_nodes": 117,
           "cluster": "Carbohydrate metabolism: C5-branched dibasic acid; Butanoate",
-          "compound_graph_s": 0.021301499917171896,
-          "orientation_s": 0.0005901000695303082,
-          "layout_and_render_s": 0.12038699991535395,
-          "total_s": 0.14227859990205616
+          "compound_graph_s": 0.02433229994494468,
+          "orientation_s": 0.0007387000368908048,
+          "layout_and_render_s": 0.15812599996570498,
+          "total_s": 0.18319699994754046
         },
         {
           "reactions": 120,
@@ -1898,10 +1898,10 @@
           "compound_edges": 58,
           "drawn_nodes": 833,
           "cluster": "Nucleotide metabolism: Nucleotide interconversion (ITP C10H11N4O14P3; Antiport; +2)",
-          "compound_graph_s": 0.03409339999780059,
-          "orientation_s": 0.0022628000006079674,
-          "layout_and_render_s": 2.7306894999928772,
-          "total_s": 2.767045699991286
+          "compound_graph_s": 0.04309940000530332,
+          "orientation_s": 0.003320499905385077,
+          "layout_and_render_s": 4.279096200014465,
+          "total_s": 4.325516099925153
         },
         {
           "reactions": 116,
@@ -1909,10 +1909,10 @@
           "compound_edges": 70,
           "drawn_nodes": 811,
           "cluster": "Nucleotide metabolism: Nucleotide interconversion (Thymidine C10H14N2O5; Cytidylate kinase dcmp; +2); +2 more",
-          "compound_graph_s": 0.029978199978359044,
-          "orientation_s": 0.0018649999983608723,
-          "layout_and_render_s": 1.8638725000200793,
-          "total_s": 1.8957156999967992
+          "compound_graph_s": 0.03710179997142404,
+          "orientation_s": 0.002516099950298667,
+          "layout_and_render_s": 2.7453072000062093,
+          "total_s": 2.784925099927932
         },
         {
           "reactions": 120,
@@ -1920,10 +1920,10 @@
           "compound_edges": 100,
           "drawn_nodes": 807,
           "cluster": "Nucleotide metabolism: Purine catabolism; Pyrimidine catabolism; Purine synthesis",
-          "compound_graph_s": 0.0309267999837175,
-          "orientation_s": 0.0027435999363660812,
-          "layout_and_render_s": 1.272686600103043,
-          "total_s": 1.3063570000231266
+          "compound_graph_s": 0.04167770000640303,
+          "orientation_s": 0.004218299989588559,
+          "layout_and_render_s": 2.0954510999144986,
+          "total_s": 2.14134709991049
         },
         {
           "reactions": 9,
@@ -1931,10 +1931,10 @@
           "compound_edges": 9,
           "drawn_nodes": 51,
           "cluster": "Secondary metabolite biosynthesis",
-          "compound_graph_s": 0.019032299984246492,
-          "orientation_s": 0.0003630999708548188,
-          "layout_and_render_s": 0.04471819999162108,
-          "total_s": 0.06411359994672239
+          "compound_graph_s": 0.023928600014187396,
+          "orientation_s": 0.00045039993710815907,
+          "layout_and_render_s": 0.06404389999806881,
+          "total_s": 0.08842289994936436
         },
         {
           "reactions": 8,
@@ -1942,10 +1942,10 @@
           "compound_edges": 8,
           "drawn_nodes": 47,
           "cluster": "Terpenoid and polyketide metabolism",
-          "compound_graph_s": 0.01733660011086613,
-          "orientation_s": 0.0003037999849766493,
-          "layout_and_render_s": 0.05687679990660399,
-          "total_s": 0.07451720000244677
+          "compound_graph_s": 0.023908299976028502,
+          "orientation_s": 0.0005342999938875437,
+          "layout_and_render_s": 0.10227400006260723,
+          "total_s": 0.12671660003252327
         },
         {
           "reactions": 14,
@@ -1953,32 +1953,32 @@
           "compound_edges": 11,
           "drawn_nodes": 94,
           "cluster": "Energy metabolism",
-          "compound_graph_s": 0.01925789995584637,
-          "orientation_s": 0.0004491000436246395,
-          "layout_and_render_s": 0.10723530000541359,
-          "total_s": 0.1269423000048846
+          "compound_graph_s": 0.02822470001410693,
+          "orientation_s": 0.000573999946936965,
+          "layout_and_render_s": 0.14733419998083264,
+          "total_s": 0.17613289994187653
         },
         {
           "reactions": 120,
           "compound_nodes": 95,
           "compound_edges": 94,
-          "drawn_nodes": 883,
+          "drawn_nodes": 884,
           "cluster": "Xenobiotic degradation: Drug (Efflux)",
-          "compound_graph_s": 0.028752599959261715,
-          "orientation_s": 0.0024681000504642725,
-          "layout_and_render_s": 1.0588633000152186,
-          "total_s": 1.0900840000249445
+          "compound_graph_s": 0.03755849995650351,
+          "orientation_s": 0.0034124000230804086,
+          "layout_and_render_s": 2.566146199940704,
+          "total_s": 2.6071170999202877
         },
         {
           "reactions": 119,
           "compound_nodes": 91,
           "compound_edges": 89,
-          "drawn_nodes": 820,
+          "drawn_nodes": 819,
           "cluster": "Xenobiotic degradation: Drug (Cyclosporine Efflux; Pravastatin; +1)",
-          "compound_graph_s": 0.029167999979108572,
-          "orientation_s": 0.002616400015540421,
-          "layout_and_render_s": 1.30719089997001,
-          "total_s": 1.338975299964659
+          "compound_graph_s": 0.03666990005876869,
+          "orientation_s": 0.0034398999996483326,
+          "layout_and_render_s": 2.562901199911721,
+          "total_s": 2.603010999970138
         },
         {
           "reactions": 118,
@@ -1986,10 +1986,10 @@
           "compound_edges": 109,
           "drawn_nodes": 713,
           "cluster": "Xenobiotic degradation: Drug (Ibuprofen; Pitavastatin Fluvastatin; +1)",
-          "compound_graph_s": 0.026560200029052794,
-          "orientation_s": 0.0032780999317765236,
-          "layout_and_render_s": 0.6478852001018822,
-          "total_s": 0.6777235000627115
+          "compound_graph_s": 0.03398029995150864,
+          "orientation_s": 0.004304500063881278,
+          "layout_and_render_s": 1.1670347999315709,
+          "total_s": 1.2053195999469608
         },
         {
           "reactions": 115,
@@ -1997,10 +1997,10 @@
           "compound_edges": 87,
           "drawn_nodes": 658,
           "cluster": "Xenobiotic degradation: Drug (Tacrolimus Exit; Excretion; +1)",
-          "compound_graph_s": 0.028043600032106042,
-          "orientation_s": 0.0032013000454753637,
-          "layout_and_render_s": 0.7894396999618039,
-          "total_s": 0.8206846000393853
+          "compound_graph_s": 0.035954599967226386,
+          "orientation_s": 0.0039033000357449055,
+          "layout_and_render_s": 1.555651000002399,
+          "total_s": 1.5955089000053704
         },
         {
           "reactions": 102,
@@ -2008,10 +2008,10 @@
           "compound_edges": 86,
           "drawn_nodes": 685,
           "cluster": "Xenobiotic degradation: Drug (Acetaminophen Hepatic vein; Lovastatin; +4)",
-          "compound_graph_s": 0.02757300005760044,
-          "orientation_s": 0.00245339993853122,
-          "layout_and_render_s": 1.146387799992226,
-          "total_s": 1.1764141999883577
+          "compound_graph_s": 0.0332744000479579,
+          "orientation_s": 0.0032954999478533864,
+          "layout_and_render_s": 1.6254017000319436,
+          "total_s": 1.661971600027755
         }
       ]
     }
