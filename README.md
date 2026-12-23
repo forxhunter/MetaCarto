@@ -2,9 +2,10 @@
 
 **Constructive layout synthesis for genome-scale metabolic networks**
 
-> **MetaCarto 2** (release [`v2.1.0`](https://github.com/forxhunter/MetaCarto/releases/tag/v2.1.0)).
-> MetaCarto 1 is frozen as release
-> [`v1.0.0`](https://github.com/forxhunter/MetaCarto/releases/tag/v1.0.0) — see
+> **MetaCarto 2** (release [`v2.1.0`](https://github.com/forxhunter/MetaCarto/releases/tag/v2.1.0),
+> archived at [doi:10.5281/zenodo.25552080](https://doi.org/10.5281/zenodo.25552080)).
+> MetaCarto 1 is frozen on branch
+> [`v1`](https://github.com/forxhunter/MetaCarto/tree/v1) — see
 > [MetaCarto 1](#metacarto-1) at the end.
 
 MetaCarto reads a genome-scale metabolic model and draws it the way a curator would — linear
@@ -324,8 +325,7 @@ abandoned. None of it is on either production path; see `experiments/README.md`.
 
 ## MetaCarto 1
 
-MetaCarto 1 is frozen as release
-[`v1.0.0`](https://github.com/forxhunter/MetaCarto/releases/tag/v1.0.0) (branch `v1`). It
+MetaCarto 1 is frozen on branch [`v1`](https://github.com/forxhunter/MetaCarto/tree/v1). It
 introduced the layout this release still builds on — primary-compound reduction, pFBA
 orientation, rings, layered drawing with Brandes–Köpf — and drew the 2,621 maps that remain
 published at the top level of the collection, where every existing link to them keeps working;
